@@ -173,8 +173,8 @@ const PANTHEONS = {
 | .groupbox | 5 |
 | .node.highlight | 6 |
 | .edge-label | 7 |
-| topbar | 10 |
 | panel | 15 |
+| topbar / ytopbar | 16（搜尋結果在詳情面板前方） |
 | searchResults | 20 |
 | groupPickerList | 25 |
 | regionFilterList | 30 |
@@ -209,7 +209,9 @@ const PANTHEONS = {
 - `#stage`／`#ystage` 的平移須保留裝置像素對齊的 CSS transform，不可常駐強制 GPU 圖層而讓字體模糊；雙擊空白畫布會平滑以游標位置放大，節點與關係標籤的雙擊不得觸發此行為。必須尊重 `prefers-reduced-motion`。
 - 各圖譜主題由 `openPantheon(key)` 寫入 `#japan[data-pantheon]`，CSS 只覆寫 `--accent`、`--theme-wash`、`--theme-secondary`、`--theme-glyph`、`--node-radius` 等 token。日本、印度、天使、惡魔、希臘、北歐、埃及、美索不達米亞、波斯、凱爾特、亞瑟與克蘇魯都必須有獨立主題；不可複製十二套 DOM／JS。
 - 禁止在整個 `#stage` 上使用 `filter`／`drop-shadow`，也不要為所有節點保留大範圍外陰影；大型系譜平移時會迫使瀏覽器重繪巨大合成圖層。陰影只留在 hover、highlight 與 key 節點。`prefers-reduced-motion` 不得覆蓋首頁 `#wheel` 或頁面 `.zoom-in/.zoom-out`，以免轉盤與淡入淡出變成瞬間跳轉。
-- 響應式斷點：1100px 以下收合圖例；700px 以下工具列可橫向捲動、主畫布與妖怪畫布位移至 62px 標題列下方，`#panel`／`#ypanel` 必須是全寬底部抽屜並以 `translate3d(0,0,0)!important` 正確覆蓋桌面側滑狀態。每次改動新版抽屜 CSS 都要做 390px 實測。
+- 響應式斷點：1580px 以下收合圖例，1200px 以下讓搜尋獨立成滿寬一列，560px 以下讓標題獨立於次要按鈕。圖譜和妖怪畫布共用 `--toolbar-height` 跟隨上排，桌機詳情也用同一頂部座標。700px 以下詳情以全寬底部抽屜顯示。改工具列時用 `tests/entry-performance.mjs` 驗證手機、平板、桌機斷點與候選點選區，包含詳情已開啟的情況。
+
+- 日本神話的阿蘇神社分枝以社傳與祭事紀錄為依據。一宮健磐龍命與三宮國龍神同祀於一之神殿，二宮阿蘇都比咩命祀於二之神殿。阿蘇神社總計十二柱，完整名錄放在神社說明；圖中神社到三神的線為奉祀，神與神的婚姻、父女、父子線另標阿蘇社傳。國龍神本地別稱彥八井耳命保留為異名，沿用既有日子八井命節點。田作祭官方未具名妃神，避免將祭典中的人物與族譜自行對應。
 
 ---
 

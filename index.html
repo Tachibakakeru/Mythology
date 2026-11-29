@@ -370,10 +370,6 @@
     .wheelArrow{width:44px; height:44px; font-size:1.1em;}
     #wheelPrev{left:4px;} #wheelNext{right:4px;}
     #homeThemeBtn{top:14px;right:14px;}
-    #topbar,#ytopbar{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:0 12px;gap:10px;}
-    #topbar h2,#ytopbar h2{font-size:.92em;}
-    #searchBox,#ysearchBox{max-width:170px;min-width:130px;flex:none;}
-    #legend{display:none;}
     #ycontent{width:100%;padding:18px 14px 90px;}
     .ycard{width:132px;}
     #zoomCtrl,#yzoomCtrl{bottom:12px;right:12px;}
@@ -417,7 +413,7 @@
 
   #japan,#yokai{background:radial-gradient(circle at 48% -15%,#123866 0%,var(--bg) 48%,#050914 100%);}
   #topbar,#ytopbar{
-    height:70px;padding:0 clamp(14px,2vw,28px);gap:12px;
+    height:70px;padding:0 clamp(14px,2vw,28px);gap:12px;z-index:16;
     background:linear-gradient(100deg,rgba(8,19,39,.94),var(--glass));
     border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent);
     box-shadow:0 8px 26px rgba(0,0,0,.22);backdrop-filter:blur(18px) saturate(130%);
@@ -532,22 +528,17 @@
   @keyframes nodePop{0%{transform:scale(.96)}65%{transform:scale(1.045)}100%{transform:scale(1.035)}}
   #japan .node.highlight{animation:nodePop .24s cubic-bezier(.2,.9,.25,1);}
 
-  @media (max-width:1100px){
-    #legend{display:none;}
-    #topbar,#ytopbar{gap:9px;}
-    #searchBox,#ysearchBox{max-width:280px;}
+  @media (min-width:1201px){
+    #searchBox,#ysearchBox{min-width:220px;}
+    #topbar h2,#ytopbar h2{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;}
   }
-  @media (max-width:700px){
-    :root{--mobile-toolbar:142px;}
-    body{font-family:system-ui,sans-serif;}
-    #home{min-height:100svh;justify-content:flex-start;gap:16px;padding:48px 14px 24px;text-align:center;}
-    #wheelStage{height:clamp(225px,43svh,290px);}
-    #wheel{height:clamp(190px,36svh,245px);}
-    .myth-icon,.myth-icon.front,.myth-icon.front:hover:not(.disabled){box-shadow:none;}
-    .myth-icon:not(.front),.myth-icon .glyph,.myth-icon.disabled .glyph{filter:none;}
-    .myth-icon{transition:opacity .25s;}
-    #topbar,#ytopbar{height:var(--mobile-toolbar);padding:5px 8px;gap:4px;flex-wrap:wrap;align-content:space-between;overflow:visible;}
-    #topbar h2,#ytopbar h2{font-size:.9em;flex:1 1 calc(100% - 76px);min-width:0;overflow:hidden;text-overflow:ellipsis;}
+  @media (max-width:1580px){
+    #legend{display:none;}
+  }
+  @media (max-width:1200px){
+    :root{--toolbar-height:102px;}
+    #topbar,#ytopbar{height:var(--toolbar-height);padding:5px 8px;gap:4px;flex-wrap:wrap;align-content:space-between;}
+    #topbar h2,#ytopbar h2{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;}
     #topbar button,#ytopbar button{white-space:nowrap;font-size:12px;padding:4px 5px;}
     #topbar > button,#ytopbar > button,.groupPickerBtn{min-height:34px;}
     #searchBox,#ysearchBox{order:1;flex:0 0 100%;max-width:none;}
@@ -555,12 +546,26 @@
     #searchResults,#yresults,#homeSearchResults{max-height:min(280px,38dvh);}
     #topbar .groupPickerWrap,#ytopbar .groupPickerWrap{position:static;}
     #topbar .groupPickerList,#ytopbar .groupPickerList{top:100%;right:8px;max-height:min(320px,55dvh);}
+    #canvasWrap,#ycanvasWrap,#panel,#ypanel{top:var(--toolbar-height);}
+  }
+  @media (max-width:560px){
+    :root{--toolbar-height:142px;}
+    #topbar h2,#ytopbar h2{flex-basis:calc(100% - 76px);}
+  }
+  @media (max-width:700px){
+    body{font-family:system-ui,sans-serif;}
+    #home{min-height:100svh;justify-content:flex-start;gap:16px;padding:48px 14px 24px;text-align:center;}
+    #wheelStage{height:clamp(225px,43svh,290px);}
+    #wheel{height:clamp(190px,36svh,245px);}
+    .myth-icon,.myth-icon.front,.myth-icon.front:hover:not(.disabled){box-shadow:none;}
+    .myth-icon:not(.front),.myth-icon .glyph,.myth-icon.disabled .glyph{filter:none;}
+    .myth-icon{transition:opacity .25s;}
+    #topbar h2,#ytopbar h2{font-size:.9em;}
     #topbar,#ytopbar,#searchResults,#yresults,.groupPickerList,#regionFilterList,#zoomCtrl,#yzoomCtrl{backdrop-filter:none;}
     #japan #stage.overview .node.has-portrait::after{content:attr(data-avatar);background-image:none;box-shadow:none;}
     #japan .node.key:not(.highlight){box-shadow:none;}
-    #canvasWrap,#ycanvasWrap{top:var(--mobile-toolbar);}
     #panel,#ypanel{
-      top:auto;bottom:0;left:0;right:0;width:100%;max-width:100%;height:55dvh;max-height:max(90px,calc(100dvh - var(--mobile-toolbar) - 80px));
+      top:auto;bottom:0;left:0;right:0;width:100%;max-width:100%;height:55dvh;max-height:max(90px,calc(100dvh - var(--toolbar-height) - 80px));
       border-left:none;border-top:1px solid var(--line);border-radius:20px 20px 0 0;
       padding:0 18px 30px;transform:translateY(100%);
       background:linear-gradient(160deg,color-mix(in srgb,var(--card) 94%,#174777 6%),var(--card));
@@ -1003,6 +1008,11 @@ const JP_NODE_DEFS = [
 ["suizei","綏靖天皇","すいぜい","第2代天皇",4.6,22.0,"神武天皇の第三皇子。異母兄の反逆を討ち、葛城の高岡宮で即位したと伝わる。"],
 ["kawamatabime","河俣媛","かわまたびめ","綏靖天皇の皇后",5.9,22.0,"事代主神の後裔とされる女性で、安寧天皇の母。"],
 
+["aso_kunitatsu","国龍神","くにたつのかみ","阿蘇神社三宮・阿蘇都比咩命の父",0.35,22.9,"阿蘇神社の三宮。一の神殿に祀られ、草部吉見神とも呼ばれる。阿蘇都比咩命の父神で、田作祭では年祢神として婚儀が演じられる。"],
+["aso_shrine","阿蘇神社","あそじんじゃ","肥後国一の宮・阿蘇十二神",1.9,22.9,"熊本県阿蘇市一の宮町宮地にある肥後国一の宮。健磐龍命をはじめとする家族神十二柱を祀る。",true],
+["aso_hime","阿蘇都比咩命","あそつひめのみこと","阿蘇神社二宮・健磐龍命の妃",0.35,24.1,"国龍神の娘で健磐龍命の妃。阿蘇神社の二宮として二の神殿に祀られる。"],
+["aso_takeiwatatsu","健磐龍命","たけいわたつのみこと","阿蘇神社一宮・阿蘇開拓の神",1.9,24.1,"神八井耳命の子で神武天皇の孫とされる。阿蘇の開拓神として、阿蘇神社の一の神殿に祀られる。"],
+
 ["annei","安寧天皇","あんねい","第3代天皇",4.6,22.9,"綏靖天皇の皇子。片塩の浮穴宮で天下を治めたと伝わる。"],
 ["akutohime","阿久斗媛","あくとひめ","安寧天皇の皇后",5.9,22.9,"河俣毘売の兄の娘とされる。懿徳天皇の母。"],
 
@@ -1165,6 +1175,7 @@ const JP_NODE_DEFS = [
 
 const JP_GROUPS = [
   ["宮地嶽三柱大神", ["jingu","katsumura","katsuyori"], "#7ec4f0"],
+  ["阿蘇神社・一宮から三宮", ["aso_shrine","aso_takeiwatatsu","aso_hime","aso_kunitatsu"], "#7ec4f0"],
   ["禊と祓の神々", ["magatsuhi_note","naobi_note","izunome","haraedo_note","misogi_sutemono","kukurihime"], "#7fc0b0"],
   ["神武東征の人物", ["jimmu","itsuse","inahi","mikenu","nagasunehiko","takakuraji","yatagarasu","jimmu_toseikou"], "#d08a70", false],
   ["高天原", ["amenominakanushi","takamimusubi","kamimusubi","umashiashikabihikoji","amenotokotachi","kuninotokotachi","toyokumono","uhijini","suhijini","tsunuguhi","ikuguhi","otonoji","otonobe","omodaru","ayakashikone","amaterasu","tsukuyomi","amenouzume","futodama","amenoiwatowake","omoikane","oshihomimi","amenohohi","amatsuhikone","ikutsuhikone","kumanokusubi","amenomahitotsu","munakata_takiri","munakata_ichikishima","munakata_takitsu","takuhatachijihime","amenohoakari","amenokoyane","amenotajikarao","amatsukunitama","amewakahiko","amanosagume","takemikazuchi","torinoiwakusufune","ninigi","nigihayahi","amenoiwato_note","sanshu_note"], "#e0c890", false],
@@ -1202,6 +1213,12 @@ const JP_GROUPS = [
 const JP_UNIONS = [
   {spouses:["jingu","katsumura"], marriage:"partner", label:"宮地嶽神社で共に祀る", labelClass:"ritual"},
   {spouses:["katsumura","katsuyori"], marriage:"partner", label:"宮地嶽神社で共に祀る", labelClass:"ritual"},
+  {spouses:["aso_shrine","aso_kunitatsu"], marriage:"partner", label:"三宮として祀る", labelClass:"ritual"},
+  {spouses:["aso_shrine","aso_hime"], marriage:"partner", label:"二宮として祀る", labelClass:"ritual"},
+  {spouses:["aso_shrine","aso_takeiwatatsu"], marriage:"partner", label:"一宮として祀る", labelClass:"ritual"},
+  {spouses:["aso_hime","aso_takeiwatatsu"], marriage:"primary", label:"阿蘇の社伝上の婚姻"},
+  {parent:"aso_kunitatsu", children:["aso_hime"], label:"阿蘇の社伝上の父娘"},
+  {parent:"kamuyaimimi", children:["aso_takeiwatatsu"], label:"阿蘇の社伝上の父子"},
   {spouses:["amenoiwato_note","amenotajikarao"], marriage:"partner", label:"岩戸を開く力神", labelClass:"ritual"},
   {spouses:["amewakahiko","amanosagume"], marriage:"partner", label:"鳴女を射るよう進言", labelClass:"ritual"},
   {parent:"izanagi", children:["magatsuhi_note","naobi_note","izunome"], label:"禊で化生した禍と直しの神", labelClass:"ritual"},
@@ -1575,6 +1592,10 @@ const JP_NODE_NAMES = {
   "jingu":{kojiki:"息長帯比売命",nihonshoki:"気長足姫尊（おきながたらしひめのみこと）",reading:"おきながたらしひめ の みこと",aliases:["神功皇后（じんぐうこうごう）","大帯比売命（おおたらしひめのみこと）","息長足比売命（宮地嶽神社）"]},
   "katsumura":{reading:"かつむらのおおかみ",aliases:["Katsumura no Ōkami","宮地嶽三柱大神"]},
   "katsuyori":{reading:"かつよりのおおかみ",aliases:["勝賴大神","勝頼大神","Katsuyori no Ōkami","宮地嶽三柱大神"]},
+  "aso_shrine":{reading:"あそじんじゃ",aliases:["阿蘇十二神","阿蘇十二柱","肥後國一宮","肥後国一の宮","Aso Jinja","Aso Shrine"]},
+  "aso_takeiwatatsu":{reading:"たけいわたつのみこと",aliases:["健磐竜命","健磐龍神","阿蘇大明神","阿蘇都彥","阿蘇都彦","Takeiwatatsu no Mikoto"]},
+  "aso_hime":{reading:"あそつひめのみこと",aliases:["阿蘇都媛命","阿蘇都媛","阿蘇津姬命","阿蘇津姫命","阿蘇比咩命","Asotsuhime no Mikoto"]},
+  "aso_kunitatsu":{reading:"くにたつのかみ",aliases:["國龍神","国龍神","國龍命","草部吉見神","草部吉見命","彥八井耳命","彦八井耳命","年禰神","年祢神","Kunitatsu no Kami"]},
   "okinagasukune":{kojiki:"息長宿禰王",nihonshoki:"息長宿禰王（おきながのすくねのみこ）",reading:"おきながのすくね の みこ",aliases:[]},
   "takanukahime":{kojiki:"葛城之高額比売命",nihonshoki:"葛城高額媛（かづらきのたかぬかひめ）",reading:"かづらきのたかぬかひめ",aliases:[]},
   "ojin":{kojiki:"品陀和気命",nihonshoki:"誉田別命（ほんだわけのみこと）",reading:"ほんだわけ の みこと",aliases:["応神天皇（おうじんてんのう）","八幡神（はちまんしん）"]},
@@ -1666,6 +1687,9 @@ const JP_SHRINES = {
   "jingu":"住吉大社（配祀）・気比神宮（配祀）・宮地嶽神社",
   "katsumura":"宮地嶽神社",
   "katsuyori":"宮地嶽神社",
+  "aso_takeiwatatsu":"阿蘇神社",
+  "aso_hime":"阿蘇神社",
+  "aso_kunitatsu":"阿蘇神社",
   "takeuchi":"気比神宮（配祀）・宇倍神社（鳥取）",
   "jimmu":"橿原神宮（奈良）",
   "yamatotakeru":"大鳥大社（大阪）・熱田神宮（配祀）",
@@ -11978,7 +12002,7 @@ function aliasSourceLinks(key,id){
 
 /* ============ 日本頁限定：語言層（介面／分類先行；敘述逐批補譯） ============ */
 let japanLocale = localStorage.getItem('japanLocale') === 'ja' ? 'ja' : 'zh-TW';
-const JP_DISPLAY_NAMES_ZH = {katsuyori:'勝賴大神'};
+const JP_DISPLAY_NAMES_ZH = {katsuyori:'勝賴大神',aso_kunitatsu:'國龍神'};
 const JP_UI = {
   'zh-TW': {title:'⛩️ 日本神話系譜', yokaiTitle:'👹 日本妖怪圖鑑', back:'← 返回', yokai:'👹 妖怪圖鑑', myth:'⛩️ 神話系譜', reset:'重置檢視', favorites:'⭐ 只看收藏', editGod:'✏️ 編輯此神明', editYokai:'✏️ 編輯此妖怪', searchGod:'搜尋神名或讀音…', searchYokai:'搜尋妖怪名或讀音…', noDetail:'（尚無詳細記載）', original:'日文原名', aliases:'別稱', shrine:'祭祀神社', reading:'讀音', kojiki:'古事記', nihonshoki:'日本書紀', emptyFav:'尚未收藏任何妖怪，點擊卡片右上角的☆即可加入收藏。', addFav:'☆ 加入收藏', addedFav:'★ 已加入收藏', portraitAlt:'原創節點插畫', portraitCaption:'原創節點插畫・非史料形象', portraitDetail:'原創節點插畫（視覺識別用途，非古代圖像史料）'},
   ja: {title:'⛩️ 日本神話系譜', yokaiTitle:'👹 日本妖怪図鑑', back:'← 戻る', yokai:'👹 妖怪図鑑', myth:'⛩️ 神話系譜', reset:'表示をリセット', favorites:'⭐ お気に入りのみ', editGod:'✏️ この神を編集', editYokai:'✏️ この妖怪を編集', searchGod:'神名・読みを検索…', searchYokai:'妖怪名・読みを検索…', noDetail:'（詳細な記載なし）', original:'原名', aliases:'別名', shrine:'祭祀神社', reading:'読み', kojiki:'古事記', nihonshoki:'日本書紀', emptyFav:'お気に入りの妖怪はまだありません。カード右上の☆で追加できます。', addFav:'☆ お気に入りに追加', addedFav:'★ お気に入りに追加済み', portraitAlt:'のオリジナルノードイラスト', portraitCaption:'オリジナルノードイラスト・史料図像ではありません', portraitDetail:'のオリジナルノードイラスト（視覚的な識別のための創作であり、古代の史料図像ではありません）'}
@@ -11987,8 +12011,14 @@ const JP_GROUP_ZH = {'禊と祓の神々':'禊與祓除諸神','神武東征の�
 const JP_RELATION_ZH = {'岩戸を開く力神':'開啟天岩戶的力神','鳴女を射るよう進言':'進言射殺雉鳥','禊で化生した禍と直しの神':'禊禮所化的禍神與直毘神','大祓詞の祓の神々':'《大祓詞》的祓除諸神','黄泉比良坂で仲裁':'在黃泉比良坂調解','斬った剣の神格':'斬神之劍的神格','剣より生じた武神':'自神劍而生的武神','神武天皇の兄たち':'神武天皇的兄長們','東征最大の抵抗':'東征中的最大抵抗','布都御魂を献じる':'獻上布都御魂','海神の宮への導き':'引導前往海神宮','稔りを司る子神':'司掌穀物收成的子神','天岩戸で文布を織る':'於天岩戶編織文布','黄泉比良坂で決別':'在黃泉比良坂訣別','腐乱した身体の八箇所に生じた雷神':'腐朽遺體八處所生的雷神','黄泉醜女と共に夫を追跡':'與黃泉醜女追趕丈夫','桃の実を投げつけられ撃退される':'被桃子擊退','岩戸と神器':'天岩戶與神器','八岐大蛇退治と熊野習合':'八岐大蛇退治與熊野神佛習合','尾から現れた神剣':'自蛇尾出現的神劍','大国主神の説話と祭祀伝承':'大國主神的故事與祭祀傳承','釣針の物語':'釣鉤故事','神武東征':'神武東征','天孫降臨に随伴':'隨天孫降臨','西宮に流れ着く':'漂流至西宮','八幡神として祀られる':'作為八幡神祭祀','龍宮伝説':'龍宮傳說','丹後国風土記の天女':'《丹後國風土記》的天女','五世の孫':'第五代孫','斬られて誕生':'遭斬後誕生','死の間際に誕生':'臨終時誕生','禊で誕生':'禊禮中誕生','誓約（うけい）':'誓約（宇氣比）','父の跡を追い出雲へ遣わされるも復命せず':'繼承父志被遣往出雲，卻未復命','『日本書紀』一書第八の兄系譜':'《日本書紀》一書第八的兄長系譜','国造りの相棒':'國土營造的夥伴','悲恋':'悲戀','一例：『日本書紀』本書の長子・次子・三男':'一例：《日本書紀》本書的長子、次子、三子','『古事記』の第二子（異伝）':'《古事記》的第二子（異傳）','火闌降命の子':'火闌降命之子','隼人・阿多氏の祖系':'隼人與阿多氏祖系','『海部氏勘注系図』の父系':'《海部氏勘注系圖》的父系','『新撰姓氏録』の後裔氏族':'《新撰姓氏錄》的後裔氏族','同一視／父子とする異伝':'同一視／父子說的異傳','皇室へ続く日向系譜':'通往皇室的日向系譜','東征前の妃':'東征前的妻子','大神神社の神主に指名':'獲指定為大神神社神主','草薙剣を託す':'託付草薙劍','生母は諸説あり':'生母有諸種說法'};
 const JP_GROUP_JA = {'日本三大幽靈':'日本三大幽霊','日本三大怨靈':'日本三大怨霊','幽靈・怪談':'幽霊・怪談','家中・変化の妖怪':'家中・変化の妖怪','百鬼夜行・絵巻':'百鬼夜行・絵巻'};
 JP_RELATION_ZH['宮地嶽神社で共に祀る'] = '宮地嶽神社共同奉祀';
+JP_GROUP_ZH['阿蘇神社・一宮から三宮'] = '阿蘇神社・一宮至三宮';
+Object.assign(JP_RELATION_ZH,{'一宮として祀る':'奉祀為一宮','二宮として祀る':'奉祀為二宮','三宮として祀る':'奉祀為三宮','阿蘇の社伝上の婚姻':'阿蘇社傳中的婚姻','阿蘇の社伝上の父娘':'阿蘇社傳中的父女','阿蘇の社伝上の父子':'阿蘇社傳中的父子'});
 // 日本語表示用の逐次翻訳。ユーザー編集（ov.desc）がある場合は、その内容を常に優先する。
 const JP_DESC_JA = {
+  aso_shrine:'肥後国一の宮。熊本県阿蘇市一の宮町宮地に鎮座し、阿蘇開拓の神・健磐龍命を中心に家族神十二柱を祀る。農耕祭事記録集によると、一の神殿は健磐龍命・国龍神・彦御子神・新彦神・若彦神、二の神殿は阿蘇都比咩命・比咩御子神・若比咩神・新比咩神・弥比咩神、三の神殿は速瓶玉命・金凝神と諸神を祀る。一宮から三宮は祭神の順序を指す。阿蘇中岳の火口を神体とする信仰と結びつき、現在も田作祭などの農耕祭事が伝わる。',
+  aso_takeiwatatsu:'阿蘇神社一宮の開拓神。阿蘇大明神・阿蘇都彦とも呼ばれ、社伝では神八井耳命の子で神武天皇の孫とされる。阿蘇都比咩命を妃とし、記録集では速瓶玉命を第一の御子とする。阿蘇盆地の開拓を担ったと伝えられ、阿蘇中岳の火口に対する信仰とも結びついている。一の神殿に国龍神などと共に祀られる。',
+  aso_hime:'阿蘇神社二宮の女神。阿蘇の伝承では、国龍神（草部吉見神）の娘で、健磐龍命の妃とされる。立田阿蘇三宮神社の祭神説明は、母を比咩御子神とする。阿蘇神社では二の神殿に祀られ、同殿には母とされる比咩御子神も祀られる。阿蘇都媛・阿蘇津姫などの表記でも伝わる。',
+  aso_kunitatsu:'阿蘇神社三宮の祖先神。草部吉見神とも呼ばれ、阿蘇都比咩命の父として一の神殿に祀られる。農耕祭事記録集では彦八井耳命とも記す。田作祭では年祢神として迎えられ、宮山から妃神の神木を迎えて、火を付けた茅束を振る。神婚を演じて五穀豊穣を祈る祭りで、神社公式の解説には妃神の名は記されていない。',
   amenominakanushi:'『古事記』の天地開闢で最初に現れる別天津神の筆頭。高御産巣日神・神産巣日神とともに造化三神に数えられ、宇宙の中心と生成の始まりを象徴する。『日本書紀』には対応する神名が明確には記されず、後世には北極星・妙見信仰とも結び付けられた。',
   takamimusubi:'高天原に現れた造化三神の一柱で、天つ神の生成と秩序を司る。天孫降臨では瓊瓊杵尊を地上へ遣わす側に立ち、思金神・栲幡千千姫命らを通じて皇統の祖先神として重要な位置を占める。',
   kamimusubi:'造化三神の一柱で、高御産巣日神と対をなす生成の神。『古事記』では少彦名神を大国主神の国造りの助け手として差し出し、大宜都比売神の死後には五穀の起源に関わるなど、食物・生命の生成と深く結び付く。',
@@ -12261,6 +12291,10 @@ const JP_DESC_JA = {
 };
 // 繁中（台灣）覆蓋：原始資料為日文時使用；原始繁中資料則維持原文。
 const JP_DESC_ZH = {
+  aso_shrine:'位於熊本縣阿蘇市宮地的肥後國一宮。神社奉祀以阿蘇開拓神健磐龍命為首的十二柱家族神。《阿蘇的農耕祭事紀錄集》記載，一之神殿奉祀健磐龍命、國龍神、彥御子神、新彥神、若彥神；二之神殿奉祀阿蘇都比咩命、比咩御子神、若比咩神、新比咩神、彌比咩神；三之神殿奉祀速瓶玉命、金凝神及諸神。一宮至三宮是祭神的排序：第一、第三柱同祀於一之神殿，第二柱位於二之神殿。神社與阿蘇中岳火口信仰相連，至今仍傳承田作祭等農耕儀式。',
+  aso_takeiwatatsu:'阿蘇神社一宮的開拓神。又稱阿蘇大明神、阿蘇都彥，社傳視祂為神八井耳命之子、神武天皇之孫。祂與阿蘇都比咩命結為夫妻，祭事紀錄集稱速瓶玉命為祂的第一位子神。相傳祂開拓阿蘇，信仰也與阿蘇中岳火口相連。一之神殿同時奉祀祂與國龍神等神祇。',
+  aso_hime:'阿蘇神社二宮的女神。依阿蘇傳承，她是國龍神（草部吉見神）的女兒、健磐龍命的配偶。立田阿蘇三宮神社的祭神介紹指出，她的母親是比咩御子神。阿蘇神社在二之神殿奉祀她，並同殿奉祀比咩御子神。她也以阿蘇都媛、阿蘇津姬等寫法流傳。',
+  aso_kunitatsu:'阿蘇神社三宮的祖神。又稱草部吉見神，祭事紀錄集亦載彥八井耳命之名。社傳稱祂是阿蘇都比咩命的父親，奉祀於一之神殿。田作祭以祂的另一稱號「年禰神」演出神婚。神職從宮山迎來妃神的神木，眾人揮動點燃的茅束迎接，祈求五穀豐收。阿蘇神社官方對這場祭典的介紹並未寫出妃神姓名。',
   hiruko:'伊邪那岐與伊邪那美最先誕生的孩子。《古事記》說，因婚姻儀式由女神先開口，祂生來不具常形，遂被置於葦船放流。後世常與自海彼方來訪的福神惠比壽相聯繫。',
   awashima:'水蛭子之後誕生的島嶼。因最初的婚姻儀式不正，《古事記》沒有將其列入神祇與國土的正式數目；它象徵國土生成在重新開始前的失敗與修正。',
   ogetsuhime:'伊邪那岐、伊邪那美之子，司掌食物的女神。須佐之男索取食物時，祂從鼻、口與臀部取出食材，因而遭誤解並被殺害；其遺體化生蠶、稻、粟、小豆、麥與大豆等五穀。',
@@ -12515,6 +12549,10 @@ const JP_DESC_ZH = {
   ,amenohaduchio:'天之羽槌雄神，是大年神後裔的神名之一。祂位於農耕與地方氏族神系的世譜中，記紀未保存獨立冒險故事。'
 };
 const JP_SOURCE_LIBRARY = {
+  asoShrine:{ja:'阿蘇神社公式：阿蘇神社について',zh:'阿蘇神社官方：由緒與奉祀',url:'https://asojinja.or.jp/about/'},
+  asoRecord:{ja:'阿蘇の農耕祭事記録集：祭神・社殿',zh:'《阿蘇的農耕祭事紀錄集》：祭神與神殿',url:'https://sitereports.nabunken.go.jp/files/attach/44/44357/115189_1_%E4%BB%A4%E5%92%8C2%E5%B9%B4%E3%80%8C%E9%98%BF%E8%98%87%E3%81%AE%E8%BE%B2%E8%80%95%E7%A5%AD%E4%BA%8B%E3%80%8D%E8%A8%98%E9%8C%B2%E9%9B%86.pdf'},
+  asoRite:{ja:'阿蘇神社公式：田作祭',zh:'阿蘇神社官方：田作祭',url:'https://asojinja.or.jp/events/tatsukuri/'},
+  asoSanmiya:{ja:'立田阿蘇三宮神社公式：御祭神',zh:'立田阿蘇三宮神社官方：祭神',url:'https://sanmiya.or.jp/shrine.html'},
   miyajidake:{ja:'宮地嶽神社公式：御祭神・由緒',zh:'宮地嶽神社官方：祭神與由緒',url:'https://www.miyajidake.or.jp/history/gosaijin'},
   musuhi:{ja:'國學院大學：Musuhi',zh:'國學院大學：產靈',url:'https://d-museum.kokugakuin.ac.jp/eos/detail/?id=8720'},
   kuniumi:{ja:'國學院大學：Kuniumi',zh:'國學院大學：國土生成',url:'https://d-museum.kokugakuin.ac.jp/eos/detail/?id=8984'},
@@ -12544,6 +12582,7 @@ const JP_SOURCE_LIBRARY = {
   yokaiDb:{ja:'国際日本文化研究センター：怪異・妖怪伝承DB',zh:'國際日本文化研究中心：怪異・妖怪傳承資料庫',url:'https://sekiei.nichibun.ac.jp/YoukaiDB/search.html'}
 };
 const JP_NODE_SOURCES = Object.fromEntries([
+  [['aso_shrine',['asoShrine','asoRecord','asoRite']],['aso_takeiwatatsu',['asoShrine','asoRecord']],['aso_hime',['asoRecord','asoSanmiya']],['aso_kunitatsu',['asoRecord','asoRite','asoSanmiya']]],
   [['jingu',['nihongi','miyajidake']],['katsumura',['miyajidake']],['katsuyori',['miyajidake']]],
   ['amenominakanushi','takamimusubi','kamimusubi','umashiashikabihikoji','amenotokotachi','kuninotokotachi','toyokumono','uhijini','suhijini','tsunuguhi','ikuguhi','otonoji','otonobe','omodaru','ayakashikone'].map(id=>[id,['musuhi']]),
   [['izanagi',['izanagi','kuniumi']],['izanami',['izanami','kuniumi']]],

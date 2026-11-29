@@ -138,6 +138,41 @@ try {
       await request('Emulation.setTouchEmulationEnabled',{enabled:false});
     }
   }
+  const toolbarFailures=[];
+  const toolbarWidths=[320,390,560,561,700,701,768,1024,1200,1201,1280,1581,1920];
+  for(const [key,query] of [['home','阿蘇神社'],['japan','阿蘇神社'],['yokai','玉藻前'],['angels','米迦勒'],['egypt','賽特'],['nibelungen','齊格飛']]){
+    await request('Emulation.clearDeviceMetricsOverride');
+    await evaluate(`(async()=>{
+      if('${key}'==='home'){closeYokai();closeJapan();await new Promise(resolve=>setTimeout(resolve,300));}
+      else if('${key}'==='yokai'){openYokai();openYPanel('tamamonomae');}else openPantheon('${key}');
+    })()`);
+    for(const width of toolbarWidths){
+      await request('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<=1024});
+      const checks=await evaluate(`(async()=>{
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        const home='${key}'==='home',yokaiPage='${key}'==='yokai';
+        const input=home?homeSearchInput:yokaiPage?ysearchInput:searchInput;
+        const list=home?homeSearchResults:yokaiPage?yresults:searchResults;
+        input.value='${query}';input.dispatchEvent(new Event('input',{bubbles:true}));
+        const hit=el=>{const b=el.getBoundingClientRect();return b.width>0&&b.height>0&&b.left>=0&&b.right<=innerWidth+1&&el.contains(document.elementFromPoint(b.left+b.width/2,b.top+b.height/2));};
+        const rect=input.getBoundingClientRect();
+        const inputFits=hit(input)&&rect.width>=(home?200:220);
+        const resultFits=!!list.firstElementChild&&hit(list.firstElementChild);
+        if(home)return {inputFits,resultFits};
+        const bar=input.closest('#topbar,#ytopbar').getBoundingClientRect();
+        const graph=(yokaiPage?ycanvasWrap:wrap).getBoundingClientRect();
+        const controls=[...input.closest('#topbar,#ytopbar').querySelectorAll(':scope > button')].filter(el=>el.offsetWidth);
+        const controlsFit=controls.every(el=>{
+          const b=el.getBoundingClientRect();return b.right<=bar.right+1&&b.bottom<=bar.bottom+1&&b.top>=bar.top;
+        });
+        const canvasAligned=Math.abs(bar.bottom-graph.top)<=1;
+        return {inputFits,resultFits,controlsFit,canvasAligned};
+      })()`);
+      if(Object.values(checks).some(v=>!v))toolbarFailures.push({key,width,checks});
+    }
+  }
+  console.log(JSON.stringify({toolbarWidths,toolbarFailures}));
+  if(toolbarFailures.length)process.exitCode=1;
   await request('Emulation.clearDeviceMetricsOverride');
   await request('Page.navigate',{url:'http://127.0.0.1:7788/'});
   for(let i=0;i<100;i++){
@@ -528,6 +563,38 @@ try {
   })()`);
   console.log(JSON.stringify({miyajidake},null,2));
   if(miyajidake.some(v=>v.overlap.length||v.edgeIntrusions.length||v.lit!==3||!v.boxed||!v.searchable||!v.source||!v.ritual||v.name!==(v.lang==='ja'?'勝頼大神':'勝賴大神')))process.exitCode=1;
+  const aso=await evaluate(`(()=>{
+    const pairs=[['阿蘇神社','aso_shrine'],['阿蘇大明神','aso_takeiwatatsu'],['阿蘇都媛命','aso_hime'],['草部吉見神','aso_kunitatsu']];
+    const ids=pairs.map(([,id])=>id), group=JP_GROUPS.findIndex(g=>g[1].includes('aso_shrine'));
+    const failures=[];
+    for(const lang of ['zh-TW','ja']){
+      if(japanLocale!==lang)toggleJapanLocale();
+      for(const [q,id] of pairs){
+        if(matchNodes(q)[0]?.id!==id)failures.push(lang+':search:'+q);
+        const a=nodes[id];
+        if(Object.values(nodes).some(b=>b.id!==id&&a.px<b.px+NODE_W-2&&a.px+NODE_W>b.px+2&&a.py<b.py+b.h-2&&a.py+a.h>b.py+2))failures.push(lang+':overlap:'+id);
+        openPanel(a);
+        if(!document.querySelector('#p-sources a[href*="nabunken.go.jp"]'))failures.push(lang+':source:'+id);
+      }
+      for(const path of svg.querySelectorAll('.edge')){
+        const union=JP_UNIONS[Number(path.dataset.uid)];
+        const related=[union?.parent,...(union?.spouses||[]),...(union?.children||[])].some(id=>ids.includes(id));
+        const candidates=related?Object.values(nodes):ids.map(id=>nodes[id]);
+        const length=path.getTotalLength();
+        for(let step=0;step<=length;step+=8){
+          const p=path.getPointAtLength(step);
+          const hit=candidates.find(n=>p.x>n.px+3&&p.x<n.px+NODE_W-3&&p.y>n.py+3&&p.y<n.py+n.h-3);
+          if(hit){failures.push(lang+':edge:'+path.dataset.uid+':'+hit.id);break;}
+        }
+      }
+      if(![...stage.querySelectorAll('.groupbox')].some(el=>el.textContent.includes(localGroupLabel(JP_GROUPS[group][0]))))failures.push(lang+':box');
+      highlightGroup(group);
+      if(stage.querySelectorAll('.node:not(.dim)').length!==ids.length)failures.push(lang+':group');
+    }
+    if(japanLocale!=='zh-TW')toggleJapanLocale();
+    return failures;
+  })()`);
+  console.log(JSON.stringify({aso}));if(aso.length)process.exitCode=1;
   const maya = await evaluate(`(() => {
     openMaya();
     const initialScale=scale, rootRect=stage.querySelector('.node[data-id="maya_note"]').getBoundingClientRect(), wrapRect=wrap.getBoundingClientRect();
