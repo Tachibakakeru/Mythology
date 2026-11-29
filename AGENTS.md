@@ -184,6 +184,8 @@ const PANTHEONS = {
 
 ## 首頁 UI
 
+- iOS「加入主畫面」使用 `index.html` 的 `rel="apple-touch-icon"` 和專案根目錄的 `apple-touch-icon.png`（180 × 180、不透明 PNG）。連結保留相對路徑，讓它在 GitHub Pages 的 `/Mythology/` 下仍能載入。瀏覽器分頁繼續使用原本的樹形 favicon。
+
 - **3D CSS 旋轉木馬**（`transform-style: preserve-3d`, `rotateY`, `translateZ`）
 - `allWheelCards`（全部卡牌）vs `wheelCards`（過濾後可見）
 - `rebuildWheel()` 重算旋轉木馬排列、dots、角度
