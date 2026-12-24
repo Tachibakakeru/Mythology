@@ -99,7 +99,9 @@ try {
         ['塞赫邁特','sekhmet'],['Sakhmet','sekhmet'],['透特','thoth'],['亞圖姆','atum'],
         ['老荷魯斯','horus_elder'],['霍鲁斯','horus'],['Hehet','hauhet']
       ].every(([query,id])=>matchNodes(query)[0]?.id===id);
-      return {home,lazyYokai,graph,graphResults,yokai,yokaiResults,egyptHome,egyptVariants};
+      // 在神話頁裡轉動手機或叫出鍵盤，首頁卡片的間距不可跑掉
+      const ring=WHEEL_R;dispatchEvent(new Event('resize'));const wheelKept=document.getElementById('home').style.display==='none'&&WHEEL_R===ring;
+      return {home,lazyYokai,graph,graphResults,yokai,yokaiResults,egyptHome,egyptVariants,wheelKept};
     })()`);
     console.log(JSON.stringify({width,mobileSearch}));
     if(Object.values(mobileSearch).some(v=>!v))process.exitCode=1;

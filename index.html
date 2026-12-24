@@ -780,7 +780,7 @@ function wheelMeasure(){
     wheelCards.forEach(card=>card.style.transform = 'translateZ(0)');
     return;
   }
-  const w = wheelEl.offsetWidth || 260;
+  const w = parseFloat(getComputedStyle(wheelEl).width);   // 不用 offsetWidth：在神話頁裡轉向或叫出鍵盤時首頁是隱藏的，會量到 0
   WHEEL_R = Math.round((w / 2) / Math.tan(Math.PI / WHEEL_N) + w * 0.55);
   wheelCards.forEach((card, i) => {
     card.style.transform = `rotateY(${i * WHEEL_STEP}deg) translateZ(${WHEEL_R}px)`;
