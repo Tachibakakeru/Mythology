@@ -511,21 +511,28 @@ try {
     console.log(JSON.stringify({legendSources:results},null,2));
     // External servers can block automated clients; report separately from local regressions.
   }
-  const legendExport=await evaluate(`(async()=>{
-    const create=URL.createObjectURL,click=HTMLAnchorElement.prototype.click;
-    const keys=Object.keys(LEGENDS),previous=Object.fromEntries(keys.map(k=>[k,LIVE_EDITS[k][k+'_root']]));let saved;
+  // 每一頁的編輯都要進匯出檔。blob 網址載不到 assets，等同單獨打開匯出檔：編輯要在、詳情要打得開；讀不到原始檔時改給的文字檔也不能漏
+  const exportEdits=await evaluate(`(async()=>{
+    const create=URL.createObjectURL,click=HTMLAnchorElement.prototype.click,load=window.fetch,say=window.alert;
+    const live={...LIVE_EDITS,yokai:YOKAI_EDITS_LIVE},keys=Object.keys(live),first=k=>(k==='yokai'?YOKAI_DEFS:PANTHEONS[k].defs)[0][0],name=k=>'匯出 $& </script> }; '+k;
+    const before=keys.map(k=>live[k][first(k)]),saved=[];
     try{
-      keys.forEach(k=>LIVE_EDITS[k][k+'_root']={name:'逐頁匯出 $& '+k});
-      URL.createObjectURL=blob=>{saved=blob;return 'blob:legend-test'};HTMLAnchorElement.prototype.click=()=>{};
-      await exportHTML();const html=await saved.text(),m=html.match(/const LEGEND_USER_EDITS = ([^\\n]+);/);
-      const data=m?JSON.parse(m[1]):{};
-      return keys.every(k=>data[k]?.[k+'_root']?.name==='逐頁匯出 $& '+k);
+      keys.forEach(k=>live[k][first(k)]={name:name(k)});
+      URL.createObjectURL=blob=>{saved.push(blob);return 'blob:export-test'};HTMLAnchorElement.prototype.click=window.alert=()=>{};
+      await exportHTML();window.fetch=()=>Promise.reject();await exportHTML();
     }finally{
-      URL.createObjectURL=create;HTMLAnchorElement.prototype.click=click;
-      keys.forEach(k=>{if(previous[k])LIVE_EDITS[k][k+'_root']=previous[k];else delete LIVE_EDITS[k][k+'_root']});
+      URL.createObjectURL=create;HTMLAnchorElement.prototype.click=click;window.fetch=load;window.alert=say;
+      keys.forEach((k,i)=>{if(before[i])live[k][first(k)]=before[i];else delete live[k][first(k)]});
     }
+    const frame=document.body.appendChild(document.createElement('iframe')),inside=code=>{try{return frame.contentWindow.eval(code)}catch{return null}};
+    frame.src=create(saved[0]);
+    for(let i=0;i<100&&!inside('appReady');i++)await new Promise(r=>setTimeout(r,100));
+    const shown=inside('({...LIVE_EDITS,yokai:YOKAI_EDITS_LIVE})'),missing=keys.filter(k=>shown?.[k][first(k)]?.name!==name(k));
+    const panels=inside("(openPantheon('japan'),openPanel(Object.values(nodes)[0]),panel.classList.contains('open'))&&(openYokai(),openYPanel(YOKAI_DEFS[0][0]),ypanel.classList.contains('open'))");
+    frame.remove();
+    return {pages:keys.length,missing,panels,backup:(await saved[1]?.text()||'').split('匯出 $&').length-1};
   })()`);
-  console.log(JSON.stringify({legendExport},null,2));if(!legendExport)process.exitCode=1;
+  console.log(JSON.stringify({exportEdits}));if(exportEdits.missing.length||!exportEdits.panels||exportEdits.backup!==exportEdits.pages)process.exitCode=1;
   const legendCards=await evaluate(`(()=>{
     const keys=Object.keys(LEGENDS),saved=[...hiddenRegions],storage=localStorage.getItem(REGION_FILTER_KEY);
     try{
@@ -678,8 +685,6 @@ try {
   console.log(JSON.stringify({aztec,pageErrors},null,2));
   if(aztec.nightLit!==9||!aztec.newSearch)process.exitCode=1;
   if(aztec.nodes!==aztec.rendered||aztec.boxed!==aztec.groups-3||aztec.markerNames.length!==3||!aztec.allVisible||!aztec.search||aztec.lit!==aztec.expectedLit||aztec.region!=='americas'||['duplicates','malformed','badStyles','missingGroups','missingRelations','orphans','missingSources','missingPanels','overlap','edgeIntrusions'].some(k=>aztec[k].length)||pageErrors.length) process.exitCode=1;
-  const aztecExport=await evaluate(`(async()=>{let saved;const create=URL.createObjectURL,click=HTMLAnchorElement.prototype.click,original=LIVE_EDITS.aztec.az_note;try{LIVE_EDITS.aztec.az_note={name:'匯出驗證 $&'};URL.createObjectURL=blob=>{saved=blob;return 'blob:test';};HTMLAnchorElement.prototype.click=()=>{};await exportHTML();return (await saved.text()).includes('const AZTEC_USER_EDITS = '+JSON.stringify(LIVE_EDITS.aztec)+';');}finally{URL.createObjectURL=create;HTMLAnchorElement.prototype.click=click;if(original)LIVE_EDITS.aztec.az_note=original;else delete LIVE_EDITS.aztec.az_note;}})()`);
-  console.log(JSON.stringify({aztecExport},null,2));if(!aztecExport)process.exitCode=1;
   await request('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
   // CDP尺寸回覆不代表響應式樣式已提交；先等實際畫格，再模擬使用者點節點。
   await evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');

@@ -3564,7 +3564,6 @@ const NO_NODE_NAMES = {
 
 /* ============ 版面轉換（多神話體系共用同一套繪製引擎） ============ */
 const COLW=185, ROWH=145, NODE_W=150, NODE_H=60;
-// @@EDITS_START
 const USER_EDITS = {};
 const GREEK_USER_EDITS = {};
 const NORSE_USER_EDITS = {};
@@ -3574,7 +3573,6 @@ const PERSIA_USER_EDITS = {};
 const CELTIC_USER_EDITS = {};
 const CTHULHU_USER_EDITS = {};
 const ARTHURIAN_USER_EDITS = {};
-// @@EDITS_END
 
 </script>
 <script>
@@ -14721,6 +14719,7 @@ document.addEventListener('keydown', e=>{
 });
 
 /* ============ 詳情面板（右側） ============ */
+window.appendFgoFigures ??= ()=>{};   // 旁邊沒有 assets 資料夾時（單獨開啟匯出檔），詳情仍要打得開
 const panel = document.getElementById('panel');
 let editingNodeId = null;
 function setSheetCollapsed(sheet, collapsed){
@@ -14875,31 +14874,26 @@ function resetNodeEdit(){
   openPanel(nodes[id]);
 }
 async function exportHTML(){
-  const editsJSON  = JSON.stringify(LIVE_EDITS.japan);
-  const gEditsJSON = JSON.stringify(LIVE_EDITS.greek);
-  const nEditsJSON = JSON.stringify(LIVE_EDITS.norse);
-  const eEditsJSON = JSON.stringify(LIVE_EDITS.egypt);
-  const mEditsJSON = JSON.stringify(LIVE_EDITS.mesopotamia);
-  const pEditsJSON = JSON.stringify(LIVE_EDITS.persia);
-  const clEditsJSON = JSON.stringify(LIVE_EDITS.celtic);
-  const arEditsJSON = JSON.stringify(LIVE_EDITS.arthurian);
-  const ctEditsJSON = JSON.stringify(LIVE_EDITS.cthulhu);
-  const azEditsJSON = JSON.stringify(LIVE_EDITS.aztec);
-  const yeditsJSON = JSON.stringify(YOKAI_EDITS_LIVE);
+  // 每頁的編輯寫回自己的常數，名稱由存檔鍵推得（greek_edits → GREEK_USER_EDITS），新增體系不必另外接；傳說共用一個
+  const edits = {LEGEND_USER_EDITS:{}, YOKAI_USER_EDITS:YOKAI_EDITS_LIVE};
+  for(const [key,p] of Object.entries(PANTHEONS)){
+    if(LEGENDS[key]) edits.LEGEND_USER_EDITS[key] = LIVE_EDITS[key];
+    else edits[key==='japan' ? 'USER_EDITS' : p.storage.replace('_edits','_user_edits').toUpperCase()] = LIVE_EDITS[key];
+  }
+  // 跳脫 <，否則編輯內容若含 script 結尾標籤，匯出檔會從那裡斷掉
+  const lines = Object.entries(edits).map(([name,data])=>[name, `const ${name} = ${JSON.stringify(data).replace(/</g,'\\u003c')};`]);
+  const download = (text,type,name)=>Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([text],{type})),download:name}).click();
   try{
-    const src = await fetch(location.href).then(r=>r.text());
-    // 用 replacer 函式，避免註釋文字內的 $& 之類被當成取代樣式
-    const updated = src
-      .replace(/const AZTEC_USER_EDITS = [^\n]+;/,()=>`const AZTEC_USER_EDITS = ${azEditsJSON};`)
-      .replace(/const LEGEND_USER_EDITS = [^\n]+;/,()=>`const LEGEND_USER_EDITS = ${JSON.stringify(Object.fromEntries(Object.keys(LEGENDS).map(k=>[k,LIVE_EDITS[k]])))};`)
-      .replace(/\/\/ @@EDITS_START[\s\S]*?\/\/ @@EDITS_END/,
-        ()=>`// @@EDITS_START\nconst USER_EDITS = ${editsJSON};\nconst GREEK_USER_EDITS = ${gEditsJSON};\nconst NORSE_USER_EDITS = ${nEditsJSON};\nconst EGYPT_USER_EDITS = ${eEditsJSON};\nconst MESO_USER_EDITS = ${mEditsJSON};\nconst PERSIA_USER_EDITS = ${pEditsJSON};\nconst CELTIC_USER_EDITS = ${clEditsJSON};\nconst ARTHURIAN_USER_EDITS = ${arEditsJSON};\nconst CTHULHU_USER_EDITS = ${ctEditsJSON};\n// @@EDITS_END`)
-      .replace(/\/\/ @@YEDITS_START[\s\S]*?\/\/ @@YEDITS_END/,
-        ()=>`// @@YEDITS_START\nconst YOKAI_USER_EDITS = ${yeditsJSON};\n// @@YEDITS_END`);
-    const a = Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([updated],{type:'text/html'})),download:'index.html'});
-    a.click();
+    let html = await fetch(location.href).then(r=>r.text());
+    for(const [name,line] of lines){
+      const at = new RegExp(`^const ${name} = \\{[\\s\\S]*?\\};$`,'m');
+      if(!at.test(html)) throw new Error('找不到 '+name);   // 不產生漏掉編輯的檔案
+      html = html.replace(at, ()=>line);   // 用 replacer 函式，避免內容的 $& 之類被當成取代樣式
+    }
+    download(html,'text/html','index.html');
   }catch{
-    prompt('複製以下JSON並貼入USER_EDITS={}的大括號內：', editsJSON);
+    download('// 把每一段貼回 index.html，取代同名的那一段\n'+lines.map(l=>l[1]).join('\n'),'text/plain','index-edits.txt');
+    alert('讀不到網站原始檔，無法匯出完整的 HTML（直接雙擊檔案開啟，或本機伺服器已關閉時會這樣）。\n\n已改為下載 index-edits.txt，全部頁面的編輯都在裡面。');
   }
 }
 
@@ -15556,9 +15550,7 @@ const YOKAI_DESC_ZH = {
   honeonna:'骨女故事說夜訪戀人的美女其實是白骨死者。《伽婢子》收錄的牡丹燈籠故事，改編自中國《剪燈新話》，後由三遊亭圓朝落語廣為人知。',
   ryu:'龍是司水、呼雲的靈獸；在日本，來自中國的龍形與本土蛇神信仰融合，成為祈雨對象。祂也與八大龍王、龍宮、浦島及豐玉毘賣等佛教與海神傳統相連。'
 };
-// @@YEDITS_START
 const YOKAI_USER_EDITS = {};
-// @@YEDITS_END
 const YOKAI_EDITS_LIVE = Object.assign({}, YOKAI_USER_EDITS, JSON.parse(localStorage.getItem('yokai_edits')||'{}'));
 
 const yokais = {};
