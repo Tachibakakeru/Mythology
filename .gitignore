@@ -1,2 +1,7 @@
 # Legacy private backups remain local-only; website FGO assets live in assets/fgo/.
 /private-media/
+
+# Working notes stay on this machine only.
+/AGENTS.md
+/CLAUDE.md
+/PROGRESS.md
