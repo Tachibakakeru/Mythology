@@ -80,6 +80,16 @@ try {
       })()`);
       console.log(JSON.stringify({width,height,sideways}));if(Object.values(sideways).some(v=>!v))process.exitCode=1;
     }
+    // 開站與勾選地區時，轉輪和卡片的遠近要同時換，正面卡片不可瞬間放大或縮小
+    await request('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
+    await request('Page.navigate',{url:'http://127.0.0.1:7788/?steady'});
+    await when(`location.search==='?steady'&&appReady`);
+    const cardSteady=await evaluate(`(()=>{
+      const normal=()=>Math.round(document.querySelector('.myth-icon.front').getBoundingClientRect().height)===wheelEl.offsetHeight;
+      const show=hidden=>{hiddenRegions=new Set(hidden);applyRegionFilter();return normal()};
+      return {opening:!window.wheelFlew&&normal(),fewer:show(['other']),pair:show(presentRegions.slice(1)),all:show([])};
+    })()`);
+    console.log(JSON.stringify({cardSteady}));if(Object.values(cardSteady).some(v=>!v))process.exitCode=1;
   }
   for(const width of [320,390]){
     await request('Emulation.setDeviceMetricsOverride',{width,height:700,deviceScaleFactor:1,mobile:true});

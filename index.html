@@ -788,18 +788,20 @@ let wheelCards = allWheelCards.slice();  // 篩選後目前顯示的卡片，可
 let WHEEL_N = wheelCards.length;
 let WHEEL_STEP = 360 / WHEEL_N;
 // 半徑須大於卡牌半寬 / tan(半格角)，相鄰卡牌才不會互相穿插
-let WHEEL_R = 420;
+let WHEEL_R = 0;
 function wheelMeasure(){
-  if(WHEEL_N < 2){
-    WHEEL_R = 0;
-    wheelCards.forEach(card=>card.style.transform = 'translateZ(0)');
-    return;
-  }
   const w = parseFloat(getComputedStyle(wheelEl).width);   // 不用 offsetWidth：在神話頁裡轉向或叫出鍵盤時首頁是隱藏的，會量到 0
-  WHEEL_R = Math.round((w / 2) / Math.tan(Math.PI / WHEEL_N) + w * 0.55);
+  const before = WHEEL_R;
+  WHEEL_R = WHEEL_N < 2 ? 0 : Math.round((w / 2) / Math.tan(Math.PI / WHEEL_N) + w * 0.55);
   wheelCards.forEach((card, i) => {
     card.style.transform = `rotateY(${i * WHEEL_STEP}deg) translateZ(${WHEEL_R}px)`;
   });
+  if(WHEEL_R === before) return;
+  // 卡片的遠近是立刻換的，轉輪也要同時到位、不跑過場，否則開站、篩選地區或轉向時正面卡片會瞬間放大或縮小；旋轉照常有過場
+  wheelEl.classList.add('dragging');
+  wheelEl.style.transform = `translateZ(${-WHEEL_R}px) ${wheelEl.style.transform.split(' ')[1] || 'rotateY(0deg)'}`;
+  getComputedStyle(wheelEl).transform;
+  wheelEl.classList.remove('dragging');
 }
 let wheelIndex = 0;
 
@@ -1058,11 +1060,7 @@ document.addEventListener('keydown', e=>{
 // 面板開著時不會因為滾輪滑到外面就消失，只能點外部區域、按 Esc 或再點一次按鈕關閉
 // （wheelStage 的滾輪監聽已另外處理：面板開著時滾輪不會轉動背景卡片轉輪）
 
-// 手機（直放與橫放）第一次擺位不跑過場，否則正面卡片會從鏡頭前飛過，圖示瞬間蓋滿整個畫面
-if(matchMedia('(max-width:700px),(max-height:500px)').matches) wheelEl.classList.add('dragging');
 applyRegionFilter();
-getComputedStyle(wheelEl).transform;
-wheelEl.classList.remove('dragging');
 fillCards();
 </script>
 
