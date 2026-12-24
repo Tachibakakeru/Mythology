@@ -539,9 +539,10 @@ try {
     // External servers can block automated clients; report separately from local regressions.
   }
   // 每一頁的編輯都要進匯出檔。blob 網址載不到 assets，等同單獨打開匯出檔：編輯要在、詳情要打得開；讀不到原始檔時改給的文字檔也不能漏
+  // 在匯出檔按重置，當下與重新整理後都要和網站原本一樣；四頁分別代表：有雙語、有內建圖片、共用同一個常數、另一套程式
   const exportEdits=await evaluate(`(async()=>{
-    const create=URL.createObjectURL,click=HTMLAnchorElement.prototype.click,load=window.fetch,say=window.alert;
-    const live={...LIVE_EDITS,yokai:YOKAI_EDITS_LIVE},keys=Object.keys(live),first=k=>(k==='yokai'?YOKAI_DEFS:PANTHEONS[k].defs)[0][0],name=k=>'匯出 $& </script> }; '+k;
+    const create=URL.createObjectURL,click=HTMLAnchorElement.prototype.click,load=window.fetch,say=window.alert,store={...localStorage};
+    const live={...LIVE_EDITS,yokai:YOKAI_EDITS_LIVE},keys=Object.keys(live),first=k=>({japan:'hiruko',angels:'seraphim'})[k]||(k==='yokai'?YOKAI_DEFS:PANTHEONS[k].defs)[0][0],name=k=>'匯出 $& </script> }; '+k;
     const before=keys.map(k=>live[k][first(k)]),saved=[];
     try{
       keys.forEach(k=>live[k][first(k)]={name:name(k)});
@@ -551,15 +552,28 @@ try {
       URL.createObjectURL=create;HTMLAnchorElement.prototype.click=click;window.fetch=load;window.alert=say;
       keys.forEach((k,i)=>{if(before[i])live[k][first(k)]=before[i];else delete live[k][first(k)]});
     }
-    const frame=document.body.appendChild(document.createElement('iframe')),inside=code=>{try{return frame.contentWindow.eval(code)}catch{return null}};
-    frame.src=create(saved[0]);
-    for(let i=0;i<100&&!inside('appReady');i++)await new Promise(r=>setTimeout(r,100));
+    let frame;
+    const inside=code=>{try{return frame.contentWindow.eval(code)}catch{return null}};
+    const open=async url=>{
+      frame?.remove();frame=document.body.appendChild(document.createElement('iframe'));frame.src=url;
+      for(let i=0;i<100&&!inside('appReady');i++)await new Promise(r=>setTimeout(r,100));
+    };
+    const file=create(saved[0]);await open(file);
     const shown=inside('({...LIVE_EDITS,yokai:YOKAI_EDITS_LIVE})'),missing=keys.filter(k=>shown?.[k][first(k)]?.name!==name(k));
     const panels=inside("(openPantheon('japan'),openPanel(Object.values(nodes)[0]),panel.classList.contains('open'))&&(openYokai(),openYPanel(YOKAI_DEFS[0][0]),ypanel.classList.contains('open'))");
-    frame.remove();
-    return {pages:keys.length,missing,panels,backup:(await saved[1]?.text()||'').split('匯出 $&').length-1};
+    const four=['japan','angels','nibelungen','yokai'],details=reset=>four.map(k=>{
+      const y=k==='yokai',id=first(k);
+      inside(y?"openYokai();openYPanel('"+id+"')":"openPantheon('"+k+"');openPanel(nodes['"+id+"'])");
+      if(reset)inside(y?'resetYokaiEdit()':'resetNodeEdit()');
+      return ['name','names','role','desc',...(k==='angels'?['figs']:[])].map(x=>frame.contentDocument.getElementById((y?'yp-':'p-')+x).textContent).join('|');
+    });
+    const atOnce=details(true);await open(file);const reloaded=details();
+    localStorage.clear();Object.assign(localStorage,store);
+    await open(location.href);const site=details();frame.remove();
+    const notReset=four.filter((k,i)=>atOnce[i]!==site[i]||reloaded[i]!==site[i]);
+    return {pages:keys.length,missing,panels,notReset,backup:(await saved[1]?.text()||'').split('匯出 $&').length-1};
   })()`);
-  console.log(JSON.stringify({exportEdits}));if(exportEdits.missing.length||!exportEdits.panels||exportEdits.backup!==exportEdits.pages)process.exitCode=1;
+  console.log(JSON.stringify({exportEdits}));if(exportEdits.missing.length||!exportEdits.panels||exportEdits.notReset.length||exportEdits.backup!==exportEdits.pages)process.exitCode=1;
   const legendCards=await evaluate(`(()=>{
     const keys=Object.keys(LEGENDS),saved=[...hiddenRegions],storage=localStorage.getItem(REGION_FILTER_KEY);
     try{

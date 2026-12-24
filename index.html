@@ -8665,7 +8665,9 @@ Object.assign(AN_NODE_NAMES,{
  arquiel:{...AN_NODE_NAMES.arquiel,aliases:['Araqiel','Saraquiel','撒拉奎爾']},
  turel:{...AN_NODE_NAMES.turel,aliases:['Tourel','Turiel','圖列爾']},
 });
-const ANGEL_USER_EDITS = {
+const ANGEL_USER_EDITS = {};
+// 網站內建的圖片。不可併回上面的使用者編輯：匯出會整筆覆寫那一段，按重置就找不回來
+const ANGEL_IMAGES = {
  seraphim:{images:[{src:'https://commons.wikimedia.org/wiki/Special:FilePath/Seraphim%20in%20Hagia%20Sofia%20%281%29.jpg?width=900',caption:'聖索菲亞大教堂的熾天使馬賽克；是拜占庭藝術的特定表現，不是所有傳統唯一認定的形象',source:'https://commons.wikimedia.org/wiki/File:Seraphim_in_Hagia_Sofia_(1).jpg'}]},
  cherubim:{images:[{src:'https://commons.wikimedia.org/wiki/Special:FilePath/Ezekiel%27s_vision.jpg?width=900',caption:'1670 年《以西結書》異象版畫；為該畫家對經文的詮釋，不是所有傳統唯一認定的基路伯形象',source:'https://commons.wikimedia.org/wiki/File:Ezekiel%27s_vision.jpg'}]},
  tree_life:{images:[{src:'https://commons.wikimedia.org/wiki/Special:FilePath/Kabbalistic%20Tree%20of%20Life%20%28Sephiroth%29.svg?width=900',caption:'卡巴拉生命樹圖：十質點與二十二路徑（Wikimedia Commons，公版；圖式取自《形成之書》呈現慣例）',source:'https://commons.wikimedia.org/wiki/File:Kabbalistic_Tree_of_Life_(Sephiroth).svg'}]},
@@ -10457,7 +10459,7 @@ const PANTHEONS = {
   },
   angels: {
     title:'🕊️ 天使系譜', defs:AN_NODE_DEFS, groups:AN_GROUPS, unions:AN_UNIONS, names:AN_NODE_NAMES,
-    seed:ANGEL_USER_EDITS, storage:'angel_edits', yokai:false, counterpart:'demons', counterpartLabel:'😈 惡魔圖鑑', placeholder:'搜尋天使、階級、墮天者或原文…', editBtn:'✏️ 編輯此項目',
+    seed:ANGEL_USER_EDITS, builtin:ANGEL_IMAGES, storage:'angel_edits', yokai:false, counterpart:'demons', counterpartLabel:'😈 惡魔圖鑑', placeholder:'搜尋天使、階級、墮天者或原文…', editBtn:'✏️ 編輯此項目',
     labels:{kana:'卡片副標（原文／轉寫）', kojiki:'原名／文本名', nihonshoki:'中文通用名', reading:'轉寫', aliases:'別稱', shrine:'相關傳統'},
   },
   demons: {
@@ -13111,7 +13113,7 @@ const LIVE_EDITS = {};
 Object.entries(PANTHEONS).forEach(([k,p])=>{
   let saved = {};
   try{ saved = JSON.parse(localStorage.getItem(p.storage)||'{}'); }catch{}
-  LIVE_EDITS[k] = Object.assign({}, p.seed, saved);
+  LIVE_EDITS[k] = Object.assign({}, p.builtin, p.seed, saved);
 });
 
 let currentPantheon = 'japan';
@@ -14839,7 +14841,7 @@ function saveNodeEdit(){
     desc:         document.getElementById('pe-desc').value.trim()||undefined,
   };
   Object.keys(ov).forEach(k=>{ if(ov[k]===undefined) delete ov[k]; });
-  const rec = USER_EDITS_LIVE[id] = Object.assign(USER_EDITS_LIVE[id]||{}, ov);
+  const rec = USER_EDITS_LIVE[id] = Object.assign({}, USER_EDITS_LIVE[id], ov);   // 另建一筆，不改到 builtin
   // 自訂欄位／附圖：全部刪光時要真的清掉，故明確指派
   const custom = cleanRows('pe-fields'), images = cleanRows('pe-imgs');
   if(custom.length) rec.custom = custom; else delete rec.custom;
@@ -14867,20 +14869,21 @@ function saveNodeEdit(){
 }
 function resetNodeEdit(){
   if(!editingNodeId) return;
-  const id = editingNodeId;
-  delete USER_EDITS_LIVE[id];
+  const id = editingNodeId, own = P.builtin?.[id];
+  // 檔案本身帶著這個節點的編輯時（匯出檔），要留一筆紀錄蓋過它；只刪掉的話，重新整理又會讀回來
+  if(own || P.seed[id]) USER_EDITS_LIVE[id] = {...own}; else delete USER_EDITS_LIVE[id];
   homeSearchPages=null;
   saveLS(EDITS_KEY, USER_EDITS_LIVE);
   const orig = NODE_DEFS.find(d=>d[0]===id);
   if(orig){
-    const n = nodes[id];
-    n.name=orig[1]; n.kana=orig[2]; n.role=orig[3]; n.desc=orig[6];
+    // 文字與開頁走同一套函式，日本頁才會是目前的語言
+    const n = nodes[id], {name,kana,role,desc} = nodeFromDef(orig);
+    Object.assign(n,{name,kana,role,desc});
     NODE_NAMES[id] = JSON.parse(JSON.stringify(NODE_NAMES_ORIG[id]||{}));
     const div = document.querySelector(`.node[data-id="${id}"]`);
     if(div){
-      const ne=div.querySelector('.name'); if(ne) ne.textContent=n.name;
-      const ke=div.querySelector('.kana'); if(ke) ke.textContent=n.kana||'';
-      const re=div.querySelector('.role'); if(re) re.textContent=n.role||'';
+      div.dataset.avatar = nodeAvatarText(n);
+      if(div.firstChild) div.innerHTML = cardText(n).html;
     }
   }
   cancelNodeEdit();
@@ -15939,12 +15942,13 @@ function resetYokaiEdit(){
   homeSearchPages=null;
   if(!currentYokaiId) return;
   const id = currentYokaiId;
-  delete YOKAI_EDITS_LIVE[id];
+  if(YOKAI_USER_EDITS[id]) YOKAI_EDITS_LIVE[id] = {}; else delete YOKAI_EDITS_LIVE[id];   // 理由同 resetNodeEdit
   saveLS('yokai_edits', YOKAI_EDITS_LIVE);
   const orig = YOKAI_DEFS.find(d=>d[0]===id);
   if(orig){
     const y = yokais[id];
-    y.name=orig[1]; y.kana=orig[2]; y.category=orig[4]; y.desc=orig[5];
+    y.name=orig[1]; y.kana=orig[2]; y.category=orig[4];
+    applyYokaiLocale();   // 說明依目前語言
     YOKAI_NAMES[id] = JSON.parse(JSON.stringify(YOKAI_NAMES_ORIG[id]||{}));
     patchYokaiCard(id);
   }
