@@ -40,14 +40,37 @@ try {
     return result.result.value;
   };
   await request('Runtime.enable');
-  for (let i = 0; i < 100 && await evaluate('typeof openChina') !== 'function'; i++) await new Promise(resolve => setTimeout(resolve, 100));
-  if (await evaluate('typeof openChina') !== 'function') throw new Error('Mythology page did not initialize');
+  // 網頁分成多段 script 執行，函式或元素存在不代表已全部跑完，一律看 appReady
+  const appReady = 'typeof appReady!=="undefined"&&appReady';
+  for (let i = 0; i < 100 && !await evaluate(appReady); i++) await new Promise(resolve => setTimeout(resolve, 100));
+  if (!await evaluate(appReady)) throw new Error('Mythology page did not initialize');
   if(pageErrors.length)throw new Error(pageErrors.join('\n'));
+  {
+    // 圖譜資料還在下載時首頁就要能轉動，先點的卡片在資料到齊後自己打開；妖怪頁在日本神話靜止時先準備好。
+    const when=async expression=>{
+      for(let i=0;i<400;i++){
+        if(await evaluate(`(()=>{try{return !!(${expression})}catch{return false}})()`))return;
+        await new Promise(resolve=>setTimeout(resolve,25));
+      }
+      throw new Error('Timed out waiting for: '+expression);
+    };
+    const network=(latency,rate)=>request('Network.emulateNetworkConditions',{offline:false,latency,downloadThroughput:rate,uploadThroughput:rate});
+    await request('Network.enable');
+    await request('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+    await network(20,1e6);
+    await request('Page.navigate',{url:'http://127.0.0.1:7788/?early'});
+    await when(`location.search==='?early'&&wheelEl.style.transform`);
+    const earlyHome=await evaluate(`(()=>{wheelStep(1);const card=document.querySelector('.myth-icon.front');card.click();return {beforeData:!appReady,waiting:card.dataset.pantheon==='china'&&card.classList.contains('loading')}})()`);
+    await when('appReady');await network(0,-1);
+    Object.assign(earlyHome,await evaluate(`({opened:currentPantheon==='china'&&japanEl.style.display==='block',settled:!document.querySelector('.myth-icon.loading,.myth-icon:empty'),allCards:allWheelCards.length===document.querySelectorAll('#wheel .myth-icon').length&&allWheelCards.every(c=>c.children.length===3)})`));
+    await evaluate("openPantheon('japan')");await when("warmedPages.has('yokai')");earlyHome.yokaiPrepared=true;
+    console.log(JSON.stringify({earlyHome}));if(Object.values(earlyHome).some(v=>!v))process.exitCode=1;
+  }
   for(const width of [320,390]){
     await request('Emulation.setDeviceMetricsOverride',{width,height:700,deviceScaleFactor:1,mobile:true});
     await request('Page.navigate',{url:'http://127.0.0.1:7788/'});
     for(let i=0;i<100;i++){
-      if(await evaluate('typeof openHomeSearchResult==="function" && typeof homeSearchInput!=="undefined" && innerWidth==='+width))break;
+      if(await evaluate(appReady+'&&innerWidth==='+width))break;
       await new Promise(resolve=>setTimeout(resolve,100));
     }
     const mobileSearch=await evaluate(`(()=>{
@@ -145,6 +168,7 @@ try {
     await evaluate(`(async()=>{
       if('${key}'==='home'){closeYokai();closeJapan();await new Promise(resolve=>setTimeout(resolve,300));}
       else if('${key}'==='yokai'){openYokai();openYPanel('tamamonomae');}else openPantheon('${key}');
+      while(document.body.classList.contains('view-changing'))await new Promise(resolve=>setTimeout(resolve,50));   // 換頁淡入時依設計不接受點擊
     })()`);
     for(const width of toolbarWidths){
       await request('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<=1024});
@@ -176,7 +200,7 @@ try {
   await request('Emulation.clearDeviceMetricsOverride');
   await request('Page.navigate',{url:'http://127.0.0.1:7788/'});
   for(let i=0;i<100;i++){
-    if(await evaluate('typeof homeSearchInput!=="undefined" && !matchMedia("(max-width:700px)").matches'))break;
+    if(await evaluate(appReady+'&&!matchMedia("(max-width:700px)").matches'))break;
     await new Promise(resolve=>setTimeout(resolve,100));
   }
   const aliasSearch=await evaluate(`(()=>{
@@ -824,7 +848,7 @@ try {
   await evaluate("revision='test-yokai-revision';check()");
   let previewYokai=false;
   for(let i=0;i<60;i++){
-    previewYokai=await evaluate("(()=>{const f=document.getElementById('preview');return !!f?.contentWindow?.location.search.startsWith('?preview=')&&f.contentDocument.getElementById('yokai').style.display==='block'&&f.contentDocument.querySelectorAll('#yokai .ycard').length>0})()");
+    previewYokai=await evaluate("(()=>{const f=document.getElementById('preview');return !!f?.contentWindow?.location.search.startsWith('?preview=')&&f.contentDocument.getElementById('yokai')?.style.display==='block'&&f.contentDocument.querySelectorAll('#yokai .ycard').length>0})()");
     if(previewYokai)break;await new Promise(resolve=>setTimeout(resolve,100));
   }
   console.log(JSON.stringify({previewYokai},null,2));if(!previewYokai)process.exitCode=1;

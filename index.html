@@ -64,6 +64,9 @@
   .myth-icon.front:hover:not(.disabled){box-shadow:0 0 0 2px var(--accent), 0 26px 70px rgba(90,180,255,.45);}
   .myth-icon.disabled{cursor:not-allowed; pointer-events:none;}
   .myth-icon.region-hidden{display:none;}
+  #wheel:not([style]) .myth-icon:not(.front){display:none;} /* 轉輪定位前只顯示第一張，否則所有卡片會疊成一團 */
+  .myth-icon.later > *{display:none;}
+  .myth-icon.loading::after,.myth-icon.front:empty::after{content:"載入中…";font-size:.82em;color:var(--accent);}
   .myth-icon.disabled .glyph{filter:grayscale(1) drop-shadow(0 4px 12px rgba(0,0,0,.5));}
   .myth-icon.disabled .sub{font-style:italic;}
   /* 左右轉動鈕與指示點 */
@@ -632,7 +635,7 @@
     <button id="wheelPrev" class="wheelArrow" aria-label="上一個" onclick="wheelStep(-1)">‹</button>
     <div id="wheel">
     <!-- 東亞 -->
-    <div class="myth-icon" data-region="east_asia" data-pantheon="japan" onclick="openJapan()">
+    <div class="myth-icon front" data-region="east_asia" data-pantheon="japan" onclick="openJapan()">
       <div class="glyph">⛩️</div>
       <div class="label">日本神話・妖怪</div>
       <div class="sub">古事記・日本書紀・妖怪傳承</div>
@@ -739,6 +742,314 @@
     <div id="regionFilterList" role="listbox" aria-label="選擇要顯示的地區"></div>
   </div>
 </div>
+
+<script>
+/* 圖譜資料有 2.6MB，手機要下載好幾秒；首頁轉輪、地區篩選與明暗模式放在資料前面先跑，
+   首頁一出現就能轉動。這一段不可用到後面才宣告的資料與函式（appReady 之後才行）。 */
+function esc(s){ return String(s??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+const whenIdle = window.requestIdleCallback ?? (fn=>setTimeout(()=>{ const end=performance.now()+8; fn({timeRemaining:()=>end-performance.now()}); },30));
+
+/* ============ 明暗模式 ============ */
+function toggleTheme(){
+  const cur = document.documentElement.dataset.theme==='light' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = cur;
+  localStorage.setItem('mythTheme', cur);
+}
+(function initTheme(){
+  const saved = localStorage.getItem('mythTheme');
+  if(saved) document.documentElement.dataset.theme = saved;
+})();
+
+/* ============ 首頁轉輪 ============ */
+const wheelEl   = document.getElementById('wheel');
+const wheelDots = document.getElementById('wheelDots');
+// 傳說卡片的文字寫在 LEGENDS，這時還沒下載到；先放空卡占住位置，數量不同時由資料那段補齊並重排
+wheelEl.insertAdjacentHTML('beforeend','<div class="myth-icon" data-region="other"></div>'.repeat(19));
+let allWheelCards = [...wheelEl.children];  // 用於地區篩選枚舉
+// 每張卡的圖示與文字都要花時間排版，先排正面附近看得到的，其餘由 fillCards() 補
+allWheelCards.forEach(c=>c.classList.add('later'));
+let appReady = false, waitingCard = null;   // 圖譜資料是否載完；載完前先點了哪張卡
+let wheelCards = allWheelCards.slice();  // 篩選後目前顯示的卡片，可重建
+let WHEEL_N = wheelCards.length;
+let WHEEL_STEP = 360 / WHEEL_N;
+// 半徑須大於卡牌半寬 / tan(半格角)，相鄰卡牌才不會互相穿插
+let WHEEL_R = 420;
+function wheelMeasure(){
+  if(WHEEL_N < 2){
+    WHEEL_R = 0;
+    wheelCards.forEach(card=>card.style.transform = 'translateZ(0)');
+    return;
+  }
+  const w = wheelEl.offsetWidth || 260;
+  WHEEL_R = Math.round((w / 2) / Math.tan(Math.PI / WHEEL_N) + w * 0.55);
+  wheelCards.forEach((card, i) => {
+    card.style.transform = `rotateY(${i * WHEEL_STEP}deg) translateZ(${WHEEL_R}px)`;
+  });
+}
+let wheelIndex = 0;
+
+function wheelRender(){
+  if(!WHEEL_N){
+    wheelEl.style.transform = 'translateZ(0)';
+    return;
+  }
+  wheelEl.style.transform = `translateZ(${-WHEEL_R}px) rotateY(${-wheelIndex * WHEEL_STEP}deg)`;
+  const front = ((wheelIndex % WHEEL_N) + WHEEL_N) % WHEEL_N;
+  wheelCards.forEach((c,i)=>c.classList.toggle('front', i === front));
+  [...wheelDots.children].forEach((d,i)=>d.classList.toggle('on', i === front));
+  showCards();
+  if(appReady) warmNearby();
+}
+function showCards(){
+  const near = matchMedia('(max-width:560px)').matches ? 1 : 6;
+  for(let d=-near; d<=near; d++) wheelCards[(((Math.round(wheelIndex)+d)%WHEEL_N)+WHEEL_N)%WHEEL_N]?.classList.remove('later');
+}
+// 趁空檔一次補一張，直到全部都有內容
+function fillCards(){
+  whenIdle(()=>{
+    const card = wheelEl.querySelector('.later:not(:empty)');
+    if(card){ card.classList.remove('later'); fillCards(); }
+  });
+}
+function wheelGoTo(i){
+  if(!WHEEL_N) return;
+  // 轉往最近的等價角度，避免從尾端跳回開頭時整圈倒轉
+  const front = ((wheelIndex % WHEEL_N) + WHEEL_N) % WHEEL_N;
+  let delta = i - front;
+  if(delta >  WHEEL_N/2) delta -= WHEEL_N;
+  if(delta < -WHEEL_N/2) delta += WHEEL_N;
+  wheelIndex += delta;
+  wheelRender();
+}
+function wheelStep(dir){ if(WHEEL_N){ wheelIndex += dir; wheelRender(); } }
+
+// 地區篩選變動後，重新枚舉可見卡片、重排轉輪與圓點
+function rebuildWheel(){
+  const prevFrontCard = wheelCards.length ? wheelCards[((wheelIndex % WHEEL_N) + WHEEL_N) % WHEEL_N] : null;
+  wheelCards = allWheelCards.filter(c=>!c.classList.contains('region-hidden'));
+  WHEEL_N = wheelCards.length;
+  WHEEL_STEP = WHEEL_N ? 360 / WHEEL_N : 0;
+  wheelDots.innerHTML = '';
+  wheelCards.forEach((card, i) => {
+    const dot = document.createElement('i');
+    dot.addEventListener('click', () => wheelGoTo(i));
+    wheelDots.appendChild(dot);
+  });
+  wheelMeasure();
+  // 盡量停留在原本正面的那張卡片上；若它被篩掉了則回到第一張
+  const keepIdx = prevFrontCard ? wheelCards.indexOf(prevFrontCard) : -1;
+  wheelIndex = keepIdx >= 0 ? keepIdx : 0;
+  wheelRender();
+}
+window.addEventListener('resize', ()=>{ wheelMeasure(); wheelRender(); });
+
+// 鍵盤
+document.addEventListener('keydown', e=>{
+  if(document.getElementById('home').style.display === 'none') return;
+  if(e.target.closest?.('input,textarea,select,button,[contenteditable="true"]')) return;
+  if(document.getElementById('regionFilterList').classList.contains('open')) return; // 篩選面板開著時交給它處理
+  if(e.key === 'ArrowLeft')  wheelStep(-1);
+  if(e.key === 'ArrowRight') wheelStep(1);
+  if(e.key === 'Enter'){
+    if(!WHEEL_N) return;
+    const front = ((wheelIndex % WHEEL_N) + WHEEL_N) % WHEEL_N;
+    if(!wheelCards[front].classList.contains('disabled')) wheelCards[front].click();
+  }
+});
+// 滾輪
+const wheelStage = document.getElementById('wheelStage');
+let wheelScrollLock = 0;
+wheelStage.addEventListener('wheel', e=>{
+  e.preventDefault();
+  // 地區篩選面板開著時，滾輪只用來關閉面板，不應同時轉動背景卡片轉輪
+  if(document.getElementById('regionFilterList').classList.contains('open')) return;
+  const now = Date.now();
+  if(now - wheelScrollLock < 380) return;   // 節流，一次滾動只轉一格
+  wheelScrollLock = now;
+  wheelStep(Math.sign(e.deltaY || e.deltaX));
+}, {passive:false});
+// 拖曳（滑鼠與觸控）
+let wheelDrag = null;
+function wheelDragStart(x){ wheelDrag = {x0:x, base:wheelIndex, moved:false}; wheelEl.classList.add('dragging'); }
+function wheelDragMove(x){
+  if(!wheelDrag) return;
+  const dx = x - wheelDrag.x0;
+  if(Math.abs(dx) > 4) wheelDrag.moved = true;
+  wheelIndex = wheelDrag.base - dx / 120;   // 每 120px 轉一格
+  wheelEl.style.transform = `translateZ(${-WHEEL_R}px) rotateY(${-wheelIndex * WHEEL_STEP}deg)`;
+  showCards();
+}
+let wheelJustDragged = false;
+function wheelDragEnd(){
+  if(!wheelDrag) return;
+  wheelEl.classList.remove('dragging');
+  wheelIndex = Math.round(wheelIndex);
+  wheelRender();
+  // 旗標須撐過緊接而來的 click，否則拖曳完放開會誤點進該神話
+  wheelJustDragged = wheelDrag.moved;
+  wheelDrag = null;
+  if(wheelJustDragged) setTimeout(()=>{ wheelJustDragged = false; }, 0);
+}
+wheelStage.addEventListener('mousedown', e=>{ e.preventDefault(); wheelDragStart(e.clientX); });
+window.addEventListener('mousemove', e=>wheelDragMove(e.clientX));
+window.addEventListener('mouseup', ()=>{ if(wheelDrag) wheelDragEnd(); });
+wheelStage.addEventListener('touchstart', e=>{ if(e.touches.length===1) wheelDragStart(e.touches[0].clientX); }, {passive:true});
+wheelStage.addEventListener('touchmove',  e=>{ if(wheelDrag && e.touches.length===1){ e.preventDefault(); wheelDragMove(e.touches[0].clientX); } }, {passive:false});
+wheelStage.addEventListener('touchend',   ()=>{ if(wheelDrag) wheelDragEnd(); });
+// 拖曳後的那一下放開不應觸發卡牌的 onclick（事件委派，卡片重建後無需重新綁定）
+wheelEl.addEventListener('click', e=>{
+  const card = e.target.closest('.myth-icon');
+  if(!card) return;
+  const i = wheelCards.indexOf(card);
+  if(i === -1) return;
+  if(wheelJustDragged){ e.preventDefault(); e.stopPropagation(); return; }
+  if(!card.classList.contains('front')){
+    e.preventDefault(); e.stopPropagation();
+    wheelGoTo(i);
+  }else if(!appReady){   // 資料還在下載：先記住這張卡，載完自動打開
+    e.stopPropagation();
+    waitingCard = card; card.classList.add('loading');
+  }
+}, true);
+
+/* ============ 首頁地區群組篩選 ============ */
+const REGION_META = {
+  east_asia:   '東亞',
+  south_asia:  '南亞',
+  europe:      '歐洲',
+  middle_east: '中東',
+  africa:      '非洲',
+  americas:    '美洲',
+  modern:      '近代創作神話',
+  other:       '其他傳說（非神話）',
+};
+const REGION_ORDER = ['east_asia','south_asia','europe','middle_east','africa','americas','modern','other'];
+const REGION_FILTER_KEY = 'mythRegionFilter';
+// 由卡片上實際出現的 data-region 動態枚舉，未來新增地區也會自動列入
+const presentRegions = [...new Set(allWheelCards.map(c=>c.dataset.region).filter(Boolean))];
+presentRegions.sort((a,b)=> REGION_ORDER.indexOf(a) - REGION_ORDER.indexOf(b));
+// -1（不在預設順序表中的新地區）一律排到最後
+presentRegions.sort((a,b)=>{
+  const ia = REGION_ORDER.indexOf(a), ib = REGION_ORDER.indexOf(b);
+  return (ia===-1?999:ia) - (ib===-1?999:ib);
+});
+
+let hiddenRegions = new Set();
+(function loadRegionFilter(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(REGION_FILTER_KEY) || '[]');
+    hiddenRegions = new Set(saved.filter(r=>presentRegions.includes(r)));
+  }catch(e){ hiddenRegions = new Set(); }
+})();
+
+const regionFilterBtn  = document.getElementById('regionFilterBtn');
+const regionFilterList = document.getElementById('regionFilterList');
+let rfFocusIdx = -1;
+
+function regionCount(key){ return allWheelCards.filter(c=>c.dataset.region===key).length; }
+
+function renderRegionFilterBtn(){
+  const n = presentRegions.length - hiddenRegions.size;
+  const label = hiddenRegions.size===0 ? '全部' : `已選 ${n}/${presentRegions.length}`;
+  regionFilterBtn.textContent = `🌐 顯示地區：${label} ▾`;
+}
+
+function buildRegionFilterList(){
+  regionFilterList.innerHTML = presentRegions.map((key,i)=>{
+    const checked = !hiddenRegions.has(key);
+    return `<div class="rf-row${checked?' rf-checked':''}" data-region="${key}" data-i="${i}" role="option" aria-selected="${checked}">
+      <span class="rf-check">${checked?'✓':''}</span><span>${esc(REGION_META[key]||key)}</span>
+      <span class="rf-count">${regionCount(key)}</span>
+    </div>`;
+  }).join('') + `<div class="rf-sep"></div>
+    <div class="rf-row" data-action="all" data-i="${presentRegions.length}" role="option">
+      <span class="rf-check">${hiddenRegions.size===0?'✓':''}</span><span>全部顯示</span>
+    </div>
+    <div class="rf-row" data-action="none" data-i="${presentRegions.length+1}" role="option">
+      <span class="rf-check">${hiddenRegions.size===presentRegions.length?'✓':''}</span><span>全部取消</span>
+    </div>`;
+}
+
+function applyRegionFilter(){
+  allWheelCards.forEach(c=>{
+    c.classList.toggle('region-hidden', hiddenRegions.has(c.dataset.region));
+  });
+  localStorage.setItem(REGION_FILTER_KEY, JSON.stringify([...hiddenRegions]));
+  renderRegionFilterBtn();
+  buildRegionFilterList();
+  rebuildWheel();
+}
+
+function toggleRegionRow(row){
+  if(!row) return;
+  if(row.dataset.action === 'all'){ hiddenRegions.clear(); }
+  else if(row.dataset.action === 'none'){ hiddenRegions = new Set(presentRegions); }
+  else{
+    const key = row.dataset.region;
+    if(hiddenRegions.has(key)) hiddenRegions.delete(key); else hiddenRegions.add(key);
+  }
+  applyRegionFilter();
+  // 重新整理後保持在同一列聚焦，方便連續勾選多個地區
+  const rows = [...regionFilterList.children].filter(r=>r.classList.contains('rf-row'));
+  rfFocusIdx = Math.min(rfFocusIdx, rows.length-1);
+  rows.forEach((r,i)=>r.classList.toggle('rf-focused', i===rfFocusIdx));
+}
+
+function toggleRegionFilter(){
+  const open = regionFilterList.classList.contains('open');
+  if(open){ closeRegionFilter(); return; }
+  buildRegionFilterList();
+  regionFilterList.classList.add('open');
+  regionFilterBtn.classList.add('active');
+  rfFocusIdx = -1;
+}
+function closeRegionFilter(){
+  regionFilterList.classList.remove('open');
+  regionFilterBtn.classList.remove('active');
+  rfFocusIdx = -1;
+}
+regionFilterList.addEventListener('click', e=>{
+  const row = e.target.closest('.rf-row');
+  if(!row) return;
+  // 切換時會重建清單；阻止事件再冒泡，避免已移除的點擊目標被誤判為點到選單外
+  e.stopPropagation();
+  toggleRegionRow(row);
+});
+document.addEventListener('click', e=>{
+  if(!e.target.closest('#regionFilterWrap')) closeRegionFilter();
+});
+// 方向鍵在選項間移動、Enter 切換勾選、Esc 關閉
+document.addEventListener('keydown', e=>{
+  if(!regionFilterList.classList.contains('open')) return;
+  const rows = [...regionFilterList.children].filter(r=>r.classList.contains('rf-row'));
+  if(e.key === 'ArrowDown'){
+    e.preventDefault();
+    rfFocusIdx = Math.min(rfFocusIdx+1, rows.length-1);
+    rows.forEach((r,i)=>r.classList.toggle('rf-focused', i===rfFocusIdx));
+    rows[rfFocusIdx]?.scrollIntoView({block:'nearest'});
+  }else if(e.key === 'ArrowUp'){
+    e.preventDefault();
+    rfFocusIdx = Math.max(rfFocusIdx-1, 0);
+    rows.forEach((r,i)=>r.classList.toggle('rf-focused', i===rfFocusIdx));
+    rows[rfFocusIdx]?.scrollIntoView({block:'nearest'});
+  }else if(e.key === 'Enter'){
+    e.preventDefault();
+    if(rfFocusIdx>=0 && rows[rfFocusIdx]) toggleRegionRow(rows[rfFocusIdx]);
+  }else if(e.key === 'Escape'){
+    e.preventDefault();
+    closeRegionFilter();
+  }
+});
+// 面板開著時不會因為滾輪滑到外面就消失，只能點外部區域、按 Esc 或再點一次按鈕關閉
+// （wheelStage 的滾輪監聽已另外處理：面板開著時滾輪不會轉動背景卡片轉輪）
+
+// 手機第一次擺位不跑過場，否則正面卡片會從鏡頭前飛過，圖示瞬間蓋滿整個畫面
+if(matchMedia('(max-width:700px)').matches) wheelEl.classList.add('dragging');
+applyRegionFilter();
+getComputedStyle(wheelEl).transform;
+wheelEl.classList.remove('dragging');
+fillCards();
+</script>
 
 <div id="japan">
   <div id="topbar">
@@ -888,6 +1199,8 @@
 <div id="imgLightbox"><img alt=""><div></div></div>
 
 <script src="assets/fgo/catalog.js?v=20261026-2"></script>
+<!-- 資料刻意分成多段 script，不要合併：瀏覽器可以邊下載邊執行，段與段之間才有空處理觸控與畫面。
+     函式只在自己那一段會提前宣告，頂層就要呼叫的函式必須放在同一段或更前面。 -->
 <script>
 /* ============================================================
    資料：日本神話系譜（神代篇，依古事記為主／參酌日本書紀）
@@ -1734,6 +2047,8 @@ const JP_SHRINES = {
 };
 Object.entries(JP_SHRINES).forEach(([id,shrine])=>{ if(!JP_NODE_NAMES[id]) JP_NODE_NAMES[id]={}; JP_NODE_NAMES[id].shrine = shrine; });
 
+</script>
+<script>
 /* ============================================================
    資料：希臘神話系譜（依赫西俄德《神譜》為主，參酌荷馬史詩與後世神話集成）
    col / row 為版面格位（非像素），note=true 代表「群組彙整節點」
@@ -2703,6 +3018,8 @@ const GR_NODE_NAMES = {
 };
 
 
+</script>
+<script>
 /* ============================================================
    資料：北歐神話系譜（依《詩體埃達》《散文埃達》為主）
    col / row 為版面格位（非像素），note=true 代表「群組彙整節點」
@@ -3259,6 +3576,8 @@ const CTHULHU_USER_EDITS = {};
 const ARTHURIAN_USER_EDITS = {};
 // @@EDITS_END
 
+</script>
+<script>
 /* ============================================================
    資料：埃及神話系譜
    [id, name, kana(聖書體轉寫/副標), role, col, row, desc, isNote, tag]
@@ -3846,6 +4165,8 @@ const MP_NODE_NAMES = {
   enheduanna:{kojiki:"Enḫeduana",nihonshoki:"Enheduanna",reading:"Enḫeduana",aliases:["恩海杜安娜","第一位作者","南納的女祭司"],shrine:"烏爾"},
 };
 
+</script>
+<script>
 /* ============================================================
    資料：波斯神話系譜（瑣羅亞斯德教・《王書》Shahnameh）
    [id, name, 阿維斯陀/波斯語轉寫, role, col, row, desc, isNote, tag]
@@ -4396,6 +4717,8 @@ const CL_NODE_NAMES = {
   teutates:{kojiki:"Toutatis",nihonshoki:"Teutates",reading:"Toutatis",aliases:["圖塔提斯","部族之神"],shrine:"高盧"},
 };
 
+</script>
+<script>
 /* ============================================================
    資料：克蘇魯神話系譜（洛夫克拉夫特及其後繼者的架空神話體系）
    [id, name, 英文原名, role, col, row, desc, isNote, tag]
@@ -4870,6 +5193,8 @@ const AR_NODE_NAMES = {
   camlann:{kojiki:"Camlann",nihonshoki:"Battle of Camlann",reading:"",aliases:["卡姆蘭","亞瑟末戰"],shrine:"地點未定"},
 };
 
+</script>
+<script>
 /* ============ 印度神話：梵語／往世書與兩大史詩的交會圖 ============ */
 const IN_NODE_DEFS = [
   ['brahman','梵（Brahman）','Brahman','終極實在・非人格絕對者',8,0,'印度哲學中的終極實在，不等同於創造神梵天。不同傳統會以梵、至高人格神或女神作為宇宙根源；本圖將其作為跨教派宇宙論的起點，而非單一神祇家長。',true,'key'],
@@ -5067,6 +5392,8 @@ IN_NODE_NAMES.astika.aliases = ['Astika','蛇族救援者'];
 IN_NODE_NAMES.sarpa_yajna.aliases = ['蛇祭','Sarpa Yajña','Sarpasatra','闍那梅迦耶蛇祭'];
 const INDIA_USER_EDITS = {};
 
+</script>
+<script>
 /* ============ 佛教：佛傳、聖眾、護法、宇宙觀與經典 ============ */
 const BU_NODE_DEFS = [
  ['buddhism_note','佛教世界','Buddhism','跨傳統導覽・非單一神譜',8,0,'佛教由不同語言、地域與宗派傳承構成。本圖以釋迦牟尼佛傳為主軸，並分層呈現早期經典、大乘佛菩薩、密教尊格、護法眾、宇宙觀與主要經典；同名尊格在巴利、梵文、漢傳、藏傳與日本傳統中的形象及職能不一定完全相同。',true,'key'],
@@ -6399,6 +6726,8 @@ BU_NODE_SOURCES.deva_skanda=['heavens','skandaArt'];
 BU_NODE_SOURCES.three_marks=['threeCharacteristics','fiveAggregates'];
 function buddhismSourceLinks(keys){ return (keys||[]).map(k=>BU_SOURCE_LIBRARY[k]).filter(Boolean).map(s=>`<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.zh}</a>`).join(''); }
 
+</script>
+<script>
 /* ============ 中國神話：先秦古典、帝王傳說、道教與民間信仰 ============ */
 const CN_NODE_DEFS = [
  ['china_note','中國神話與傳說','Chinese mythology','跨時代文本導覽・非單一固定神譜',16,0,'中國神話散見於《山海經》《楚辭》《淮南子》《尚書》《史記》等不同時代文本，後又與道教、佛教、地方信仰及明清小說互相影響。本圖按來源層次並列，不把所有角色誤寫成同一朝代、同一宗教的固定天庭。',true,'key'],
@@ -8120,6 +8449,8 @@ CN_PAINTED_SKIN_IDS.forEach(id=>CN_NODE_SOURCES[id]=['liaozhai1']);
 CN_NODE_SOURCES.china_note=['shanhaijing','huainanzi','chuci','shangshu','shiji'];
 function chinaSourceLinks(keys){ return (keys||[]).map(k=>CN_SOURCE_LIBRARY[k]).filter(Boolean).map(s=>`<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.zh}</a>`).join(''); }
 
+</script>
+<script>
 /* ============ 亞伯拉罕諸傳統：天使與墮天者 ============ */
 const AN_NODE_DEFS = [
  ['divine_note','神／至高者','The Most High','各傳統中的創造主・非天使節點',8,0,'本圖以「至高者」標示天使受命的來源，並不把猶太教、基督教、伊斯蘭教對神的理解合併成同一套教義。天使階級、姓名與職能多屬不同時代的文本或後世神學整理。',true,'key'],
@@ -8473,6 +8804,8 @@ Object.assign(DM_NODE_NAMES,{
 });
 const DEMON_USER_EDITS = {};
 
+</script>
+<script>
 // 《Popol Wuj》是基切人的成書傳統；此頁不把它當成所有瑪雅社群的單一神譜。
 const MY_NODE_DEFS = [
  ['maya_note','瑪雅／基切神話','Popol Wuj','基切《議事之書》導覽',19,0,'《Popol Wuj》（舊拼 Popol Vuh）保存基切人創世、英雄雙子與先民敘事，也敘述王統。這是基切文本，不代表所有地區、時代的瑪雅傳統完全一致。現存重要抄本是西梅內斯於十八世紀初抄錄的基切文／西班牙文對照本。',true,'key'],
@@ -9474,6 +9807,8 @@ for(const [id,key] of Object.entries({my_chahk:'metrain',my_classic_maize:'metma
 function mayaSourceLinks(keys){ return (keys||[]).map(k=>MY_SOURCE_LIBRARY[k]).filter(Boolean).map(s=>`<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.zh}</a>`).join(''); }
 const MAYA_USER_EDITS = {};
 
+</script>
+<script>
 /* ============ 阿茲特克／墨西加：原典分層、由上向下展開 ============ */
 const AZ_NODE_DEFS = [
  ['az_note','阿茲特克／墨西加神話','Mexica / Nahua traditions','納瓦傳統與殖民時期記錄',12,0,'本頁以納瓦語文本、殖民時期編纂與考古館藏分層整理墨西加神話。敘事分類線不代表血緣；各文獻的神名、事件與版本不可強行統一。瑪雅／基切羽蛇神保留於另一頁，不因相似而直接合併。',true],
@@ -10086,6 +10421,8 @@ for(const [id,keys] of Object.entries({az_tezcatlipoca:['mirror'],az_ehecatl:['w
 function aztecSourceLinks(keys){return (keys||[]).map(k=>AZ_SOURCE_LIBRARY[k]).filter(Boolean).map(s=>`<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.zh}</a>`).join('');}
 const AZTEC_USER_EDITS = {};
 
+</script>
+<script>
 const PANTHEONS = {
   aztec: {
     title:'☀️ 阿茲特克／墨西加神話', defs:AZ_NODE_DEFS, groups:AZ_GROUPS.map(([name,ids,color,,drawBox])=>[name,ids,color,drawBox]), unions:AZ_UNIONS, names:AZ_NODE_NAMES,
@@ -10924,6 +11261,8 @@ LEGENDS.yoshitsune={
     {spouses:['ys_yoshitsune','ys_rikuto'],marriage:'partner',label:'卷二抄讀兵法・非血緣'},
   ],
 };
+</script>
+<script>
 LEGENDS.gesar={
   title:'🏔️ 格薩爾王傳',sub:'藏、蒙英雄史詩・賽馬稱王與霍嶺大戰',
   intro:'這是持續流傳、具有地域異本的口傳史詩，不是一部固定家譜。本頁由流放、賽馬稱王向下延伸至霍嶺大戰，再列四大降魔史、鹽海、地獄救母與歸天的篇章概述。賽馬採Yeshe學術譯文，霍嶺戰爭採降邊嘉措、曉麗2018年整理；不同文本的年齡、神性及姓名不可無註記合併。其他篇章尚非逐回全文詳述，未讀的拉達克採錄本不列作故事依據。',
@@ -11880,12 +12219,16 @@ for(const [key,book] of Object.entries(LEGENDS)){
     placeholder:'搜尋人物、故事、物件、地點或原文…',editBtn:'✏️ 編輯此項目',
     labels:{kana:'原文／轉寫',kojiki:'原文／文本名稱',nihonshoki:'其他拼寫',reading:'轉寫',aliases:'別稱',shrine:'相關地點'},
     sourceLinks:id=>(sourceKeys[id]||[]).map(k=>book.sources[k]).filter(Boolean).map(s=>`<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.zh}</a>`+(s.alternate?`<a href="${s.alternate}" target="_blank" rel="noopener noreferrer">${s.zh}（古騰堡備用入口）</a>`:'')).join('')};
-  const card=document.createElement('div');card.className='myth-icon';card.dataset.region='other';card.dataset.legend=key;
+  const card=wheelEl.querySelector('.myth-icon:empty')||wheelEl.appendChild(document.createElement('div'));card.classList.add('myth-icon');card.dataset.region='other';card.dataset.legend=key;
   const space=book.title.indexOf(' ');
   for(const [className,value] of [['glyph',book.title.slice(0,space)],['label',book.title.slice(space+1)],['sub',book.sub]]){const el=document.createElement('div');el.className=className;el.textContent=value;card.appendChild(el);}
-  card.addEventListener('click',()=>openPantheon(key));document.getElementById('wheel').appendChild(card);
+  card.addEventListener('click',()=>openPantheon(key));
 }
+wheelEl.querySelectorAll('.myth-icon:empty').forEach(c=>c.remove());
+if(wheelEl.children.length!==allWheelCards.length){ allWheelCards=[...wheelEl.children]; applyRegionFilter(); }
 
+</script>
+<script>
 /* ============ 已核對的異名：保留版本人物，不以音近自動合併 ============ */
 const SEARCH_ALIAS_ADDITIONS={
   egypt:{
@@ -12773,6 +13116,8 @@ const nodes = {};
 const PAD = 60;
 let totalW = 0, totalH = 0;
 
+</script>
+<script>
 // 原創角色圖逐批加入；未有獨立插畫者使用依節點名稱與職能生成的唯一輕量徽章。
 const NODE_PORTRAITS = {
   'mesopotamia:nammu':'assets/portraits/mesopotamia/nammu.png',
@@ -14151,6 +14496,7 @@ function applyTransform(){
   stage.classList.toggle('far',scale<.3);
   updateText();
   stage.style.transform = `translate(${snapToDevicePixel(tx)}px,${snapToDevicePixel(ty)}px) scale(${scale})`;
+  if(P.yokai && !warmedPages.has('yokai')) warmPages(()=>['yokai'],()=>P.yokai && japanEl.style.display==='block');   // 每次移動都重新倒數，圖譜靜止後才準備妖怪頁
 }
 let transformQueued=false;
 function queueTransform(){
@@ -14264,7 +14610,6 @@ function resetView(){ fitInitial(true); closePanel(); clearHighlight(); }
 
 /* ============ 共用：附圖 + 自訂欄位（神明／妖怪兩邊共用） ============ */
 const EDIT_SCRATCH = {};   // 編輯中的暫存陣列，key 為容器 id
-function esc(s){ return String(s??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
 // localStorage 只有數 MB，原圖直接存會超出配額導致所有編輯一起遺失，故先縮圖
 const MAX_IMG_W = 1000;
@@ -15406,22 +15751,23 @@ ycanvasWrap.addEventListener('touchend', e=>{
 
 /* ============ 妖怪頁：渲染 / 面板 / 搜尋 ============ */
 const ycontent = document.getElementById('ycontent');
+const yokaiHeading = ([label,,,special])=>(special?'🌟 ':'')+localGroupLabel(label);
+const yokaiText = y=>`<div class="yname">${y.name}</div>${y.kana?`<div class="ykana">${y.kana}</div>`:''}<div class="ycat">${y.category}</div>`;
 function renderYokai(){
   let html = '';
-  YOKAI_GROUPS.forEach(([label, ids, color, special], gi)=>{
+  YOKAI_GROUPS.forEach((group, gi)=>{
+    const [, ids, color, special] = group;
     let members = ids.map(id=>yokais[id]).filter(Boolean);
     if(SHOW_FAV_ONLY) members = members.filter(y=>YOKAI_FAVORITES[y.id]);
     if(!members.length) return;
-    html += `<div class="ygroup${special?' special':''}" data-gi="${gi}"><h3 style="color:${special?color:''}">${special?'🌟 ':''}${localGroupLabel(label)}</h3><div class="ygrid">`;
+    html += `<div class="ygroup${special?' special':''}" data-gi="${gi}"><h3 style="color:${special?color:''}">${yokaiHeading(group)}</h3><div class="ygrid">`;
     members.forEach(y=>{
       const fav = !!YOKAI_FAVORITES[y.id];
       const portrait = portraitForNode(y, 'yokai');
       html += `<div class="ycard${portrait?' has-portrait':''}${y.notable?' notable':''}${y.isNote?' note':''}${fav?' favorited':''}" data-id="${y.id}">
         <span class="yfav${fav?' active':''}" data-id="${y.id}">${fav?'★':'☆'}</span>
         ${portrait?`<img class="ycard-portrait" src="${esc(portrait)}" width="38" height="38" alt="" aria-hidden="true" loading="lazy" decoding="async">`:''}
-        <div class="yname">${y.name}</div>
-        ${y.kana?`<div class="ykana">${y.kana}</div>`:''}
-        <div class="ycat">${y.category}</div>
+        ${yokaiText(y)}
       </div>`;
     });
     html += `</div></div>`;
@@ -15734,13 +16080,13 @@ function openYokai(){
   document.getElementById('home').style.display='none';
   const yokaiEl=document.getElementById('yokai');
   showViewImmediately(yokaiEl);
-  ySetSmooth(false);
-  yscale=1; ytx=0; yty=0;
-  yApplyTransform();
   applyJapanLocale();
   applyYokaiLocale();
   renderYokai();
   japanView.style.display='none';
+  ySetSmooth(false);
+  yscale=1; ytx=0; yty=0;
+  yApplyTransform();   // 會讀取版面尺寸，放在卡片換新之後才不會連舊卡片也排一次
   localStorage.setItem('mythCurrentPage','yokai');
 }
 function closeYokai(){
@@ -15756,50 +16102,30 @@ function backToMyth(){
 }
 function toGreek(){ openGreek(); }
 
-/* ============ 首頁轉輪 ============ */
-const wheelEl   = document.getElementById('wheel');
-const wheelDots = document.getElementById('wheelDots');
-const allWheelCards = [...document.querySelectorAll('.myth-icon')]; // 固定不變，用於地區篩選枚舉
-let wheelCards = allWheelCards.slice();  // 篩選後目前顯示的卡片，可重建
-let WHEEL_N = wheelCards.length;
-let WHEEL_STEP = 360 / WHEEL_N;
-// 半徑須大於卡牌半寬 / tan(半格角)，相鄰卡牌才不會互相穿插
-let WHEEL_R = 420;
-function wheelMeasure(){
-  if(WHEEL_N < 2){
-    WHEEL_R = 0;
-    wheelCards.forEach(card=>card.style.transform = 'translateZ(0)');
-    return;
-  }
-  const w = wheelEl.offsetWidth || 260;
-  WHEEL_R = Math.round((w / 2) / Math.tan(Math.PI / WHEEL_N) + w * 0.55);
-  wheelCards.forEach((card, i) => {
-    card.style.transform = `rotateY(${i * WHEEL_STEP}deg) translateZ(${WHEEL_R}px)`;
-  });
-}
-let wheelIndex = 0;
-
 /* ---- 預先準備 ----
    卡片停在正面後，趁空檔先把該頁與左右兩頁的文字排過一遍，點下去就能直接開；隨時可中斷。
-   圖譜開著時每下載到一個新字型檔，瀏覽器都會把整張圖重排一次，所以連詳情會用到的字也一次載齊。 */
-const whenIdle = window.requestIdleCallback ?? (fn=>setTimeout(()=>{ const end=performance.now()+8; fn({timeRemaining:()=>end-performance.now()}); },30));
+   圖譜開著時每下載到一個新字型檔，瀏覽器都會把整張圖重排一次，所以連詳情會用到的字也一次載齊。
+   妖怪頁不在 PANTHEONS 內，以 'yokai' 代表；日本神話開著時由 applyTransform() 觸發。 */
 const warmedPages = new Set();
 let warmTimer, warmRun = 0;
 const cardPage = card => PANTHEONS[card?.dataset.legend || card?.dataset.pantheon] && (card.dataset.legend || card.dataset.pantheon);
 // 工具列、面板與縮放鈕自己的字
-const uiTexts = ()=>[...japanEl.querySelectorAll('#topbar *,#panel *,#zoomCtrl *')].flatMap(e=>{
+const uiTexts = root=>[...root.querySelectorAll('[id$=topbar] *,[id$=panel] *,[id$=zoomCtrl] *')].flatMap(e=>{
   const text = [...e.childNodes].filter(c=>c.nodeType===3).map(c=>c.data.trim()).join('');
   return text ? [{...sized('',esc(text)), style:esc('font:'+getComputedStyle(e).font)}] : [];
 });
+const yokaiTexts = ()=>[
+  ...YOKAI_GROUPS.map(g=>sized('ygroup',`<h3>${yokaiHeading(g)}</h3>`)),
+  ...Object.values(yokais).map(y=>sized('ycard',yokaiText(y)))];
 async function warmPage(key, stopped){
   if(warmedPages.has(key)) return;
-  const p = PANTHEONS[key], list = pageTexts(key);
+  const p = PANTHEONS[key], root = p ? japanEl : document.getElementById('yokai'), list = p ? pageTexts(key) : yokaiTexts();
   if(document.fonts?.size){   // 手機用系統字型，不必載
-    const text = japanEl.textContent+JSON.stringify([p.title,p.placeholder,p.labels,p.editBtn,p.defs,p.names])+list.map(t=>t.html).join('');
+    const text = root.textContent+JSON.stringify(p ? [p.title,p.placeholder,p.labels,p.editBtn,p.defs,p.names] : [yokais,YOKAI_NAMES,YOKAI_DESC_ZH])+list.map(t=>t.html).join('');
     await document.fonts.load('14px "Noto Serif TC"',[...new Set(text)].join('')).catch(()=>{});
   }
-  if(!warmedPages.size) list.unshift(...uiTexts());
-  const sizes = list.filter(t=>!textSizes.has(t.key));
+  if(!p || !warmedPages.size) list.unshift(...uiTexts(root));
+  const sizes = p ? list.filter(t=>!textSizes.has(t.key)) : [];
   while(sizes.length || list.length){
     const idle = await new Promise(r=>whenIdle(r));
     do{
@@ -15810,259 +16136,18 @@ async function warmPage(key, stopped){
   }
   warmedPages.add(key);
 }
-function warmNearby(){
+// 依序準備 keys() 列出的頁面，離開目前這一頁（stay 不成立）就停
+function warmPages(keys, stay){
   clearTimeout(warmTimer);
-  const run = ++warmRun, stopped = ()=>run!==warmRun || document.getElementById('home').style.display==='none';
+  const run = ++warmRun, stopped = ()=>run!==warmRun || !stay();
   warmTimer = setTimeout(async()=>{
-    for(const d of [0,1,-1]){
-      const key = cardPage(wheelCards[(Math.round(wheelIndex)+d+WHEEL_N*1000)%WHEEL_N]);
-      if(key && !stopped()) await warmPage(key,stopped);
-    }
+    for(const key of keys()) if(!stopped()) await warmPage(key,stopped);
   },400);
 }
-
-function wheelRender(){
-  if(!WHEEL_N){
-    wheelEl.style.transform = 'translateZ(0)';
-    return;
-  }
-  wheelEl.style.transform = `translateZ(${-WHEEL_R}px) rotateY(${-wheelIndex * WHEEL_STEP}deg)`;
-  const front = ((wheelIndex % WHEEL_N) + WHEEL_N) % WHEEL_N;
-  wheelCards.forEach((c,i)=>c.classList.toggle('front', i === front));
-  [...wheelDots.children].forEach((d,i)=>d.classList.toggle('on', i === front));
-  warmNearby();
+function warmNearby(){
+  warmPages(()=>[0,1,-1].map(d=>cardPage(wheelCards[(Math.round(wheelIndex)+d+WHEEL_N*1000)%WHEEL_N])).flatMap(k=>k==='japan' ? [k,'yokai'] : k||[]),
+    ()=>document.getElementById('home').style.display!=='none');
 }
-function wheelGoTo(i){
-  if(!WHEEL_N) return;
-  // 轉往最近的等價角度，避免從尾端跳回開頭時整圈倒轉
-  const front = ((wheelIndex % WHEEL_N) + WHEEL_N) % WHEEL_N;
-  let delta = i - front;
-  if(delta >  WHEEL_N/2) delta -= WHEEL_N;
-  if(delta < -WHEEL_N/2) delta += WHEEL_N;
-  wheelIndex += delta;
-  wheelRender();
-}
-function wheelStep(dir){ if(WHEEL_N){ wheelIndex += dir; wheelRender(); } }
-
-// 地區篩選變動後，重新枚舉可見卡片、重排轉輪與圓點
-function rebuildWheel(){
-  const prevFrontCard = wheelCards.length ? wheelCards[((wheelIndex % WHEEL_N) + WHEEL_N) % WHEEL_N] : null;
-  wheelCards = allWheelCards.filter(c=>!c.classList.contains('region-hidden'));
-  WHEEL_N = wheelCards.length;
-  WHEEL_STEP = WHEEL_N ? 360 / WHEEL_N : 0;
-  wheelDots.innerHTML = '';
-  wheelCards.forEach((card, i) => {
-    const dot = document.createElement('i');
-    dot.addEventListener('click', () => wheelGoTo(i));
-    wheelDots.appendChild(dot);
-  });
-  wheelMeasure();
-  // 盡量停留在原本正面的那張卡片上；若它被篩掉了則回到第一張
-  const keepIdx = prevFrontCard ? wheelCards.indexOf(prevFrontCard) : -1;
-  wheelIndex = keepIdx >= 0 ? keepIdx : 0;
-  wheelRender();
-}
-rebuildWheel();
-window.addEventListener('resize', ()=>{ wheelMeasure(); wheelRender(); });
-
-// 鍵盤
-document.addEventListener('keydown', e=>{
-  if(document.getElementById('home').style.display === 'none') return;
-  if(e.target.closest?.('input,textarea,select,button,[contenteditable="true"]')) return;
-  if(document.getElementById('regionFilterList').classList.contains('open')) return; // 篩選面板開著時交給它處理
-  if(e.key === 'ArrowLeft')  wheelStep(-1);
-  if(e.key === 'ArrowRight') wheelStep(1);
-  if(e.key === 'Enter'){
-    if(!WHEEL_N) return;
-    const front = ((wheelIndex % WHEEL_N) + WHEEL_N) % WHEEL_N;
-    if(!wheelCards[front].classList.contains('disabled')) wheelCards[front].click();
-  }
-});
-// 滾輪
-const wheelStage = document.getElementById('wheelStage');
-let wheelScrollLock = 0;
-wheelStage.addEventListener('wheel', e=>{
-  e.preventDefault();
-  // 地區篩選面板開著時，滾輪只用來關閉面板，不應同時轉動背景卡片轉輪
-  if(document.getElementById('regionFilterList').classList.contains('open')) return;
-  const now = Date.now();
-  if(now - wheelScrollLock < 380) return;   // 節流，一次滾動只轉一格
-  wheelScrollLock = now;
-  wheelStep(Math.sign(e.deltaY || e.deltaX));
-}, {passive:false});
-// 拖曳（滑鼠與觸控）
-let wheelDrag = null;
-function wheelDragStart(x){ wheelDrag = {x0:x, base:wheelIndex, moved:false}; wheelEl.classList.add('dragging'); }
-function wheelDragMove(x){
-  if(!wheelDrag) return;
-  const dx = x - wheelDrag.x0;
-  if(Math.abs(dx) > 4) wheelDrag.moved = true;
-  wheelIndex = wheelDrag.base - dx / 120;   // 每 120px 轉一格
-  wheelEl.style.transform = `translateZ(${-WHEEL_R}px) rotateY(${-wheelIndex * WHEEL_STEP}deg)`;
-}
-let wheelJustDragged = false;
-function wheelDragEnd(){
-  if(!wheelDrag) return;
-  wheelEl.classList.remove('dragging');
-  wheelIndex = Math.round(wheelIndex);
-  wheelRender();
-  // 旗標須撐過緊接而來的 click，否則拖曳完放開會誤點進該神話
-  wheelJustDragged = wheelDrag.moved;
-  wheelDrag = null;
-  if(wheelJustDragged) setTimeout(()=>{ wheelJustDragged = false; }, 0);
-}
-wheelStage.addEventListener('mousedown', e=>{ e.preventDefault(); wheelDragStart(e.clientX); });
-window.addEventListener('mousemove', e=>wheelDragMove(e.clientX));
-window.addEventListener('mouseup', ()=>{ if(wheelDrag) wheelDragEnd(); });
-wheelStage.addEventListener('touchstart', e=>{ if(e.touches.length===1) wheelDragStart(e.touches[0].clientX); }, {passive:true});
-wheelStage.addEventListener('touchmove',  e=>{ if(wheelDrag && e.touches.length===1){ e.preventDefault(); wheelDragMove(e.touches[0].clientX); } }, {passive:false});
-wheelStage.addEventListener('touchend',   ()=>{ if(wheelDrag) wheelDragEnd(); });
-// 拖曳後的那一下放開不應觸發卡牌的 onclick（事件委派，卡片重建後無需重新綁定）
-wheelEl.addEventListener('click', e=>{
-  const card = e.target.closest('.myth-icon');
-  if(!card) return;
-  const i = wheelCards.indexOf(card);
-  if(i === -1) return;
-  if(wheelJustDragged){ e.preventDefault(); e.stopPropagation(); return; }
-  if(!card.classList.contains('front')){
-    e.preventDefault(); e.stopPropagation();
-    wheelGoTo(i);
-  }
-}, true);
-
-/* ============ 首頁地區群組篩選 ============ */
-const REGION_META = {
-  east_asia:   '東亞',
-  south_asia:  '南亞',
-  europe:      '歐洲',
-  middle_east: '中東',
-  africa:      '非洲',
-  americas:    '美洲',
-  modern:      '近代創作神話',
-  other:       '其他傳說（非神話）',
-};
-const REGION_ORDER = ['east_asia','south_asia','europe','middle_east','africa','americas','modern','other'];
-const REGION_FILTER_KEY = 'mythRegionFilter';
-// 由卡片上實際出現的 data-region 動態枚舉，未來新增地區也會自動列入
-const presentRegions = [...new Set(allWheelCards.map(c=>c.dataset.region).filter(Boolean))];
-presentRegions.sort((a,b)=> REGION_ORDER.indexOf(a) - REGION_ORDER.indexOf(b));
-// -1（不在預設順序表中的新地區）一律排到最後
-presentRegions.sort((a,b)=>{
-  const ia = REGION_ORDER.indexOf(a), ib = REGION_ORDER.indexOf(b);
-  return (ia===-1?999:ia) - (ib===-1?999:ib);
-});
-
-let hiddenRegions = new Set();
-(function loadRegionFilter(){
-  try{
-    const saved = JSON.parse(localStorage.getItem(REGION_FILTER_KEY) || '[]');
-    hiddenRegions = new Set(saved.filter(r=>presentRegions.includes(r)));
-  }catch(e){ hiddenRegions = new Set(); }
-})();
-
-const regionFilterBtn  = document.getElementById('regionFilterBtn');
-const regionFilterList = document.getElementById('regionFilterList');
-let rfFocusIdx = -1;
-
-function regionCount(key){ return allWheelCards.filter(c=>c.dataset.region===key).length; }
-
-function renderRegionFilterBtn(){
-  const n = presentRegions.length - hiddenRegions.size;
-  const label = hiddenRegions.size===0 ? '全部' : `已選 ${n}/${presentRegions.length}`;
-  regionFilterBtn.textContent = `🌐 顯示地區：${label} ▾`;
-}
-
-function buildRegionFilterList(){
-  regionFilterList.innerHTML = presentRegions.map((key,i)=>{
-    const checked = !hiddenRegions.has(key);
-    return `<div class="rf-row${checked?' rf-checked':''}" data-region="${key}" data-i="${i}" role="option" aria-selected="${checked}">
-      <span class="rf-check">${checked?'✓':''}</span><span>${esc(REGION_META[key]||key)}</span>
-      <span class="rf-count">${regionCount(key)}</span>
-    </div>`;
-  }).join('') + `<div class="rf-sep"></div>
-    <div class="rf-row" data-action="all" data-i="${presentRegions.length}" role="option">
-      <span class="rf-check">${hiddenRegions.size===0?'✓':''}</span><span>全部顯示</span>
-    </div>
-    <div class="rf-row" data-action="none" data-i="${presentRegions.length+1}" role="option">
-      <span class="rf-check">${hiddenRegions.size===presentRegions.length?'✓':''}</span><span>全部取消</span>
-    </div>`;
-}
-
-function applyRegionFilter(){
-  allWheelCards.forEach(c=>{
-    c.classList.toggle('region-hidden', hiddenRegions.has(c.dataset.region));
-  });
-  localStorage.setItem(REGION_FILTER_KEY, JSON.stringify([...hiddenRegions]));
-  renderRegionFilterBtn();
-  buildRegionFilterList();
-  rebuildWheel();
-}
-
-function toggleRegionRow(row){
-  if(!row) return;
-  if(row.dataset.action === 'all'){ hiddenRegions.clear(); }
-  else if(row.dataset.action === 'none'){ hiddenRegions = new Set(presentRegions); }
-  else{
-    const key = row.dataset.region;
-    if(hiddenRegions.has(key)) hiddenRegions.delete(key); else hiddenRegions.add(key);
-  }
-  applyRegionFilter();
-  // 重新整理後保持在同一列聚焦，方便連續勾選多個地區
-  const rows = [...regionFilterList.children].filter(r=>r.classList.contains('rf-row'));
-  rfFocusIdx = Math.min(rfFocusIdx, rows.length-1);
-  rows.forEach((r,i)=>r.classList.toggle('rf-focused', i===rfFocusIdx));
-}
-
-function toggleRegionFilter(){
-  const open = regionFilterList.classList.contains('open');
-  if(open){ closeRegionFilter(); return; }
-  buildRegionFilterList();
-  regionFilterList.classList.add('open');
-  regionFilterBtn.classList.add('active');
-  rfFocusIdx = -1;
-}
-function closeRegionFilter(){
-  regionFilterList.classList.remove('open');
-  regionFilterBtn.classList.remove('active');
-  rfFocusIdx = -1;
-}
-regionFilterList.addEventListener('click', e=>{
-  const row = e.target.closest('.rf-row');
-  if(!row) return;
-  // 切換時會重建清單；阻止事件再冒泡，避免已移除的點擊目標被誤判為點到選單外
-  e.stopPropagation();
-  toggleRegionRow(row);
-});
-document.addEventListener('click', e=>{
-  if(!e.target.closest('#regionFilterWrap')) closeRegionFilter();
-});
-// 方向鍵在選項間移動、Enter 切換勾選、Esc 關閉
-document.addEventListener('keydown', e=>{
-  if(!regionFilterList.classList.contains('open')) return;
-  const rows = [...regionFilterList.children].filter(r=>r.classList.contains('rf-row'));
-  if(e.key === 'ArrowDown'){
-    e.preventDefault();
-    rfFocusIdx = Math.min(rfFocusIdx+1, rows.length-1);
-    rows.forEach((r,i)=>r.classList.toggle('rf-focused', i===rfFocusIdx));
-    rows[rfFocusIdx]?.scrollIntoView({block:'nearest'});
-  }else if(e.key === 'ArrowUp'){
-    e.preventDefault();
-    rfFocusIdx = Math.max(rfFocusIdx-1, 0);
-    rows.forEach((r,i)=>r.classList.toggle('rf-focused', i===rfFocusIdx));
-    rows[rfFocusIdx]?.scrollIntoView({block:'nearest'});
-  }else if(e.key === 'Enter'){
-    e.preventDefault();
-    if(rfFocusIdx>=0 && rows[rfFocusIdx]) toggleRegionRow(rows[rfFocusIdx]);
-  }else if(e.key === 'Escape'){
-    e.preventDefault();
-    closeRegionFilter();
-  }
-});
-// 面板開著時不會因為滾輪滑到外面就消失，只能點外部區域、按 Esc 或再點一次按鈕關閉
-// （wheelStage 的滾輪監聽已另外處理：面板開著時滾輪不會轉動背景卡片轉輪）
-
-renderRegionFilterBtn();
-applyRegionFilter();
 
 /* ============ 首頁頁面搜尋：不改變地區偏好或轉盤排列 ============ */
 const homeSearchInput=document.getElementById('homeSearchInput'),homeSearchResults=document.getElementById('homeSearchResults'),homeSearchClear=document.getElementById('homeSearchClear');
@@ -16173,17 +16258,6 @@ homeSearchInput.addEventListener('keydown',e=>{
 homeSearchClear.addEventListener('click',()=>{homeSearchInput.value='';renderHomeSearch();homeSearchInput.focus();});
 document.addEventListener('click',e=>{if(!e.target.closest('#homeSearchWrap'))closeHomeSearch();});
 
-/* ============ 明暗模式 ============ */
-function toggleTheme(){
-  const cur = document.documentElement.dataset.theme==='light' ? 'dark' : 'light';
-  document.documentElement.dataset.theme = cur;
-  localStorage.setItem('mythTheme', cur);
-}
-(function initTheme(){
-  const saved = localStorage.getItem('mythTheme');
-  if(saved) document.documentElement.dataset.theme = saved;
-})();
-
 /* ============ 重整頁面後停留在原本的頁面 ============ */
 // 首頁不預先建立 262 個日本節點；首次進入任一體系時才載入，避免首頁初始化卡頓。
 // 網頁字型在圖譜開啟後才完成時，再依最終字高重畫一次。
@@ -16194,6 +16268,14 @@ if(document.fonts && document.fonts.ready && !matchMedia('(max-width:700px)').ma
 });
 
 // 每次開啟網站一律回到首頁（不還原上次瀏覽的頁面）
+
+/* ============ 全部就緒：補做首頁等待中的事 ============ */
+appReady = true;
+wheelEl.querySelectorAll('.loading').forEach(c=>c.classList.remove('loading'));
+if(waitingCard?.classList.contains('front')) waitingCard.click();
+if(homeSearchInput.value.trim()) renderHomeSearch();
+fillCards();
+warmNearby();
 </script>
 </body>
 </html>
