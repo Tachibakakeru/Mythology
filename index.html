@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" media="(min-width: 701px)" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<link rel="stylesheet" media="(min-width: 701px)" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400..700&display=swap">
 <style>
   :root{
     --bg:#0a0f1c; --bg2:#111826; --card:#182035; --accent:#5ab4ff;
@@ -192,6 +192,7 @@
   #stage.smooth{transition:transform .5s cubic-bezier(.22,.9,.32,1);}
 
   .groupbox{position:absolute;border-radius:14px;pointer-events:none;}
+  .groupbox:not(.marker-only){border:1.5px dashed color-mix(in srgb,var(--group) 55%,transparent);background:color-mix(in srgb,var(--group) 7%,transparent);}
   .groupbox .glabel{position:absolute;top:-13px;left:10px;padding:2px 9px;border-radius:8px;font-size:.75em;font-weight:700;
     white-space:nowrap;pointer-events:auto;cursor:pointer;z-index:5;transition:box-shadow .2s, transform .15s;}
   .groupbox .glabel:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.45);}
@@ -211,6 +212,7 @@
   .node.dim{opacity:.15;}
 
   svg#edges{position:absolute;left:0;top:0;overflow:visible;z-index:1;}
+  .edge-hit{stroke:transparent;stroke-width:14;fill:none;cursor:pointer;}
   .edge{stroke:var(--line);stroke-width:1.6;fill:none;opacity:.6;}
   .edge.marriage{stroke:#d18a9c;opacity:.85;}
   .edge.partner-line{stroke:#6fc2b4;opacity:.85;}
@@ -220,7 +222,7 @@
   .edge.dim-edge{opacity:.05 !important;}
   .edge-label{position:absolute;font-size:.62em;padding:1px 6px;border-radius:6px;white-space:nowrap;z-index:2;
     pointer-events:auto;cursor:pointer;color:var(--dim);background:var(--bg2);border:1px solid var(--line);
-    transition:opacity .25s, border-color .2s, box-shadow .2s;}
+    transition:opacity .25s, border-color .2s;}
   .edge-label:hover{border-color:var(--accent);}
   .edge-label{z-index:7;}
   .edge-label.dim-label{opacity:.07;}
@@ -526,6 +528,27 @@
   #japan .node.key::after{opacity:1;}
   #japan .node:hover{border-color:var(--accent);box-shadow:0 7px 15px rgba(0,0,0,.2);}
   #japan .node.key{border-color:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 70%,transparent),0 0 16px color-mix(in srgb,var(--accent) 26%,transparent);}
+  /* 縮放時每一步都要重畫畫面內所有卡片，所以縮小後省略看不見的細節。
+     總覽（.5 倍以下）：標籤陰影與裁切都不到半個像素，直接省略。
+     有過場的屬性不可在這裡切換，否則跨過門檻時整頁一起跑動畫；卡片漸層也要保留，
+     改成平面色會讓顯示卡等到放大途中才第一次編譯漸層，畫面停住約 0.3 秒。 */
+  #japan .overview .node{overflow:visible;}
+  #japan .overview .node::after{box-shadow:none;}
+  #japan .overview .node:not(.has-portrait)::after{background:color-mix(in srgb,hsl(var(--avatar-hue) 72% 56%),color-mix(in srgb,var(--theme-secondary) 68%,#07111f));}
+  .overview .edge-label{box-shadow:none;}
+  @media (min-width:701px){ #japan .overview .node.has-portrait::after{border:0;border-radius:0;} } /* 插畫四角本來就透明，不必再裁圓 */
+  /* 遠景（.3 倍以下）：虛線改實線並以較低透明度補回空隙；選擇器刻意不加 #stage，讓選取時的淡化規則仍然優先。 */
+  #japan .far .node::after{content:"";} /* 徽章只剩 5px，裡面的字放大後才排版 */
+  .far .edge:not(.narrative){stroke-dasharray:none;} /* 敘事線要靠虛線和血緣區分，保留 */
+  .far .edge.partner-line{opacity:.47;}
+  .far .groupbox:not(.marker-only){border-style:solid;border-color:color-mix(in srgb,var(--group) 33%,transparent);}
+  /* 文字未顯示時（遠景字高不到 4px，或放大後還沒補到）以色條代替；尺寸由 JS 先量好寫在行內 */
+  .blank > *,.blank.glabel::after{display:none;}
+  .blank::before{content:"";display:block;height:8px;margin-top:4px;background:currentColor;opacity:.9;}
+  .node.blank::before{--line:color-mix(in srgb,var(--accent) 82%,transparent);width:70%;height:19px;margin:0;opacity:1;border:solid var(--text);border-width:11px 0 8px;border-bottom-color:var(--line);background:linear-gradient(var(--line) 0 0) 0 50%/100% 8px no-repeat;}
+  .node.blank:nth-child(3n)::before{width:46%;}
+  .node.blank:nth-child(4n+1)::before{width:94%;}
+  body.view-changing::after{content:"";position:fixed;inset:0;z-index:300;} /* 換頁動畫期間擋點擊 */
   @keyframes nodePop{0%{transform:scale(.96)}65%{transform:scale(1.045)}100%{transform:scale(1.035)}}
   #japan .node.highlight{animation:nodePop .24s cubic-bezier(.2,.9,.25,1);}
 
@@ -564,6 +587,7 @@
     #topbar h2,#ytopbar h2{font-size:.9em;}
     #topbar,#ytopbar,#searchResults,#yresults,.groupPickerList,#regionFilterList,#zoomCtrl,#yzoomCtrl{backdrop-filter:none;}
     #japan #stage.overview .node.has-portrait::after{content:attr(data-avatar);background-image:none;box-shadow:none;}
+    #japan #stage.far .node.has-portrait::after{content:"";background:hsl(var(--avatar-hue) 45% 42%);}
     #japan .node.key:not(.highlight){box-shadow:none;}
     #panel,#ypanel{
       top:auto;bottom:0;left:0;right:0;width:100%;max-width:100%;height:55dvh;max-height:max(90px,calc(100dvh - var(--toolbar-height) - 80px));
@@ -12721,7 +12745,7 @@ function toggleJapanLocale(){
   localStorage.setItem('japanLocale', japanLocale);
   applyJapanLocale();
   if(currentPantheon==='japan' && document.getElementById('japan').style.display==='block'){
-    layoutNodes(); renderGraph(); if(editingNodeId) openPanel(nodes[editingNodeId]);
+    layoutNodes(); renderGraph(); cullGraph(); updateText(); if(editingNodeId) openPanel(nodes[editingNodeId]);
   }
   if(document.getElementById('yokai').style.display==='block'){
     applyYokaiLocale();
@@ -13557,18 +13581,18 @@ function nodeAvatarHue(id){
 function centerX(n){ return n.px + NODE_W/2; }
 function centerY(n){ return n.py + NODE_H/2; }
 
+function nodeFromDef([id,name,kana,role,col,row,desc,isNote,tag]){
+  const ov = USER_EDITS_LIVE[id]||{};
+  let baseDesc = desc;
+  if(currentPantheon==='japan'){
+    baseDesc = japanLocale==='ja' ? (JP_DESC_JA[id] ?? japaneseFallbackDesc(name,role)) : strengthenShortZh(JP_DESC_ZH[id] ?? desc);
+  }
+  const displayName = currentPantheon==='japan' && japanLocale==='zh-TW' ? (JP_DISPLAY_NAMES_ZH[id] ?? name) : name;
+  return {id, name:ov.name??displayName, kana:ov.kana??kana, role:ov.role??role, desc:ov.desc??baseDesc, isNote:!!isNote, tag, px:col*COLW, py:row*ROWH};
+}
 function layoutNodes(){
   Object.keys(nodes).forEach(k=>delete nodes[k]);
-  NODE_DEFS.forEach(d=>{
-    const [id,name,kana,role,col,row,desc,isNote,tag] = d;
-    const ov = USER_EDITS_LIVE[id]||{};
-    let baseDesc = desc;
-    if(currentPantheon==='japan'){
-      baseDesc = japanLocale==='ja' ? (JP_DESC_JA[id] ?? japaneseFallbackDesc(name,role)) : strengthenShortZh(JP_DESC_ZH[id] ?? desc);
-    }
-    const displayName = currentPantheon==='japan' && japanLocale==='zh-TW' ? (JP_DISPLAY_NAMES_ZH[id] ?? name) : name;
-    nodes[id] = {id, name:ov.name??displayName, kana:ov.kana??kana, role:ov.role??role, desc:ov.desc??baseDesc, isNote:!!isNote, tag, px:col*COLW, py:row*ROWH};
-  });
+  NODE_DEFS.forEach(d=>{ nodes[d[0]] = nodeFromDef(d); });
   let minPx=Infinity,minPy=Infinity,maxPx=-Infinity,maxPy=-Infinity;
   Object.values(nodes).forEach(n=>{
     minPx=Math.min(minPx,n.px); minPy=Math.min(minPy,n.py);
@@ -13614,30 +13638,77 @@ function loadPantheon(key){
   applyJapanLocale();
 }
 
-function hexToRgba(hex, a){
-  const v = hex.replace('#','');
-  const r = parseInt(v.substring(0,2),16), g = parseInt(v.substring(2,4),16), b = parseInt(v.substring(4,6),16);
-  return `rgba(${r},${g},${b},${a})`;
-}
-
-// 節點（先建立，量到真實高度後才佈線）
-// #japan 初始為 display:none，offsetHeight 會量到 0，因此建構期間先暫時顯示
 const japanEl = document.getElementById('japan');
 let graphPaintItems=[];
 let graphView;
+
+/* ---- 文字：尺寸先量、分批顯示 ----
+   開頁與縮放的停頓幾乎都花在排文字，所以：
+   1. 卡片與標籤的大小另外量好存表。漢字等寬，量的時候一律換成「國」，換行結果相同，
+      瀏覽器卻不必為了量高度去排上千個不同的字（中國頁約 900ms → 80ms）。
+   2. 縮到 .3 倍以下看不清字時只畫色條（.blank），放大後由畫面中央往外逐幀補上文字。 */
+const textSizes = new Map();   // 類別｜內容 → [寬,高]
+let textItems = [], textRun = 0, sizeMode;
+function sized(cls, html){
+  const shape = html.replace(/[\u3400-\u9fff\uf900-\ufaff]|[\ud840-\ud8ff][\udc00-\udfff]/g,'國');
+  return {cls, html, shape, key:cls+'|'+shape};
+}
+function cardText(n){
+  const kana=localNodeKana(n), role=localNodeRole(n);
+  return sized('node'+(n.tag==='key'?' key':'')+(n.isNote?' note':''),
+    `<div class="name">${n.name}</div>${kana?('<div class="kana">'+kana+'</div>'):''}${role?('<div class="role">'+role+'</div>'):''}`);
+}
+const groupText = label=>sized('glabel',`<span>${esc(currentPantheon==='japan' ? localGroupLabel(label) : label)}</span>`);
+const relationText = label=>sized('edge-label',`<span>${esc(localRelationLabel(label))}</span>`);
+// 某頁所有卡片與標籤的文字；該頁不必是正在顯示的那一頁
+function pageTexts(key){
+  const p=PANTHEONS[key], page=currentPantheon, edits=USER_EDITS_LIVE, mode=`${innerWidth<=700}|${devicePixelRatio}`;
+  if(mode!==sizeMode){ sizeMode=mode; textSizes.clear(); }   // 換成手機版面或改變縮放比例後，字寬不同要重量
+  currentPantheon=key; USER_EDITS_LIVE=LIVE_EDITS[key]||{};
+  const list=[...p.defs.map(d=>cardText(nodeFromDef(d))), ...p.groups.map(g=>groupText(g[0])), ...p.unions.filter(u=>u.label).map(u=>relationText(u.label))];
+  currentPantheon=page; USER_EDITS_LIVE=edits;
+  return list;
+}
+function measureTexts(list, real){
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;visibility:hidden;contain:strict;width:0;height:0';
+  box.innerHTML = list.map(t=>`<div class="groupbox"><div class="${t.cls}" style="${t.style||''}">${real ? t.html : t.shape}</div></div>`).join('');
+  document.body.appendChild(box);
+  list.forEach((t,i)=>{ const el=box.children[i].firstChild; textSizes.set(t.key,[el.offsetWidth,el.offsetHeight]); });
+  box.remove();
+}
+function updateText(){
+  const run=++textRun;
+  if(scale<.3){ textItems.forEach(t=>t.el.classList.add('blank')); return; }
+  if(!graphView) return;
+  const cx=(graphView.x1+graphView.x2)/2, cy=(graphView.y1+graphView.y2)/2, away=t=>Math.hypot(t.x-cx,t.y-cy);
+  const queue=textItems.filter(t=>t.box.style.display!=='none' && t.el.classList.contains('blank')).sort((a,b)=>away(b)-away(a));
+  let n=12, last=0;
+  const step=now=>{
+    if(run!==textRun || !queue.length) return;
+    if(last) n = now-last>34 ? Math.max(4,n>>1) : Math.ceil(n*1.4);   // 依上一幀的快慢調整每幀補幾張
+    last=now;
+    queue.splice(-n).forEach(t=>{
+      if(t.n && !t.el.firstChild) t.el.innerHTML=cardText(t.n).html;   // 卡片內文第一次顯示才建立
+      t.el.classList.remove('blank');
+    });
+    requestAnimationFrame(step);
+  };
+  step(0);
+}
+
 function renderGraph(){
-graphPaintItems=[];
+graphPaintItems=[]; textItems=[];
 graphView=undefined;
-const wasOpen = japanEl.style.display === 'block';
-japanEl.style.display = 'block';
+const unknown = pageTexts(currentPantheon).filter(t=>!textSizes.has(t.key));
+if(unknown.length) measureTexts(unknown);
 // 重畫前先清乾淨（字型載入完成後會再跑一次，屆時方塊高度才是最終值）
 stage.querySelectorAll('.node,.groupbox,.edge-label').forEach(e=>e.remove());
 while(svg.firstChild) svg.removeChild(svg.firstChild);
 const nodeFragment = document.createDocumentFragment();
-const nodeElements=[];
 Object.values(nodes).forEach(n=>{
-  const div = document.createElement('div');
-  div.className='node'+(n.tag==='key'?' key':'')+(n.isNote?' note':'');
+  const text = cardText(n), div = document.createElement('div');
+  div.className=text.cls+' blank';
   div.style.left=n.px+'px';
   div.style.top=n.py+'px';
   div.dataset.id=n.id;
@@ -13648,22 +13719,34 @@ Object.values(nodes).forEach(n=>{
     div.classList.add('has-portrait');
     div.style.setProperty('--node-portrait',`url("${portrait}")`);
   }
-  const kana=localNodeKana(n), role=localNodeRole(n);
-  div.innerHTML=`<div class="name">${n.name}</div>${kana?('<div class="kana">'+kana+'</div>'):''}${role?('<div class="role">'+role+'</div>'):''}`;
+  n.h=textSizes.get(text.key)[1];
+  div.style.minHeight=n.h+'px';
   div.addEventListener('click', (ev)=>{ ev.stopPropagation(); focusNode(n.id); });
   nodeFragment.appendChild(div);
-  nodeElements.push([n,div]);
+  graphPaintItems.push([div,n.px,n.py,n.px+NODE_W,n.py+n.h]);
+  textItems.push({el:div,box:div,n,x:n.px,y:n.py});
 });
 stage.appendChild(nodeFragment);
-nodeElements.forEach(([n,div])=>{
-  n.h=div.offsetHeight || NODE_H;
-  graphPaintItems.push([div,n.px,n.py,n.px+NODE_W,n.py+n.h]);
-});
 function botY(n){ return n.py + n.h; }
 function midY(n){ return n.py + n.h/2; }
 
+const boxes = Object.values(nodes).map(n=>({id:n.id, x1:n.px, y1:n.py, x2:n.px+NODE_W, y2:n.py+n.h}));
+const PAD_H = 6;   // 線與方塊的最小淨距
+// 依欄、列分桶：避障與標籤避讓只看附近的方塊，結果與逐一掃描全部節點相同
+const CELL = 200, xCells = new Map(), yCells = new Map();
+function addToCells(cells, lo, hi, b){
+  for(let c=Math.floor(lo/CELL); c<=Math.floor(hi/CELL); c++){ if(!cells.has(c)) cells.set(c,[]); cells.get(c).push(b); }
+}
+boxes.forEach(b=>{ addToCells(xCells,b.x1-PAD_H,b.x2+PAD_H,b); addToCells(yCells,b.y1-PAD_H,b.y2+PAD_H,b); });
+function overlapsNode(x1, y1, x2, y2){
+  for(let c=Math.floor(y1/CELL); c<=Math.floor(y2/CELL); c++)
+    if(yCells.get(c)?.some(b=>x1<b.x2-2&&x2>b.x1+2&&y1<b.y2-2&&y2>b.y1+2)) return true;
+  return false;
+}
+
 // 分類框（量到真實節點高度後才畫，並保留標籤自己的空間）
 const placedLabels = []; // 已放置的標籤 bbox，用來避免標籤互相重疊
+const groupFragment = document.createDocumentFragment(), groupDraws = [];
 GROUPS.forEach(([label, ids, color, drawBox=true], gi)=>{
   const members = ids.map(id=>nodes[id]).filter(Boolean);
   if(!members.length) return;
@@ -13691,28 +13774,31 @@ GROUPS.forEach(([label, ids, color, drawBox=true], gi)=>{
   } else {
     box.style.left=x0+'px'; box.style.top=y0+'px';
     box.style.width=(x1-x0)+'px'; box.style.height=(y1-y0)+'px';
-    box.style.border = `1.5px dashed ${hexToRgba(color,.55)}`;
-    box.style.background = hexToRgba(color,.07);
+    box.style.setProperty('--group',color);
   }
   const lab = document.createElement('div');
-  lab.className='glabel';
+  lab.className='glabel blank';
   lab.style.background = color;
   lab.style.color = '#1a1a1a';
-  lab.textContent = currentPantheon==='japan' ? localGroupLabel(label) : label;
+  const text = groupText(label), [lw,lh] = textSizes.get(text.key).map(v=>v+(markerOnly?2:0));   // 標記多一圈 1px 外框
+  lab.innerHTML = text.html;
+  lab.style.width = lw+'px'; lab.style.height = lh+'px';
   lab.title = currentPantheon==='japan' && japanLocale==='ja' ? 'クリックしてこのグループのみ表示' : '點擊只顯示此群組';
   lab.addEventListener('click', ev=>{
     ev.stopPropagation();
     if(selectedGroupIdx===gi) clearHighlight(); else highlightGroup(gi);
   });
   box.appendChild(lab);
-  stage.appendChild(box);
+  groupFragment.appendChild(box);
+  groupDraws.push({box,lab,x0,y0,x1,y1,markerOnly,lw,lh});
+});
+stage.appendChild(groupFragment);
+groupDraws.forEach(({box,lab,x0,y0,x1,y1,markerOnly,lw,lh})=>{
   // 標籤擺在不會壓到任何神明方塊或其他群組標籤的位置
-  const bw = x1-x0, bh = y1-y0, lw = lab.offsetWidth, lh = lab.offsetHeight;
+  const bw = x1-x0, bh = y1-y0;
   const hit = (lx,ly)=>{
     const ax=x0+lx, ay=y0+ly, ax2=ax+lw, ay2=ay+lh;
-    if(Object.values(nodes).some(n=>ax<n.px+NODE_W-2&&ax2>n.px+2&&ay<n.py+n.h-2&&ay2>n.py+2)) return true;
-    if(placedLabels.some(r=>ax<r.x2-2&&ax2>r.x1+2&&ay<r.y2-2&&ay2>r.y1+2)) return true;
-    return false;
+    return overlapsNode(ax,ay,ax2,ay2) || placedLabels.some(r=>ax<r.x2-2&&ax2>r.x1+2&&ay<r.y2-2&&ay2>r.y1+2);
   };
   const cands = [[10,-13],[bw-lw-10,-13],[(bw-lw)/2,-13],
                  [bw+8,-13],[-lw-8,-13],            // 貼在框外的左右側
@@ -13723,23 +13809,21 @@ GROUPS.forEach(([label, ids, color, drawBox=true], gi)=>{
   lab.style.left = ok[0]+'px';
   lab.style.top  = ok[1]+'px';
   placedLabels.push({x1:x0+ok[0], y1:y0+ok[1], x2:x0+ok[0]+lw, y2:y0+ok[1]+lh});
+  textItems.push({el:lab,box,x:x0+ok[0],y:y0+ok[1]});
   graphPaintItems.push([box,Math.min(x0,x0+ok[0]),Math.min(y0,y0+ok[1]),
     Math.max(markerOnly ? x0 : x1,x0+ok[0]+lw),Math.max(markerOnly ? y0 : y1,y0+ok[1]+lh)]);
 });
 
 /* ---- 連線佈線：先避開節點方塊，再於交叉處「跳線」 ---- */
-const boxes = Object.values(nodes).map(n=>({id:n.id, x1:n.px, y1:n.py, x2:n.px+NODE_W, y2:n.py+n.h}));
-const PAD_H = 6;   // 線與方塊的最小淨距
-
 function hBlocked(y, xa, xb, skip){
   const lo=Math.min(xa,xb), hi=Math.max(xa,xb);
-  return boxes.some(b=> !skip.includes(b.id) &&
-    b.x1 < hi-1 && b.x2 > lo+1 && y > b.y1-PAD_H && y < b.y2+PAD_H);
+  return !!yCells.get(Math.floor(y/CELL))?.some(b=>
+    b.x1 < hi-1 && b.x2 > lo+1 && y > b.y1-PAD_H && y < b.y2+PAD_H && !skip.includes(b.id));
 }
 function vBlocked(x, ya, yb, skip){
   const lo=Math.min(ya,yb), hi=Math.max(ya,yb);
-  return boxes.some(b=> !skip.includes(b.id) &&
-    b.y1 < hi-1 && b.y2 > lo+1 && x > b.x1-PAD_H && x < b.x2+PAD_H);
+  return !!xCells.get(Math.floor(x/CELL))?.some(b=>
+    b.y1 < hi-1 && b.y2 > lo+1 && x > b.x1-PAD_H && x < b.x2+PAD_H && !skip.includes(b.id));
 }
 function clearY(y0, xa, xb, skip){
   for(let i=0;i<40;i++){ const y=y0+i*8; if(!hBlocked(y,xa,xb,skip)) return y; }
@@ -13821,12 +13905,12 @@ UNIONS.forEach((u,uid)=>{
     const style = u.marriage==='primary' ? 'primary' : (u.marriage||'secondary');
     const polys = style==='primary' ? [offsetPoly(pts,-3), offsetPoly(pts,3)] : [pts];
     polys.forEach(p=>{ registerPoly(p, uid); spouseDraws.push({uid, pts:p, style}); });
-    if(u.label) labelDraws.push({x:anchor.x-30, y:anchor.y-9, text:localRelationLabel(u.label), cls:u.labelClass, uid});
+    if(u.label) labelDraws.push({x:anchor.x-30, y:anchor.y-9, text:relationText(u.label), cls:u.labelClass, uid});
   } else if(u.parent){
     const p = nodes[u.parent];
     if(!p) return;
     anchor = {x:centerX(p), y:botY(p)};
-    if(u.label) labelDraws.push({x:anchor.x-30, y:anchor.y+6, text:localRelationLabel(u.label), cls:u.labelClass, uid});
+    if(u.label) labelDraws.push({x:anchor.x-30, y:anchor.y+6, text:relationText(u.label), cls:u.labelClass, uid});
   }
   if(!anchor || !u.children) return;
 
@@ -13907,11 +13991,13 @@ UNIONS.forEach((u,uid)=>{
 
 /* 跳線：水平線遇到別人的垂直線時，畫半圓弧跨過 */
 const EPS=2, R=7, MIN_RUN=34, EDGE_GAP=15;
+const vCells = new Map();
+vSegs.forEach(v=>addToCells(vCells,v.y1,v.y2,v));
 function bumpsFor(y, xa, xb, uid){
   const lo=Math.min(xa,xb), hi=Math.max(xa,xb);
   if(hi-lo < MIN_RUN) return [];
   const xs=[];
-  vSegs.forEach(v=>{
+  vCells.get(Math.floor(y/CELL))?.forEach(v=>{
     if(v.uid===uid) return;
     if(v.x > lo+EDGE_GAP && v.x < hi-EDGE_GAP && y > v.y1+EPS && y < v.y2-EPS) xs.push(v.x);
   });
@@ -13921,39 +14007,54 @@ function bumpsFor(y, xa, xb, uid){
   return merged;
 }
 function polyPath(pts, uid){
-  let d = `M${pts[0][0]},${pts[0][1]}`;
+  let d = `M${pts[0][0]},${pts[0][1]}`, len = 0;
   for(let i=0;i+1<pts.length;i++){
     const [x1,y1]=pts[i], [x2,y2]=pts[i+1];
+    len += Math.abs(x2-x1)+Math.abs(y2-y1);
     if(Math.abs(y1-y2)>=0.5){ d += ` L${x2},${y2}`; continue; }
     const dir = x2>=x1 ? 1 : -1;
     bumpsFor(y1,x1,x2,uid).sort((p,q)=> dir>0?p-q:q-p).forEach(bx=>{
       d += ` L${bx-dir*R},${y1} A${R},${R} 0 0 1 ${bx+dir*R},${y1}`;
+      len += (Math.PI-2)*R;
     });
     d += ` L${x2},${y2}`;
   }
-  return d;
+  return [d,len];
+}
+// 虛線每一幀都要沿整條路徑重算，與可見範圍無關（中國頁最長 5 萬 px，會讓平移每幀超過 100ms）。
+// 把長直線切段，cullGraph 才裁得掉視窗外的部分；只切垂直線中段，轉角與跳線弧保持完整。
+const DASH_RUN = 2400;
+function dashRuns(pts){
+  const runs=[[pts[0]]];
+  for(let i=1;i<pts.length;i++){
+    const [x1,y1]=pts[i-1], [x2,y2]=pts[i];
+    const n = Math.abs(x1-x2)<0.5 ? Math.ceil(Math.abs(y2-y1)/DASH_RUN) : 1;
+    for(let k=1;k<n;k++){
+      const cut=[x1,y1+(y2-y1)*k/n];
+      runs[runs.length-1].push(cut); runs.push([cut]);
+    }
+    runs[runs.length-1].push(pts[i]);
+  }
+  return runs;
+}
+function addPath(pts, uid, attrs){
+  const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+  const [d,len] = polyPath(pts, uid);
+  path.setAttribute('d', d);
+  for(const k in attrs) path.setAttribute(k, attrs[k]);
+  path.dataset.uid = uid;
+  svg.appendChild(path);
+  const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]);
+  graphPaintItems.push([path,Math.min(...xs)-10,Math.min(...ys)-10,Math.max(...xs)+10,Math.max(...ys)+10]);
+  return len;
 }
 function drawPoly(pts, uid, cls, dash){
-  const d = polyPath(pts, uid);
-  // visible path
-  const path = document.createElementNS('http://www.w3.org/2000/svg','path');
-  path.setAttribute('d', d);
-  path.setAttribute('class', cls);
-  path.dataset.uid = uid;
-  if(dash) path.setAttribute('stroke-dasharray', dash);
-  svg.appendChild(path);
+  // visible path；切段後以累計長度接續虛線相位
+  let drawn = 0;
+  if(dash) dashRuns(pts).forEach(run=>{ drawn += addPath(run, uid, {class:cls,'stroke-dasharray':dash,'stroke-dashoffset':drawn}); });
+  else addPath(pts, uid, {class:cls});
   // invisible wide hit-area path for easier clicking
-  const hit = document.createElementNS('http://www.w3.org/2000/svg','path');
-  hit.setAttribute('d', d);
-  hit.setAttribute('stroke', 'transparent');
-  hit.setAttribute('stroke-width', '14');
-  hit.setAttribute('fill', 'none');
-  hit.style.cursor = 'pointer';
-  hit.dataset.uid = uid;
-  svg.appendChild(hit);
-  const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]);
-  const bounds=[Math.min(...xs)-10,Math.min(...ys)-10,Math.max(...xs)+10,Math.max(...ys)+10];
-  graphPaintItems.push([path,...bounds],[hit,...bounds]);
+  addPath(pts, uid, {class:'edge-hit'});
 }
 childDraws.forEach(cd=> drawPoly(cd.pts, cd.uid, UNIONS[cd.uid].narrative ? 'edge narrative' : 'edge', UNIONS[cd.uid].narrative ? '10 5' : null));
 spouseDraws.forEach(s=> drawPoly(s.pts, s.uid,
@@ -13964,23 +14065,21 @@ const placedEdgeLabels = [];
 const edgeLabelFragment=document.createDocumentFragment();
 const edgeLabelElements=labelDraws.map(l=>{
   const lab = document.createElement('div');
-  lab.className='edge-label '+(l.cls||'');
+  lab.className='edge-label blank '+(l.cls||'');
   lab.dataset.uid = l.uid;
-  lab.textContent = l.text;
-  lab.style.left=l.x+'px'; lab.style.top=l.y+'px';
+  lab.innerHTML = l.text.html;
   edgeLabelFragment.appendChild(lab);
   return [l,lab];
 });
 stage.appendChild(edgeLabelFragment);
-const edgeLabelSizes=edgeLabelElements.map(([,lab])=>[lab.offsetWidth,lab.offsetHeight]);
-edgeLabelElements.forEach(([l,lab],i)=>{
+edgeLabelElements.forEach(([l,lab])=>{
   // 說明會疊到別的說明、也會被神明方塊蓋住 → 兩者都要避開
-  const [w,h] = edgeLabelSizes[i];
-  const nodeList = Object.values(nodes);
+  const [w,h] = textSizes.get(l.text.key);
+  lab.style.width=w+'px'; lab.style.height=h+'px';
   const hits = (px,py)=>
     placedEdgeLabels.some(r=>px<r.x2-1 && px+w>r.x1+1 && py<r.y2-1 && py+h>r.y1+1) ||
     placedLabels.some(r=>px<r.x2-1 && px+w>r.x1+1 && py<r.y2-1 && py+h>r.y1+1) ||
-    nodeList.some(n=>px<n.px+NODE_W-2 && px+w>n.px+2 && py<n.py+(n.h||NODE_H)-2 && py+h>n.py+2);
+    overlapsNode(px,py,px+w,py+h);
   let x = l.x, y = l.y, placed = !hits(x,y);
   // 先原地上下找，再左右挪開
   for(let k=0; !placed && k<20; k++){
@@ -13999,9 +14098,9 @@ edgeLabelElements.forEach(([l,lab],i)=>{
   lab.style.top  = y+'px';
   placedEdgeLabels.push({x1:x, y1:y, x2:x+w, y2:y+h});
   graphPaintItems.push([lab,x,y,x+w,y+h]);
+  textItems.push({el:lab,box:lab,x,y});
 });
-if(wasOpen) cullGraph();
-if(!wasOpen) japanEl.style.display = 'none';   // 量測完畢，回到原本的顯示狀態
+if(document.fonts?.status==='loading') unknown.forEach(t=>textSizes.delete(t.key));   // 字型還沒到齊，這次量的只供暫用
 }
 
 /* ============ 平移縮放（拖曳/滾輪為即時，按鈕/搜尋為平滑過渡） ============ */
@@ -14047,8 +14146,10 @@ function cullGraph(keepOld=false){
 }
 function applyTransform(){
   clampGraphView();
-  stage.classList.toggle('overview',scale<.5);
   cullGraph(stage.classList.contains('smooth'));
+  stage.classList.toggle('overview',scale<.5);   // 在讀完尺寸之後才切換，否則會多算一次整張圖的樣式
+  stage.classList.toggle('far',scale<.3);
+  updateText();
   stage.style.transform = `translate(${snapToDevicePixel(tx)}px,${snapToDevicePixel(ty)}px) scale(${scale})`;
 }
 let transformQueued=false;
@@ -14057,7 +14158,7 @@ function queueTransform(){
   transformQueued=true;
   requestAnimationFrame(()=>{ transformQueued=false; applyTransform(); });
 }
-stage.addEventListener('transitionend',e=>{ if(e.propertyName==='transform'){ setSmooth(false); cullGraph(); } });
+stage.addEventListener('transitionend',e=>{ if(e.propertyName==='transform'){ setSmooth(false); cullGraph(); updateText(); } });
 
 function fitInitial(smooth){
   const r = wrap.getBoundingClientRect();
@@ -14725,9 +14826,11 @@ document.addEventListener('click', e=>{
 });
 
 /* ============ 頁面切換 ============ */
+// 動畫期間以 body 的遮罩擋點擊；改 el 的 pointer-events 會繼承給整張圖，一次重算約 0.1 秒
+const viewChanging = on=>document.body.classList.toggle('view-changing',on);
 function animateViewIn(el,onDone){
   clearTimeout(el._viewTimer);
-  el.style.pointerEvents='none';
+  viewChanging(true);
   el.style.opacity='0';
   el.style.willChange='opacity';
   el.style.transition='none';
@@ -14735,23 +14838,23 @@ function animateViewIn(el,onDone){
   el.style.transition='opacity .3s cubic-bezier(.2,.8,.25,1)';
   el.style.opacity='1';
   el._viewTimer=setTimeout(()=>{
-    el.style.pointerEvents=''; el.style.willChange=''; el.style.transition=''; el._viewTimer=null; onDone?.();
+    viewChanging(false); el.style.willChange=''; el.style.transition=''; el._viewTimer=null; onDone?.();
   },330);
 }
 function animateViewOut(el,onDone){
   clearTimeout(el._viewTimer);
-  el.style.pointerEvents='none';
+  viewChanging(true);
   el.style.willChange='opacity';
   el.style.transition='opacity .24s ease-in';
   getComputedStyle(el).opacity;
   el.style.opacity='0';
   el._viewTimer=setTimeout(()=>{
-    el.style.display='none'; el.style.opacity='1'; el.style.pointerEvents=''; el.style.willChange=''; el.style.transition=''; el._viewTimer=null; onDone?.();
+    viewChanging(false); el.style.display='none'; el.style.opacity='1'; el.style.willChange=''; el.style.transition=''; el._viewTimer=null; onDone?.();
   },270);
 }
 function showViewImmediately(el){
   clearTimeout(el._viewTimer);
-  el._viewTimer=null; el.style.display='block'; el.style.opacity='1'; el.style.pointerEvents=''; el.style.willChange=''; el.style.transition='';
+  viewChanging(false); el._viewTimer=null; el.style.display='block'; el.style.opacity='1'; el.style.willChange=''; el.style.transition='';
 }
 function openPantheon(key){
   const homeEl=document.getElementById('home');
@@ -14763,10 +14866,11 @@ function openPantheon(key){
   if(animate){ japanEl.style.display='block'; japanEl.style.opacity='0'; }
   else showViewImmediately(japanEl);
   if(key !== currentPantheon || !Object.keys(nodes).length){
-    stage.classList.add('overview');
+    stage.style.display='none';   // 先算好哪些在畫面內再顯示，畫面外的就不必排版
     loadPantheon(key);
   }
   fitInitial();
+  stage.style.display='';
   if(animate) animateViewIn(japanEl,()=>{ homeEl.style.display='none'; });
   else homeEl.style.display='none';
   localStorage.setItem('mythCurrentPage', key);
@@ -15674,7 +15778,48 @@ function wheelMeasure(){
   });
 }
 let wheelIndex = 0;
-let chinaFontPreloadStarted=false;
+
+/* ---- 預先準備 ----
+   卡片停在正面後，趁空檔先把該頁與左右兩頁的文字排過一遍，點下去就能直接開；隨時可中斷。
+   圖譜開著時每下載到一個新字型檔，瀏覽器都會把整張圖重排一次，所以連詳情會用到的字也一次載齊。 */
+const whenIdle = window.requestIdleCallback ?? (fn=>setTimeout(()=>{ const end=performance.now()+8; fn({timeRemaining:()=>end-performance.now()}); },30));
+const warmedPages = new Set();
+let warmTimer, warmRun = 0;
+const cardPage = card => PANTHEONS[card?.dataset.legend || card?.dataset.pantheon] && (card.dataset.legend || card.dataset.pantheon);
+// 工具列、面板與縮放鈕自己的字
+const uiTexts = ()=>[...japanEl.querySelectorAll('#topbar *,#panel *,#zoomCtrl *')].flatMap(e=>{
+  const text = [...e.childNodes].filter(c=>c.nodeType===3).map(c=>c.data.trim()).join('');
+  return text ? [{...sized('',esc(text)), style:esc('font:'+getComputedStyle(e).font)}] : [];
+});
+async function warmPage(key, stopped){
+  if(warmedPages.has(key)) return;
+  const p = PANTHEONS[key], list = pageTexts(key);
+  if(document.fonts?.size){   // 手機用系統字型，不必載
+    const text = japanEl.textContent+JSON.stringify([p.title,p.placeholder,p.labels,p.editBtn,p.defs,p.names])+list.map(t=>t.html).join('');
+    await document.fonts.load('14px "Noto Serif TC"',[...new Set(text)].join('')).catch(()=>{});
+  }
+  if(!warmedPages.size) list.unshift(...uiTexts());
+  const sizes = list.filter(t=>!textSizes.has(t.key));
+  while(sizes.length || list.length){
+    const idle = await new Promise(r=>whenIdle(r));
+    do{
+      if(stopped()) return;
+      if(sizes.length) measureTexts(sizes.splice(0,20));   // 開頁一定要用到的尺寸先量
+      else measureTexts(list.splice(0,4),true);
+    }while((sizes.length || list.length) && idle.timeRemaining()>3);
+  }
+  warmedPages.add(key);
+}
+function warmNearby(){
+  clearTimeout(warmTimer);
+  const run = ++warmRun, stopped = ()=>run!==warmRun || document.getElementById('home').style.display==='none';
+  warmTimer = setTimeout(async()=>{
+    for(const d of [0,1,-1]){
+      const key = cardPage(wheelCards[(Math.round(wheelIndex)+d+WHEEL_N*1000)%WHEEL_N]);
+      if(key && !stopped()) await warmPage(key,stopped);
+    }
+  },400);
+}
 
 function wheelRender(){
   if(!WHEEL_N){
@@ -15685,10 +15830,7 @@ function wheelRender(){
   const front = ((wheelIndex % WHEEL_N) + WHEEL_N) % WHEEL_N;
   wheelCards.forEach((c,i)=>c.classList.toggle('front', i === front));
   [...wheelDots.children].forEach((d,i)=>d.classList.toggle('on', i === front));
-  if(!chinaFontPreloadStarted && document.fonts && !matchMedia('(max-width:700px)').matches && [-1,0,1].some(d=>wheelCards[(front+d+WHEEL_N)%WHEEL_N]?.getAttribute('onclick')==='openChina()')){
-    chinaFontPreloadStarted=true;
-    document.fonts.load('700 14px "Noto Serif TC"',CN_NODE_DEFS.map(d=>d[1]+d[2]+d[3]).join('')).catch(()=>{});
-  }
+  warmNearby();
 }
 function wheelGoTo(i){
   if(!WHEEL_N) return;
@@ -15726,7 +15868,7 @@ window.addEventListener('resize', ()=>{ wheelMeasure(); wheelRender(); });
 // 鍵盤
 document.addEventListener('keydown', e=>{
   if(document.getElementById('home').style.display === 'none') return;
-  if(e.target.closest('input,textarea,select,button,[contenteditable="true"]')) return;
+  if(e.target.closest?.('input,textarea,select,button,[contenteditable="true"]')) return;
   if(document.getElementById('regionFilterList').classList.contains('open')) return; // 篩選面板開著時交給它處理
   if(e.key === 'ArrowLeft')  wheelStep(-1);
   if(e.key === 'ArrowRight') wheelStep(1);
@@ -16047,7 +16189,7 @@ function toggleTheme(){
 // 網頁字型在圖譜開啟後才完成時，再依最終字高重畫一次。
 if(document.fonts && document.fonts.ready && !matchMedia('(max-width:700px)').matches) document.fonts.ready.then(()=>{
   if(!Object.keys(nodes).length)return;
-  renderGraph();
+  renderGraph(); cullGraph(); updateText();
   if(panel.classList.contains('open')&&editingNodeId)focusNode(editingNodeId,false);
 });
 
