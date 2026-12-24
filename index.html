@@ -616,6 +616,21 @@
     .sheet-collapsed.open+#zoomCtrl,.sheet-collapsed.open+#yzoomCtrl{bottom:56px;}
     .ygroup{padding:12px;margin-bottom:18px;}
   }
+  /* 手機橫放：標題與搜尋併成一列，卡片高度跟著畫面縮，首頁不必往下捲。不用 orientation：直放叫出鍵盤時可能被誤判成橫放 */
+  @media (min-width:500px) and (max-height:500px){
+    #home{--stage:max(150px,calc(100svh - 116px));min-height:100svh;flex-flow:row wrap;align-content:center;justify-content:center;gap:6px 14px;padding:8px 14px 14px;}
+    #home h1{font-size:1.25em;letter-spacing:.08em;}
+    #home p,#wheelHint{display:none;}
+    #homeSearchWrap{flex:1 1 180px;max-width:440px;}
+    #homeThemeBtn{position:static;}
+    #wheelStage{flex:0 0 100%;max-width:none;height:var(--stage);}
+    #wheel{height:min(330px,98%);}
+    .myth-icon{padding:8px;gap:clamp(6px,3svh,16px);}
+    .myth-icon .glyph,.myth-icon .glyph.faravahar-glyph{font-size:clamp(2em,14svh,4.6em);}
+    .myth-icon .sub{line-height:1.4;}
+    #wheelDots{max-width:calc(100% - 220px);gap:9px 6px;}
+    #regionFilterList{inset:auto 0 120% auto;transform:none;max-height:min(320px,var(--stage));}
+  }
   @media (prefers-reduced-motion:reduce){
     #japan .node,#yokai .ycard,#panel,#ypanel,#stage.smooth,#ystage.smooth{transition-duration:.12s!important;}
   }
@@ -1043,8 +1058,8 @@ document.addEventListener('keydown', e=>{
 // 面板開著時不會因為滾輪滑到外面就消失，只能點外部區域、按 Esc 或再點一次按鈕關閉
 // （wheelStage 的滾輪監聽已另外處理：面板開著時滾輪不會轉動背景卡片轉輪）
 
-// 手機第一次擺位不跑過場，否則正面卡片會從鏡頭前飛過，圖示瞬間蓋滿整個畫面
-if(matchMedia('(max-width:700px)').matches) wheelEl.classList.add('dragging');
+// 手機（直放與橫放）第一次擺位不跑過場，否則正面卡片會從鏡頭前飛過，圖示瞬間蓋滿整個畫面
+if(matchMedia('(max-width:700px),(max-height:500px)').matches) wheelEl.classList.add('dragging');
 applyRegionFilter();
 getComputedStyle(wheelEl).transform;
 wheelEl.classList.remove('dragging');

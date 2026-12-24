@@ -65,6 +65,21 @@ try {
     Object.assign(earlyHome,await evaluate(`({opened:currentPantheon==='china'&&japanEl.style.display==='block',settled:!document.querySelector('.myth-icon.loading,.myth-icon:empty'),allCards:allWheelCards.length===document.querySelectorAll('#wheel .myth-icon').length&&allWheelCards.every(c=>c.children.length===3)})`));
     await evaluate("openPantheon('japan')");await when("warmedPages.has('yokai')");earlyHome.yokaiPrepared=true;
     console.log(JSON.stringify({earlyHome}));if(Object.values(earlyHome).some(v=>!v))process.exitCode=1;
+    // 手機橫放：首頁不必捲動就看得到整張卡片，開站時卡片不可從鏡頭前飛過，地區清單不可蓋到搜尋框或超出畫面
+    await request('Page.addScriptToEvaluateOnNewDocument',{source:`addEventListener('transitionrun',e=>{if(e.target.id==='wheel')window.wheelFlew=true},true)`});
+    for(const [width,height] of [[568,270],[844,390]]){
+      await request('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});
+      await request('Page.navigate',{url:'http://127.0.0.1:7788/?sideways'+width});
+      await when(`location.search==='?sideways${width}'&&appReady&&!document.querySelector('.myth-icon.later')&&!wheelEl.getAnimations().length`);
+      const sideways=await evaluate(`(()=>{
+        const box=el=>el.getBoundingClientRect(),card=box(document.querySelector('.myth-icon.front'));
+        toggleRegionFilter();const list=box(regionFilterList);closeRegionFilter();
+        return {cardVisible:card.top>=0&&card.bottom<=innerHeight,noScroll:document.documentElement.scrollHeight<=innerHeight,
+          textInside:wheelCards.every(c=>c.scrollHeight<=c.clientHeight&&c.scrollWidth<=c.clientWidth),steady:!window.wheelFlew,
+          listUsable:list.top>=box(homeSearchInput).bottom&&list.bottom<=innerHeight&&list.right<=innerWidth};
+      })()`);
+      console.log(JSON.stringify({width,height,sideways}));if(Object.values(sideways).some(v=>!v))process.exitCode=1;
+    }
   }
   for(const width of [320,390]){
     await request('Emulation.setDeviceMetricsOverride',{width,height:700,deviceScaleFactor:1,mobile:true});
