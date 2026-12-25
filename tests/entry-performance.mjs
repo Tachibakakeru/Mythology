@@ -667,6 +667,55 @@ try {
     return failures;
   })()`);
   console.log(JSON.stringify({aso}));if(aso.length)process.exitCode=1;
+  // 只改名字就保存：職稱與說明在兩種語言都要照舊，同一個節點的每張卡片都要換成新名字
+  // 以前保存時日文職稱會一起寫入，那些節點在中文介面也要顯示中文
+  const savedLanguage=await evaluate(`(()=>{
+    const store={...localStorage},wrong=[],name='只改名字';
+    for(const [key,id] of [['yokai','shutendoji'],['japan','takemikazuchi']]){
+      const y=key==='yokai',at=x=>document.getElementById((y?'yp-':'p-')+x);
+      const see=lang=>{
+        if(japanLocale!==lang)toggleJapanLocale();
+        y?openYPanel(id):openPanel(nodes[id]);
+        const cards=[...document.querySelectorAll((y?'.ycard':'#stage .node')+'[data-id="'+id+'"]')];
+        if(!y)cards[0].innerHTML||=cardText(nodes[id]).html;
+        const all=(p,c)=>[at(p),...cards.map(e=>e.querySelector(c))].map(e=>e.textContent);
+        return {names:all('name',y?'.yname':'.name'),rest:[...all('role',y?'.ycat':'.role'),at('desc').textContent].join('|')};
+      };
+      y?openYokai():openPantheon('japan');
+      const ja=see('ja'),zh=see('zh-TW');
+      y?toggleYokaiEdit():toggleNodeEdit();
+      document.getElementById(y?'ye-name':'pe-name').value=name;
+      y?saveYokaiEdit():saveNodeEdit();
+      const saved=see('zh-TW'),other=see('ja');
+      if([...saved.names,...other.names].some(n=>n!==name))wrong.push(key+':name');
+      if(saved.rest!==zh.rest)wrong.push(key+':zh');
+      if(other.rest!==ja.rest)wrong.push(key+':ja');
+      if(!y){LIVE_EDITS.japan[id]={name,role:JP_NODE_DEFS.find(d=>d[0]===id)[3]};if(see('zh-TW').rest!==zh.rest)wrong.push(key+':old');}
+      see('zh-TW');y?resetYokaiEdit():resetNodeEdit();
+    }
+    closePanel();localStorage.clear();Object.assign(localStorage,store);
+    return wrong;
+  })()`);
+  console.log(JSON.stringify({savedLanguage}));if(savedLanguage.length)process.exitCode=1;
+  // 編輯到一半去看別的節點：表單要收起，那個節點不能被動到；回來時打到一半的內容還在，保存只寫進原本的節點
+  const formOwner=await evaluate(`(()=>{
+    const store={...localStorage},wrong=[];
+    for(const [key,a,b] of [['yokai','kappa','shutendoji'],['japan','hiruko','awashima']]){
+      const y=key==='yokai',live=y?YOKAI_EDITS_LIVE:LIVE_EDITS.japan,show=id=>y?openYPanel(id):openPanel(nodes[id]),save=y?saveYokaiEdit:saveNodeEdit;
+      const form=document.getElementById(y?'yp-edit-form':'p-edit-form').style,name=document.getElementById(y?'ye-name':'pe-name');
+      y?openYokai():openPantheon('japan');
+      const kept=JSON.stringify(live[b]={custom:[{label:'筆記',value:'原本的'}]});
+      show(a);y?toggleYokaiEdit():toggleNodeEdit();name.value='改到一半';
+      show(b);if(form.display!=='none')save();
+      if(JSON.stringify(live[b])!==kept)wrong.push(key+':other');
+      show(a);if(form.display==='none'||name.value!=='改到一半')wrong.push(key+':draft');
+      save();if(live[a]?.name!=='改到一半'||JSON.stringify(live[b])!==kept||form.display!=='none')wrong.push(key+':saved');
+      for(const id of [a,b]){show(id);y?resetYokaiEdit():resetNodeEdit();}
+    }
+    closePanel();closeYPanel();localStorage.clear();Object.assign(localStorage,store);
+    return wrong;
+  })()`);
+  console.log(JSON.stringify({formOwner}));if(formOwner.length)process.exitCode=1;
   const maya = await evaluate(`(() => {
     openMaya();
     const initialScale=scale, rootRect=stage.querySelector('.node[data-id="maya_note"]').getBoundingClientRect(), wrapRect=wrap.getBoundingClientRect();

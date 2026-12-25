@@ -13068,10 +13068,12 @@ function angelDemonSourceLinks(keys){ return (keys||[]).map(k=>AD_SOURCE_LIBRARY
 function jpText(key){ return JP_UI[japanLocale][key] || key; }
 function localGroupLabel(label){ return japanLocale==='ja' ? (JP_GROUP_JA[label] || label) : (JP_GROUP_ZH[label] || label); }
 function localRelationLabel(label){ return currentPantheon==='japan' && japanLocale==='zh-TW' ? (JP_RELATION_ZH[label] || label) : label; }
+// 日本頁中文介面的職稱由網站原本的說明摘出，不受改過的名稱與說明影響。
+// 存檔裡的職稱與原文相同就是沒改過（2026-12-25 前保存會一起寫入），照樣顯示中文
 function localNodeRole(n){
-  if(currentPantheon!=='japan' || japanLocale==='ja' || USER_EDITS_LIVE[n.id]?.role) return n.role;
-  let text = (JP_DESC_ZH[n.id] || n.desc || n.role || '').split(/[。；]/)[0].trim();
-  if(text.startsWith(n.name)) text = text.slice(n.name.length).replace(/^[，、：:]/,'').trim();
+  if(currentPantheon!=='japan' || japanLocale==='ja' || n.role!==n.base.role) return n.role;
+  let text = (JP_DESC_ZH[n.id] || n.base.desc || n.role || '').split(/[。；]/)[0].trim();
+  if(text.startsWith(n.base.name)) text = text.slice(n.base.name.length).replace(/^[，、：:]/,'').trim();
   return text.length>22 ? text.slice(0,21)+'…' : text;
 }
 function localNodeKana(n){ return currentPantheon==='japan' && japanLocale==='zh-TW' ? '' : (n.kana||''); }
@@ -13946,7 +13948,7 @@ function nodeFromDef([id,name,kana,role,col,row,desc,isNote,tag]){
     baseDesc = japanLocale==='ja' ? (JP_DESC_JA[id] ?? japaneseFallbackDesc(name,role)) : strengthenShortZh(JP_DESC_ZH[id] ?? desc);
   }
   const displayName = currentPantheon==='japan' && japanLocale==='zh-TW' ? (JP_DISPLAY_NAMES_ZH[id] ?? name) : name;
-  return {id, name:ov.name??displayName, kana:ov.kana??kana, role:ov.role??role, desc:ov.desc??baseDesc, isNote:!!isNote, tag, px:col*COLW, py:row*ROWH};
+  return {id, base:{name:displayName,role,desc:baseDesc}, name:ov.name??displayName, kana:ov.kana??kana, role:ov.role??role, desc:ov.desc??baseDesc, isNote:!!isNote, tag, px:col*COLW, py:row*ROWH};
 }
 function layoutNodes(){
   Object.keys(nodes).forEach(k=>delete nodes[k]);
@@ -14670,6 +14672,17 @@ function cleanRows(boxId){
     ? arr.filter(it=>it.src)
     : arr.filter(it=>(it.label||'').trim() || (it.value||'').trim());
 }
+// 開表單時記下帶入的文字，保存時只取真的改過的欄位。沒改的也寫入的話，
+// 日本與妖怪頁會停在存檔當時的語言，網站日後更新的內容也會被舊文字蓋住
+function fillField(id, text){ const el = document.getElementById(id); el.value = text||''; el.defaultValue = el.value; }
+function changedField(id){ const el = document.getElementById(id); return el.value===el.defaultValue ? undefined : el.value.trim()||undefined; }
+// 編輯表單屬於打開它的節點：看別的節點時收起，回來再顯示。一直開著的話，保存會寫進後來點的節點
+const editOwner = {};   // p（神話頁）／yp（妖怪頁）→ 節點 id
+function showEditForm(p, id){
+  const open = !!id && id===editOwner[p];
+  for(const part of ['form','sep']) document.getElementById(`${p}-edit-${part}`).style.display = open ? 'block' : 'none';
+  document.getElementById(`${p}-edit-btn`).classList.toggle('open', open);
+}
 function addField(boxId){ (EDIT_SCRATCH[boxId] ||= []).push({label:'',value:''}); renderEditRows(boxId); }
 async function addImages(input, boxId){
   const arr = (EDIT_SCRATCH[boxId] ||= []);
@@ -14749,6 +14762,7 @@ function setSheetCollapsed(sheet, collapsed){
 function openPanel(n){
   setSheetCollapsed(panel,false);
   editingNodeId = n.id;
+  showEditForm('p', n.id);
   document.getElementById('p-name').textContent = n.name;
   document.getElementById('p-kana').textContent = localNodeKana(n);
   const nn = Object.assign({}, NODE_NAMES[n.id]||{}, USER_EDITS_LIVE[n.id]||{});
@@ -14789,56 +14803,45 @@ function openPanel(n){
 }
 function closePanel(){
   panel.classList.remove('open','sheet-collapsed');
-  document.getElementById('p-edit-form').style.display='none';
-  document.getElementById('p-edit-sep').style.display='none';
-  document.getElementById('p-edit-btn').classList.remove('open');
+  cancelNodeEdit();
 }
 function closePanelAndReset(){ closePanel(); resetView(); }
 
 /* ============ 節點編輯 ============ */
 function toggleNodeEdit(){
-  const form = document.getElementById('p-edit-form');
-  const sep  = document.getElementById('p-edit-sep');
-  const btn  = document.getElementById('p-edit-btn');
-  const open = form.style.display !== 'none';
-  if(open){ form.style.display='none'; sep.style.display='none'; btn.classList.remove('open'); return; }
+  if(document.getElementById('p-edit-form').style.display !== 'none'){ cancelNodeEdit(); return; }
   if(!editingNodeId) return;
   const n  = nodes[editingNodeId];
   const nn = Object.assign({}, NODE_NAMES_ORIG[editingNodeId]||{}, USER_EDITS_LIVE[editingNodeId]||{});
-  document.getElementById('pe-name').value        = n.name;
-  document.getElementById('pe-kana').value        = n.kana||'';
-  document.getElementById('pe-role').value        = n.role||'';
-  document.getElementById('pe-kojiki').value      = nn.kojiki||'';
-  document.getElementById('pe-nihonshoki').value  = nn.nihonshoki||'';
-  document.getElementById('pe-reading').value     = nn.reading||'';
-  document.getElementById('pe-aliases').value     = (nn.aliases||[]).join('，');
-  document.getElementById('pe-shrine').value      = nn.shrine||'';
-  document.getElementById('pe-desc').value        = n.desc||'';
+  fillField('pe-name',       n.name);
+  fillField('pe-kana',       n.kana);
+  fillField('pe-role',       localNodeRole(n));
+  fillField('pe-kojiki',     nn.kojiki);
+  fillField('pe-nihonshoki', nn.nihonshoki);
+  fillField('pe-reading',    nn.reading);
+  fillField('pe-aliases',    (nn.aliases||[]).join('，'));
+  fillField('pe-shrine',     nn.shrine);
+  fillField('pe-desc',       n.desc);
   const rec = USER_EDITS_LIVE[editingNodeId] || {};
   loadEditRows('pe-fields', rec.custom);
   loadEditRows('pe-imgs',   rec.images);
-  form.style.display='block'; sep.style.display='block'; btn.classList.add('open');
+  editOwner.p = editingNodeId; showEditForm('p', editingNodeId);
   document.getElementById('pe-name').focus();
 }
-function cancelNodeEdit(){
-  document.getElementById('p-edit-form').style.display='none';
-  document.getElementById('p-edit-sep').style.display='none';
-  document.getElementById('p-edit-btn').classList.remove('open');
-}
+function cancelNodeEdit(){ editOwner.p = null; showEditForm('p'); }
 function saveNodeEdit(){
   if(!editingNodeId) return;
   const id = editingNodeId;
-  const aliasRaw = document.getElementById('pe-aliases').value;
   const ov = {
-    name:         document.getElementById('pe-name').value.trim()||undefined,
-    kana:         document.getElementById('pe-kana').value.trim()||undefined,
-    role:         document.getElementById('pe-role').value.trim()||undefined,
-    kojiki:       document.getElementById('pe-kojiki').value.trim()||undefined,
-    nihonshoki:   document.getElementById('pe-nihonshoki').value.trim()||undefined,
-    reading:      document.getElementById('pe-reading').value.trim()||undefined,
-    aliases:      aliasRaw.trim() ? aliasRaw.split(/[，,、]+/).map(s=>s.trim()).filter(Boolean) : undefined,
-    shrine:       document.getElementById('pe-shrine').value.trim()||undefined,
-    desc:         document.getElementById('pe-desc').value.trim()||undefined,
+    name:         changedField('pe-name'),
+    kana:         changedField('pe-kana'),
+    role:         changedField('pe-role'),
+    kojiki:       changedField('pe-kojiki'),
+    nihonshoki:   changedField('pe-nihonshoki'),
+    reading:      changedField('pe-reading'),
+    aliases:      changedField('pe-aliases')?.split(/[，,、]+/).map(s=>s.trim()).filter(Boolean),
+    shrine:       changedField('pe-shrine'),
+    desc:         changedField('pe-desc'),
   };
   Object.keys(ov).forEach(k=>{ if(ov[k]===undefined) delete ov[k]; });
   const rec = USER_EDITS_LIVE[id] = Object.assign({}, USER_EDITS_LIVE[id], ov);   // 另建一筆，不改到 builtin
@@ -14862,7 +14865,7 @@ function saveNodeEdit(){
   if(div){
     const ne = div.querySelector('.name'); if(ne) ne.textContent = n.name;
     const ke = div.querySelector('.kana'); if(ke) ke.textContent = n.kana||'';
-    const re = div.querySelector('.role'); if(re) re.textContent = n.role||'';
+    const re = div.querySelector('.role'); if(re) re.textContent = localNodeRole(n);
   }
   cancelNodeEdit();
   openPanel(n);
@@ -15835,6 +15838,7 @@ function openYPanel(id){
   if(!y) return;
   setSheetCollapsed(ypanel,false);
   currentYokaiId = id;
+  showEditForm('yp', id);
   document.getElementById('yp-name').textContent = y.name;
   document.getElementById('yp-kana').textContent = y.kana||'';
   const yn = YOKAI_NAMES[id]||{};
@@ -15876,50 +15880,42 @@ document.addEventListener('click', e=>{
 
 /* ============ 妖怪編輯 ============ */
 function toggleYokaiEdit(){
-  const form = document.getElementById('yp-edit-form');
-  const sep  = document.getElementById('yp-edit-sep');
-  const btn  = document.getElementById('yp-edit-btn');
-  if(form.style.display !== 'none'){ cancelYokaiEdit(); return; }
+  if(document.getElementById('yp-edit-form').style.display !== 'none'){ cancelYokaiEdit(); return; }
   if(!currentYokaiId) return;
   const y  = yokais[currentYokaiId];
   const yn = Object.assign({}, YOKAI_NAMES_ORIG[currentYokaiId]||{}, YOKAI_EDITS_LIVE[currentYokaiId]||{});
-  document.getElementById('ye-name').value     = y.name;
-  document.getElementById('ye-kana').value     = y.kana||'';
-  document.getElementById('ye-category').value = y.category||'';
-  document.getElementById('ye-original').value = yn.original||'';
-  document.getElementById('ye-aliases').value  = (yn.aliases||[]).join('，');
-  document.getElementById('ye-desc').value     = y.desc||'';
+  fillField('ye-name',     y.name);
+  fillField('ye-kana',     y.kana);
+  fillField('ye-category', y.category);
+  fillField('ye-original', yn.original);
+  fillField('ye-aliases',  (yn.aliases||[]).join('，'));
+  fillField('ye-desc',     y.desc);
   const rec = YOKAI_EDITS_LIVE[currentYokaiId] || {};
   loadEditRows('ye-fields', rec.custom);
   loadEditRows('ye-imgs',   rec.images);
-  form.style.display='block'; sep.style.display='block'; btn.classList.add('open');
+  editOwner.yp = currentYokaiId; showEditForm('yp', currentYokaiId);
   document.getElementById('ye-name').focus();
 }
-function cancelYokaiEdit(){
-  document.getElementById('yp-edit-form').style.display='none';
-  document.getElementById('yp-edit-sep').style.display='none';
-  document.getElementById('yp-edit-btn').classList.remove('open');
-}
+function cancelYokaiEdit(){ editOwner.yp = null; showEditForm('yp'); }
 function patchYokaiCard(id){
   const y = yokais[id];
-  const card = document.querySelector(`.ycard[data-id="${id}"]`);
-  if(!card) return;
-  const ne=card.querySelector('.yname');  if(ne) ne.textContent=y.name;
-  const ke=card.querySelector('.ykana');  if(ke) ke.textContent=y.kana||'';
-  const ce=card.querySelector('.ycat');   if(ce) ce.textContent=y.category||'';
+  document.querySelectorAll(`.ycard[data-id="${id}"]`).forEach(card=>{   // 同一個妖怪可能同時出現在兩個群組
+    const ne=card.querySelector('.yname');  if(ne) ne.textContent=y.name;
+    const ke=card.querySelector('.ykana');  if(ke) ke.textContent=y.kana||'';
+    const ce=card.querySelector('.ycat');   if(ce) ce.textContent=y.category||'';
+  });
 }
 function saveYokaiEdit(){
   homeSearchPages=null;
   if(!currentYokaiId) return;
   const id = currentYokaiId;
-  const aliasRaw = document.getElementById('ye-aliases').value;
   const ov = {
-    name:     document.getElementById('ye-name').value.trim()||undefined,
-    kana:     document.getElementById('ye-kana').value.trim()||undefined,
-    category: document.getElementById('ye-category').value.trim()||undefined,
-    original: document.getElementById('ye-original').value.trim()||undefined,
-    aliases:  aliasRaw.trim() ? aliasRaw.split(/[，,、]+/).map(s=>s.trim()).filter(Boolean) : undefined,
-    desc:     document.getElementById('ye-desc').value.trim()||undefined,
+    name:     changedField('ye-name'),
+    kana:     changedField('ye-kana'),
+    category: changedField('ye-category'),
+    original: changedField('ye-original'),
+    aliases:  changedField('ye-aliases')?.split(/[，,、]+/).map(s=>s.trim()).filter(Boolean),
+    desc:     changedField('ye-desc'),
   };
   Object.keys(ov).forEach(k=>{ if(ov[k]===undefined) delete ov[k]; });
   const rec = YOKAI_EDITS_LIVE[id] = Object.assign(YOKAI_EDITS_LIVE[id]||{}, ov);
