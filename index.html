@@ -13102,6 +13102,7 @@ function toggleJapanLocale(){
   japanLocale = japanLocale==='ja' ? 'zh-TW' : 'ja';
   localStorage.setItem('japanLocale', japanLocale);
   applyJapanLocale();
+  showEditForm('p'); showEditForm('yp');   // 有草稿的表單再打開時重新帶入，沒改過的欄位才會是新的語言
   if(currentPantheon==='japan' && document.getElementById('japan').style.display==='block'){
     layoutNodes(); renderGraph(); cullGraph(); updateText(); if(editingNodeId) openPanel(nodes[editingNodeId]);
   }
@@ -14660,12 +14661,13 @@ function renderEditRows(boxId){
     : `<div class="pe-row" data-i="${i}"><input class="pe-inp pe-fl" placeholder="欄位名稱" value="${esc(it.label||'')}"><input class="pe-inp pe-fv" placeholder="內容" value="${esc(it.value||'')}"><button class="pe-x" title="刪除此欄">✕</button></div>`
   ).join('');
   const idxOf = el => +el.closest('[data-i]').dataset.i;
-  box.querySelectorAll('.pe-x' ).forEach(b  => b.onclick   = ()=>{ arr.splice(idxOf(b),1); renderEditRows(boxId); });
+  // 刪除後整列重畫，按鈕已不在詳情裡；不攔下這次點擊，會被當成點到外面而關閉詳情
+  box.querySelectorAll('.pe-x' ).forEach(b  => b.onclick   = e=>{ e.stopPropagation(); arr.splice(idxOf(b),1); keepDraft(boxId, arr); renderEditRows(boxId); });
   box.querySelectorAll('.pe-cap').forEach(inp=> inp.oninput = ()=>{ arr[idxOf(inp)].caption = inp.value; });
   box.querySelectorAll('.pe-fl' ).forEach(inp=> inp.oninput = ()=>{ arr[idxOf(inp)].label   = inp.value; });
   box.querySelectorAll('.pe-fv' ).forEach(inp=> inp.oninput = ()=>{ arr[idxOf(inp)].value   = inp.value; });
 }
-function loadEditRows(boxId, arr){ EDIT_SCRATCH[boxId] = JSON.parse(JSON.stringify(arr||[])); renderEditRows(boxId); }
+function loadEditRows(boxId, arr){ EDIT_SCRATCH[boxId] = draftOf(boxId)?.[boxId] || JSON.parse(JSON.stringify(arr||[])); renderEditRows(boxId); }
 function cleanRows(boxId){
   const arr = EDIT_SCRATCH[boxId] || [];
   return boxId.endsWith('-imgs')
@@ -14674,20 +14676,35 @@ function cleanRows(boxId){
 }
 // 開表單時記下帶入的文字，保存時只取真的改過的欄位。沒改的也寫入的話，
 // 日本與妖怪頁會停在存檔當時的語言，網站日後更新的內容也會被舊文字蓋住
-function fillField(id, text){ const el = document.getElementById(id); el.value = text||''; el.defaultValue = el.value; }
+function fillField(id, text){
+  const el = document.getElementById(id);
+  el.value = text||''; el.defaultValue = el.value;
+  el.value = draftOf(id)?.[id] ?? el.value;
+}
 function changedField(id){ const el = document.getElementById(id); return el.value===el.defaultValue ? undefined : el.value.trim()||undefined; }
-// 編輯表單屬於打開它的節點：看別的節點時收起，回來再顯示。一直開著的話，保存會寫進後來點的節點
-const editOwner = {};   // p（神話頁）／yp（妖怪頁）→ 節點 id
-function showEditForm(p, id){
-  const open = !!id && id===editOwner[p];
-  for(const part of ['form','sep']) document.getElementById(`${p}-edit-${part}`).style.display = open ? 'block' : 'none';
-  document.getElementById(`${p}-edit-btn`).classList.toggle('open', open);
+// 編輯表單屬於打開它的節點：一直開著的話，保存會寫進後來點的節點
+const editOwner = {};   // p（神話頁）／yp（妖怪頁）→ 表單裡的節點（頁面:節點），沒打開是 null
+// 打了還沒保存的內容依節點各記一份，關閉詳情、看別的節點或換頁都還在，再打開那個節點就放回表單。
+// 取消、保存、重置才清掉；沒有寫進瀏覽器，重新整理就沒了
+const drafts = {};
+const ownerOf = id => editOwner[id.startsWith('pe-') ? 'p' : 'yp'];
+const draftOf = id => drafts[ownerOf(id)];
+function keepDraft(id, value, owner=ownerOf(id)){ (drafts[owner] ||= {})[id] = value; }
+document.addEventListener('input', e=>{
+  if(!e.target.matches('.pe-inp')) return;
+  const {id} = e.target.closest('[id]');   // 自訂欄位與圖片註釋本身沒有 id，記它們所在的容器
+  keepDraft(id, EDIT_SCRATCH[id] || e.target.value);
+});
+function showEditForm(p, owner=null){
+  editOwner[p] = owner;
+  for(const part of ['form','sep']) document.getElementById(`${p}-edit-${part}`).style.display = owner ? 'block' : 'none';
+  document.getElementById(`${p}-edit-btn`).classList.toggle('open', !!owner);
 }
 function addField(boxId){ (EDIT_SCRATCH[boxId] ||= []).push({label:'',value:''}); renderEditRows(boxId); }
 async function addImages(input, boxId){
-  const arr = (EDIT_SCRATCH[boxId] ||= []);
+  const arr = (EDIT_SCRATCH[boxId] ||= []), owner = ownerOf(boxId);   // 圖片讀完時可能已經在看別的節點
   for(const f of input.files){
-    try{ arr.push({src: await readImageScaled(f), caption:''}); }
+    try{ arr.push({src: await readImageScaled(f), caption:''}); keepDraft(boxId, arr, owner); }
     catch{ alert('圖片讀取失敗：'+f.name); }
   }
   input.value = '';
@@ -14762,7 +14779,8 @@ function setSheetCollapsed(sheet, collapsed){
 function openPanel(n){
   setSheetCollapsed(panel,false);
   editingNodeId = n.id;
-  showEditForm('p', n.id);
+  const owner = currentPantheon+':'+n.id;   // 同一個節點就不動表單：手機叫出鍵盤也會重新打開一次詳情
+  if(editOwner.p!==owner) drafts[owner] ? fillNodeForm(owner) : showEditForm('p');
   document.getElementById('p-name').textContent = n.name;
   document.getElementById('p-kana').textContent = localNodeKana(n);
   const nn = Object.assign({}, NODE_NAMES[n.id]||{}, USER_EDITS_LIVE[n.id]||{});
@@ -14803,14 +14821,19 @@ function openPanel(n){
 }
 function closePanel(){
   panel.classList.remove('open','sheet-collapsed');
-  cancelNodeEdit();
+  if(!drafts[editOwner.p]) showEditForm('p');   // 有沒保存的內容就留在原位，再打開時停在同一個地方
 }
 function closePanelAndReset(){ closePanel(); resetView(); }
 
 /* ============ 節點編輯 ============ */
 function toggleNodeEdit(){
-  if(document.getElementById('p-edit-form').style.display !== 'none'){ cancelNodeEdit(); return; }
+  if(editOwner.p){ showEditForm('p'); return; }   // 只是收起，內容還在；要放棄按「取消」
   if(!editingNodeId) return;
+  fillNodeForm(currentPantheon+':'+editingNodeId);
+  document.getElementById('pe-name').focus();
+}
+function fillNodeForm(owner){
+  showEditForm('p', owner);   // 先記下是哪個節點，下面才對得上它的草稿
   const n  = nodes[editingNodeId];
   const nn = Object.assign({}, NODE_NAMES_ORIG[editingNodeId]||{}, USER_EDITS_LIVE[editingNodeId]||{});
   fillField('pe-name',       n.name);
@@ -14825,10 +14848,8 @@ function toggleNodeEdit(){
   const rec = USER_EDITS_LIVE[editingNodeId] || {};
   loadEditRows('pe-fields', rec.custom);
   loadEditRows('pe-imgs',   rec.images);
-  editOwner.p = editingNodeId; showEditForm('p', editingNodeId);
-  document.getElementById('pe-name').focus();
 }
-function cancelNodeEdit(){ editOwner.p = null; showEditForm('p'); }
+function cancelNodeEdit(){ delete drafts[editOwner.p]; showEditForm('p'); }
 function saveNodeEdit(){
   if(!editingNodeId) return;
   const id = editingNodeId;
@@ -15838,7 +15859,8 @@ function openYPanel(id){
   if(!y) return;
   setSheetCollapsed(ypanel,false);
   currentYokaiId = id;
-  showEditForm('yp', id);
+  const owner = 'yokai:'+id;
+  if(editOwner.yp!==owner) drafts[owner] ? fillYokaiForm(owner) : showEditForm('yp');
   document.getElementById('yp-name').textContent = y.name;
   document.getElementById('yp-kana').textContent = y.kana||'';
   const yn = YOKAI_NAMES[id]||{};
@@ -15869,7 +15891,7 @@ function openYPanel(id){
 }
 function closeYPanel(){
   ypanel.classList.remove('open','sheet-collapsed');
-  cancelYokaiEdit();
+  if(!drafts[editOwner.yp]) showEditForm('yp');
   document.querySelectorAll('.ycard').forEach(c=>c.classList.remove('highlight'));
 }
 function closeYPanelAndReset(){ closeYPanel(); yResetView(); }
@@ -15880,8 +15902,13 @@ document.addEventListener('click', e=>{
 
 /* ============ 妖怪編輯 ============ */
 function toggleYokaiEdit(){
-  if(document.getElementById('yp-edit-form').style.display !== 'none'){ cancelYokaiEdit(); return; }
+  if(editOwner.yp){ showEditForm('yp'); return; }
   if(!currentYokaiId) return;
+  fillYokaiForm('yokai:'+currentYokaiId);
+  document.getElementById('ye-name').focus();
+}
+function fillYokaiForm(owner){
+  showEditForm('yp', owner);
   const y  = yokais[currentYokaiId];
   const yn = Object.assign({}, YOKAI_NAMES_ORIG[currentYokaiId]||{}, YOKAI_EDITS_LIVE[currentYokaiId]||{});
   fillField('ye-name',     y.name);
@@ -15893,10 +15920,8 @@ function toggleYokaiEdit(){
   const rec = YOKAI_EDITS_LIVE[currentYokaiId] || {};
   loadEditRows('ye-fields', rec.custom);
   loadEditRows('ye-imgs',   rec.images);
-  editOwner.yp = currentYokaiId; showEditForm('yp', currentYokaiId);
-  document.getElementById('ye-name').focus();
 }
-function cancelYokaiEdit(){ editOwner.yp = null; showEditForm('yp'); }
+function cancelYokaiEdit(){ delete drafts[editOwner.yp]; showEditForm('yp'); }
 function patchYokaiCard(id){
   const y = yokais[id];
   document.querySelectorAll(`.ycard[data-id="${id}"]`).forEach(card=>{   // 同一個妖怪可能同時出現在兩個群組

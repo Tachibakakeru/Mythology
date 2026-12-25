@@ -697,22 +697,34 @@ try {
     return wrong;
   })()`);
   console.log(JSON.stringify({savedLanguage}));if(savedLanguage.length)process.exitCode=1;
-  // 編輯到一半去看別的節點：表單要收起，那個節點不能被動到；回來時打到一半的內容還在，保存只寫進原本的節點
+  // 打了還沒保存的內容屬於那個節點：關閉詳情、看別的節點、編輯別的節點、切換語言後都還在，只寫進自己；按取消才放棄
   const formOwner=await evaluate(`(()=>{
-    const store={...localStorage},wrong=[];
+    const store={...localStorage},wrong=[],type=(el,text)=>{el.value=text;el.dispatchEvent(new Event('input',{bubbles:true}));};
     for(const [key,a,b] of [['yokai','kappa','shutendoji'],['japan','hiruko','awashima']]){
-      const y=key==='yokai',live=y?YOKAI_EDITS_LIVE:LIVE_EDITS.japan,show=id=>y?openYPanel(id):openPanel(nodes[id]),save=y?saveYokaiEdit:saveNodeEdit;
-      const form=document.getElementById(y?'yp-edit-form':'p-edit-form').style,name=document.getElementById(y?'ye-name':'pe-name');
+      const y=key==='yokai',live=y?YOKAI_EDITS_LIVE:LIVE_EDITS.japan,sheet=y?ypanel:panel,show=id=>y?openYPanel(id):openPanel(nodes[id]);
+      const [edit,save,cancel,reset,close]=y?[toggleYokaiEdit,saveYokaiEdit,cancelYokaiEdit,resetYokaiEdit,closeYPanel]:[toggleNodeEdit,saveNodeEdit,cancelNodeEdit,resetNodeEdit,closePanel];
+      const form=document.getElementById(y?'yp-edit-form':'p-edit-form'),name=form.querySelector('input'),desc=form.querySelector('textarea');
+      const open=()=>form.style.display!=='none',draft=text=>open()&&name.value===text,check=(what,ok)=>{if(!ok)wrong.push(key+':'+what);};
       y?openYokai():openPantheon('japan');
       const kept=JSON.stringify(live[b]={custom:[{label:'筆記',value:'原本的'}]});
-      show(a);y?toggleYokaiEdit():toggleNodeEdit();name.value='改到一半';
-      show(b);if(form.display!=='none')save();
-      if(JSON.stringify(live[b])!==kept)wrong.push(key+':other');
-      show(a);if(form.display==='none'||name.value!=='改到一半')wrong.push(key+':draft');
-      save();if(live[a]?.name!=='改到一半'||JSON.stringify(live[b])!==kept||form.display!=='none')wrong.push(key+':saved');
-      for(const id of [a,b]){show(id);y?resetYokaiEdit():resetNodeEdit();}
+      show(a);edit();close();check('untouched',!open());
+      show(a);edit();type(name,'改到一半');const before=desc.value;
+      close();check('place',open());show(a);check('closed',draft('改到一半'));
+      toggleJapanLocale();close();show(a);check('language',draft('改到一半')&&desc.value!==before);toggleJapanLocale();
+      show(b);if(open())save();check('other',JSON.stringify(live[b])===kept);
+      edit();type(name,'另一份');form.querySelector('.pe-row .pe-x').click();check('deleteRow',sheet.classList.contains('open')&&draft('另一份'));
+      show(a);check('visited',draft('改到一半'));
+      save();check('saved',live[a]?.name==='改到一半'&&JSON.stringify(live[b])===kept&&!open());
+      show(b);check('second',draft('另一份')&&!form.querySelector('.pe-row'));
+      cancel();show(a);show(b);check('cancelled',!open());
+      for(const id of [a,b]){show(id);reset();}
     }
-    closePanel();closeYPanel();localStorage.clear();Object.assign(localStorage,store);
+    // 天使與惡魔頁有相同的節點 id，草稿不可帶到另一頁
+    const name=document.getElementById('pe-name'),shown=()=>document.getElementById('p-edit-form').style.display!=='none'&&name.value;
+    openPantheon('angels');openPanel(nodes.lucifer);toggleNodeEdit();type(name,'天使頁');
+    openPantheon('demons');openPanel(nodes.lucifer);if(shown())wrong.push('demons:leak');
+    openPantheon('angels');openPanel(nodes.lucifer);if(shown()!=='天使頁')wrong.push('angels:lost');
+    cancelNodeEdit();closePanel();closeYPanel();localStorage.clear();Object.assign(localStorage,store);
     return wrong;
   })()`);
   console.log(JSON.stringify({formOwner}));if(formOwner.length)process.exitCode=1;
