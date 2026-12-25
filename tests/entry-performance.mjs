@@ -728,6 +728,25 @@ try {
     return wrong;
   })()`);
   console.log(JSON.stringify({formOwner}));if(formOwner.length)process.exitCode=1;
+  // 點卡片：滑鼠按下時先在關著的詳情裡排好字，放開後詳情先出現、圖譜下一格才移動；手指按下可能是要縮放，不可先排
+  const cardClick=await evaluate(`(async()=>{
+    const wrong=[],check=(what,ok)=>{if(!ok)wrong.push(what);},store={...localStorage},name=document.getElementById('pe-name');
+    const card=id=>stage.querySelector('.node[data-id="'+id+'"]'),title=()=>document.getElementById('p-name').textContent,isOpen=()=>panel.classList.contains('open');
+    const press=(id,pointerType)=>card(id).dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,isPrimary:true,pointerType}));
+    const later=async()=>{for(let i=0;i<4;i++)await new Promise(r=>requestAnimationFrame(()=>setTimeout(r)));};
+    openPantheon('greek');await later();openPanel(nodes.gaia);toggleNodeEdit();name.value='改到一半';name.dispatchEvent(new Event('input',{bubbles:true}));closePanel();
+    const far=stage.style.transform;
+    press('hermione','touch');check('touch',title()===nodes.gaia.name);
+    press('hermione','mouse');check('prepared',title()===nodes.hermione.name&&!isOpen()&&editingNodeId==='gaia'&&name.value==='改到一半');
+    card('hermione').click();check('details',isOpen()&&editingNodeId==='hermione'&&stage.style.transform===far);
+    await later();const near=stage.style.transform;check('moved',near!==far&&card('hermione').classList.contains('highlight'));
+    closePanel();fitInitial();focusNode('hermione');check('place',stage.style.transform===near);
+    closePanel();clearHighlight();fitInitial();card('hermione').click();closePanel();await later();check('closed',!isOpen()&&stage.style.transform===far);
+    openPanel(nodes.gaia);check('draft',name.value==='改到一半');
+    cancelNodeEdit();closePanel();localStorage.clear();Object.assign(localStorage,store);
+    return wrong;
+  })()`);
+  console.log(JSON.stringify({cardClick}));if(cardClick.length)process.exitCode=1;
   const maya = await evaluate(`(() => {
     openMaya();
     const initialScale=scale, rootRect=stage.querySelector('.node[data-id="maya_note"]').getBoundingClientRect(), wrapRect=wrap.getBoundingClientRect();

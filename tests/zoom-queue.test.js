@@ -35,4 +35,11 @@ assert.equal(near.style.display,''); // 平滑轉場途中的舊視角仍可見
 cull.cullGraph();
 assert.equal(near.style.display,'none');
 assert.equal(far.style.display,'');
+const gone = {style:{display:''}};
+cull.graphPaintItems.push([gone,900,0,910,10]);
+cull.tx=0;
+cull.graphView={x1:-5000,y1:-5000,x2:5000,y2:5000};
+cull.cullGraph(true);
+assert.equal(far.style.display,'');      // 從遠景放大時，周圍一個螢幕內的卡片仍可見
+assert.equal(gone.style.display,'none'); // 更遠的立刻收起，不必用放大後的解析度重畫整張圖
 console.log('graph culling OK');

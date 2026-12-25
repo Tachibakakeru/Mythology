@@ -14082,7 +14082,7 @@ Object.values(nodes).forEach(n=>{
   }
   n.h=textSizes.get(text.key)[1];
   div.style.minHeight=n.h+'px';
-  div.addEventListener('click', (ev)=>{ ev.stopPropagation(); focusNode(n.id); });
+  div.addEventListener('click', (ev)=>{ ev.stopPropagation(); pickNode(n); });
   nodeFragment.appendChild(div);
   graphPaintItems.push([div,n.px,n.py,n.px+NODE_W,n.py+n.h]);
   textItems.push({el:div,box:div,n,x:n.px,y:n.py});
@@ -14495,10 +14495,11 @@ function cullGraph(keepOld=false){
   if(!graphPaintItems.length || !wrap.clientWidth || !scale) return;
   const now={x1:(-tx-180)/scale,y1:(-ty-180)/scale,
     x2:(wrap.clientWidth-tx+180)/scale,y2:(wrap.clientHeight-ty+180)/scale};
-  const view=keepOld && graphView ? {
-    x1:Math.min(now.x1,graphView.x1),y1:Math.min(now.y1,graphView.y1),
-    x2:Math.max(now.x2,graphView.x2),y2:Math.max(now.y2,graphView.y2)
-  } : now;
+  const w=now.x2-now.x1, h=now.y2-now.y1;
+  let old=keepOld && graphView || now;
+  // 一次放大超過 3 倍時，舊視野只留新視野往外一個螢幕；整張圖都用放大後的解析度重畫，第一次會停住約 0.5 秒
+  if(old.x2-old.x1>w*3) old={x1:Math.max(old.x1,now.x1-w),y1:Math.max(old.y1,now.y1-h),x2:Math.min(old.x2,now.x2+w),y2:Math.min(old.y2,now.y2+h)};
+  const view={x1:Math.min(now.x1,old.x1),y1:Math.min(now.y1,old.y1),x2:Math.max(now.x2,old.x2),y2:Math.max(now.y2,old.y2)};
   graphView=now;
   for(const [el,x1,y1,x2,y2] of graphPaintItems){
     const display=x1<view.x2 && x2>view.x1 && y1<view.y2 && y2>view.y1 ? '' : 'none';
@@ -14781,6 +14782,10 @@ function openPanel(n){
   editingNodeId = n.id;
   const owner = currentPantheon+':'+n.id;   // 同一個節點就不動表單：手機叫出鍵盤也會重新打開一次詳情
   if(editOwner.p!==owner) drafts[owner] ? fillNodeForm(owner) : showEditForm('p');
+  fillPanel(n);
+  panel.classList.add('open');
+}
+function fillPanel(n){   // 只填文字與圖片，不打開，也不動 editingNodeId 與編輯表單
   document.getElementById('p-name').textContent = n.name;
   document.getElementById('p-kana').textContent = localNodeKana(n);
   const nn = Object.assign({}, NODE_NAMES[n.id]||{}, USER_EDITS_LIVE[n.id]||{});
@@ -14817,8 +14822,12 @@ function openPanel(n){
   const canSwitch = target && PANTHEONS[target].defs.some(d=>d[0]===n.id);
   counterpart.style.display = canSwitch ? '' : 'none';
   counterpart.textContent = canSwitch ? `↔ 在${PANTHEONS[target].title}查看此節點` : '';
-  panel.classList.add('open');
 }
+// 詳情裡第一次用到的字最花時間：按下時先在關著的詳情裡排好，放開才打開
+japanEl.addEventListener('pointerdown', e=>{
+  const n = nodes[e.target.closest('.node, #searchResults [data-id]')?.dataset.id];
+  if(n && e.pointerType==='mouse' && !panel.classList.contains('open')){ fillPanel(n); panel.offsetHeight; }
+});
 function closePanel(){
   panel.classList.remove('open','sheet-collapsed');
   if(!drafts[editOwner.p]) showEditForm('p');   // 有沒保存的內容就留在原位，再打開時停在同一個地方
@@ -15055,19 +15064,28 @@ stage.addEventListener('click', e=>{
 function focusNode(id, smooth=true){
   const n = nodes[id];
   if(!n) return;
-  clearHighlight();
-  focusRelationsForNode(id);
-  const div = document.querySelector(`.node[data-id="${id}"]`);
-  if(div) div.classList.add('highlight');
+  openPanel(n);
+  centerNode(n, smooth);
+}
+// 使用者點選時分兩步：詳情先出現，圖譜下一格才移動，點下去馬上有反應
+function pickNode(n){
+  if(!n) return;
+  openPanel(n);
+  requestAnimationFrame(()=>setTimeout(()=>{ if(nodes[n.id]===n && editingNodeId===n.id && panel.classList.contains('open')) centerNode(n); }));
+}
+function centerNode(n, smooth=true){
   const rect = wrap.getBoundingClientRect();
   setSmooth(smooth && !matchMedia('(max-width:700px)').matches);
-  openPanel(n);
   const {width:usableW,height:usableH} = usableGraphSize(rect);
   scale = Math.min(1.6, Math.max(scale, 1.3), Math.max(24,usableW-24)/NODE_W, Math.max(24,usableH-24)/(n.h||NODE_H));
   // 搜尋目標置中於未被側欄／底部抽屜覆蓋的區域，並保留完整卡片。
   tx = usableW/2 - centerX(n)*scale;
   ty = usableH/2 - (n.py+(n.h||NODE_H)/2)*scale;
   applyTransform();
+  // 讀完尺寸才標示，整張圖的樣式只算一次
+  clearHighlight();
+  focusRelationsForNode(n.id);
+  document.querySelector(`.node[data-id="${n.id}"]`)?.classList.add('highlight');
 }
 
 const groupPickerBtn = document.getElementById('groupPickerBtn');
@@ -15153,7 +15171,7 @@ searchResults.addEventListener('click', e=>{
   if(!row) return;
   e.stopPropagation(); // 搜尋結果開啟面板後，避免冒泡到全頁點擊監聽器而立刻關閉
   if(row.dataset.gi !== undefined) highlightGroup(parseInt(row.dataset.gi));
-  else focusNode(row.dataset.id);
+  else pickNode(nodes[row.dataset.id]);
   if(matchMedia('(max-width:700px)').matches) searchInput.blur();
   searchResults.style.display='none';
   searchFocusIdx = -1;
@@ -15183,7 +15201,7 @@ searchInput.addEventListener('keydown', e=>{
     const gm = matchGroups(q)[0];
     if(gm){ highlightGroup(gm.idx); searchResults.style.display='none'; return; }
     const m = matchNodes(q)[0];
-    if(m){ focusNode(m.id); searchResults.style.display='none'; }
+    if(m){ pickNode(m); searchResults.style.display='none'; }
   }
 });
 
