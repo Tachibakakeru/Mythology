@@ -380,11 +380,11 @@ try {
   if (Object.values(sharedRender).some(v=>!v.data||v.data!==v.rendered)||pageErrors.length) process.exitCode=1;
   const portraits=await evaluate(`(async()=>{
     const entries=Object.entries(NODE_PORTRAITS).filter(([key])=>key.startsWith('japan:'));
-    const loaded=await Promise.all(entries.map(([,src])=>new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im.naturalWidth===256&&im.naturalHeight===256);im.onerror=()=>resolve(false);im.src=src})));
+    const loaded=await Promise.all(entries.flatMap(([,src])=>[[src,256],[portraitThumb(src),128]]).map(([src,size])=>new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im.naturalWidth===size&&im.naturalHeight===size);im.onerror=()=>resolve(false);im.src=src})));
     const failures=[];
     for(const [key,src] of entries){
       const id=key.slice(6),card=stage.querySelector('.node[data-id="'+id+'"]');
-      if(!nodes[id]||!card?.classList.contains('has-portrait')||!card.style.getPropertyValue('--node-portrait').includes(src)){failures.push(id);continue}
+      if(!nodes[id]||!card?.classList.contains('has-portrait')||!card.style.getPropertyValue('--node-portrait').includes(portraitThumb(src))){failures.push(id);continue}
       openPanel(nodes[id]);
       const figures=document.querySelector('#panel .p-figs');
       if(!figures?.textContent.includes('原創節點插畫・非史料形象')||![...figures.querySelectorAll('img')].some(im=>im.getAttribute('src')===src&&im.dataset.cap.includes('非古代圖像史料')))failures.push(id+':panel');
@@ -429,11 +429,11 @@ try {
   const greekPortraits=await evaluate(`(async()=>{
     openPantheon('greek');
     const entries=Object.entries(NODE_PORTRAITS).filter(([key])=>key.startsWith('greek:'));
-    const loaded=await Promise.all(entries.map(([,src])=>new Promise(r=>{const im=new Image();im.onload=()=>r(im.naturalWidth===256&&im.naturalHeight===256);im.onerror=()=>r(false);im.src=src})));
+    const loaded=await Promise.all(entries.flatMap(([,src])=>[[src,256],[portraitThumb(src),128]]).map(([src,size])=>new Promise(r=>{const im=new Image();im.onload=()=>r(im.naturalWidth===size&&im.naturalHeight===size);im.onerror=()=>r(false);im.src=src})));
     const failures=[];
     for(const [key,src] of entries){
       const id=key.slice(6),card=stage.querySelector('.node[data-id="'+id+'"]');
-      if(!nodes[id]||!card?.classList.contains('has-portrait')||!card.style.getPropertyValue('--node-portrait').includes(src)){failures.push(id);continue;}
+      if(!nodes[id]||!card?.classList.contains('has-portrait')||!card.style.getPropertyValue('--node-portrait').includes(portraitThumb(src))){failures.push(id);continue;}
       openPanel(nodes[id]);const figures=document.querySelector('#p-figs');
       if(!figures?.textContent.includes('原創節點插畫・非史料形象')||![...figures.querySelectorAll('img')].some(im=>im.getAttribute('src')===src&&im.dataset.cap.includes('非古代圖像史料')))failures.push(id+':panel');
     }
@@ -449,11 +449,12 @@ try {
     openPantheon('mesopotamia');
     const failures=[];
     for(const [key,src] of entries){
-      const id=key.slice(12),im=new Image();im.src=src;
-      try{await im.decode();if(im.naturalWidth!==256||im.naturalHeight!==256)failures.push(id+':size');}catch{failures.push(id+':load');}
+      const id=key.slice(12);
+      for(const [file,size] of [[src,256],[portraitThumb(src),128]]){const im=new Image();im.src=file;
+        try{await im.decode();if(im.naturalWidth!==size||im.naturalHeight!==size)failures.push(id+':size');}catch{failures.push(id+':load');}}
       openPanel(nodes[id]);const panelImage=document.querySelector('#p-figs img');
       if(panelImage?.getAttribute('src')!==src||!panelImage.dataset.cap.includes('非古代圖像史料'))failures.push(id+':panel');
-      if(!document.querySelector('.node[data-id="'+id+'"]')?.classList.contains('has-portrait'))failures.push(id+':node');
+      if(!document.querySelector('.node.has-portrait[data-id="'+id+'"]')?.style.getPropertyValue('--node-portrait').includes(portraitThumb(src)))failures.push(id+':node');
     }
     document.querySelector('#p-figs img')?.click();
     const lightbox=document.getElementById('imgLightbox').classList.contains('open');
@@ -467,11 +468,11 @@ try {
     const entries=Object.entries(NODE_PORTRAITS).filter(([key])=>key.startsWith('yokai:'));
     if(!entries.length)return {count:0,pending:true};
     openYokai();if(japanLocale!=='zh-TW')toggleJapanLocale();
-    const loaded=await Promise.all(entries.map(([,src])=>new Promise(r=>{const im=new Image();im.onload=()=>r(im.naturalWidth===256&&im.naturalHeight===256);im.onerror=()=>r(false);im.src=src})));
+    const loaded=await Promise.all(entries.flatMap(([,src])=>[[src,256],[portraitThumb(src),128]]).map(([src,size])=>new Promise(r=>{const im=new Image();im.onload=()=>r(im.naturalWidth===size&&im.naturalHeight===size);im.onerror=()=>r(false);im.src=src})));
     const failures=[];
     for(const [key,src] of entries){
       const id=key.slice(6),cards=[...ycontent.querySelectorAll('.ycard[data-id="'+id+'"]')];
-      if(!yokais[id]||!cards.length||cards.some(c=>!c.classList.contains('has-portrait')||c.querySelector('.ycard-portrait')?.getAttribute('src')!==src))failures.push(id+':card');
+      if(!yokais[id]||!cards.length||cards.some(c=>!c.classList.contains('has-portrait')||c.querySelector('.ycard-portrait')?.getAttribute('src')!==portraitThumb(src)))failures.push(id+':card');
       openYPanel(id);
       const im=document.querySelector('#yp-figs figure img');
       if(im?.getAttribute('src')!==src||!im.dataset.cap.includes('非古代圖像史料'))failures.push(id+':panel');
@@ -835,18 +836,22 @@ try {
     await new Promise(r=>setTimeout(r,300));
     const n=stage.querySelector('.node[data-id="'+id+'"]').getBoundingClientRect(),p=panel.getBoundingClientRect(),b=wrap.getBoundingClientRect();
     const im=document.querySelector('#panel .p-figs img'),a=im?.getBoundingClientRect();
-    im?.click();const enlarged=document.querySelector('#imgLightbox img').getBoundingClientRect();
+    await im?.decode();im?.click();const enlarged=document.querySelector('#imgLightbox img').getBoundingClientRect();
     const lightboxFits=document.getElementById('imgLightbox').classList.contains('open')&&enlarged.width>0&&enlarged.left>=0&&enlarged.right<=innerWidth;
     document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
-    return {id,viewport:innerWidth,nodeVisible:n.left>=b.left-2&&n.right<=b.right+2&&n.top>=b.top-2&&n.bottom<=p.top+2,imageFits:!!a&&a.width>0&&a.left>=p.left&&a.right<=p.right,caption:document.querySelector('#panel .p-figs').textContent.includes('原創節點插畫・非史料形象'),lightboxFits,closed:!document.getElementById('imgLightbox').classList.contains('open')};
+    // 卡片平常只用小圖，放得很大、停下來才把畫面內的換成原圖；詳情的原圖到了就拿掉底下的小圖
+    const layers=async s=>{setSmooth(false);scale=s;tx=60-nodes[id].px*s;ty=60-nodes[id].py*s;applyTransform();await new Promise(r=>setTimeout(r,400));return getComputedStyle(stage.querySelector('.node[data-id="'+id+'"]'),'::after').backgroundImage.split('url(').length-1};
+    const cardPicture=await layers(1.3)===1&&await layers(5.1/devicePixelRatio)===2&&stage.querySelectorAll('.node.sharp').length<40;
+    const underlayGone=!!im&&im.style.aspectRatio!==''&&!im.style.background;
+    return {id,cardPicture,underlayGone,viewport:innerWidth,nodeVisible:n.left>=b.left-2&&n.right<=b.right+2&&n.top>=b.top-2&&n.bottom<=p.top+2,imageFits:!!a&&a.width>0&&a.left>=p.left&&a.right<=p.right,caption:document.querySelector('#panel .p-figs').textContent.includes('原創節點插畫・非史料形象'),lightboxFits,closed:!document.getElementById('imgLightbox').classList.contains('open')};
   })()`);
   console.log(JSON.stringify({portraitMobile},null,2));
-  if(['nodeVisible','imageFits','caption','lightboxFits','closed'].some(k=>!portraitMobile[k]))process.exitCode=1;
+  if(['cardPicture','underlayGone','nodeVisible','imageFits','caption','lightboxFits','closed'].some(k=>!portraitMobile[k]))process.exitCode=1;
   const greekPortraitMobile=await evaluate(`(async()=>{
     openPantheon('greek');const id='gaia';focusNode(id);const pEl=document.getElementById('panel');
     for(let i=0;i<60;i++){if(new DOMMatrix(getComputedStyle(pEl).transform).isIdentity&&![...pEl.getAnimations(),...stage.getAnimations()].some(a=>a.playState==='running'))break;await new Promise(r=>setTimeout(r,100));}
     const im=document.querySelector('#p-figs img');await im.decode();const p=pEl.getBoundingClientRect(),r=im.getBoundingClientRect(),n=stage.querySelector('.node[data-id="'+id+'"]').getBoundingClientRect(),b=wrap.getBoundingClientRect();
-    im.click();const enlarged=document.querySelector('#imgLightbox img').getBoundingClientRect();
+    await im.decode();im.click();const enlarged=document.querySelector('#imgLightbox img').getBoundingClientRect();
     const out={id,viewport:innerWidth,nodeVisible:n.left>=b.left-2&&n.right<=b.right+2&&n.top>=b.top-2&&n.bottom<=p.top+2,imageFits:r.width>0&&r.left>=p.left&&r.right<=p.right,caption:document.querySelector('#p-figs').textContent.includes('原創節點插畫・非史料形象'),lightboxFits:document.getElementById('imgLightbox').classList.contains('open')&&enlarged.width>0&&enlarged.left>=0&&enlarged.right<=innerWidth};
     document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));out.closed=!document.getElementById('imgLightbox').classList.contains('open');closePanel();return out;
   })()`);
@@ -856,7 +861,7 @@ try {
     openPantheon('mesopotamia');const id=Object.keys(NODE_PORTRAITS).filter(k=>k.startsWith('mesopotamia:')).at(-1).slice(12);focusNode(id);const pEl=document.getElementById('panel');
     for(let i=0;i<60;i++){if(new DOMMatrix(getComputedStyle(pEl).transform).isIdentity&&![...pEl.getAnimations(),...stage.getAnimations()].some(a=>a.playState==='running'))break;await new Promise(r=>setTimeout(r,100));}
     const im=document.querySelector('#p-figs img');await im.decode();const p=pEl.getBoundingClientRect(),r=im.getBoundingClientRect(),n=stage.querySelector('.node[data-id="'+id+'"]').getBoundingClientRect(),b=wrap.getBoundingClientRect();
-    im.click();const enlarged=document.querySelector('#imgLightbox img').getBoundingClientRect();
+    await im.decode();im.click();const enlarged=document.querySelector('#imgLightbox img').getBoundingClientRect();
     const out={id,viewport:innerWidth,nodeVisible:n.left>=b.left-2&&n.right<=b.right+2&&n.top>=b.top-2&&n.bottom<=p.top+2,imageFits:r.width>0&&r.left>=p.left&&r.right<=p.right,caption:document.querySelector('#p-figs').textContent.includes('原創節點插畫・非史料形象'),lightboxFits:document.getElementById('imgLightbox').classList.contains('open')&&enlarged.width>0&&enlarged.left>=0&&enlarged.right<=innerWidth};
     document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));out.closed=!document.getElementById('imgLightbox').classList.contains('open');closePanel();return out;
   })()`);
@@ -869,7 +874,7 @@ try {
     for(let i=0;i<60;i++){const p=ypanel.getBoundingClientRect();if(p.width>0&&p.left>=-1&&p.right<=innerWidth+1&&new DOMMatrix(getComputedStyle(ypanel).transform).isIdentity)break;await new Promise(r=>setTimeout(r,100))}
     const c=card.getBoundingClientRect(),a=card.querySelector('.ycard-portrait').getBoundingClientRect(),f=card.querySelector('.yfav').getBoundingClientRect();
     const text=[...card.querySelectorAll('.yname,.ykana,.ycat')].map(el=>el.getBoundingClientRect());
-    const im=document.querySelector('#yp-figs img'),p=ypanel.getBoundingClientRect(),r=im.getBoundingClientRect();im.click();const enlarged=document.querySelector('#imgLightbox img').getBoundingClientRect();
+    const im=document.querySelector('#yp-figs img'),p=ypanel.getBoundingClientRect(),r=im.getBoundingClientRect();await im.decode();im.click();const enlarged=document.querySelector('#imgLightbox img').getBoundingClientRect();
     const cardFailures=[...ycontent.querySelectorAll('.ycard.has-portrait')].flatMap(el=>{const c=el.getBoundingClientRect(),a=el.querySelector('.ycard-portrait').getBoundingClientRect(),f=el.querySelector('.yfav').getBoundingClientRect();return a.width>0&&a.left>=c.left&&a.right<=c.right&&a.top>=c.top&&a.bottom<=c.bottom&&f.bottom<=a.top&&[...el.querySelectorAll('.yname,.ykana,.ycat')].every(t=>t.getBoundingClientRect().right<=a.left+1)?[]:[el.dataset.id]});
     const out={id,viewport:innerWidth,cardFailures,allCardsFit:!cardFailures.length,avatarFits:a.width>0&&a.left>=c.left&&a.right<=c.right&&a.top>=c.top&&a.bottom<=c.bottom,textClear:text.every(t=>t.right<=a.left+1),favoriteClear:f.bottom<=a.top,imageFits:r.width>0&&r.left>=p.left&&r.right<=p.right,lightboxFits:document.getElementById('imgLightbox').classList.contains('open')&&enlarged.width>0&&enlarged.left>=0&&enlarged.right<=innerWidth};
     document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));out.closed=!document.getElementById('imgLightbox').classList.contains('open');closeYPanel();backToMyth();return out;

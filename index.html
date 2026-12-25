@@ -528,6 +528,7 @@
   #japan .node::after{content:attr(data-avatar);position:absolute;right:7px;top:50%;translate:0 -50%;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 "Noto Serif TC",serif;color:#fff;letter-spacing:-.08em;opacity:.82;pointer-events:none;background:linear-gradient(145deg,hsl(var(--avatar-hue) 72% 56%),color-mix(in srgb,var(--theme-secondary) 68%,#07111f));border:1px solid color-mix(in srgb,var(--accent) 58%,white 16%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28);}
   #japan .node.note::after{opacity:.48;border-style:dashed;}
   #japan .node.has-portrait::after{content:"";background-image:var(--node-portrait);background-size:cover;background-position:center;opacity:1;}
+  #japan .node.has-portrait.sharp::after{background-image:var(--node-portrait-full),var(--node-portrait);} /* 放得很大才用原圖，載入前底下仍是小圖 */
   #japan .node.key::after{opacity:1;}
   #japan .node:hover{border-color:var(--accent);box-shadow:0 7px 15px rgba(0,0,0,.2);}
   #japan .node.key{border-color:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 70%,transparent),0 0 16px color-mix(in srgb,var(--accent) 26%,transparent);}
@@ -13925,11 +13926,13 @@ const NODE_PORTRAITS = {
   'japan:aso_kunitatsu':'assets/portraits/japan/aso_kunitatsu.png',
 };
 function portraitForNode(n, namespace=currentPantheon){ return NODE_PORTRAITS[`${namespace}:${n.id}`] || ''; }
+// 卡片頭像只有 32～38px，用 128px 的小圖（約 10KB）；原圖每張約 140KB，整頁一起載入要等很久
+function portraitThumb(src){ return src.replace('portraits/','portraits/thumbs/').replace('.png','.webp'); }
 function portraitFigureHTML(n, namespace=currentPantheon){
   const portrait = portraitForNode(n, namespace);
   if(!portrait) return '';
   const text = JP_UI[namespace==='japan' || namespace==='yokai' ? japanLocale : 'zh-TW'];
-  return `<figure><img src="${esc(portrait)}" alt="${esc(n.name+text.portraitAlt)}" loading="lazy" decoding="async" data-cap="${esc(n.name+text.portraitDetail)}"><figcaption>${esc(text.portraitCaption)}</figcaption></figure>`;
+  return `<figure><img src="${esc(portrait)}" alt="${esc(n.name+text.portraitAlt)}" loading="lazy" decoding="async" style="aspect-ratio:1;background:url(${esc(portraitThumb(portrait))}) center/cover" onload="this.decode().then(()=>this.style.background='')" data-cap="${esc(n.name+text.portraitDetail)}"><figcaption>${esc(text.portraitCaption)}</figcaption></figure>`;
 }
 function nodeAvatarText(n){
   if(n.isNote) return '註';
@@ -14082,7 +14085,8 @@ Object.values(nodes).forEach(n=>{
   const portrait=portraitForNode(n);
   if(portrait){
     div.classList.add('has-portrait');
-    div.style.setProperty('--node-portrait',`url("${portrait}")`);
+    div.style.setProperty('--node-portrait',`url("${portraitThumb(portrait)}")`);
+    div.style.setProperty('--node-portrait-full',`url("${portrait}")`);
   }
   n.h=textSizes.get(text.key)[1];
   div.style.minHeight=n.h+'px';
@@ -14495,6 +14499,7 @@ function clampGraphView(){
 }
 function snapToDevicePixel(v){ const d=window.devicePixelRatio||1; return Math.round(v*d)/d; }
 // 固定座標只計算一次；視窗外元素退出佈局／繪製，不讓巨大 SVG 與群組框持續參與縮放。
+let sharpTimer;
 function cullGraph(keepOld=false){
   if(!graphPaintItems.length || !wrap.clientWidth || !scale) return;
   const now={x1:(-tx-180)/scale,y1:(-ty-180)/scale,
@@ -14509,6 +14514,11 @@ function cullGraph(keepOld=false){
     const display=x1<view.x2 && x2>view.x1 && y1<view.y2 && y2>view.y1 ? '' : 'none';
     if(el.style.display!==display) el.style.display=display;
   }
+  // 放到小圖不夠清楚的大小（手機、平板等高解析度螢幕手動放大才會到），停下來才把畫面內的卡片換成原圖，換過就留著；移動中換或在整張圖上切換都會頓一下
+  clearTimeout(sharpTimer);
+  if(!keepOld && scale*devicePixelRatio>5) sharpTimer=setTimeout(()=>graphPaintItems.forEach(([el])=>{
+    if(el.style.display!=='none' && el.classList.contains('has-portrait')) el.classList.add('sharp');
+  }),200);
 }
 function applyTransform(){
   clampGraphView();
@@ -15820,7 +15830,7 @@ function renderYokai(){
       const portrait = portraitForNode(y, 'yokai');
       html += `<div class="ycard${portrait?' has-portrait':''}${y.notable?' notable':''}${y.isNote?' note':''}${fav?' favorited':''}" data-id="${y.id}">
         <span class="yfav${fav?' active':''}" data-id="${y.id}">${fav?'★':'☆'}</span>
-        ${portrait?`<img class="ycard-portrait" src="${esc(portrait)}" width="38" height="38" alt="" aria-hidden="true" loading="lazy" decoding="async">`:''}
+        ${portrait?`<img class="ycard-portrait" src="${esc(portraitThumb(portrait))}" width="38" height="38" alt="" aria-hidden="true" loading="lazy" decoding="async">`:''}
         ${yokaiText(y)}
       </div>`;
     });

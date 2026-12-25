@@ -2,7 +2,7 @@
 import hashlib
 from pathlib import Path
 import re
-from PIL import Image
+from PIL import Image, ImageChops, ImageStat
 
 root = Path(__file__).resolve().parents[1]
 source = (root / 'index.html').read_text(encoding='utf-8')
@@ -44,10 +44,19 @@ for key, relative in entries:
     assert digest not in hashes, (key, 'Shared portrait with', hashes.get(digest))
     hashes[digest] = key
     assert path.stat().st_size < 300_000, (key, 'Oversized node asset')
+    thumb = root / relative.replace('portraits/', 'portraits/thumbs/').replace('.png', '.webp')
+    assert thumb.is_file(), (key, 'Missing card picture; run: python tools/prepare-portrait.py --thumbs')
+    assert thumb.stat().st_size < 20_000, (key, 'Oversized card picture')
+    with Image.open(path) as image, Image.open(thumb) as small:
+        assert (small.size, small.mode) == ((128, 128), 'RGBA'), (key, 'Card picture', small.size, small.mode)
+        gap = ImageStat.Stat(ImageChops.difference(image.resize((16, 16)), small.resize((16, 16)))).mean
+        assert sum(gap) / 4 < 8, (key, 'Card picture shows something else', gap)  # its own original stays below 4, any other is above 12
 counts = {}
 for namespace in ['japan', 'yokai', 'greek', 'mesopotamia']:
     registered = {relative for _, relative in entries if relative.startswith(f'assets/portraits/{namespace}/')}
     actual = {p.relative_to(root).as_posix() for p in (root / f'assets/portraits/{namespace}').glob('*.png')}
     assert registered == actual, (f'Unregistered or missing {namespace} portraits', registered ^ actual)
+    spare = {p.stem for p in (root / f'assets/portraits/thumbs/{namespace}').glob('*')} - {Path(relative).stem for relative in registered}
+    assert not spare, (f'Card pictures without a {namespace} portrait', spare)
     counts[namespace] = len(registered)
-print(f"Portraits OK: {len(entries)} total, {counts['japan']} Japanese, {counts['yokai']} yokai, {counts['greek']} Greek, {counts['mesopotamia']} Mesopotamian; unique RGBA assets, 256px, transparent corners")
+print(f"Portraits OK: {len(entries)} total, {counts['japan']} Japanese, {counts['yokai']} yokai, {counts['greek']} Greek, {counts['mesopotamia']} Mesopotamian; unique RGBA assets, 256px, transparent corners, each with a 128px card picture")
