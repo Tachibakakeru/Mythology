@@ -21,8 +21,8 @@
   #themeBtn{background:none;border:1px solid var(--line);color:var(--text);width:36px;height:36px;border-radius:8px;cursor:pointer;font-size:1.05em;flex:none;}
   #themeBtn:hover{border-color:var(--accent);}
   #homeThemeBtn{position:absolute;top:20px;right:20px;}
-  html,body{scrollbar-width:none;-ms-overflow-style:none;}
-  html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0;}
+  *{scrollbar-width:none;-ms-overflow-style:none;}
+  *::-webkit-scrollbar{display:none;width:0;height:0;}
   body{margin:0;font-family:"Noto Serif TC","Noto Sans TC","Segoe UI",serif;background:var(--bg);color:var(--text);}
 
   /* ---------- HOME ---------- */
@@ -662,7 +662,18 @@
   #atlas .atlas-x{padding:0;border:0;background:transparent;font-size:1.4rem;width:40px;height:40px;color:var(--dim);}
   .atlas-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,25%) minmax(125px,17%) auto;gap:9px;margin-top:14px;}
   #atlas :is(select,input){width:100%;font-size:1rem;height:43px;}
-  #atlas option{background:var(--bg2);color:var(--text);}
+  /* 原生展開選單由作業系統繪製。三個篩選框共用對話框內的可捲動清單。 */
+  #atlas .atlas-choice{display:flex;align-items:center;gap:7px;justify-content:space-between;text-align:left;height:43px;font-size:1rem;width:100%;}
+  #atlas .atlas-choice span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+  #atlas .atlas-choice::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);margin-right:4px;flex:none;}
+  #atlas .atlas-choice[aria-expanded=true]{border-color:var(--accent);color:var(--accent);}
+  #atlas .atlas-choice[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg);}
+  #atlasOptions{position:fixed;z-index:4;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box;background:var(--bg2);border:1px solid var(--line);box-shadow:0 12px 28px #01061460;border-radius:12px;padding:4px;font-size:.93rem;}
+  #atlasOptions [role=option]{display:flex;align-items:center;gap:6px;min-height:42px;padding:8px 10px;cursor:pointer;border-radius:8px;overflow-wrap:anywhere;}
+  #atlasOptions [aria-selected=true]{color:var(--accent);}
+  #atlasOptions [aria-selected=true]::after{content:"✓";margin-left:auto;}
+  #atlasOptions .active,#atlasOptions [role=option]:hover{background:color-mix(in srgb,var(--accent) 15%,var(--bg2));}
+  @media(max-width:700px){#atlas .atlas-tools .atlas-choice{font-size:.88rem;gap:4px;}}
   .atlas-info{margin-top:12px;color:var(--dim);font-size:.84rem;justify-content:space-between;flex-wrap:wrap;}
   .atlas-info strong{color:var(--text);font-weight:500;}
   #atlasBody{padding:18px 24px 24px;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;overflow-wrap:anywhere;flex:1;}
@@ -685,7 +696,7 @@
   .atlas-map{max-width:780px;margin:auto;}
   #atlas .atlas-root{display:flex;align-items:center;gap:12px;margin:0 auto 22px;padding:6px 14px;border:1px solid var(--line);background:var(--bg2);border-radius:13px;width:fit-content;max-width:100%;}
   .atlas-root label{white-space:nowrap;color:var(--dim);font-size:.85rem;}
-  .atlas-root select{max-width:360px;}
+  .atlas-root .atlas-choice{max-width:360px;}
   .atlas-network{display:grid;grid-template-columns:minmax(0,31%) 1fr;align-items:center;gap:42px;}
   .atlas-hub{position:relative;}
   #atlas .atlas-hub>.atlas-person{background:var(--card);border-color:var(--accent);padding:13px;}
@@ -1396,6 +1407,7 @@ fillCards();
     <div class="atlas-info"><strong id="atlasCount" role="status"></strong><span>點頭像前往節點，雙環標示交匯</span></div>
   </header>
   <div id="atlasBody"></div>
+  <div id="atlasOptions" role="listbox" hidden></div>
 </dialog>
 <dialog id="crossDialog" aria-labelledby="crossTitle"></dialog>
 <script src="assets/fgo/catalog.js?v=20261026-2"></script>
@@ -4399,9 +4411,9 @@ const PS_NODE_DEFS = [
 ["rapithwina","拉皮特維那","𐬭𐬀𐬞𐬌𐬚𐬬𐬌𐬥𐬀（Rapithwina）","正午與夏季之神",16.5,4.8,"司掌正午時分與夏季暖陽的神祇，冬季時退隱地下，直到春分歸來——他的隱退與復返被視為波斯新年（諾魯茲）慶典所紀念的天象循環之一。"],
 
 /* ---- 惡靈與魔物 Divs／Daevas ---- */
-["aeshma","埃什瑪（阿斯莫德）","𐬀𐬉𐬢𐬨𐬀（Aēšma）","狂怒之魔",6,6,"「狂怒、暴虐」，六大死罪魔之一，煽動戰爭與無節制的暴力，是最兇惡的德弗之一。他的名字經由猶太次經傳入西方，演變為著名的惡魔「阿斯莫德」，在後世惡魔學中位居七宗罪「憤怒」的代表。",false,"key"],
+["aeshma","埃什瑪（阿斯莫德）","𐬀𐬉𐬢𐬨𐬀（Aēšma）","狂怒之魔",6,6,"在古伊朗宗教文獻裡，埃什瑪是狂怒與暴力的人格化，常帶著染血的棍棒。《伊朗百科全書》把《多俾亞傳》裡阿斯摩太的名字追溯到這個伊朗語詞根。兩種傳統各自發展了不同的故事，後世歐洲的七宗罪分類也不能用來解釋古伊朗的神魔譜。",false,"key"],
 ["aka_manah","阿卡·瑪納","𐬀𐬐𐬆𐬨⸱𐬨𐬀𐬥𐬀𐬵（Aka Manah）","惡念之魔",7.5,6,"「邪惡的心念」，善念之神沃胡·瑪納的對立面，煽動人心生出貪婪、嫉妒與惡意的思維，是六大死罪魔之一，象徵思想層面的墮落根源。"],
-["indra_daeva","因德拉（謊言魔）","𐬌𐬥𐬛𐬭𐬀（Indra）","抗拒真理之魔",9,6,"祆教將吠陀信仰中的雷神因陀羅貶為惡魔，六大死罪魔之一，象徵抗拒阿沙真理、慫恿人背離正道的力量——這反映了瑣羅亞斯德教改革古老多神信仰、重新劃分善惡陣營的歷史痕跡。"],
+["indra_daeva","因德拉（謊言魔）","𐬌𐬥𐬛𐬭𐬀（Indra）","抗拒真理之魔",9,6,"《阿維斯陀》裡的因德拉與印度吠陀詩歌中的因陀羅同名，地位卻不同。他在現存經文中僅出現兩次，與其他德弗一同列名。後來的中古波斯文獻把他置於真理與正道的對立面。"],
 ["saurva","紹爾瓦","𐬱𐬀𐬎𐬭𐬎𐬎𐬀（Saurva）","無序與壓迫之魔",10.5,6,"六大死罪魔之一，象徵暴政、混亂與對正當權柄「赫沙特拉」的顛覆，與理想王權之神赫沙特拉·瓦伊里亞相對立。"],
 ["naonhaithya","瑙恩海希亞","𐬥𐬀𐬊𐬧𐬵𐬀𐬌𐬚𐬌𐬌𐬀（Nåŋhaiθya）","不滿與異端之魔",12,6,"祆教貶抑的另一組吠陀神祇（對應吠陀雙子神那薩提亞），六大死罪魔之一，象徵對神聖秩序的不滿與離經叛道。"],
 ["az_daeva","阿茲","𐬁𐬰（Āz）","貪婪之魔",13.5,6,"「貪慾」的化身，無止盡的欲望與匱乏感之魔，被中古波斯文獻視為僅次於安格拉·曼紐本身最危險的邪惡力量之一，煽動眾生永不滿足的渴求。"],
@@ -13697,6 +13709,734 @@ const CROSS_STORIES = [
        text:"演述者以聲音、節奏和動作重現英雄事蹟。三部曲從瑪納斯延續到兒孫，傳承既靠記憶，也靠一代代說唱者在現場演出。",
        source:["聯合國教科文組織・瑪納斯三部曲","https://ich.unesco.org/en/RL/kyrgyz-epic-trilogy-manas-semetey-seytek-00876"]}
     ]
+  },
+  {
+    kind:"variant", title:"父親交給屠龍者的，是王位還是斷劍？",
+    common:"西格爾德和齊格飛的父親，名字都能追到西格蒙德這位英雄。兩個兒子卻在很不同的家庭裡長大。",
+    difference:"北歐的兒子必須從遺物認識父親。德語詩中的父王還能親自替兒子備妥遠行的裝束。",
+    sides:[
+      {keys:["norse:sigmund"],version:"《沃爾松格薩迦》第十二至十三章",
+       text:"西格蒙德臨終前囑咐妻子留下斷劍，說她腹中的男孩日後能用碎片重鑄名劍。西格爾德出生時，父親已不在人世。",
+       source:["《沃爾松格薩迦》英譯","https://www.gutenberg.org/files/1152/old/1152-h/1152-h.htm#link2HCH0012"]},
+      {keys:["nibelungen:nb_siegmund","nibelungen:nb_siegfried"],version:"《尼伯龍根之歌》第二至三歌",
+       text:"齊格飛在父王齊格蒙德與母后齊格琳德身邊長大。當他決心到沃爾姆斯求婚，國王先勸阻，隨後支持他帶著少數隨從出發。",
+       source:["《尼伯龍根之歌》Needler 英譯","https://www.gutenberg.org/files/7321/7321-h/7321-h.htm#A2"]}
+    ]
+  },
+  {
+    kind:"variant", title:"屠龍英雄手中的劍從哪裡來？",
+    common:"格拉姆和巴爾蒙克都在屠龍英雄的故事裡留下名字。",
+    difference:"一把劍接續了父子兩代的命運，另一把劍是分配寶藏的酬禮，最後又落入英雄的仇家手中。",
+    sides:[
+      {keys:["norse:gram","norse:regin"],version:"《沃爾松格薩迦》第十五章",
+       text:"雷金打造的劍接連斷裂，西格爾德便向母親取回父親的斷劍。雷金拿碎片打成格拉姆，這回英雄把鐵砧劈成兩半，劍刃依然完好。",
+       source:["《沃爾松格薩迦》英譯","https://www.gutenberg.org/files/1152/old/1152-h/1152-h.htm#link2HCH0015"]},
+      {keys:["nibelungen:nb_balmung","nibelungen:nb_hoard"],version:"《尼伯龍根之歌》第三歌",
+       text:"哈根回憶，兩位王子請齊格飛替他們分寶，先把巴爾蒙克交給他。分配未能平息爭端，齊格飛反而用這柄劍擊敗了對手。",
+       source:["《尼伯龍根之歌》Needler 英譯","https://www.gutenberg.org/files/7321/7321-h/7321-h.htm#A3"]}
+    ]
+  },
+  {
+    kind:"variant", title:"誰才是真正通過求婚考驗的人？",
+    common:"布倫希爾德要嫁給贏得考驗的人。兩個版本裡，站在她面前的國王都得借助另一位英雄。",
+    difference:"北歐故事讓兩個男子交換外貌，德語詩讓兩人同時在場，只讓女方看見其中一人。",
+    sides:[
+      {keys:["norse:brynhild","norse:gunnar"],version:"《沃爾松格薩迦》第二十七章",
+       text:"貢納爾無法越過烈火。西格爾德和他交換形貌，騎著自己的馬穿過火焰，以貢納爾的名字向布倫希爾德求婚。",
+       source:["《沃爾松格薩迦》英譯","https://www.gutenberg.org/files/1152/old/1152-h/1152-h.htm#link2HCH0027"]},
+      {keys:["nibelungen:nb_brunhild","nibelungen:nb_gunther","nibelungen:nb_tarnkappe"],version:"《尼伯龍根之歌》第七歌",
+       text:"在冰島，布倫希爾德擲槍、投石又跳遠。齊格飛披上隱形斗篷，在暗處替貢特爾出力，讓眾人看見國王贏得比試。",
+       source:["《尼伯龍根之歌》Needler 英譯","https://www.gutenberg.org/files/7321/7321-h/7321-h.htm#A7"]}
+    ]
+  },
+  {
+    kind:"variant", title:"兩位王后爭先，為何一枚戒指就能扭轉局面？",
+    common:"原本只有少數人知道的冒名求婚，在兩位女性爭論丈夫的地位時露了餡。",
+    difference:"北歐的爭執發生在河中，德語詩把衝突移到教堂門口。首飾的來歷和旁觀的人都變了。",
+    sides:[
+      {keys:["norse:gudrun","norse:brynhild"],version:"《沃爾松格薩迦》第二十八章",
+       text:"布倫希爾德往上游走，不肯用流過古德露恩身邊的水。古德露恩亮出戒指，指出穿越火焰、從布倫希爾德手上取下戒指的其實是西格爾德。",
+       source:["《沃爾松格薩迦》英譯","https://www.gutenberg.org/files/1152/old/1152-h/1152-h.htm#link2HCH0028"]},
+      {keys:["nibelungen:nb_queens_quarrel","nibelungen:nb_ring_belt"],version:"《尼伯龍根之歌》第十四歌",
+       text:"兩位王后爭著先進教堂。克里姆希爾德拿出布倫希爾德的戒指和腰帶，暗示齊格飛在新婚之夜介入了國王夫婦的私事。",
+       source:["《尼伯龍根之歌》Needler 英譯","https://www.gutenberg.org/files/7321/7321-h/7321-h.htm#A14"]}
+    ]
+  },
+  {
+    kind:"variant", title:"屠龍者倒在床上，還是泉邊？",
+    common:"英雄能殺死巨龍，卻在毫無防備時死於妻子親族策劃的襲擊。",
+    difference:"殺手與行刺地點皆不同。北歐這一版把妻子寫成現場的見證人，德語詩裡她先被騙去標出丈夫的弱點。",
+    sides:[
+      {keys:["norse:sigurd"],version:"《沃爾松格薩迦》第三十章",
+       text:"古特奧姆幾度走進房中，等到西格爾德睡著才刺下去。垂死的英雄擲劍追擊，睡在身旁的古德露恩也驚醒了。",
+       source:["《沃爾松格薩迦》英譯","https://www.gutenberg.org/files/1152/old/1152-h/1152-h.htm#link2HCH0030"]},
+      {keys:["nibelungen:nb_hunt","nibelungen:nb_hagen"],version:"《尼伯龍根之歌》第十五至十六歌",
+       text:"哈根假稱要保護齊格飛，請克里姆希爾德把弱點縫記在衣上。狩獵途中，他趁齊格飛俯身喝水時從背後擲出長槍。",
+       source:["《尼伯龍根之歌》Needler 英譯","https://www.gutenberg.org/files/7321/7321-h/7321-h.htm#A15"]}
+    ]
+  },
+  {
+    kind:"variant", title:"寶藏的祕密，誰要獨自帶進墳墓？",
+    common:"俘虜提出一個條件，必須先證明另一名知情人死了，才肯談寶藏。",
+    difference:"最後一名知情人的位置互換了。北歐是國王貢納爾，德語詩是臣下哈根。兩人得到死訊後都拒絕說出藏寶處。",
+    sides:[
+      {keys:["norse:gunnar","norse:hogni"],version:"《沃爾松格薩迦》第三十八章",
+       text:"貢納爾要求見到兄弟霍格尼的心。他先識破替身的把戲，等真正的心送來，反倒說只有自己知道黃金的下落，誰也別想得到。",
+       source:["《沃爾松格薩迦》英譯","https://www.gutenberg.org/files/1152/old/1152-h/1152-h.htm#link2HCH0038"]},
+      {keys:["nibelungen:nb_hagen","nibelungen:nb_secret","nibelungen:nb_rhine"],version:"《尼伯龍根之歌》第三十九歌",
+       text:"哈根說，只要還有一位主君活著，他就不能洩密。王后命人送來貢特爾的頭顱，哈根卻宣稱此刻再無人能向他問出寶藏的下落。",
+       source:["《尼伯龍根之歌》Needler 英譯","https://www.gutenberg.org/files/7321/7321-h/7321-h.htm#A39"]}
+    ]
+  },
+  {
+    kind:"variant", title:"嫁給匈人王以後，她為誰復仇？",
+    common:"丈夫遇害的女子後來嫁給匈人王，故鄉的兄弟也接到前往新王廷的邀請。",
+    difference:"這一回，復仇的方向整個翻轉。古德露恩要替兄弟報仇，克里姆希爾德為前夫設局，連自己的兄弟也未能倖免。",
+    sides:[
+      {keys:["norse:gudrun","norse:atli"],version:"《沃爾松格薩迦》第三十四至三十九章",
+       text:"阿特利想奪得財寶，邀妻子的兄弟來訪。古德露恩暗中傳出警訊，仍沒能阻止兄弟送命。她最終在王廷裡向丈夫復仇。",
+       source:["《沃爾松格薩迦》英譯","https://www.gutenberg.org/files/1152/old/1152-h/1152-h.htm#link2HCH0034"]},
+      {keys:["nibelungen:nb_kriemhild","nibelungen:nb_etzel","nibelungen:nb_hun_story"],version:"《尼伯龍根之歌》第二十三歌起",
+       text:"克里姆希爾德想起齊格飛的死，說動第二任丈夫埃策爾邀請萊茵故人來訪，還特別囑咐使者務必讓哈根同行。",
+       source:["《尼伯龍根之歌》Needler 英譯","https://www.gutenberg.org/files/7321/7321-h/7321-h.htm#A23"]}
+    ]
+  },
+  {
+    kind:"same", title:"魯達貝放下長髮，札爾怎麼登上城牆？",
+    common:"波斯系譜中的扎爾，就是《列王紀》裡前往喀布爾與魯達貝相會的札爾。",
+    difference:"相會時一條繩索就能越過高牆。兩人要正式成為夫妻，還得說服家族與國王。",
+    sides:[
+      {keys:["persia:rudabeh","persia:zal"],version:"喀布爾城上的盟誓",
+       text:"魯達貝從城垛垂下長髮，要讓遠來的青年攀上城牆。扎爾拿出自己的套索爬了上去，兩人當面約定終身。",
+       source:["《伊朗百科全書》・魯達貝","https://www.iranicaonline.org/articles/rudaba/"]},
+      {keys:["rostam:rs_rudabeh","rostam:rs_zal"],version:"《列王紀》・兩家的婚盟",
+       text:"札爾和魯達貝定情後，婚事仍經過漫長交涉。直到國王同意，他們才舉行婚禮。這對夫婦的孩子就是魯斯塔姆。",
+       source:["《伊朗百科全書》・魯達貝","https://www.iranicaonline.org/articles/rudaba/"]}
+    ]
+  },
+  {
+    kind:"encounter", title:"札爾為誰燃起了神鳥的羽毛？",
+    common:"曾收養白髮棄兒的西穆爾格，在養子面臨妻兒性命之憂時回應了召喚。",
+    difference:"在神鳥的傳說中，羽毛讓離巢的孩子仍能向神鳥求救。在英雄的出生故事裡，這個約定救了下一代。",
+    sides:[
+      {keys:["persia:simurgh"],version:"神鳥與養子的約定",
+       text:"西摩爾格把扎爾交還給他的生父薩姆，卻沒讓他空手離開。日後若遇危難，扎爾可以燃起羽毛求助。",
+       source:["《伊朗百科全書》・神鳥西穆爾格","https://www.iranicaonline.org/articles/simorg/"]},
+      {keys:["rostam:rs_feather","rostam:rs_rostam"],version:"《列王紀》・魯斯塔姆誕生",
+       text:"魯達貝腹中的嬰兒過大，始終無法出生。札爾向神鳥求救，依照牠指示的手術方式讓孩子離開母腹，母子得以平安。",
+       source:["《伊朗百科全書》・魯達貝","https://www.iranicaonline.org/articles/rudaba/"]}
+    ]
+  },
+  {
+    kind:"same", title:"英雄睡著了，誰來闖第一關？",
+    common:"拉赫什在兩頁都是魯斯塔姆的坐騎。牠第一次在七關中立功，主人甚至沒有醒來。",
+    difference:"畫家把睡眠和搏鬥並置，七關的敘事則讓坐騎在第三關再度參戰，這次主人也在場。",
+    sides:[
+      {keys:["persia:rakhsh"],version:"《列王紀》抄本插畫・沉睡的英雄",
+       text:"獅子逼近時，拉赫什自行迎戰。插畫把人馬平日的關係倒轉過來，武士睡在一旁，馬成了守護者。",
+       source:["大都會藝術博物館・拉赫什搏獅","https://www.metmuseum.org/art/collection/search/452049"]},
+      {keys:["rostam:rs_rakhsh","rostam:rs_lion"],version:"《列王紀》・七關之首",
+       text:"第一關的獅子死在拉赫什手下。等到第三關遇見會說話的巨龍，牠又與醒著的魯斯塔姆合力殺敵。",
+       source:["《伊朗百科全書》・七關","https://www.iranicaonline.org/articles/haft-kan/"]}
+    ]
+  },
+  {
+    kind:"same", title:"七關最後一戰，為什麼要取白魔的血？",
+    common:"波斯神話中的白魔就是魯斯塔姆第七關的對手。這場遠征從一位陷在敵境的國王開始。",
+    difference:"前六關讓英雄抵達目標，最終他還得讓獲救的國王重見光明。",
+    sides:[
+      {keys:["persia:haft_khan","persia:div_sepid"],version:"波斯王統・救援凱卡烏斯",
+       text:"國王的冒險把自己和軍隊帶入險境。羅斯坦為救他趕往馬贊德蘭，沿途經過七場考驗，最後與白魔正面交鋒。",
+       source:["《伊朗百科全書》・伊朗傳統史","https://www.iranicaonline.org/articles/iran-iii-traditional-history/"]},
+      {keys:["rostam:rs_white_div","rostam:rs_kavus"],version:"《列王紀》・白魔之血",
+       text:"殺死阿爾贊格魔後，魯斯塔姆找到白魔並將牠擊殺。他用白魔的血醫治凱・卡烏斯的眼睛，才完成救援。",
+       source:["《伊朗百科全書》・七關","https://www.iranicaonline.org/articles/haft-kan/"]}
+    ]
+  },
+  {
+    kind:"same", title:"城門關上以前，誰騙過了索赫拉布？",
+    common:"白堡守將被俘後，戈爾達芙麗德披甲出城。她也是英雄專頁中的戈爾達法里德。",
+    difference:"戰場上的勝負和守城的成敗分開了。索赫拉布近身制住對手，卻沒能把她帶回營中。",
+    sides:[
+      {keys:["persia:gordafarid"],version:"波斯英雄傳統・白堡女武士",
+       text:"胡吉爾敗北後，她把長髮收進頭盔，披甲向索赫拉布挑戰。直到頭盔被揭下，對方才知道這名騎士是女子。",
+       source:["《伊朗百科全書》・戈爾達法里德","https://www.iranicaonline.org/articles/gordafarid/"]},
+      {keys:["rostam:rs_gordafarid","rostam:rs_sohrab"],version:"《列王紀》・城門前的脫身計",
+       text:"戈爾達法里德看出自己難以取勝，便用假意承諾把對手引到城門口。她一入城，城門立刻在身後合上。",
+       source:["《伊朗百科全書》・戈爾達法里德","https://www.iranicaonline.org/articles/gordafarid/"]}
+    ]
+  },
+  {
+    kind:"encounter", title:"索赫拉布尋父，誰刻意隱瞞了真相？",
+    common:"兩軍相遇時，知道父子身分的人和手握相認信物的人，沒能在交手前把線索拼起來。",
+    difference:"胡曼知情卻選擇沉默。等父親親眼認出臂上的信物，致命的一擊早已落下。",
+    sides:[
+      {keys:["persia:afrasiyab","persia:sohrab"],version:"圖蘭王的用兵",
+       text:"圖蘭王派胡曼等人帶兵支援索赫拉布。胡曼對少年隱瞞對手的身分，見他第一次佔上風卻放過對手，還因此憂心。",
+       source:["《伊朗百科全書》・胡曼","https://www.iranicaonline.org/articles/homan-son-of-vesa/"]},
+      {keys:["rostam:rs_tahmineh","rostam:rs_token","rostam:rs_recognition"],version:"《列王紀》・決鬥後的相認",
+       text:"魯斯塔姆擊傷少年後，在他臂上看見自己多年前交給塔赫米內的手環。這才明白眼前的敵人就是自己的兒子。",
+       source:["大都會藝術博物館・魯斯塔姆手刃索赫拉布","https://www.metmuseum.org/art/collection/search/453265"]}
+    ]
+  },
+  {
+    kind:"same", title:"通過火焰的王子，為何仍離開故國？",
+    common:"西亞武什和西亞瓦什是同一位王子。他洗清了宮廷的指控，卻又在軍前面臨父命和誓言的衝突。",
+    difference:"第一道難題要王子證明自己無罪。第二道難題要他選擇是否違背自己許下的和約。",
+    sides:[
+      {keys:["persia:siyavash"],version:"凱卡烏斯王廷的火驗",
+       text:"王子拒絕父王寵妃的求愛，反被指控意圖不軌。他穿過烈火而毫髮無傷，隨後請求離開宮廷，領兵出征。",
+       source:["《伊朗百科全書》・伊朗傳統史","https://www.iranicaonline.org/articles/iran-iii-traditional-history/"]},
+      {keys:["rostam:rs_siyavash","rostam:rs_fire"],version:"《列王紀》・從火場到邊境",
+       text:"王子與圖蘭達成和議，父王卻命他再戰。王子不願毀約，最後接受圖蘭方面的邀請，離開自己的國家。",
+       source:["《伊朗百科全書》・伊朗傳統史","https://www.iranicaonline.org/articles/iran-iii-traditional-history/"]}
+    ]
+  },
+  {
+    kind:"same", title:"復仇的國王，幼年由敵國的誰保護？",
+    common:"凱霍斯羅和凱・霍斯勞是同一人。他的父親死於圖蘭王之手，母子卻也靠圖蘭人保住性命。",
+    difference:"祖父下令殺害父親，臣子皮蘭卻保護了遺孤。兩國的仇怨並不能說明每一個人的選擇。",
+    sides:[
+      {keys:["persia:kay_khosrow"],version:"波斯王統・追討父仇",
+       text:"西亞武什遇害後，他的兒子回到伊朗，決心為父復仇。後來他與圖蘭作戰，對昔日恩人皮蘭的死深感哀痛。",
+       source:["《伊朗百科全書》・伊朗傳統史","https://www.iranicaonline.org/articles/iran-iii-traditional-history/"]},
+      {keys:["rostam:rs_khosrow","rostam:rs_piran","rostam:rs_farangis"],version:"《列王紀》・法蘭吉絲母子",
+       text:"皮蘭出面保住懷孕的法蘭吉絲，孩子出生後又託牧人養育。多年後，母子在蓋夫的協助下逃往伊朗。",
+       source:["《伊朗百科全書》・法蘭吉絲","https://www.iranicaonline.org/articles/farangis/"]}
+    ]
+  },
+  {
+    kind:"same", title:"石頭封住深井，戀人怎麼活下去？",
+    common:"比讓和比詹是同一位被囚的勇士。王女馬妮傑在英雄專頁譯作瑪妮傑。",
+    difference:"皮蘭在朝廷爭取免死，王女在井外設法送飯，魯斯塔姆最後才趕來救人。三個人接力保住一條性命。",
+    sides:[
+      {keys:["persia:bijan","persia:manijeh"],version:"圖蘭王廷・死刑改為囚禁",
+       text:"國王發現女兒與伊朗勇士相戀，原要把比讓處死。皮蘭出面求情，刑罰才改為把人投入深坑，再用巨石封住入口。",
+       source:["大都會藝術博物館・皮蘭替比詹求情","https://www.metmuseum.org/art/collection/search/453212"]},
+      {keys:["rostam:rs_bijan","rostam:rs_manizheh","rostam:rs_pit"],version:"《列王紀》・井口的縫隙",
+       text:"瑪妮傑四處乞食，從巨石和井壁之間的縫隙把食物送下去。魯斯塔姆扮成商人進入圖蘭，救出比詹，兩人一同返抵伊朗。",
+       source:["《伊朗百科全書》・比詹","https://www.iranicaonline.org/articles/bizan-son-of-giv/"]}
+    ]
+  },
+  {
+    kind:"encounter", title:"神鳥指點的一箭，為什麼也威脅到勝者？",
+    common:"一位王子奉命拘捕功臣。魯斯塔姆陷入苦戰，再次求助於曾拯救他家族的神鳥。",
+    difference:"王子想以押回英雄換取王位，英雄想保住自由。神鳥雖指出弱點，也預告了殺死王子的代價。",
+    sides:[
+      {keys:["persia:esfandiyar"],version:"波斯王統・繼位的條件",
+       text:"埃斯凡迪亞爾已打敗敵軍、救回姊妹，父王卻又加上條件，要他把羅斯坦鎖送回朝。王子為了繼位，終於向昔日功臣挑戰。",
+       source:["《伊朗百科全書》・伊朗傳統史","https://www.iranicaonline.org/articles/iran-iii-traditional-history/"]},
+      {keys:["rostam:rs_esfandiyar","rostam:rs_arrow","rostam:rs_simurgh"],version:"《列王紀》・檉柳箭",
+       text:"西穆爾格療治受傷的英雄，教他用檉柳枝製箭，瞄準王子的雙眼。牠也警告，流了王子鮮血的人將有厄運。",
+       source:["《伊朗百科全書》・伊斯凡迪亞爾","https://www.iranicaonline.org/articles/esfandiar-1-son-gostasp/"]}
+    ]
+  },
+  {
+    kind:"variant", title:"同名的因陀羅，為何一邊受讚頌，一邊成了惡魔？",
+    common:"《梨俱吠陀》和《阿維斯陀》都保存了 Indra 這個名字，對他的評價卻相去甚遠。",
+    difference:"名字的對應是研究印度與伊朗古代宗教的重要線索，並不表示兩邊各有一篇情節相反的屠龍故事。",
+    sides:[
+      {keys:["india:indra"],version:"《梨俱吠陀》第一卷第三十二首",
+       text:"詩人呼喚聽眾來聽因陀羅的功業。雷神擊破盤踞山間、阻擋水流的敵手，受困的河水終於能奔流入海。",
+       source:["《梨俱吠陀》第一卷第三十二首","https://sacred-texts.com/book/the-rig-veda/rig-veda-book-1-hymn-xxxii-indra"]},
+      {keys:["persia:indra_daeva"],version:"《阿維斯陀》中的因德拉",
+       text:"在現存的《阿維斯陀》裡，因德拉只出現兩次，列名於德弗之中。這個在吠陀讚歌裡居於中心的名字，在這裡只留下極少的記述。",
+       source:["《伊朗百科全書》・因陀羅","https://www.iranicaonline.org/articles/indra/"]}
+    ]
+  },
+  {
+    kind:"adoption", title:"從狂怒的名字到婚房中的惡魔",
+    common:"《伊朗百科全書》追溯阿斯摩太的名字時，把它連回伊朗語中表示狂怒的 Aēšma。",
+    difference:"這條線追蹤的是有研究支持的語源解釋。莎辣與七位新郎的遭遇出自《多俾亞傳》，不能倒推為伊朗典籍中原有的故事。",
+    sides:[
+      {keys:["persia:aeshma"],version:"阿維斯陀語的埃什瑪",
+       text:"埃什瑪使狂怒有了形體，在經文裡帶著染血的棍棒。語言學者從這個名字討論後來希臘文 Asmodaios 的來歷，對中間的構詞仍有爭論。",
+       source:["《伊朗百科全書》・Aēšma","https://www.iranicaonline.org/articles/aesma-wrath/"]},
+      {keys:["demons:asmodeus"],version:"《多俾亞傳》第三章",
+       text:"莎辣已有七位新郎相繼遇害，家中的婢女卻把責任推到她身上。敘事明說行凶的是阿斯摩太，也記下了莎辣在絕望中的祈禱。",
+       source:["《多俾亞傳》第三章","https://bible.usccb.org/bible/tobit/3"]}
+    ]
+  },
+  {
+    kind:"encounter", title:"拉斐爾為何追著惡魔到了埃及？",
+    common:"《多俾亞傳》把遠隔兩地的祈禱接在一起，讓同一位天使處理眼疾與婚房裡的危機。",
+    difference:"在第三章，讀者先知道天使受命。到了第八章，新郎照著旅伴的指示行動，天使才親自追捕逃走的惡魔。",
+    sides:[
+      {keys:["angels:raphael"],version:"《多俾亞傳》三章十六至十七節",
+       text:"老多俾亞和莎辣各自祈禱，上主同時聽見。拉斐爾奉派使前者重見光明，也讓莎辣擺脫惡魔，得以與小多俾亞成婚。",
+       source:["《多俾亞傳》第三章","https://bible.usccb.org/bible/tobit/3"]},
+      {keys:["demons:asmodeus"],version:"《多俾亞傳》八章一至三節",
+       text:"新郎取出途中留下的魚心和魚肝，放上香爐的炭火。阿斯摩太聞到氣味後逃往上埃及，拉斐爾追上去，綁住了他的手腳。",
+       source:["《多俾亞傳》第八章","https://bible.usccb.org/bible/tobit/8"]}
+    ]
+  },
+  {
+    kind:"variant", title:"創造世界的梵天，到了佛傳中為何向佛陀請法？",
+    common:"兩個傳統都能見到梵天之名。印度繪畫以持物呈現創造神的身分，佛經讓一位梵天在覺悟之後的關鍵時刻登場。",
+    difference:"佛典這一幕特別指娑婆世界主梵天。不可把佛教中所有梵天都視為印度教的單一創造者，也要與哲學概念「梵」分開。",
+    sides:[
+      {keys:["india:brahma"],version:"印度繪畫・創造神梵天",
+       text:"畫中的梵天乘白鵝，四手持著水壺、念珠、載有吠陀詩句的書和祭草。畫家透過儀式用品來表現這位創造神。",
+       source:["大都會藝術博物館・創造神梵天","https://www.metmuseum.org/art/collection/search/825648"]},
+      {keys:["buddhism:brahma_sahampati"],version:"《相應部》・梵天勸請",
+       text:"佛陀思量所悟的法深奧難解，傾向保持沉默。梵天前來勸請，說世間仍有人眼中塵垢甚少，若聽聞正法便有機會理解。",
+       source:["《相應部》6.1・梵天勸請","https://accesstoinsight.org/tipitaka/sn/sn06/sn06.001.than.html"]}
+    ]
+  },
+  {
+    kind:"adoption", title:"祭火的使者，後來守在哪一方？",
+    common:"印度的阿耆尼以火傳遞祭祀。密教把這位火神納入守護諸方的天眾，漢譯稱為火天。",
+    difference:"祭歌描寫火如何往來於人神之間，十二天像則要讓行法者知道火天在儀式空間中所處的位置。",
+    sides:[
+      {keys:["india:agni"],version:"《梨俱吠陀》第八卷第三十九首",
+       text:"詩人把阿耆尼當作各族共同選出的祭司。獻祭的人圍著火，火神便在祭者與受祭的諸神之間擔任使者。",
+       source:["《梨俱吠陀》第八卷第三十九首","https://original.sacred-texts.com/hin/rigveda/rv08039.htm"]},
+      {keys:["buddhism:deva_agni"],version:"密教十二天・東南方",
+       text:"在八方守護神的安排中，東方帝釋天與南方焰摩天之間就是火天。這八尊再加上天地日月，組成一套十二天像。",
+       source:["國立文化財機構・十二天像","https://emuseum.nich.go.jp/detail?content_base_id=100031"]}
+    ]
+  },
+  {
+    kind:"adoption", title:"走在亡者前面的閻摩，如何成為南方的守護者？",
+    common:"印度的閻摩在佛教裡也稱焰摩天。兩種材料從路途和方位來描述這位與死亡有關的神。",
+    difference:"送別亡者的讚歌與密教方位圖各有用途。後來的十殿審判有自己的發展，不能全放回這首吠陀詩中。",
+    sides:[
+      {keys:["india:yama"],version:"《梨俱吠陀》第十卷第十四首",
+       text:"喪葬讚歌請生者敬奉閻摩。他先行找到一條通往祖先的路，後來的人沿著這條路去與先人相會。",
+       source:["《梨俱吠陀》第十卷第十四首","https://sacred-texts.com/book/the-rig-veda/rig-veda-book-10-hymn-xiv-yama"]},
+      {keys:["buddhism:deva_yama_direction"],version:"密教十二天・南方",
+       text:"在這組十二天像裡，焰摩天負責南方，兩側分別是東南方的火天和西南方的羅剎天。這是他作為護方天的身分。",
+       source:["國立文化財機構・十二天像","https://emuseum.nich.go.jp/detail?content_base_id=100031"]}
+    ]
+  },
+  {
+    kind:"adoption", title:"太陽神的車駕如何駛入曼荼羅？",
+    common:"蘇利耶的太陽車可以出現在神像的額飾上，也能位居一幅供人禮敬的曼荼羅中央。",
+    difference:"印度教和佛教都禮敬蘇利耶。這件首飾原要掛在神像上，另一幅畫則把日神與施主舉行的儀式畫在一起。",
+    sides:[
+      {keys:["india:surya"],version:"尼泊爾金飾・駕車的太陽神",
+       text:"一件為寺院神像製作的額飾把太陽神和隨侍安放在車上。太陽神雙手各持一朵蓮花，花心嵌著綠色寶石。",
+       source:["克里夫蘭藝術博物館・日神額飾","https://www.clevelandart.org/art/1915.337"]},
+      {keys:["buddhism:deva_sun"],version:"尼泊爾・日神曼荼羅",
+       text:"畫中蘇利耶坐在七匹馬牽引的日車上，御者掌控馬隊。畫面下方是金剛阿闍梨主持火供，施主為消除惡業而舉行儀式。",
+       source:["大都會藝術博物館・蘇利耶曼荼羅","https://www.metmuseum.org/art/collection/search/78197"]}
+    ]
+  },
+  {
+    kind:"adoption", title:"辯才天女為何與樂器、水邊的神社都有關？",
+    common:"印度的薩拉斯瓦蒂進入佛教後，有了辯才天的譯名。樂音與水都是理解她在不同地區形象的線索。",
+    difference:"手中的樂器讓人從畫中認出女神，另一條線索則在參拜者前往神社時經過的水岸。",
+    sides:[
+      {keys:["india:saraswati"],version:"印度迦梨伽特繪畫",
+       text:"畫家把辯才天女和吉祥天女繪在同一張畫紙上。辯才天女把長長的弦樂器橫在身前，讓人一眼就能將兩位女神區分開來。",
+       source:["克里夫蘭藝術博物館・吉祥天女與辯才天女","https://www.clevelandart.org/print/art/2003.150.b"]},
+      {keys:["buddhism:deva_sarasvati"],version:"日本・鶴岡八幡宮旗上弁財天社",
+       text:"日本的弁財天承接薩拉斯瓦蒂的信仰。供奉她的場所常選在池畔、湖邊或海上，鎌倉鶴岡八幡宮也留有這項信仰。",
+       source:["日本國土交通省・旗上弁財天社","https://www.mlit.go.jp/tagengo-db/common/001564748.pdf#page=1"]}
+    ]
+  },
+  {
+    kind:"adoption", title:"從雙象灌水到掌上寶珠，吉祥如何入畫？",
+    common:"印度女神拉克希米進入佛教後，被稱為吉祥天。兩件作品都讓人看得見她所賜的福德。",
+    difference:"兩頭象、盛水的器皿和寶珠來自不同作品。各地的造像有自己的選擇，並無一套必須同時出現的配件。",
+    sides:[
+      {keys:["india:lakshmi"],version:"喀什米爾・雙象浴女神",
+       text:"女神手持蓮花，兩頭象在她兩側以水淋浴。灌注的水既帶出生機，也讓人聯想到帶來雨水的雲。",
+       source:["大都會藝術博物館・象浴吉祥天女","https://www.metmuseum.org/art/collection/search/38601"]},
+      {keys:["buddhism:deva_lakshmi"],version:"奈良國立博物館・吉祥天坐像",
+       text:"這尊坐像的左手原本托著一顆寶珠。館方從印度的吉祥女神說起，說明這位受人祈求福運的女神如何進入佛教。",
+       source:["奈良國立博物館・吉祥天坐像","https://www.narahaku.go.jp/english/collection/1209-0.html"]}
+    ]
+  },
+  {
+    kind:"adoption", title:"孔雀旁的年輕戰神，為何在漢地守護寺院？",
+    common:"室建陀的梵名 Skanda 也是博物館辨認漢地韋馱像時使用的名字。傳到漢地後，少年武將有了護寺的職責。",
+    difference:"這條連結追蹤神名及信仰的傳承。中國韋馱信仰另有本土傳說，印度戰神的家庭和坐騎並沒有全數移入。",
+    sides:[
+      {keys:["india:kartikeya"],version:"尼泊爾造像・少年與孔雀",
+       text:"鳩摩羅有年輕王子的意思，也是濕婆與帕爾瓦蒂之子室建陀的稱號。這件造像讓他的坐騎孔雀緊靠在少年身旁。",
+       source:["大都會藝術博物館・鳩摩羅與孔雀","https://www.metmuseum.org/art/collection/search/39395"]},
+      {keys:["buddhism:deva_skanda"],version:"漢傳佛教・韋馱護法",
+       text:"漢地的信眾在寺院裡見到的是威武的年輕護法。舊金山亞洲藝術博物館將這位寺院守護者與印度戰神室建陀相連，也記錄了漢地僧人的敘述。",
+       source:["舊金山亞洲藝術博物館・韋馱護法","https://searchcollection.asianart.org/objects/502/the-guardian-weituo"]}
+    ]
+  },
+  {
+    kind:"same", title:["祈求考試順利的天神，怎麼也在怨靈圖鑑裡？","学問の神様がなぜ怨霊の図鑑にも登場するのか"],
+    common:["兩頁的菅原道真都是平安時代那位被貶到大宰府的學者。祭祀他的人們，曾向同一位神寄託不同的心願。","どちらも平安時代に大宰府へ左遷された菅原道真を指す。同じ人を祀る信仰の中に、異なる願いが重なった。"],
+    difference:["神社以道真的生平和學問解釋人們為何參拜。怨靈傳說則保留了人們對雷火、災禍與冤屈的畏懼。","天満宮では道真の生涯と学問への精進に光を当てる。一方、怨霊の伝承は、無念の死と雷火を結びつけた人々の畏れを伝える。"],
+    sides:[
+      {keys:["japan:sugawara_michizane"],version:["太宰府天滿宮・學問之神","太宰府天満宮と学問の神様"],
+       text:["太宰府天滿宮的社殿建在道真的墓所上。人們仰慕他勤學的生涯，後來許多考生和求學者也來到墓所所在的神社祈願。","太宰府天満宮の社殿は道真の墓所の上に建つ。学問に励んだ生涯が慕われ、今も受験生や学びの上達を願う人々が参拝する。"],
+       source:[["太宰府天滿宮・由緒","太宰府天満宮・天神さま"],"https://www.dazaifutenmangu.or.jp/about"]},
+      {keys:["yokai:sugawara_michizane_y"],version:["御靈信仰・火雷天神","御霊信仰と火雷天神"],
+       text:["道真死後，他含冤的亡靈被人們稱作火雷天神。這個稱呼保留了天神信仰與雷神的聯繫，道真也因而出現在講述怨靈的圖鑑裡。","非業の死を遂げた道真の怨霊は火雷天神と呼ばれた。この呼び名には天神と雷神の信仰の結びつきが残り、道真が怨霊としても語られる理由がうかがえる。"],
+       source:[["國學院大學・雷神","國學院大學・雷神"],"https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9976"]}
+    ]
+  },
+  {
+    kind:"adoption", title:"關羽怎麼從武廟走進佛寺？",
+    common:"民間尊為關帝的武將，在漢傳佛教寺院中也以伽藍護法的身分受到供奉。",
+    difference:"「關帝」是神號，「伽藍」在此指護持寺院的職責。寺院的伽藍神還可以有其他身分。",
+    sides:[
+      {keys:["china:guandi"],version:"武聖與關帝信仰",
+       text:"人們因關羽的忠義而祭祀他。歷代朝廷陸續加封，從公、王直到帝，武將的身分也進入國家祀典。",
+       source:["新北市客家文化典藏・關聖帝君","https://www.hakka-portal.ntpc.gov.tw/article/%E9%97%9C%E8%81%96%E5%B8%9D%E5%90%9B150955511295318620"]},
+      {keys:["buddhism:guandi_guardian","buddhism:sangharama_guardian"],version:"玉泉山的護法傳說",
+       text:"一種寺院傳說說，關羽與關平父子在玉泉山顯靈。關羽請求受戒，立願護持佛法，因而成為當地的伽藍神。這是後世講述的因緣。",
+       source:["新北市客家文化典藏・關聖帝君","https://www.hakka-portal.ntpc.gov.tw/article/%E9%97%9C%E8%81%96%E5%B8%9D%E5%90%9B150955511295318620"]}
+    ]
+  },
+  {
+    kind:"encounter", title:"文殊腳下的獅子，怎麼成了取經路上的大王？",
+    common:"造像裡馱著文殊的獅子，在《西遊記》裡離開了菩薩，成為獅駝嶺三魔之首。",
+    difference:"造像用坐騎幫人認出菩薩，小說把主從身分留到交戰末尾才揭曉。",
+    sides:[
+      {keys:["buddhism:manjushri"],version:"華嚴造像・獅背上的文殊",
+       text:"一組中國造像把文殊安排在釋迦身旁。象徵智慧的文殊騎著獅子，與另一側騎象的普賢相對。",
+       source:["大都會藝術博物館・釋迦牟尼與脅侍菩薩","https://www.metmuseum.org/art/collection/search/653244"]},
+      {keys:["china:manjusri_shituo","china:green_lion_shituo"],version:"《西遊記》第七十七回・收青獅",
+       text:"孫悟空故意敗走，誘三魔追進佛光。文殊和普賢念動真言，老魔丟下兵器，現出青獅本相。文殊把蓮臺拋上獅背，重新騎了上去。",
+       source:["《西遊記》第七十七回","https://zh.wikisource.org/zh-hant/西遊記/第077回"]}
+    ]
+  },
+  {
+    kind:"encounter", title:"普賢的白象如何從妖王變回坐騎？",
+    common:"《西遊記》讓本來承載菩薩的白象成為獨立行動的妖王。普賢親自到場，眾人才見到第二魔的本相。",
+    difference:"經典造像裡的白象安然承載菩薩。小說則讓讀者先看見妖王與悟空交手，再看牠如何回到菩薩身邊。",
+    sides:[
+      {keys:["buddhism:samantabhadra"],version:"華嚴造像・象背上的普賢",
+       text:"普賢代表把善行落實於行動。在這件以《華嚴經》為背景的三尊造像中，普賢坐在象背，與騎獅的文殊一同侍奉釋迦。",
+       source:["大都會藝術博物館・釋迦牟尼與脅侍菩薩","https://www.metmuseum.org/art/collection/search/653244"]},
+      {keys:["china:samantabhadra_shituo","china:white_elephant_shituo"],version:"《西遊記》第七十七回・收白象",
+       text:"三位妖王想合力奪下雷音寶剎。普賢和文殊喝令坐騎歸正，二魔當場打了個滾，露出白象身形。兩位菩薩收回坐騎後，大鵬仍不服輸。",
+       source:["《西遊記》第七十七回","https://zh.wikisource.org/zh-hant/西遊記/第077回"]}
+    ]
+  },
+  {
+    kind:"encounter", title:"地藏座下的諦聽，為何認出假悟空卻不肯說？",
+    common:"地藏與冥界的關係，讓《西遊記》中的兩個悟空想到陰司去辨明真假。",
+    difference:"能聽出真相，不一定有力量制住冒名者。小說讓諦聽和地藏把判斷交給有能力收伏妖怪的如來。",
+    sides:[
+      {keys:["buddhism:ksitigarbha"],version:"高麗佛畫・救度亡者的地藏",
+       text:"地藏菩薩救助面臨地獄苦難的眾生。這幅高麗佛畫讓人看見東亞信仰中，亡者和他們的親人為何會向地藏求助。",
+       source:["大都會藝術博物館・高麗地藏菩薩圖","https://www.metmuseum.org/art/collection/search/39883"]},
+      {keys:["china:diting_xiyou","china:six_ear_macaque"],version:"《西遊記》第五十八回・陰司辨真偽",
+       text:"地藏請伏在經案下的諦聽辨認兩個悟空。諦聽聽出底細，卻怕當場揭破會讓妖怪大鬧地府。地藏領會牠的暗示，指點兩人去雷音寺。",
+       source:["《西遊記》第五十八回","https://zh.wikisource.org/zh-hant/西遊記/第058回"]}
+    ]
+  },
+  {
+    kind:"same", title:"從觸地到翻掌，佛陀的手勢說了什麼？",
+    common:"佛傳造像和《西遊記》都以釋迦為主角。畫面只要讓他的右手動一下，就能交代一場較量的結果。",
+    difference:"佛傳的觸地印請大地作證。小說裡的翻掌成山是制服悟空的情節，兩個手勢各有來歷。",
+    sides:[
+      {keys:["buddhism:siddhartha","buddhism:awakening"],version:"印度佛傳圖・成道前的考驗",
+       text:"悉達多在樹下靜坐，魔羅試圖阻止他成道。面對挑戰，他伸出右手觸地，請大地見證自己累積的功德。",
+       source:["大都會藝術博物館・佛傳圖","https://www.metmuseum.org/art/collection/search/38317"]},
+      {keys:["china:rulai_xiyou","china:five_elements_mountain","china:sun_wukong"],version:"《西遊記》第七回・掌中賭賽",
+       text:"悟空在天邊的柱子上留字，自以為已跳出如來掌心。低頭一看，字竟在如來的中指上。如來翻掌化作五行山，把悟空壓在山下。",
+       source:["《西遊記》第七回","https://zh.wikisource.org/zh-hant/西遊記/第007回"]}
+    ]
+  },
+  {
+    kind:"adoption", title:"長腳蒼鷺與金紅神鳥怎麼都到了太陽城？",
+    common:"古埃及的貝努鳥與創造、更新有關。希臘人也把這隻聖鳥和自己的菲尼克斯聯繫起來。",
+    difference:"埃及印章留下蒼鷺的輪廓。希羅多德轉述的是一則送葬故事，還特別保留了自己的懷疑。此處的神鳥沒有在烈火中重生。",
+    sides:[
+      {keys:["egypt:bennu"],version:"埃及聖甲蟲印・貝努鳥",
+       text:"印面上的鳥長頸、長腿、直喙，像一隻停在符號上的蒼鷺。埃及人把這種聖鳥與阿圖姆、拉、歐西里斯等神相聯，也賦予牠更新生命的意義。",
+       source:["大都會藝術博物館・貝努鳥聖甲蟲印","https://www.metmuseum.org/art/collection/search/553385"]},
+      {keys:["greek:phoenix"],version:"希羅多德《歷史》卷二第七十三節",
+       text:"希羅多德說他只見過畫像。據太陽城的人講，新鳥會把父鳥的遺體封進沒藥做的卵裡，從阿拉伯帶到埃及太陽神殿安葬。",
+       source:["希羅多德《歷史》卷二第七十三節","https://www.theoi.com/Thaumasios/Phoinix.html"]}
+    ]
+  },
+  {
+    kind:"variant", title:"同叫斯芬克斯，哪一尊會向旅人出謎題？",
+    common:"獅子的身體配上人的面孔，使兩種形象在中文裡都叫斯芬克斯。看面孔、翅膀和所在的位置，就能分辨眼前的是誰。",
+    difference:"埃及這尊雕像有可指認的王室身分。希臘故事把有翼的怪物放在城外，要英雄用答案解救整座城。",
+    sides:[
+      {keys:["egypt:sphinx"],version:"古埃及・哈特謝普蘇特的獅身像",
+       text:"這尊石像有俯臥的獅身、王室頭巾和儀式用的假鬍鬚。人臉所表現的是以法老身分統治埃及的哈特謝普蘇特。",
+       source:["大都會藝術博物館・哈特謝普蘇特獅身像","https://www.metmuseum.org/art/collection/search/544442"]},
+      {keys:["greek:sphinx"],version:"希臘底比斯・獅身女妖",
+       text:"女妖攔下旅人，答錯謎題的人就會被吞食。伊底帕斯看出謎中那種一生用不同數量的腳行走的生物就是人，終於解除威脅。",
+       source:["Theoi・斯芬克斯古典文獻輯錄","https://www.theoi.com/Ther/Sphinx.html"]}
+    ]
+  },
+  {
+    kind:"same", title:"一場爭奪名牛的遠征，怎麼從枕邊開始？",
+    common:"梅芙和艾利爾一邊是神話系譜中的王室夫婦，一邊是《奪牛長征記》開頭互不相讓的對手。",
+    difference:"兩人原想比出誰的身家豐厚，最後清點出來的一頭牛卻把私人爭論變成跨境交涉。",
+    sides:[
+      {keys:["celtic:medb","celtic:ailill"],version:"《奪牛長征記》第一章・夫妻論財",
+       text:"艾利爾說妻子嫁給他之後過得更好，梅芙立刻反駁自己本來就很富有。他們把財物和牲畜成對排開，想親眼看出差距。",
+       source:["《奪牛長征記》Dunn 英譯","https://www.gutenberg.org/files/16464/16464-h/16464-h.htm#Page_1"]},
+      {keys:["ulster:ul_raid","ulster:ul_medb","ulster:ul_ailill"],version:"《奪牛長征記》第二章・借牛",
+       text:"白角牛讓艾利爾佔了上風。梅芙聽說庫利有頭足以匹敵的棕牛，便派人去借。使者在席間誇口能強奪，主人聽說後拒絕出借。",
+       source:["《奪牛長征記》Dunn 英譯","https://www.gutenberg.org/files/16464/16464-h/16464-h.htm#Page_5"]}
+    ]
+  },
+  {
+    kind:"same", title:"戰爭結束時，兩頭公牛真的交手了嗎？",
+    common:"唐恩庫林亞就是庫利棕牛，芬本納赫就是白角牛。兩頭牛引發人間的戰爭，最後又親自上場。",
+    difference:"故事開頭以財富衡量牲畜，結尾卻用公牛奔跑的路線和沿途留下的痕跡解釋地名。",
+    sides:[
+      {keys:["celtic:donn_cuailnge","celtic:finnbennach"],version:"《奪牛長征記》第二十八章・雙牛之鬥",
+       text:"兩頭牛終於相遇，用犄角相互抵撞。庫利棕牛戰勝對手，白角牛的殘軀卻還掛在牠的角上。",
+       source:["《奪牛長征記》Dunn 英譯","https://www.gutenberg.org/files/16464/16464-h/16464-h.htm#Page_363"]},
+      {keys:["ulster:ul_donn","ulster:ul_finnbull"],version:"《奪牛長征記》第二十九章・棕牛返鄉",
+       text:"棕牛帶著對手的殘骸走了一日一夜，沿路甩落碎塊。敘事者一路跟著牠回家，連河渡與山丘的名稱也被編進故事。",
+       source:["《奪牛長征記》Dunn 英譯","https://www.gutenberg.org/files/16464/16464-h/16464-h.htm#Page_366"]}
+    ]
+  },
+  {
+    kind:"encounter", title:"塞坦塔為什麼自願替鐵匠守門？",
+    common:"庫丘林這個名字記錄了一樁兒時事故。他在鐵匠家門前殺死猛犬，還得想辦法賠償主人。",
+    difference:"系譜裡的名字到了史詩中，成了孩子對鐵匠負起責任的承諾。",
+    sides:[
+      {keys:["celtic:cu_chulainn","celtic:conchobar"],version:"阿爾斯特王赴宴",
+       text:"國王康拿哈爾受邀赴宴，年幼的塞坦塔要把球賽打完才跟上。國王進門時忘了還有孩子在後頭，鐵匠便放出了守門犬。",
+       source:["《奪牛長征記》Dunn 英譯","https://www.gutenberg.org/files/16464/16464-h/16464-h.htm#Page_54"]},
+      {keys:["ulster:ul_youth","ulster:ul_culann"],version:"《奪牛長征記》第七章・庫林之犬",
+       text:"塞坦塔殺了撲來的猛犬，提出替庫林養大一隻新犬。新犬能獨當一面以前，他願親自保衛鐵匠家。「庫林之犬」就這樣成了他的名字。",
+       source:["《奪牛長征記》Dunn 英譯","https://www.gutenberg.org/files/16464/16464-h/16464-h.htm#Page_54"]}
+    ]
+  },
+  {
+    kind:"same", title:"獨自守住渡口的人，何時才能睡一覺？",
+    common:"神話中的盧訶也是在戰場上向庫丘林表明父子關係的盧訶。",
+    difference:"這次援助最珍貴之處，是讓抵擋大軍的兒子得以卸下守備、安心入睡。",
+    sides:[
+      {keys:["celtic:lugh"],version:"《奪牛長征記》第十七章・異界來客",
+       text:"庫丘林已精疲力竭，一名陌生武士走到他面前。被問到身分時，來者表明自己是來自異界的父親盧訶。",
+       source:["《奪牛長征記》Dunn 英譯","https://www.gutenberg.org/files/16464/16464-h/16464-h.htm#Page_180"]},
+      {keys:["ulster:ul_lugh","ulster:ul_cu"],version:"穆爾特姆尼平原上的休戰",
+       text:"盧訶檢視兒子身上的創傷，唱起使人入睡的曲調，答應在他安睡三天三夜的這段時間，替他抵擋敵軍。",
+       source:["《奪牛長征記》Dunn 英譯","https://www.gutenberg.org/files/16464/16464-h/16464-h.htm#Page_180"]}
+    ]
+  },
+  {
+    kind:"same", title:"弗格斯為什麼帶著敵軍來見庫丘林？",
+    common:"弗格斯原本與阿爾斯特王廷關係密切，後來卻站在梅芙的大軍之中。兩篇故事正好接上他離鄉前後的遭遇。",
+    difference:"一篇交代保證遭到破壞後的出走，另一篇讓舊日師生在兩軍之前重新談條件。",
+    sides:[
+      {keys:["celtic:fergus","celtic:sons_of_uisneach"],version:"《烏斯尼諸子流亡記》・擔保失敗",
+       text:"流亡的兄弟要弗格斯等人擔保才肯返鄉。國王卻以宴飲把弗格斯支開，兄弟回來後遇害。弗格斯報復之後投奔梅芙和艾利爾。",
+       source:["科克大學 CELT・烏斯尼諸子流亡記","https://celt.ucc.ie/published/T301020B.html"]},
+      {keys:["ulster:ul_fergus"],version:"《奪牛長征記》第十九章・兩人的約定",
+       text:"弗格斯與自己照顧過的庫丘林陣前相遇。他請庫丘林先退讓，交換條件是日後再度相逢時，自己也得依約讓路。",
+       source:["《奪牛長征記》Dunn 英譯","https://www.gutenberg.org/files/16464/16464-h/16464-h.htm#Page_205"]}
+    ]
+  },
+  {
+    kind:"same", title:"一柄要用腳發出的長矛，如何結束同門決鬥？",
+    common:"加耶伯格在兩頁指同一柄武器。它的出場時機也解釋了為什麼兩位同門能相持那麼久。",
+    difference:"兩人熟悉彼此的招式。最後拉開差距的卻是一方會用、另一方不曾學會的武器。",
+    sides:[
+      {keys:["celtic:gae_bulg","celtic:scathach"],version:"斯卡塔赫門下的武藝",
+       text:"庫丘林與菲迪亞都曾接受斯卡塔赫的訓練，對彼此擅長的武器了若指掌。只有加耶伯格這一招，庫丘林能用，對手卻沒有學到。",
+       source:["《奪牛長征記》Dunn 英譯","https://www.gutenberg.org/files/16464/16464-h/16464-h.htm#Page_217"]},
+      {keys:["ulster:ul_gae_bulg","ulster:ul_ferdiad"],version:"《奪牛長征記》第二十章・渡口之戰",
+       text:"車伕把矛順水送下。費迪亞德舉盾防住上身時，庫丘林用腳接住長矛，從下方發出致命一擊。等同門倒下，勝者反而悲痛不已。",
+       source:["《奪牛長征記》Dunn 英譯","https://www.gutenberg.org/files/16464/16464-h/16464-h.htm#Page_217"]}
+    ]
+  },
+  {
+    kind:"same", title:"誰邀請黛德麗與流亡的兄弟返鄉？",
+    common:"黛爾德拉又譯黛德麗，納歐斯又譯奈西。兩人的出走也牽動了奈西的兩位兄弟。",
+    difference:"戀人逃離王權的故事到此成了集體悲劇。王廷應允的安全保證，連擔保人的家人都保不住。",
+    sides:[
+      {keys:["celtic:deirdre","celtic:naoise"],version:"《烏斯尼諸子流亡記》・離鄉",
+       text:"黛爾德拉主動接近納歐斯，兩人一起離開。納歐斯的兄弟帶著同行的人員與獵犬輾轉避難，甚至渡海前往蘇格蘭。",
+       source:["科克大學 CELT・烏斯尼諸子流亡記","https://celt.ucc.ie/published/T301020B.html"]},
+      {keys:["ulster:ul_deirdre","ulster:ul_naoise","ulster:ul_deirdre_story"],version:"《烏斯尼諸子流亡記》・歸來",
+       text:"應族人請求，康霍巴爾王准許他們還鄉，兄弟要求有人作保。抵達王城後伏兵卻發動襲擊，弗格斯的兒子試圖用身體護住奈西，兩人都沒能生還。",
+       source:["科克大學 CELT・烏斯尼諸子流亡記","https://celt.ucc.ie/published/T301020B.html"]}
+    ]
+  },
+  {
+    kind:"same", title:"詩人等來的智慧鮭魚，為什麼讓學生吃了？",
+    common:"凱爾特神話中的知識鮭魚就是芬恩替老師烤的那條魚。改變結果的除了燙傷，還有一個名字。",
+    difference:"菲涅加斯聽了學生的本名，才重新理解預言。少年最後吃下整條魚，是老師主動讓給他的。",
+    sides:[
+      {keys:["celtic:salmon_knowledge"],version:"波因河畔的預言",
+       text:"詩人菲涅加斯在河畔等待多年，終於捕到傳說中能使人獲得智慧的鮭魚。他請學詩的少年烤魚，特別交代不可偷吃。",
+       source:["葛雷戈里《眾神與勇士》","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm#L28"]},
+      {keys:["fianna:fn_salmon","fianna:fn_thumb","fianna:fn_finegas"],version:"《眾神與勇士》・芬恩少年時代",
+       text:"少年用拇指按破魚皮上的氣泡，燙得把手含進嘴裡。老師聽他自報名叫戴姆尼，告訴他真正應當叫芬恩，並把整條魚交給他。",
+       source:["葛雷戈里《眾神與勇士》","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm#L28"]}
+    ]
+  },
+  {
+    kind:"encounter", title:"芬恩的獵犬為什麼放過了這頭鹿？",
+    common:"芬恩與莎伊夫的相遇始於一次追獵。最早察覺眼前的鹿有異於尋常獵物的，正是兩隻獵犬。",
+    difference:"莎伊夫與薩芙是同一名字的兩種譯法。她親自說出受咒經過，補上獵人當時看不見的那段故事。",
+    sides:[
+      {keys:["celtic:sadhbh"],version:"莎伊夫的變形",
+       text:"她拒絕黑暗德魯伊的追求，因而被變成鹿。有人告訴她，一旦進入芬尼亞勇士的堡壘，施咒者就無法在那裡傷她。",
+       source:["葛雷戈里《眾神與勇士》","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm#L31"]},
+      {keys:["fianna:fn_sadhbh","fianna:fn_bran","fianna:fn_sceolan"],version:"《眾神與勇士》・歐辛之母",
+       text:"其他追兵已掉隊，鹿停下來伏在草地上。布蘭和斯科朗沒有撲咬，反而與牠玩耍。芬恩把鹿帶回家，夜裡才聽見她以人形道出身世。",
+       source:["葛雷戈里《眾神與勇士》","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm#L31"]}
+    ]
+  },
+  {
+    kind:"same", title:"訂婚宴上，誰決定連夜出走？",
+    common:"葛蘭妮原本要嫁給芬恩，卻在宴會上親自挑選了同行的人。兩頁說的是同一場出逃。",
+    difference:"葛蘭妮提出要求，迪爾姆德則被夾在她施加的禁制和對首領的忠誠之間。兩人的選擇並不對等。",
+    sides:[
+      {keys:["celtic:grainne","celtic:diarmuid"],version:"芬尼亞傳說・高王的婚宴",
+       text:"見到年長的芬恩後，葛蘭妮改變主意。她安排讓席間許多人喝下使人沉睡的酒，轉而請年輕的迪爾姆德帶她離開。",
+       source:["葛雷戈里《眾神與勇士》","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm#L70"]},
+      {keys:["fianna:fn_grainne","fianna:fn_diarmuid","fianna:fn_flight"],version:"《眾神與勇士》・離開塔拉",
+       text:"迪爾姆德不願背叛芬恩。葛蘭妮便對他施下非遵守不可的禁制。迪爾姆德逐一詢問同伴該怎麼辦，終於同她踏上逃亡之路。",
+       source:["葛雷戈里《眾神與勇士》","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm#L70"]}
+    ]
+  },
+  {
+    kind:"same", title:"追兵已圍住樹林，恩古斯怎麼帶人出去？",
+    common:"神話中的恩古斯，在芬尼亞故事裡譯作安格斯。當養子迪爾姆德遭到追捕，他親自前來解圍。",
+    difference:"藏身斗篷的辦法只帶走了一人。迪爾姆德拒絕偷偷離開，於是兩名逃亡者各走一條路。",
+    sides:[
+      {keys:["celtic:aengus"],version:"神族與養子的關係",
+       text:"芬恩率隊追來時，恩古斯來到被包圍的地方，提出用斗篷掩護兩人離去。迪爾姆德請他先救走葛蘭妮，自己留下應付追兵。",
+       source:["葛雷戈里《眾神與勇士》","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm#L71"]},
+      {keys:["fianna:fn_aengus"],version:"《眾神與勇士》・追逐",
+       text:"安格斯用斗篷邊緣藏住葛蘭妮，沒讓芬恩和手下察覺。等兩人脫險相聚，他又叮囑逃亡途中別在同一處煮食、吃飯和過夜。",
+       source:["葛雷戈里《眾神與勇士》","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm#L71"]}
+    ]
+  },
+  {
+    kind:"encounter", title:"救命的水為什麼捧了三次？",
+    common:"野豬重傷迪爾姆德時，有能力救他的人正是當年一路追捕他的芬恩。",
+    difference:"芬恩只要捧水給傷者喝，事情便可能改觀。這次考驗取決於他能否放下舊恨。",
+    sides:[
+      {keys:["celtic:diarmuid","celtic:fionn"],version:"本布爾本山的獵場",
+       text:"迪爾姆德受了致命傷，請芬恩捧來能救命的清水。芬恩走到半路想起葛蘭妮，水從手指間漏了下去，傷者看出他是有意為之。",
+       source:["葛雷戈里《眾神與勇士》","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm#L77"]},
+      {keys:["fianna:fn_water","fianna:fn_benbulben"],version:"《眾神與勇士》・本布爾本野豬",
+       text:"第二回水仍未送到。奧斯卡出言干預，芬恩第三度前往泉邊。這次他終於把水送到了，迪爾姆德也在這一刻斷了氣。",
+       source:["葛雷戈里《眾神與勇士》","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm#L77"]}
+    ]
+  },
+  {
+    kind:"same", title:"加夫拉之戰，誰要把奧斯卡帶離戰場？",
+    common:"奧斯卡是歐辛之子，也是芬恩的孫子。勇士團與高王決戰時，他的家族同時失去了一名戰士和一位至親。",
+    difference:"戰陣裡的人用頭盔隱瞞高王的死訊，山丘上的家人卻得面對奧斯卡再也救不回來的事實。",
+    sides:[
+      {keys:["celtic:oscar"],version:"芬尼亞勇士與高王",
+       text:"奧斯卡衝向高王，以長矛給了他致命一擊。高王身旁的人把王盔舉在柱上，好讓軍隊誤以為國王還在指揮。",
+       source:["葛雷戈里《眾神與勇士》","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm#L83"]},
+      {keys:["fianna:fn_oscar","fianna:fn_gabhra"],version:"《眾神與勇士》・加夫拉之戰",
+       text:"勇士凱爾特與歐辛把重傷的奧斯卡放上盾牌，抬到青草覆蓋的山丘。芬恩趕來與他道別，這位極少哭泣的老首領終於落淚。",
+       source:["葛雷戈里《眾神與勇士》","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm#L83"]}
+    ]
+  },
+  {
+    kind:"same", title:"離開青春之地後，歐辛為何下了馬？",
+    common:"奧伊辛就是芬恩之子歐辛。兩頁都提到他與妮芙越海遠行，離開了人間的歲月。",
+    difference:"這裡依葛雷戈里收錄的版本。讓他忘記禁忌的東西很平凡，竟是當年勇士們用過的石槽。",
+    sides:[
+      {keys:["celtic:oisin","celtic:tir_na_nog"],version:"青春之地・妮芙的邀請",
+       text:"芬恩的兒子隨妮芙遠行，抵達青春之地。即使住在富麗的異界，他仍惦記父親與勇士團，終於請求回愛爾蘭看一看。",
+       source:["葛雷戈里《眾神與勇士》","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm#L85"]},
+      {keys:["fianna:fn_oisin","fianna:fn_tir","fianna:fn_niamh"],version:"《眾神與勇士》・歐辛自述",
+       text:"回鄉不能下馬，歐辛卻在看見同伴用過的盛水石槽時忘了叮囑。腳一落地，人間流逝的數百年便一起壓在身上，馬跑了，只留下一位衰弱的老人。",
+       source:["葛雷戈里《眾神與勇士》","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm#L87"]}
+    ]
+  },
+  {
+    kind:"echo", title:"父子在戰場相逢，為什麼認出彼此時已經太遲？",
+    common:"魯斯塔姆與庫丘林都把自己的兒子當成需要迎戰的對手。致命的武器落下後，兩人才明白自己失去了誰。",
+    difference:"索赫拉布留下了一件父親能認出的信物。康拉卻背負著不能自報姓名的命令。兩篇故事讓讀者看見不同的相認障礙。",
+    sides:[
+      {keys:["rostam:rs_rostam","rostam:rs_sohrab","rostam:rs_token"],version:"波斯《列王紀》・臂上的信物",
+       text:"索赫拉布帶著父親留給母親的手環出戰。魯斯塔姆在決鬥後看見手環，才知道倒在他面前的少年就是自己的兒子。",
+       source:["大都會藝術博物館・魯斯塔姆手刃索赫拉布","https://www.metmuseum.org/art/collection/search/453265"]},
+      {keys:["ulster:ul_cu","ulster:ul_connla","ulster:ul_gae_bulg"],version:"愛爾蘭・庫丘林與康拉之戰",
+       text:"康拉受命不可通報姓名，也不能拒絕挑戰。庫丘林用加耶伯格重傷他，隨後才以父親的身分抱住這個孩子。",
+       source:["愛蓮娜・赫爾《庫丘林》第二十七章","https://www.gutenberg.org/cache/epub/52963/pg52963-images.html#CHAPTER_XXVII"]}
+    ]
+  },
+  {
+    kind:"echo", title:"野豬的獠牙刺中獵人之後，誰趕到了？",
+    common:"阿多尼斯和迪爾姆德都在野豬狩獵中喪命。兩則故事卻把最後的希望放在不同的人手中。",
+    difference:"愛神已無法讓獵人復活，只能留下紀念。芬恩手上的水原本救得了人，遲疑卻耗盡了機會。",
+    sides:[
+      {keys:["greek:adonis","greek:aphrodite"],version:"奧維德《變形記》卷十・血色的花",
+       text:"維納斯，也就是希臘的阿佛洛狄忒，曾勸阿多尼斯別追獵會反擊的猛獸。他刺傷野豬後反被獠牙刺中。女神循聲趕回，以他的血化成一朵花。",
+       source:["奧維德《變形記》卷十","https://www.theoi.com/Text/OvidMetamorphoses10.html"]},
+      {keys:["fianna:fn_diarmuid","fianna:fn_water"],version:"愛爾蘭・本布爾本野豬",
+       text:"迪爾姆德遭野豬重創，向芬恩索求掌中的清水。芬恩想起兩人因葛蘭妮結下的舊怨。等他真的把水帶回，已來不及了。",
+       source:["葛雷戈里《眾神與勇士》","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm#L77"]}
+    ]
+  },
+  {
+    kind:"echo", title:"摯友死後，英雄決定找誰？",
+    common:"吉爾伽美什和阿基里斯都因最親密的戰友死亡而改變行程。此後，他們對自己終有一死的反應恰好相反。",
+    difference:"吉爾伽美什遠行，希望找到逃離死亡的辦法。阿基里斯明知復仇會讓自己的死期更近，仍決定返回戰場。",
+    sides:[
+      {keys:["mesopotamia:gilgamesh","mesopotamia:enkidu"],version:"《吉爾伽美什史詩》・跨越死亡之水",
+       text:"恩奇都病死後，吉爾伽美什想到自己也會走上同一條路。他遠渡死亡之水，去找那位曾在大洪水中活下來、獲得永生的人。",
+       source:["大都會藝術博物館・吉爾伽美什","https://www.metmuseum.org/essays/gilgamesh"]},
+      {keys:["greek:achilleus","greek:patroklos"],version:"荷馬《伊里亞德》第十八卷",
+       text:"帕特羅克洛斯的死訊傳到營地，阿基里斯抓起塵土灑在頭上。母親忒提斯警告他，殺死赫克托耳之後，他自己也活不久。英雄仍堅持要出戰。",
+       source:["荷馬《伊里亞德》第十八卷","https://www.theoi.com/Text/HomerIliad18.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"一株返老草與一棵人參果樹，誰能吃到？",
+    common:"兩部遠行故事都把延長生命的希望寄託在罕見的植物上。得到它以後，還有一道難關。",
+    difference:"吉爾伽美什沒能把草帶回家。《西遊記》裡的唐僧明明有人送上仙果，卻被果實的模樣嚇得拒絕入口。",
+    sides:[
+      {keys:["mesopotamia:plant_life","mesopotamia:gilgamesh"],version:"美索不達米亞・蛇奪返老草",
+       text:"吉爾伽美什獲得能使人恢復青春的植物，卻在途中停下來洗浴。蛇趁機吃掉植物，英雄與重獲青春的機會就此擦身而過。",
+       source:["世界歷史百科・吉爾伽美什","https://www.worldhistory.org/article/192/the-eternal-life-of-gilgamesh/"]},
+      {keys:["china:ginseng_fruit_tree","china:wuzhuang_temple"],version:"《西遊記》第二十四回・五莊觀",
+       text:"人參果要經過各三千年的開花、結果、成熟，模樣卻像初生的嬰兒。清風、明月奉命拿來款待唐僧，唐僧誤以為真是孩子，連忙推辭。",
+       source:["《西遊記》第二十四回","https://zh.wikisource.org/zh-hant/西遊記/第024回"]}
+    ]
+  },
+  {
+    kind:"echo", title:"冥界的一年，究竟由誰分攤？",
+    common:"兩部古代詩歌都把離開冥界的條件寫成了一張時間表，卻有不同的人負責履行。",
+    difference:"蘇美文本的半年之約落在替身與他的姊妹身上。希臘頌歌裡，往返兩界的始終是珀耳塞福涅本人，她在地下度過的是三分之一年。",
+    sides:[
+      {keys:["mesopotamia:inanna","mesopotamia:dumuzi"],version:"蘇美詩歌・伊南娜下冥界",
+       text:"伊南娜獲准上來，仍得交出替身。她交出了坐在寶座上的杜姆茲。文本末段雖有殘缺，仍保留他和姊妹各負擔半年冥界時日的安排。",
+       source:["牛津大學 ETCSL・伊南娜下冥界","https://etcsl.orinst.ox.ac.uk/section1/tr141.htm"]},
+      {keys:["greek:persephone","greek:demeter"],version:"《荷馬頌歌》・得墨忒耳頌",
+       text:"女兒回到得墨忒耳身旁，母親卻得先問她在地下吃過什麼。石榴籽讓這次團圓有了期限，女兒每年仍須有三分之一的時間回到冥界。",
+       source:["哈佛大學希臘研究中心・得墨忒耳頌","https://chs.harvard.edu/primary-source/homeric-hymn-to-demeter-sb/"]}
+    ]
+  },
+  {
+    kind:"echo", title:["吃過冥界的食物，還能回家嗎？","死者の国で食事をしたら、もう帰れないのか"],
+    common:["伊弉冉尊和珀耳塞福涅都等到了想帶她們回去的親人。重逢後，兩人都得說出自己在另一個世界吃過什麼。","イザナミとペルセポネは、迎えに来た家族に、死者の国で口にしたものについて語る。"],
+    difference:["《古事記》的夫妻最後隔著巨石訣別。希臘頌歌中的母女每年都還有相聚的時間。食物牽繫兩界，結局卻並不相同。","『古事記』の夫婦は大岩を隔てて別れる。ギリシャの讃歌では、母と娘は毎年ともに過ごせる。食事が二つの世界を結びつける点は同じでも、結末は異なる。"],
+    sides:[
+      {keys:["japan:izanami"],version:["《古事記》・黃泉戶喫","『古事記』の黄泉戸喫"],
+       text:["伊弉諾尊追到黃泉國，請妻子回去繼續造國。伊弉冉尊說丈夫來晚了，她已吃過黃泉灶火烹煮的食物，得先去和黃泉的神商議。","国作りを続けようと迎えに来た夫に、イザナミは、もう黄泉の国のかまどで煮炊きしたものを食べてしまったと答える。それでも帰りたいと願い、黄泉の神に相談しに行く。"],
+       source:[["國學院大學・黃泉國（一）","國學院大學・黄泉国①"],"https://kojiki.kokugakuin.ac.jp/kojiki/%E9%BB%84%E6%B3%89%E5%9B%BD%E2%91%A0/"]},
+      {keys:["greek:persephone"],version:["《得墨忒耳頌》・石榴籽","『デメテル讃歌』のザクロの種"],
+       text:["哈得斯放珀耳塞福涅離開前，讓她吃下一粒石榴籽。她回到母親身邊後說出經過。往後一年中有三分之一要住在地下，其餘時間則能回到眾神身邊。","ハデスはペルセポネを送り出す前にザクロの種を食べさせた。娘は再会した母にそのいきさつを明かす。以後、一年の三分の一を地下で、残りを神々のもとで過ごすことになる。"],
+       source:[["哈佛大學希臘研究中心・得墨忒耳頌","ハーバード大学・デメテル讃歌"],"https://chs.harvard.edu/primary-source/homeric-hymn-to-demeter-sb/"]}
+    ]
+  },
+  {
+    kind:"echo", title:"天界的果實一旦失竊，神仙會怎麼樣？",
+    common:"北歐眾神的蘋果與天庭的蟠桃，都把青春和壽命變成能採摘、保管，也能被偷走的東西。",
+    difference:"北歐諸神失去伊登便日漸衰老。《西遊記》的危機在宴會之前爆發，負責看管果園的人偏偏就是偷桃者。",
+    sides:[
+      {keys:["norse:idunn","norse:thiazi"],version:"《散文埃達》・伊登與蘋果",
+       text:"眾神年老時會吃伊登保管的蘋果恢復青春。洛基把她騙出城，巨人夏基把她擄走。等眾神察覺自己正在衰老，便逼洛基去救她。",
+       source:["《散文埃達》英譯・伊登與蘋果","https://www.gutenberg.org/files/18947/old/18947-h/18947-h.htm"]},
+      {keys:["china:peach_banquet_disorder","china:sun_wukong"],version:"《西遊記》第五回・蟠桃園",
+       text:"悟空聽說園裡三區蟠桃成熟的年數各不相同，最久的要等九千年。他趁人不在採食熟桃，等七仙女奉命來摘宴會用的果子，園子裡已找不到多少熟桃。",
+       source:["《西遊記》第五回","https://zh.wikisource.org/zh-hant/西遊記/第005回"]}
+    ]
   }
 ];
 </script>
@@ -16799,7 +17539,7 @@ function crossName(key,ja){
   const custom=LIVE_EDITS[page][id]?.name;
   if(custom) return custom;
   if(ja){
-    const jp={ 'greek:orpheus':'オルフェウス','yoshitsune:ys_yoshitsune':'源義経','yoshitsune:ys_tengu':'鞍馬大天狗' };
+    const jp={ 'greek:orpheus':'オルフェウス','greek:persephone':'ペルセポネ','yoshitsune:ys_yoshitsune':'源義経','yoshitsune:ys_tengu':'鞍馬大天狗' };
     if(jp[key]) return jp[key];
   }
   if(page==='japan' && !ja && JP_DISPLAY_NAMES_ZH[id]) return JP_DISPLAY_NAMES_ZH[id];
@@ -17085,10 +17825,124 @@ function atlasGraph(rows,keys){
       ${side.keys.map(k=>`<div>${atlasPerson(k)}<button class="atlas-more" data-root="${k}">以此為中心</button></div>`).join('')}
       ${atlasCompare(row)}</article>`;
   });
-  return `<div class="atlas-map"><div class="atlas-root"><label for="atlasCenter">中心節點</label><select id="atlasCenter">${options}</select></div>
+  return `<div class="atlas-map"><div class="atlas-root"><label for="atlasCenterChoice">中心節點</label><select id="atlasCenter" aria-label="中心節點">${options}</select></div>
     <div class="atlas-network"><div class="atlas-hub">${atlasPerson(atlasFocus)}</div><div class="atlas-leaves">${branches.join('')}</div></div></div>`;
 }
+// 保留 select 儲存選項與篩選值，滑鼠、觸控和鍵盤共用一個清單。
+const atlasOptions=document.getElementById('atlasOptions');
+let atlasOwner=null, atlasCursor=-1, atlasPrefix='', atlasTypedAt=0;
+function syncAtlasChoices(){
+  for(const select of atlas.querySelectorAll('select')){
+    let button=document.getElementById(select.id+'Choice');
+    if(!button){
+      button=document.createElement('button');
+      button.type='button';
+      button.id=select.id+'Choice';
+      button.className='atlas-choice';
+      button.setAttribute('role','combobox');
+      button.setAttribute('aria-expanded','false');
+      button.setAttribute('aria-controls',atlasOptions.id);
+      button.setAttribute('aria-label',select.getAttribute('aria-label'));
+      button.append(document.createElement('span'));
+      select.hidden=true;
+      select.after(button);
+      button.addEventListener('click',e=>{
+        e.stopPropagation();
+        if(atlasOwner===select) closeAtlasChoices();
+        else openAtlasChoices(select);
+      });
+      button.addEventListener('keydown',e=>atlasChoiceKey(e,select));
+    }
+    button.firstChild.textContent=select.selectedOptions[0].text;
+  }
+}
+function closeAtlasChoices(){
+  if(!atlasOwner)return;
+  const button=atlasOwner.nextElementSibling;
+  button.setAttribute('aria-expanded','false');
+  button.removeAttribute('aria-activedescendant');
+  atlasOptions.hidden=true;
+  atlasOptions.replaceChildren();
+  atlasOwner=null;
+  atlasCursor=-1;
+  atlasPrefix='';
+}
+function markAtlasChoice(index){
+  const list=atlasOptions.children;
+  list[atlasCursor]?.classList.remove('active');
+  atlasCursor=Math.max(0,Math.min(index,list.length-1));
+  const row=list[atlasCursor];
+  row.classList.add('active');
+  atlasOwner.nextElementSibling.setAttribute('aria-activedescendant',row.id);
+  if(row.offsetTop<atlasOptions.scrollTop)atlasOptions.scrollTop=row.offsetTop-4;
+  else if(row.offsetTop+row.offsetHeight>atlasOptions.scrollTop+atlasOptions.clientHeight)
+    atlasOptions.scrollTop=row.offsetTop+row.offsetHeight-atlasOptions.clientHeight+4;
+}
+function openAtlasChoices(select){
+  closeAtlasChoices();
+  atlasOwner=select;
+  const button=select.nextElementSibling;
+  button.focus({preventScroll:true});
+  button.setAttribute('aria-expanded','true');
+  atlasOptions.setAttribute('aria-label',button.getAttribute('aria-label'));
+  atlasOptions.innerHTML=Array.from(select.options,(o,i)=>
+    `<div role="option" id="atlasOpt${i}" data-index="${i}" aria-selected="${o.selected}">${esc(o.text)}</div>`).join('');
+  const bounds=atlas.getBoundingClientRect(),box=button.getBoundingClientRect();
+  const width=Math.min(bounds.width-16,Math.max(box.width,select.id==='atlasCenter'?340:210));
+  const above=box.top-bounds.top-14,below=bounds.bottom-box.bottom-14;
+  const up=above>below&&below<260;
+  Object.assign(atlasOptions.style,{width:width+'px',left:Math.max(bounds.left+8,Math.min(box.left,bounds.right-width-8))+'px',
+    top:up?'auto':box.bottom+5+'px',bottom:up?innerHeight-box.top+5+'px':'auto',
+    maxHeight:Math.min(390,up?above:below)+'px'});
+  atlasOptions.hidden=false;
+  atlasOptions.scrollTop=0;
+  markAtlasChoice(select.selectedIndex);
+}
+function chooseAtlasOption(i){
+  const select=atlasOwner;
+  closeAtlasChoices();
+  select.selectedIndex=i;
+  select.dispatchEvent(new Event('input',{bubbles:true}));
+  document.getElementById(select.id+'Choice')?.focus({preventScroll:true});
+}
+function atlasChoiceKey(e,select){
+  if(e.ctrlKey||e.metaKey||e.isComposing)return;
+  const key=e.key;
+  if(key==='Tab'){closeAtlasChoices();return;}
+  if(key==='Escape'&&atlasOwner){e.preventDefault();closeAtlasChoices();return;}
+  if(key==='Enter'||key===' '){
+    e.preventDefault();
+    if(atlasOwner)chooseAtlasOption(atlasCursor);
+    else openAtlasChoices(select);
+    return;
+  }
+  const steps={ArrowUp:-1,ArrowDown:1,PageUp:-6,PageDown:6,Home:-Infinity,End:Infinity};
+  if(!Object.hasOwn(steps,key)&&key.length!==1)return;
+  e.preventDefault();
+  if(!atlasOwner)openAtlasChoices(select);
+  if(Object.hasOwn(steps,key)){markAtlasChoice(atlasCursor+steps[key]);return;}
+  atlasPrefix=(e.timeStamp-atlasTypedAt>750?'':atlasPrefix)+key.toLowerCase();
+  atlasTypedAt=e.timeStamp;
+  const hit=Array.from(select.options).findIndex(o=>o.text.toLowerCase().startsWith(atlasPrefix));
+  if(hit>=0)markAtlasChoice(hit);
+}
+atlasOptions.addEventListener('mousedown',e=>e.preventDefault());
+atlasOptions.addEventListener('click',e=>{
+  e.stopPropagation();
+  const row=e.target.closest('[role=option]');
+  if(row)chooseAtlasOption(Number(row.dataset.index));
+});
+function dismissAtlasChoices(e){
+  if(atlasOwner&&!atlasOwner.nextElementSibling.contains(e.target)&&!atlasOptions.contains(e.target))closeAtlasChoices();
+}
+atlas.addEventListener('pointerdown',dismissAtlasChoices);
+atlas.addEventListener('focusin',dismissAtlasChoices);
+atlas.addEventListener('close',closeAtlasChoices);
+atlas.addEventListener('scroll',closeAtlasChoices);
+atlasBody.addEventListener('scroll',()=>{if(atlasOwner?.id==='atlasCenter')closeAtlasChoices();});
+window.addEventListener('resize',closeAtlasChoices);
 function renderAtlas(){
+  closeAtlasChoices();
   const terms=atlasQuery.value.trim().split(/\s+/).map(normalizePageSearch);
   const rows=atlasRows.filter(r=>(!atlasKind.value||atlasKind.value===r.story.kind)
     &&(!atlasPage.value||r.keys.some(k=>k.startsWith(atlasPage.value+':')))&&terms.every(q=>r.terms.includes(q)));
@@ -17098,6 +17952,7 @@ function renderAtlas(){
   atlas.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===atlasMode)));
   atlasBody.innerHTML=!keys.length?'<div class="atlas-empty">沒有符合條件的交匯。<br>請換個關鍵字或清除篩選。</div>':
     atlasMode==='map'?atlasGraph(rows,keys):`<div class="atlas-list">${rows.map(atlasCard).join('')}</div>`;
+  syncAtlasChoices();
   atlasBody.scrollTop=0;
 }
 atlasOpen.addEventListener('click',()=>showAtlas());
@@ -17105,7 +17960,7 @@ atlas.addEventListener('keydown',e=>e.stopPropagation());
 atlas.addEventListener('input',e=>{
   atlasFocus=e.target.id==='atlasCenter'?e.target.value:'';
   renderAtlas();
-  if(atlasFocus && e.target.id==='atlasCenter') document.getElementById('atlasCenter').focus({preventScroll:true});
+  if(atlasFocus && e.target.id==='atlasCenter') document.getElementById('atlasCenterChoice').focus({preventScroll:true});
 });
 atlas.addEventListener('click',e=>{
   e.stopPropagation();
@@ -17119,7 +17974,7 @@ atlas.addEventListener('click',e=>{
   if(b.dataset.root) atlasFocus=b.dataset.root;
   if(b.id==='atlasReset') atlasQuery.value=atlasPage.value=atlasKind.value=atlasFocus='';
   renderAtlas();
-  if(b.dataset.root) document.getElementById('atlasCenter').focus({preventScroll:true});
+  if(b.dataset.root) document.getElementById('atlasCenterChoice').focus({preventScroll:true});
 });
 function crossPortrait(key){
   const [page,id]=key.split(':');

@@ -42,8 +42,59 @@ export async function checkCrossStories(){
   const home=document.getElementById('home');
   home.style.display='flex';
   atlasOpen.click();
-  check(atlas.open&&atlasPage.length===37&&atlasBody.querySelectorAll('article').length===CROSS_STORIES.length&&fits(),'atlas list');
+  check(atlas.open&&atlasPage.length===Object.keys(PANTHEONS).length+2&&atlasBody.querySelectorAll('article').length===CROSS_STORIES.length&&fits(),'atlas list');
   check(new Set([...atlasBody.querySelectorAll('[data-to]')].map(b=>b.dataset.to)).size===crossIndex.size,'directory endpoints');
+  const press=(el,key)=>el.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
+  const picker=select=>{
+    const trigger=one(atlas,'#'+select.id+'Choice');
+    trigger.click();
+    const list=one(atlas,'#atlasOptions'),bounds=rect(list);
+    check(select.hidden&&!list.hidden&&list.children.length===select.length&&
+      getComputedStyle(list).scrollbarWidth==='none'&&bounds.right<=innerWidth&&bounds.left>=0&&
+      bounds.top>=0&&bounds.bottom<=innerHeight&&bounds.height>30,'choice '+select.id);
+    press(trigger,'End');
+    check(list.lastElementChild.classList.contains('active')&&
+      rect(list.lastElementChild).bottom<=rect(list).bottom+1,'scroll '+select.id);
+    press(trigger,'Escape');
+    check(list.hidden&&atlas.open&&trigger.getAttribute('aria-expanded')==='false','dismiss '+select.id);
+    return trigger;
+  };
+  const pageChoice=picker(atlasPage),kindChoice=picker(atlasKind);
+  pageChoice.click();press(pageChoice,'Home');press(pageChoice,'ArrowDown');press(pageChoice,'Enter');
+  check(atlasPage.selectedIndex===1&&pageChoice.textContent===atlasPage.options[1].text,'keyboard page');
+  kindChoice.click();one(atlas,'#atlasOpt1').click();
+  check(atlasKind.selectedIndex===1&&one(atlas,'#atlasOptions').hidden,'click kind');
+  one(atlas,'#atlasReset').click();
+  check(pageChoice.textContent==='全部體系'&&kindChoice.textContent==='全部關係','reset choices');
+  one(atlas,'[data-mode="map"]').click();
+  picker(one(atlas,'#atlasCenter'));
+  one(atlas,'[data-mode="list"]').click();
+  const titles=new Set();
+  for(const story of CROSS_STORIES){
+    const title=crossText(story.title,false);
+    const keys=story.sides.flatMap(s=>s.keys);
+    check(!titles.has(title)&&story.kind in CROSS_KINDS,'title or kind '+title);
+    titles.add(title);
+    check(story.sides.length===2&&new Set(keys).size===keys.length&&
+      new Set(keys.map(k=>k.split(':')[0])).size===2,'ends '+title);
+    const bilingual=keys.some(k=>/^(japan|yokai):/.test(k));
+    for(const side of story.sides){
+      check(side.keys.length&&side.keys.every(k=>k.split(':')[0]===side.keys[0].split(':')[0]&&crossName(k,false)),'page '+title);
+      if(bilingual){
+        check([story.title,story.common,story.difference,side.version,side.text,side.source[0]]
+          .every(v=>Array.isArray(v)&&v.length===2&&v.every(Boolean)),'translation '+title);
+        check(side.keys.every(k=>crossPage(k,true)&&crossName(k,true)),'Japanese link '+title);
+      }
+    }
+  }
+  input(atlasQuery,'奧伊辛 歐辛');
+  check(one(atlasBody,'[data-to="celtic:oisin"]')&&one(atlasBody,'[data-to="fianna:fn_oisin"]'),'Irish names');
+  input(atlasQuery,'因陀羅');
+  input(atlasKind,'variant');
+  check(one(atlasBody,'[data-to="persia:indra_daeva"]')&&!one(atlasBody,'[data-to="buddhism:sakka"]'),'Iranian variant');
+  input(atlasKind,'adoption');
+  check(one(atlasBody,'[data-to="buddhism:sakka"]')&&!one(atlasBody,'[data-to="persia:indra_daeva"]'),'Buddhist adoption');
+  one(atlas,'#atlasReset').click();
   input(atlasQuery,'Siegfried');
   check(one(atlasBody,'[data-to="nibelungen:nb_siegfried"]'),'alias');
   input(atlasPage,'egypt');
@@ -64,7 +115,9 @@ export async function checkCrossStories(){
   check(atlas.open&&atlasFocus==='roland:rl_gabriel'&&atlasQuery.value==='加百列'&&home.style.display!=='none','restore map');
   one(atlas,'[data-mode="list"]').click();one(atlas,'#atlasReset').click();
   input(atlasKind,'same');input(atlasPage,'yokai');
-  check(atlasBody.querySelectorAll('article').length===1,'filters');
+  const sameYokai=CROSS_STORIES.filter(s=>s.kind==='same'&&s.sides.some(side=>side.keys.some(k=>k.startsWith('yokai:'))));
+  check(atlasBody.querySelectorAll('article').length===sameYokai.length&&
+    one(atlasBody,'[data-to="yokai:sugawara_michizane_y"]'),'filters');
   one(atlasBody,'[data-to="yokai:yamatanoorochi_y"]').click();
   await checkTarget('yokai:yamatanoorochi_y');
   check(one(ycontent,'.ycard.has-cross[data-id="yamatanoorochi_y"]'),'yokai badge');
@@ -109,7 +162,7 @@ export async function checkCrossStories(){
       }
     }
   }
-  check(types.size===5&&endpoints.size>=68&&endpoints.size===crossIndex.size,'story coverage');
+  check(types.size===5&&titles.size>=84&&endpoints.size>=234&&endpoints.size===crossIndex.size,'story coverage');
   // Non-matches, including identical IDs belonging to different people.
   for(const page of ['india','buddhism']){
     openPantheon(page);openPanel(nodes.dhritarashtra);
@@ -117,6 +170,10 @@ export async function checkCrossStories(){
   }
   openPantheon('angels');openPanel(nodes.azazel);
   check(!one(panel,'#p-counterpart').style.display&&one(panel,'.cross-entry').hidden,'existing counterpart');
+  const yomi=await open('japan:izanami');
+  toggleJapanLocale();
+  check(yomi.textContent.includes('ペルセポネ')&&!yomi.textContent.includes('珀耳塞福涅'),'Japanese underworld');
+  toggleJapanLocale();
   const src=await open('japan:izanagi');
   toggleJapanLocale();
   check(src.textContent.includes('神話の交差点')&&src.textContent.includes('オルフェウス')&&!src.textContent.includes('俄耳甫斯'),'Japanese');
