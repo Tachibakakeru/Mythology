@@ -52,11 +52,25 @@ for key, relative in entries:
         gap = ImageStat.Stat(ImageChops.difference(image.resize((16, 16)), small.resize((16, 16)))).mean
         assert sum(gap) / 4 < 8, (key, 'Card picture shows something else', gap)  # its own original stays below 4, any other is above 12
 counts = {}
-for namespace in ['japan', 'yokai', 'greek', 'mesopotamia']:
+for namespace in sorted({key.split(':')[0] for key, _ in entries}):
     registered = {relative for _, relative in entries if relative.startswith(f'assets/portraits/{namespace}/')}
     actual = {p.relative_to(root).as_posix() for p in (root / f'assets/portraits/{namespace}').glob('*.png')}
     assert registered == actual, (f'Unregistered or missing {namespace} portraits', registered ^ actual)
     spare = {p.stem for p in (root / f'assets/portraits/thumbs/{namespace}').glob('*')} - {Path(relative).stem for relative in registered}
     assert not spare, (f'Card pictures without a {namespace} portrait', spare)
     counts[namespace] = len(registered)
+    if namespace == 'yokai':
+        continue  # This page uses a lazy grid rather than a zoomable family tree.
+    urls = dict(entries)
+    keys = sorted(key for key in urls if key.startswith(namespace + ':'))
+    with Image.open(root / 'assets' / 'portraits' / 'overview' / (namespace + '.webp')) as sheet:
+        assert sheet.size == (512, 32 * ((len(keys) + 15) // 16)), (namespace, 'Stale overview')
+        for pos, key in enumerate(keys):
+            x, y = 32 * (pos % 16), 32 * (pos // 16)
+            cell = sheet.crop((x, y, x+32, y+32)).resize((12, 12))
+            with Image.open(root / urls[key].replace('portraits/', 'portraits/thumbs/').replace('.png', '.webp')) as small:
+                # Compare visible colors. Fully transparent edge pixels carry arbitrary RGB.
+                gap = ImageStat.Stat(ImageChops.difference(small.resize(cell.size).convert('RGBa'), cell.convert('RGBa'))).mean
+                assert sum(gap)/4 < 8, (key, 'Wrong overview cell', gap)
+print(f'Validated {len(counts)} portrait sets including {len(counts)-1} graph overviews')
 print(f"Portraits OK: {len(entries)} total, {counts['japan']} Japanese, {counts['yokai']} yokai, {counts['greek']} Greek, {counts['mesopotamia']} Mesopotamian; unique RGBA assets, 256px, transparent corners, each with a 128px card picture")

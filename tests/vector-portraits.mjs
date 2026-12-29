@@ -1,4 +1,4 @@
-// Invoked in an isolated test page. Decode all vector sources, then exercise card → detail → lightbox.
+// Require a dedicated painting for each published node. Still diagnose any SVG fallbacks.
 export async function checkIllustrations(){
  const bad=[],unique=new Set(),batch=[];
  let vectors=0;
@@ -33,24 +33,43 @@ export async function checkIllustrations(){
    }
  }
  await decode();
- const samples=['norse:odin','china:jiutian_xuannv','buddhism:avalokiteshvara','demons:bael','egypt:anubis','arthurian:excalibur'];
+ if(vectors)bad.push('Nodes without dedicated portraits: '+vectors);
+ const samples=['norse:odin','china:jiutian_xuannv','buddhism:avalokiteshvara','demons:bael','egypt:anubis','arthurian:excalibur',
+   'ulster:ul_cu','fianna:fn_oisin','celtic:brigid','arthurian:arthur','japan:amaterasu','china:zhinü_star'];
+ for(const [page,group] of Object.entries(PANTHEONS)){
+   if(!samples.some(k=>k.startsWith(page+':')))samples.push(page+':'+group.defs[0][0]);
+ }
  const homeEl=document.getElementById('home');
  homeEl.style.display='none';
  for(const key of samples){
    const [page,id]=key.split(':');
    openPantheon(page);
+   const currentCard=()=>stage.querySelector('.node[data-id="'+id+'"]');
+   let elem=currentCard();
+   if(!elem){bad.push('node '+key);continue;}
+   if(innerWidth>700 && stage.classList.contains('overview') && NODE_PORTRAITS[key]){
+     const style=getComputedStyle(elem,'::after');
+     if(!style.backgroundImage.includes('/overview/'+page+'.webp')||!style.backgroundSize.startsWith('1600%'))bad.push('overview '+key);
+   }
    focusNode(id,false);
    const src=portraitForNode({id},page);
-   const elem=stage.querySelector('.node[data-id="'+id+'"]');
-   const img=panel.querySelector('figure[data-vector] img');
-   if(!img||img.src!==src||!img.alt.includes(nodes[id].name)||!img.dataset.cap.includes('非史料')){bad.push('detail '+key);continue;}
+   const vector=src.startsWith('data:');
+   const img=[...panel.querySelectorAll('figure img')].find(el=>el.getAttribute('src')===src);
+   if(!img||!img.alt.includes(nodes[id].name)||vector!==img.closest('figure').hasAttribute('data-vector')||
+      (vector&&!img.dataset.cap.includes('非史料'))){bad.push('detail '+key);continue;}
+   img.loading='eager';
+   if(key==='fianna:fn_oisin')refreshGraphFonts();
    await img.decode();
-   for(let i=0;i<25&&!elem.classList.contains('vector');i++)await new Promise(r=>requestAnimationFrame(r));
-   if(!elem.classList.contains('vector')||!getComputedStyle(elem,'::after').backgroundImage.includes('data:image/svg+xml'))bad.push('card '+key);
+   if(!img.isConnected){bad.push('detail replaced while decoding '+key);continue;}
+   elem=currentCard();
+   if(!elem?.classList.contains('highlight')){bad.push('lost focus '+key);continue;}
+   for(let i=0;i<25&&!elem.classList.contains('has-portrait');i++)await new Promise(r=>requestAnimationFrame(r));
+   if(elem.classList.contains('vector')!==vector||!decodeURI(getComputedStyle(elem,'::after').backgroundImage).includes(
+        vector?'data:image/svg+xml':portraitThumb(src)))bad.push('card '+key);
    img.click();
    const lb=document.getElementById('imgLightbox');
-   if(!lb.classList.contains('open')||lb.querySelector('img').src!==src)bad.push('lightbox '+key);
+   if(!lb.classList.contains('open')||lb.querySelector('img').src!==img.src)bad.push('lightbox '+key);
    lb.click();
  }
- return {bad:bad.slice(0,20),failCount:bad.length,total:unique.size,vectors,originals:Object.keys(NODE_PORTRAITS).length};
+ return {bad:bad.slice(0,20),failCount:bad.length,samples:samples.length,total:unique.size,vectors,originals:Object.keys(NODE_PORTRAITS).length};
 }
