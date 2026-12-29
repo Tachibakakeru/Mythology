@@ -5,12 +5,55 @@
 <title>神話圖譜・本地即時預覽</title>
 <style>
 html,body{margin:0;height:100%;background:#080e1b;color:#8bc7ef;font:14px system-ui}body{display:flex;flex-direction:column}header{padding:8px 12px}iframe{flex:1;width:100%;border:0;min-height:0}span{margin-left:12px;color:#a9b9ce}
+header{display:flex;align-items:center;gap:7px;white-space:nowrap;color:#c6e6ff;background:#071527;padding:5px 10px;border-bottom:1px solid #254766}
+header::before{content:"";width:6px;height:6px;background:#6cf2d2;border-radius:50%;box-shadow:0 0 7px #76edd9}
+nav{display:flex;gap:4px;margin-left:auto}
+button{font:inherit;font-size:13px;border-radius:7px;color:#bee4ff;background:#102941;border:1px solid #375574;cursor:pointer;padding:5px 10px}
+button:hover,button:focus-visible{background:#215075;color:white}
+button:active{scale:.95}
+@media(max-width:675px){#status{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}header{font-size:12px}button{padding:5px 8px}}
+@media(max-width:349px){header{padding:4px;gap:3px}button{padding:5px}}
 </style>
-<header>神話與傳說・本地即時預覽<span id="status">讀取中…</span></header>
+<header>本地即時預覽<span id="status">讀取中…</span>
+<nav aria-label="設計預覽"><button id="prev" aria-label="上一篇">‹</button><button id="near" title="再次點選輪流看代表節點">近看</button><button id="wide">全圖</button><button id="next" aria-label="下一篇">›</button><button id="compare">交匯</button></nav></header>
 <iframe id="preview" title="神話圖譜"></iframe>
 <script>
 const frame=document.getElementById('preview'),status=document.getElementById('status');
 let page=new URLSearchParams(location.search).get('page')||'aztec',revision='',checking=false;
+let detail=new URLSearchParams(location.search).get('detail')==='1',sample=0;
+function currentPage(){
+  const d=frame.contentDocument,visible=id=>{const e=d?.getElementById(id);return e?.style.display==='block'&&e.style.opacity!=='0';};
+  return visible('yokai')?'yokai':visible('japan')?d.getElementById('japan').dataset.pantheon:'home';
+}
+function switchView(step,zoom){
+  const w=frame.contentWindow,api=w.realmPreview;
+  if(!api)return;
+  const atlas=frame.contentDocument.getElementById('atlas');
+  if(atlas.open)atlas.querySelector('.atlas-x').click();
+  const active=currentPage(),pages=api.pages;
+  const i=pages.indexOf(active);
+  page=pages[i<0?(step<0?pages.length-1:0):(i+step+pages.length)%pages.length];
+  if(page!==active){
+    if(page==='yokai')w.openYokai();else w.openPantheon(page);
+    sample=0;
+  }
+  detail=zoom;
+  if(detail)api.inspect(page,sample++);
+  else{
+    sample=0;
+    if(page==='yokai')w.closeYPanelAndReset();else w.resetView();
+  }
+  history.replaceState(null,'','?page='+page+(detail?'&detail=1':''));
+}
+document.getElementById('prev').onclick=()=>switchView(-1,detail);
+document.getElementById('next').onclick=()=>switchView(1,detail);
+document.getElementById('near').onclick=()=>switchView(0,true);
+document.getElementById('wide').onclick=()=>switchView(0,false);
+document.getElementById('compare').onclick=()=>{
+  const atlas=frame.contentDocument.getElementById('atlas');
+  if(atlas?.open)atlas.querySelector('.atlas-x').click();
+  else frame.contentWindow.showAtlas?.();
+};
 frame.addEventListener('load',()=>{
   if(typeof frame.contentWindow.openPantheon!=='function')return;
   // 同時保留既有體系與新增傳說；存檔重載時不把日本等舊頁誤換回預設。
@@ -24,6 +67,12 @@ frame.addEventListener('load',()=>{
   }else{
     if(!existing.includes(page)&&![...frame.contentWindow.document.querySelectorAll('[data-legend]')].some(c=>c.dataset.legend===page))page='aztec';
     frame.contentWindow.openPantheon(page);
+  }
+  if(detail&&page!=='atlas'&&page!=='home'){
+    const w=frame.contentWindow;
+    frame.contentDocument.fonts.ready.then(()=>requestAnimationFrame(()=>{
+      if(detail&&w.realmPreview){w.realmPreview.inspect(page,0);sample=1;}
+    }));
   }
   status.textContent='已更新 '+new Date().toLocaleTimeString('zh-TW')+'（存檔後自動更新）';
 });

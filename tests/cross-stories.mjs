@@ -82,10 +82,10 @@ export async function checkCrossStories(){
   const ids=[...atlasBody.querySelectorAll('[data-story]')].map(b=>Number(b.dataset.story));
   check(latest.getAttribute('aria-pressed')==='true'&&ids.length===CROSS_STORIES.length-atlasRecentStart&&
     ids.every((v,i)=>v===atlasRecentStart+i)&&fits(),'latest stories');
-  input(atlasPage,'india');
+  input(atlasPage,'mabinogion');
   input(atlasKind,'echo');
-  input(atlasQuery,'折弓');
-  check(one(atlasBody,'[data-to="india:rama"]')&&one(atlasBody,'[data-to="arthurian:arthur"]'),'latest combined filters');
+  input(atlasQuery,'椋鳥');
+  check(one(atlasBody,'[data-to="mabinogion:mb_branwen"]')&&one(atlasBody,'[data-to="greek:philomela"]'),'latest combined filters');
   one(atlas,'[data-mode=map]').click();
   check(one(atlasBody,'.atlas-branch')&&latest.getAttribute('aria-pressed')==='true','latest map');
   one(atlas,'[data-mode=list]').click();
@@ -133,11 +133,17 @@ export async function checkCrossStories(){
     ['天照 洛希','japan:amaterasu','kalevala:kv_louhi'],
     ['者行孫 沒有人','china:purple_gourd_xiyou','greek:odysseus'],
     ['刑天 葫蘆樹','china:xingtian','maya:my_calabash_head'],
-    ['磨石 庫勒沃','maya:my_wood_revolt','kalevala:kv_kullervo']
+    ['磨石 庫勒沃','maya:my_wood_revolt','kalevala:kv_kullervo'],
+    ['折弓 亞瑟','india:rama','arthurian:arthur'],
+    ['紫微大帝 諸天','china:ziwei_dadi','buddhism:deva_ziwei'],
+    ['黑門山 舍米哈札','angels:shemihazah','demons:shemihazah'],
+    ['驢耳 尾巴','greek:midas','maya:my_monkey_change'],
+    ['琴 龜殼','greek:hermes','kalevala:kv_kantele']
   ]){
     input(atlasQuery,query);
-    const item=one(atlasBody,'[data-to="'+left+'"]')?.closest('.atlas-item');
-    check(item&&one(item,'[data-to="'+right+'"]'),'cross-page query '+query);
+    // 同一節點可能出現在多個搜尋結果中，要核對的是同一則比較內的兩個端點。
+    const items=[...atlasBody.querySelectorAll('[data-to="'+left+'"]')].map(btn=>btn.closest('.atlas-item'));
+    check(items.some(item=>item&&one(item,'[data-to="'+right+'"]')),'cross-page query '+query);
   }
   one(atlas,'#atlasReset').click();
   const titles=new Set();
@@ -233,7 +239,7 @@ export async function checkCrossStories(){
       }
     }
   }
-  check(types.size===5&&titles.size>=250&&endpoints.size>=726&&endpoints.size===crossIndex.size,'story coverage');
+  check(types.size===5&&titles.size>=300&&endpoints.size>=833&&endpoints.size===crossIndex.size,'story coverage');
   // Non-matches, including identical IDs belonging to different people.
   for(const page of ['india','buddhism']){
     openPantheon(page);openPanel(nodes.dhritarashtra);

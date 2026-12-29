@@ -54,6 +54,7 @@ diagnostic: try {
       await request('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<=700});
       const info=await evaluate(`(async()=>{
         const bad=[],check=(t,d)=>{if(!t)bad.push(d);};
+        const seals=new Set();
         for(const key of [...Object.keys(PANTHEONS),'yokai']){
           const y=key==='yokai';if(y)openYokai();else openPantheon(key);
           const host=y?document.querySelector('#yokai'):japanEl;
@@ -61,6 +62,40 @@ diagnostic: try {
           const bar=host.querySelector('#topbar,#ytopbar'),nav=bar.querySelector('.realm-jumps');
           const fold=bar.querySelector('.realm-fold'),links=[...nav.querySelectorAll('button')];
           check(links.length===3&&host.style.getPropertyValue('--scene').includes(key+'.webp'),key+' art');
+          const seal=host.style.getPropertyValue('--sign');
+          check(seal&&!seals.has(seal)&&host.style.getPropertyValue('--mount')&&host.style.getPropertyValue('--folio').includes(key+'.webp'),key+' heraldry');
+          seals.add(seal);
+          if(y){
+            const compactGallery=matchMedia('(max-width:700px) and (max-height:490px)').matches;
+            const portrait=ycontent.querySelector('.ycard-portrait');
+            check(portrait?.offsetWidth>=(compactGallery?44:70)&&portrait.offsetHeight===portrait.offsetWidth,key+' gallery');
+          }else{
+            const cards=Object.values(nodes).sort((a,b)=>a.py-b.py);
+            for(let i=0;i<cards.length;i++){
+              const a=cards[i];
+              for(let j=i+1;j<cards.length&&cards[j].py<a.py+a.h;j++){
+                check(Math.abs(cards[j].px-a.px)>=NODE_W-.01,key+' collision '+a.id+' / '+cards[j].id);
+              }
+            }
+            if(scale<.41&&view.height>200){
+              placePins();
+              const pins=[...signposts.children];
+              check(!signposts.hidden&&pins.length>0,key+' landmarks');
+              for(const [i,p] of pins.entries()){
+                const a=rect(p);
+                check(a.width&&nodes[p.dataset.node]&&a.left>=view.left&&a.right<=view.right&&a.top>=view.top&&a.bottom<=view.bottom,key+' landmark bounds '+p.dataset.node);
+                for(const b of pins.slice(i+1).map(rect))check(a.right<=b.left||b.right<=a.left||a.bottom<=b.top||b.bottom<=a.top,key+' landmark overlap');
+              }
+              if(key==='japan'&&pins.length){
+                pinToggle.click();check(signposts.hidden,key+' hide landmarks');
+                pinToggle.click();placePins();
+                const pin=signposts.firstChild;
+                pin.click();
+                check(editingNodeId===pin.dataset.node&&panel.classList.contains('open')&&signposts.hidden,key+' jump');
+                resetView();
+              }
+            }
+          }
           if(!y)check(scale*totalH<=view.height+2&&scale*totalW<=view.width+2,key+' overview');
           const controls=[...bar.querySelectorAll(':scope > button,:scope > h2,.realm-jumps button,.groupPickerBtn,input')].filter(el=>el.offsetWidth);
           for(const [i,b] of controls.entries()){
@@ -75,6 +110,13 @@ diagnostic: try {
               const sheet=y?ypanel:panel;
               check((y?currentYokaiId:editingNodeId)===btn.dataset.id&&sheet.classList.contains('open')&&
                 btn.getAttribute('aria-current')==='true',key+' '+btn.dataset.id);
+              if(!y){
+                const target=stage.querySelector('.node[data-id="'+btn.dataset.id+'"]');
+                const style=getComputedStyle(target),portrait=getComputedStyle(target,'::after');
+                const vertical=target.classList.contains('icon-panel');
+                check(target.offsetWidth===NODE_W&&Math.abs(target.offsetHeight-nodes[btn.dataset.id].h)<1,key+' measured size '+btn.dataset.id);
+                check(style.borderImageSource.includes('svg')&&parseFloat(portrait.width)>=(vertical?54:40),key+' closeup '+btn.dataset.id);
+              }
               if(btn===links[0]){
                 fold.click();
                 check(sheet.classList.contains('open'),key+' panel closed while folding');
@@ -88,6 +130,38 @@ diagnostic: try {
       })()`);
       console.log(JSON.stringify({width,height,realmFailures:info}));
       if(info.length)process.exitCode=1;
+    }
+    // Exercise the actual live preview, including its initial font/layout timing and iframe controls.
+    for(const [width,height] of [[759,853],[320,692]]){
+      await request('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<=700});
+      await request('Page.navigate',{url:'http://127.0.0.1:7788/tools/preview.html?page=japan&detail=1'});
+      for(let i=0;i<160;i++){
+        if(await evaluate("!!document.querySelector('#preview')?.contentDocument?.querySelector('.node.highlight[data-id=tsukuyomi]')").catch(()=>false))break;
+        await new Promise(r=>setTimeout(r,80));
+      }
+      const previewFailures=await evaluate(`(async()=>{
+        const bad=[],doc=document.querySelector('#preview').contentDocument;
+        const press=id=>document.getElementById(id).click();
+        const shown=(id,expectHighlight=true)=>{
+          const el=doc.querySelector('.node[data-id="'+id+'"]'),r=el?.getBoundingClientRect();
+          const wrap=doc.getElementById('canvasWrap').getBoundingClientRect();
+          if(!r||r.width<=0||r.left<wrap.left-1||r.right>wrap.right+1||r.top<wrap.top-1||r.bottom>wrap.bottom+1||
+            (expectHighlight&&!el.classList.contains('highlight'))||doc.querySelector('#panel.open'))bad.push('near '+id);
+        };
+        if(document.documentElement.scrollWidth>innerWidth)bad.push('toolbar');
+        shown('tsukuyomi');
+        if(innerWidth>=750){shown('amaterasu',false);shown('susanoo',false);}
+        press('near');shown('amaterasu');
+        press('wide');
+        if(doc.querySelector('.node.highlight'))bad.push('wide');
+        press('compare');
+        if(!doc.querySelector('#atlas[open]'))bad.push('atlas');
+        press('compare');
+        if(doc.querySelector('#atlas[open]'))bad.push('close');
+        return bad;
+      })()`);
+      console.log(JSON.stringify({width,height,previewFailures}));
+      if(previewFailures.length)process.exitCode=1;
     }
     if(pageErrors.length)throw new Error(pageErrors.join('\n'));
     break diagnostic;
