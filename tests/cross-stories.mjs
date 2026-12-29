@@ -80,6 +80,21 @@ export async function checkCrossStories(){
   check(one(atlasBody,'[data-to="mabinogion:mb_mabon"]')&&one(atlasBody,'[data-to="arthurian:bedivere"]'),'Mabon rescue');
   input(atlasQuery,'鐵砧');
   check(one(atlasBody,'[data-to="arthurian:sword_stone"]')&&one(atlasBody,'[data-to="norse:gram"]'),'swords on anvil');
+  // A query may draw one term from each side. Both destinations must be on the same card.
+  for(const [query,left,right] of [
+    ['斯穆卡內 紅蟻','maya:my_xmucane_grinding','aztec:az_red_ant'],
+    ['托特 赫耳墨斯','egypt:thoth','greek:hermes'],
+    ['第五號角 亞巴頓','angels:trumpet_5','demons:abaddon'],
+    ['阿斯托爾福 哈耳庇厄','roland:rl_magic_horn','greek:harpyiai_note'],
+    ['鍾馗 克蘇魯','china:wudaozi_zhongkui','cthulhu:call_of_cthulhu_note'],
+    ['白水素女 金螺','china:whitewater_maiden','panji:pj_snail_form'],
+    ['六甲 宗保','china:jiutian_xuannv','yang:yj_zongbao'],
+    ['雅克普 珀耳修斯','manas:mn_jakyp','greek:perseus']
+  ]){
+    input(atlasQuery,query);
+    const item=one(atlasBody,'[data-to="'+left+'"]')?.closest('.atlas-item');
+    check(item&&one(item,'[data-to="'+right+'"]'),'cross-page query '+query);
+  }
   one(atlas,'#atlasReset').click();
   const titles=new Set();
   for(const story of CROSS_STORIES){
@@ -174,7 +189,7 @@ export async function checkCrossStories(){
       }
     }
   }
-  check(types.size===5&&titles.size>=100&&endpoints.size>=285&&endpoints.size===crossIndex.size,'story coverage');
+  check(types.size===5&&titles.size>=150&&endpoints.size>=489&&endpoints.size===crossIndex.size,'story coverage');
   // Non-matches, including identical IDs belonging to different people.
   for(const page of ['india','buddhism']){
     openPantheon(page);openPanel(nodes.dhritarashtra);
