@@ -984,6 +984,145 @@
   @media(prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
   }
+  /* 卷首、導覽列與各卷紋飾 */
+  :is(#japan,#yokai)[data-motif]{
+    --pan:clamp(112px,16dvh,166px);--rail:56px;--toolbar-height:calc(var(--pan) + var(--rail));
+    --gutter:clamp(14px,2.6vw,56px);--sky-focus:var(--foil);--sky-accent:var(--ice);
+    --accent:var(--ice);--theme-secondary:var(--foil);--glint:color-mix(in srgb,var(--ice) 33%,var(--line));
+    --pool:color-mix(in srgb,var(--bg2),var(--ice) 5%);
+  }
+  :root[data-theme="light"] :is(#japan,#yokai)[data-motif]{
+    --sky-accent:color-mix(in srgb,var(--ice) 25%,#002648);--accent:var(--sky-accent);--sky-focus:#975216;}
+  :is(#japan #topbar,#yokai #ytopbar){
+    height:var(--toolbar-height);padding:var(--pan) var(--gutter) 0;gap:8px;flex-wrap:nowrap;
+    align-items:center;align-content:center;isolation:isolate;backdrop-filter:none;
+    background:linear-gradient(110deg,#041127 5%,color-mix(in srgb,var(--ice) 16%,#061634) 56%,#07122a) 0 0/100% var(--pan) no-repeat,
+      linear-gradient(90deg,var(--pool),var(--bg2));border-color:var(--glint);}
+  /* 寬螢幕保留原畫高度，將左側接到標題的靛藍漸層，避免裁去人物頭部。 */
+  #japan:is([data-pantheon=yoshitsune],[data-pantheon=gesar],[data-pantheon=yang],
+    [data-pantheon=kalevala],[data-pantheon=mabinogion],[data-pantheon=manas]){--scene-ratio:12.5;}
+  :is(#japan #topbar,#yokai #ytopbar)::before{
+    content:"";position:absolute;right:0;top:0;width:min(100%,calc(var(--pan) * var(--scene-ratio,6.15)));
+    height:var(--pan);z-index:-2;pointer-events:none;
+    background:linear-gradient(90deg,#031129e6 0%,#06173099 21%,transparent 58%),linear-gradient(0deg,#03102287,transparent 34%),var(--scene) 62% 30%/cover #081b39;
+    mask-image:linear-gradient(90deg,transparent,black 32%);
+    box-shadow:inset 0 -1px color-mix(in srgb,var(--foil) 55%,transparent);}
+  :is(#japan #topbar,#yokai #ytopbar)::after{
+    content:"";position:absolute;left:0;top:0;width:40%;height:var(--pan);z-index:-1;pointer-events:none;opacity:.11;
+    background:var(--trim) left -6px top/72px 36px;mask-image:linear-gradient(110deg,black,transparent 88%);}
+  :is(#japan #topbar,#yokai #ytopbar) h2{
+    position:absolute;left:calc(var(--gutter) + 60px);top:calc(var(--pan) * .33);transform:translateY(-50%);
+    line-height:1.25;max-width:70%;overflow:hidden;text-overflow:ellipsis;font-size:clamp(24px,2.2vw,38px);
+    font-weight:800;color:#fff;letter-spacing:.09em;text-shadow:0 2px 9px #000f26,0 0 28px #034685;}
+  :is(#japan #topbar,#yokai #ytopbar) h2::after{content:attr(data-verse);display:block;
+    font:600 12px/1.6 var(--serif);letter-spacing:.24em;color:var(--foil);margin-top:3px;}
+  :is(#japan #topbar,#yokai #ytopbar) :is(#backBtn,#yBackBtn){
+    position:absolute;left:var(--gutter);top:calc(var(--pan) * .33 - 21px);width:42px;height:42px;
+    display:grid;place-items:center;line-height:0;padding:0;font-size:0;color:#fff;border-radius:50%;background:#061936ba;border-color:var(--ice);}
+  :is(#backBtn,#yBackBtn)::before{content:'←';font:22px/40px system-ui;}
+  .realm-jumps{position:absolute;top:calc(var(--pan) * .75 - 16px);left:var(--gutter);display:flex;gap:8px;max-width:67%;}
+  :is(#japan #topbar,#yokai #ytopbar) .realm-jumps button[data-id]{
+    display:flex;align-items:center;gap:7px;padding:2px 12px 2px 4px;min-width:0;min-height:33px;
+    color:#f4fbff;background:#061632d9;border-radius:25px;border-color:#b7dcff73;font:600 13px/1.2 var(--serif);
+    transition:background .16s,border-color .16s,transform .16s;}
+  :is(#japan #topbar,#yokai #ytopbar) .realm-jumps button[aria-current="true"][data-id]{
+    color:var(--foil);border-color:var(--foil);background:#0b2b52;box-shadow:0 0 12px #000a1f;}
+  .realm-jumps button span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+  .realm-jumps img{width:25px;height:25px;border-radius:50%;border:1px solid var(--foil);}
+  .realm-jumps button:not(:has(img))::before{content:"";margin:0 3px 0 8px;flex:none;width:6px;height:6px;transform:rotate(45deg);background:var(--foil);}
+  :is(#japan #topbar,#yokai #ytopbar) .realm-jumps button[data-id]:is(:hover,:focus-visible){
+    border-color:var(--foil);background:#174571;transform:translateY(-2px);color:white;}
+  :is(#japan #topbar,#yokai #ytopbar) .realm-jumps button[data-id]:active{transform:scale(.96);}
+  :is(#japan #topbar,#yokai #ytopbar) > button:not(#backBtn,#yBackBtn),:is(#topbar,#ytopbar) .groupPickerWrap{flex:none;}
+  :is(#japan #topbar,#yokai #ytopbar) :is(#searchBox,#ysearchBox){order:-1;flex:1 1 auto;min-width:228px;max-width:440px;}
+  :is(#japan #topbar,#yokai #ytopbar) :is(#searchInput,#ysearchInput){height:38px;border-color:var(--glint);border-radius:20px;}
+  :is(#japan #topbar,#yokai #ytopbar) > button:is([onclick="exportHTML()"]){margin-left:auto;}
+  :is(#japan #topbar,#yokai #ytopbar) .groupPickerWrap{order:-1;}
+  :is(#japan #topbar,#yokai #ytopbar) .groupPickerBtn{width:auto;min-width:36px;padding:4px 10px;}
+  .groupPickerBtn::after{content:attr(data-label);margin-left:6px;font-size:13px;}
+  :is(#japan #canvasWrap,#yokai #ycanvasWrap){
+    top:var(--toolbar-height);
+    background-image:radial-gradient(ellipse at 55% -8%,color-mix(in srgb,var(--ice) 12%,transparent),transparent 67%),
+      radial-gradient(circle,color-mix(in srgb,var(--ice) 16%,transparent) .8px,transparent 1px);
+    background-size:auto,26px 26px;}
+  :is(#japan #canvasWrap,#yokai #ycanvasWrap)::before{
+    content:"";position:absolute;pointer-events:none;inset:0;opacity:.095;
+    background:var(--trim) center top/84px 42px;mask-image:linear-gradient(115deg,#000,transparent 29%,transparent 71%,#000);}
+  :is(#japan #canvasWrap,#yokai #ycanvasWrap)::after{
+    content:"";position:absolute;pointer-events:none;inset:auto 0 0;height:min(33%,17vw);
+    background:var(--scene) center bottom/cover;opacity:.12;mask-image:linear-gradient(transparent,black);z-index:0;}
+  #japan #stage,#yokai #ycontent{z-index:1;}
+  #japan .node,#yokai .ycard{border-radius:var(--leaf);border-color:var(--glint);}
+  #japan #stage:not(.overview) .node,#yokai .ycard{
+    background:linear-gradient(90deg,var(--foil),transparent) 12px 0/42% 2px no-repeat,
+      linear-gradient(125deg,var(--pool),var(--card) 74%);}
+  #japan .node.has-portrait::after{border-color:color-mix(in srgb,var(--ice) 50%,var(--foil));}
+  #japan .groupbox .glabel,#yokai .ygroup-title{border-radius:var(--leaf);font-family:var(--serif);}
+  #japan #stage:not(.overview) .node.highlight,#yokai .ycard.highlight{background-color:var(--pool);outline:2px solid var(--sky-focus);outline-offset:3px;}
+  :is(#zoomCtrl,#yzoomCtrl){border:1px solid var(--glint);padding:4px;background:var(--bg2);border-radius:22px;gap:3px;}
+  :is(#zoomCtrl,#yzoomCtrl) button{background:var(--pool);border-radius:50%;color:var(--sky-accent);}
+  :is(#panel,#ypanel){border-color:var(--glint);}
+  :is(#panel,#ypanel) .p-kana::after{content:"";display:block;margin-top:9px;height:9px;background:var(--trim) left/24px 12px;
+    mask-image:linear-gradient(90deg,#000,transparent 90%);opacity:.82;}
+  :is(#panel,#ypanel) .p-name{letter-spacing:.06em;}
+  :is(#panel,#ypanel) .p-namelabel{border-radius:var(--leaf);}
+  @media (min-width:701px){#japan #panel,#yokai #ypanel{top:var(--toolbar-height);}}
+  @media (max-width:1500px){#japan #legend{display:none;}}
+  @media (max-width:1050px){
+    :is(#japan #topbar,#yokai #ytopbar){gap:5px;padding-inline:9px;}
+    :is(#japan #topbar,#yokai #ytopbar) > button{padding:5px 7px;font-size:12px;min-height:34px;}
+    .groupPickerBtn::after{display:none;}
+  }
+  @media (max-width:800px){
+    :is(#japan,#yokai)[data-motif]{--pan:110px;--rail:88px;--gutter:12px;}
+    :is(#japan #topbar,#yokai #ytopbar){flex-wrap:wrap;align-content:center;gap:5px;}
+    :is(#japan #topbar,#yokai #ytopbar) :is(#searchBox,#ysearchBox){order:2;min-width:0;flex:0 0 100%;max-width:none;}
+    :is(#japan #topbar,#yokai #ytopbar) .groupPickerWrap{order:0;}
+    :is(#japan #topbar,#yokai #ytopbar) h2{font-size:22px;left:64px;max-width:calc(100% - 70px);}
+    :is(#japan #topbar,#yokai #ytopbar) h2::after{font-size:11px;letter-spacing:.12em;}
+    .realm-jumps{gap:5px;max-width:calc(100% - 24px);}
+    :is(#japan #topbar,#yokai #ytopbar) .realm-jumps button[data-id]{padding-right:8px;gap:4px;font-size:12px;}
+    :is(#japan #topbar,#yokai #ytopbar) .realm-jumps img{width:21px;height:21px;}
+  }
+  @media (max-width:560px){
+    :is(#japan #topbar,#yokai #ytopbar){gap:5px 3px;padding-inline:6px;}
+    :is(#japan #topbar,#yokai #ytopbar) > button{padding:4px;font-size:12px;}
+    :is(#japan #topbar,#yokai #ytopbar) .groupPickerBtn{min-width:30px;padding:4px 6px;}
+    :is(#japan #topbar,#yokai #ytopbar) h2{font-size:19px;}
+    :is(#japan #topbar,#yokai #ytopbar) h2[data-long="yes"]{font-size:clamp(13px,3.75vw,18px);}
+    :is(#japan #topbar,#yokai #ytopbar) :is(#exportBtn,#favFilterBtn){font-size:0;}
+    #exportBtn::before{content:'📥';font-size:14px;}#favFilterBtn::before{content:'⭐';font-size:14px;}
+  }
+  @media(max-height:620px){
+    :is(#japan,#yokai)[data-motif]{--pan:54px;}
+    :is(#japan #topbar,#yokai #ytopbar) h2{top:calc(var(--pan) / 2);font-size:17px;}
+    :is(#japan #topbar,#yokai #ytopbar) :is(#backBtn,#yBackBtn){top:6px;}
+    :is(#japan #topbar,#yokai #ytopbar) h2::after,.realm-jumps{display:none;}
+  }
+  @media(max-height:500px) and (min-width:561px){
+    :is(#japan,#yokai)[data-motif]{--rail:48px;}
+    :is(#japan #topbar,#yokai #ytopbar){flex-wrap:nowrap;}
+    :is(#japan #topbar,#yokai #ytopbar) :is(#searchBox,#ysearchBox){order:-1;flex:1 1 auto;}
+    :is(#japan #topbar,#yokai #ytopbar) :is(#exportBtn,#favFilterBtn){font-size:0;}
+    #exportBtn::before{content:'📥';font-size:14px;}#favFilterBtn::before{content:'⭐';font-size:14px;}
+  }
+  :is(#japan #topbar,#yokai #ytopbar) button.realm-fold:not([hidden]){
+    position:absolute;top:9px;right:10px;padding:0;display:grid;place-items:center;width:35px;height:35px;
+    border-radius:50%;border-color:#abcdef82;background:#061632bb;color:#fff;}
+  .realm-compact .realm-fold svg{transform:rotate(180deg);}
+  :is(#japan,#yokai)[data-motif].realm-compact{--pan:54px;}
+  :is(#japan,#yokai).realm-compact :is(#topbar,#ytopbar) h2{top:27px;font-size:17px;max-width:calc(100% - 123px);}
+  :is(#japan,#yokai).realm-compact :is(#topbar,#ytopbar) :is(#backBtn,#yBackBtn){top:6px;}
+  :is(#japan,#yokai).realm-compact :is(#topbar,#ytopbar) h2::after,.realm-compact .realm-jumps{display:none;}
+  #yokai .ygroup{border-radius:var(--leaf);border-color:var(--glint);}
+  #yokai .ygroup h3{font-family:var(--serif);letter-spacing:.09em;}
+  #yokai #ycontent{position:relative;}
+  @media(max-width:560px){:is(#japan #topbar,#yokai #ytopbar) h2{max-width:calc(100% - 115px);}}
+  @media(max-height:620px){:is(#japan #topbar,#yokai #ytopbar) button.realm-fold:not([hidden]){display:none;}}
+  @media(max-width:389px),(max-height:500px) and (max-width:719px){
+    :is(#japan #topbar,#yokai #ytopbar) :is(#resetBtn,#yResetBtn){width:32px;font-size:0;line-height:0;}
+    :is(#resetBtn,#yResetBtn)::before{content:"↺";font:20px/1 system-ui;}
+  }
 </style>
 </head>
 <body>
@@ -13579,6 +13718,7 @@ function toggleJapanLocale(){
   japanLocale = japanLocale==='ja' ? 'zh-TW' : 'ja';
   localStorage.setItem('japanLocale', japanLocale);
   applyJapanLocale();
+  setRealm(document.getElementById('yokai').style.display==='block'?'yokai':'japan');
   showEditForm('p'); showEditForm('yp');   // 有草稿的表單再打開時重新帶入，沒改過的欄位才會是新的語言
   if(currentPantheon==='japan' && document.getElementById('japan').style.display==='block'){
     layoutNodes(); renderGraph(); cullGraph(); updateText(); if(editingNodeId) openPanel(nodes[editingNodeId]);
@@ -16222,6 +16362,656 @@ const CROSS_STORIES = [
       {keys:["greek:alkinoos","greek:odysseus"],version:"《奧德賽》第八卷・只要告訴我你的故鄉",
        text:"阿爾喀諾俄斯請陌生客人說出家鄉的位置。他解釋，當地船隻不用一般的舵，也不用舵手，能領會人心，知道各地城鎮與田野，即使海上雲霧籠罩也能送人回家。",
        source:["荷馬《奧德賽》第八卷・巴特勒英譯","https://classics.mit.edu/Homer/odyssey.8.viii.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"誰能舉起廳中的武器？",
+    common:"一件眾人無法駕馭的武器，讓少年的身分在眾目睽睽下改變。",
+    difference:"羅摩應的是婚約條件，亞瑟卻是替義兄找劍，意外揭開王位歸屬。",
+    sides:[
+      {keys:["india:rama","india:sita","india:shiva"],version:"《羅摩衍那》童年篇・折弓",
+       text:"悉多的父王珍藏濕婆的大弓，求婚的諸王連抬起它都辦不到。羅摩受命一試，拉弓時弓身迸裂，巨響震倒旁人，國王遂遣使商談婚事。",
+       source:["《羅摩衍那》格里菲斯英譯","https://www.gutenberg.org/files/24869/24869-h/24869-h.html"]},
+      {keys:["arthurian:arthur","arthurian:kay","arthurian:sword_stone"],version:"《亞瑟之死》第一卷・石與鐵砧",
+       text:"比武當天，凱忘了帶劍。亞瑟回去取劍卻進不了門，便拔走教堂外石上鐵砧中的劍。養父要兄弟重試，才看出能拔劍的人只有亞瑟。",
+       source:["馬洛禮《亞瑟之死》上卷","https://www.gutenberg.org/files/1251/1251-h/1251-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"一紙王命，誰還能收留流亡者？",
+    common:"兩位戰士都得離開自己的家，最先受考驗的是願意跟隨他們的人。",
+    difference:"羅摩親自守住父親的承諾。熙德經過的城鎮，連提供食宿都會招來王罰。",
+    sides:[
+      {keys:["india:rama","india:dasharatha","india:kaikeyi","india:sita","india:lakshmana"],version:"《羅摩衍那》阿逾陀篇・兩道承諾",
+       text:"凱凱伊要求十車王兌現昔日的兩個許諾，立婆羅多為王，讓羅摩入林十四年。羅摩接受放逐，悉多和弟弟拉克什曼那也堅持同行。",
+       source:["《羅摩衍那》格里菲斯英譯","https://www.gutenberg.org/files/24869/24869-h/24869-h.html"]},
+      {keys:["cid:cd_exile","cid:cd_cid","cid:cd_burgos","cid:cd_alfonso"],version:"《熙德之歌》第一唱・城門內的女孩",
+       text:"熙德來到布爾戈斯，平日投宿的屋舍大門緊閉。一個九歲女孩告訴他，國王下令誰收留他就要失去財產和雙眼。熙德只好轉往城外紮營。",
+       source:["《熙德之歌》英譯","https://www.gutenberg.org/files/6088/6088-h/6088-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"遠行者把什麼留給了繼承人？",
+    common:"王者離開宮廷，一件隨身物品成了親人表明立場的憑據。",
+    difference:"婆羅多以鞋履代兄攝政。忒勒馬科斯讓出父親的弓，自己仍站在父親這邊。",
+    sides:[
+      {keys:["india:bharata","india:rama"],version:"《羅摩衍那》阿逾陀篇・王子的鞋履",
+       text:"婆羅多入林勸兄長回都。羅摩堅持守約，婆羅多便請他踏上鞋履，帶回去供作王權象徵。自己住在城外，等待十四年期滿再將國政交還。",
+       source:["《羅摩衍那》格里菲斯英譯","https://www.gutenberg.org/files/24869/24869-h/24869-h.html"]},
+      {keys:["greek:telemachos","greek:odysseus","greek:penelope"],version:"《奧德賽》第二十一卷・兒子試弓",
+       text:"潘妮洛普設下弓箭考驗，兒子先試。到了第四次，忒勒馬科斯眼看就要拉開弓，卻見喬裝的父親示意制止，於是把弓放回，讓求婚者依序上場。",
+       source:["荷馬《奧德賽》巴特勒英譯","https://www.gutenberg.org/files/1727/1727-h/1727-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"婚宴前的箭要穿過什麼？",
+    common:"想迎娶女子的競爭者必須在複雜的障礙中把箭射準，勝者的真身卻少有人知道。",
+    difference:"阿周那贏得初次婚約。奧德修斯回到自己家中，藉比賽取回武器。",
+    sides:[
+      {keys:["india:arjuna","india:draupadi","india:pandava_note"],version:"《摩訶婆羅多》選婿篇・高空的標靶",
+       text:"黑公主的父親設下高懸的標靶，箭還得穿過轉動圓盤上的孔。混在婆羅門行列裡的阿周那上前張弓命中，黑公主捧著花環走向勝者。",
+       source:["《摩訶婆羅多》杜特英譯","https://www.gutenberg.org/files/19630/19630-h/19630-h.htm"]},
+      {keys:["greek:odysseus","greek:penelope"],version:"《奧德賽》第二十一卷・十二把斧",
+       text:"求婚者輪番試弓都拉不開。老乞丐接過弓，像樂師調弦般從容上弦，坐著便把箭射穿一整排斧頭。眾人這才要面對真正的屋主。",
+       source:["荷馬《奧德賽》巴特勒英譯","https://www.gutenberg.org/files/1727/1727-h/1727-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"武士為何躲進廚房？",
+    common:"宮廷裡不起眼的差事，讓戰士得以暫時收起自己的名字。",
+    difference:"怖軍和兄弟必須躲過敵人的追查，加雷斯則想讓事蹟先於家世說話。",
+    sides:[
+      {keys:["india:bhima","india:arjuna","india:pandava_note"],version:"《摩訶婆羅多》毗羅吒篇・隱名的一年",
+       text:"兄弟們流亡的最後一年若被認出，就得重新受罰。力大無窮的怖軍在毗羅吒王的廚房任職，阿周那則換了名字，到宮裡教授歌舞。",
+       source:["《摩訶婆羅多》杜特英譯","https://www.gutenberg.org/files/19630/19630-h/19630-h.htm"]},
+      {keys:["arthurian:gareth","arthurian:kay","arthurian:arthur"],version:"《亞瑟之死》第七卷・漂亮的手",
+       text:"無名少年來到亞瑟的宮廷，先求一年的食宿。凱笑他有一雙漂亮的手，把他安置在廚房。等到有人前來求救，少年才要求承擔冒險。",
+       source:["馬洛禮《亞瑟之死》上卷","https://www.gutenberg.org/files/1251/1251-h/1251-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"戰車停下的那一刻，誰肯等他？",
+    common:"戰場上短暫的失去防護，讓對手有機會決定是否出手。",
+    difference:"迦爾納要求暫停交戰卻遭反駁。赫克托耳是在盔甲的縫隙間被找出致命弱點。",
+    sides:[
+      {keys:["india:karna","india:arjuna","india:krishna","india:kurukshetra"],version:"《摩訶婆羅多》迦爾納之死・陷車",
+       text:"迦爾納的車輪陷入鬆土。他要求阿周那等他把車扶正，黑天卻歷數對方陣營先前的不義。爭辯沒有救回迦爾納，阿周那的箭結束了決戰。",
+       source:["《摩訶婆羅多》杜特英譯","https://www.gutenberg.org/files/19630/19630-h/19630-h.htm"]},
+      {keys:["greek:hektor","greek:achilleus","greek:patroklos"],version:"《伊里亞德》第二十二卷・鎧甲的缺口",
+       text:"赫克托耳穿著從帕特羅克洛斯身上奪來的盔甲。原來的主人阿基里斯打量整副武裝，發現頸部仍有一處露在甲外，便將長矛擲向那裡。",
+       source:["荷馬《伊里亞德》蒲柏英譯","https://www.gutenberg.org/files/6130/6130-h/6130-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"日落以前，一定得追上仇敵嗎？",
+    common:"太陽西沉成了戰場的倒數計時，少年之死把長輩推向追擊。",
+    difference:"阿周那親口設定報仇期限。查理曼向上天求來更多的白晝。",
+    sides:[
+      {keys:["india:arjuna","india:abhimanyu","india:kurukshetra"],version:"《摩訶婆羅多》德羅納篇・落日前的誓言",
+       text:"阿周那回營才得知兒子阿毗曼紐在包圍中喪命。他立誓次日日落前要殺死阻斷援軍的勝車王，若不能做到，便以自己的性命抵償。",
+       source:["《摩訶婆羅多》杜特英譯","https://www.gutenberg.org/files/19630/19630-h/19630-h.htm"]},
+      {keys:["roland:rl_charlemagne","roland:rl_sun","roland:rl_roland"],version:"《羅蘭之歌》追擊・不落的太陽",
+       text:"查理曼趕回山口，見到陣亡的後衛。天色漸晚，他下馬禱告，求日光停留。史詩寫太陽果然停在天上，大軍於是得以繼續追趕逃兵。",
+       source:["《羅蘭之歌》英譯","https://www.gutenberg.org/cache/epub/391/pg391-images.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"能押上自己的自由，還能押上妻子嗎？",
+    common:"一場宮廷集會裡，女子的命運被男子當成可以處置的財產，話語權卻受到挑戰。",
+    difference:"黑公主當眾追問賭注是否合法。克麗塞伊絲的父親先求贖回女兒，拒絕引來瘟疫。",
+    sides:[
+      {keys:["india:draupadi","india:yudhishthira","india:duryodhana"],version:"《摩訶婆羅多》骰子篇・黑公主的問題",
+       text:"堅戰接連輸去財富、兄弟和自己，接著又把黑公主押上。使者來召她時，她要他先回去問，丈夫究竟先輸掉自己，還是先輸掉妻子？",
+       source:["《摩訶婆羅多》杜特英譯","https://www.gutenberg.org/files/19630/19630-h/19630-h.htm"]},
+      {keys:["greek:agamemnon","greek:apollon","greek:achilleus"],version:"《伊里亞德》第一卷・祭司求贖",
+       text:"阿波羅的祭司帶著贖禮來到希臘軍營，請求領回被俘的女兒。阿伽門農拒絕放人，祭司向神祈求，疫病便降在軍中，迫使眾人再度集會。",
+       source:["荷馬《伊里亞德》蒲柏英譯","https://www.gutenberg.org/files/6130/6130-h/6130-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"敵軍裡竟有自己的至親？",
+    common:"兩場親族相殘的戰爭，都留下太晚說出的血緣。",
+    difference:"昆蒂在戰後向仍活著的兒子們揭露身分。魯斯塔姆親手看見自己當年留下的信物。",
+    sides:[
+      {keys:["india:kunti","india:karna","india:arjuna"],version:"《摩訶婆羅多》戰後哀悼・長兄的祭水",
+       text:"勝方為死者獻水時，昆蒂要求兒子們也祭奠迦爾納。她坦承那位與他們敵對一生的戰士是自己早年生下的長子，倖存的兄弟這才明白死者和自己的關係。",
+       source:["《摩訶婆羅多》杜特英譯","https://www.gutenberg.org/files/19630/19630-h/19630-h.htm"]},
+      {keys:["rostam:rs_rostam","rostam:rs_sohrab","rostam:rs_tahmineh"],version:"《列王紀》魯斯塔姆與索赫拉布",
+       text:"索赫拉布負傷之後說出父親的名字。魯斯塔姆查看青年臂上的信物，認出那是自己託塔赫米娜留給孩子的東西。先前在戰場上未能說清的身世，終於得到印證。",
+       source:["大都會藝術博物館・魯斯塔姆與索赫拉布","https://www.metmuseum.org/art/collection/search/453265"]}
+    ]
+  },
+  {
+    kind:"echo", title:"失去摯愛之後，公主願意另嫁嗎？",
+    common:"主君以一門新婚事回應親人遭逢的災難，女子的故事卻走向相反的結局。",
+    difference:"奧德拒絕以王子替代羅蘭。熙德的女兒們歷經公開申訴後，才有了新的婚約。",
+    sides:[
+      {keys:["roland:rl_aude","roland:rl_roland","roland:rl_charlemagne"],version:"《羅蘭之歌》第二六八節・奧德",
+       text:"奧德迎上查理曼，詢問未婚夫羅蘭在哪裡。國王告訴她噩耗，又提出讓自己的兒子娶她。奧德不肯在羅蘭死後另嫁，倒在國王腳邊。",
+       source:["《羅蘭之歌》英譯","https://www.gutenberg.org/cache/epub/391/pg391-images.html"]},
+      {keys:["cid:cd_cid","cid:cd_trial","cid:cd_remarriage"],version:"《熙德之歌》第三唱・再婚的使者",
+       text:"熙德為遭丈夫凌虐遺棄的兩個女兒向王廷申訴。納瓦拉與阿拉貢的使者來為王子求婚，國王也參與安排，詩篇以兩姐妹的新婚與家族聲譽作結。",
+       source:["《熙德之歌》英譯","https://www.gutenberg.org/files/6088/6088-h/6088-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"遠方的使者怎麼證明見過要找的人？",
+    common:"生者很難親赴另一個國度確認親人的消息，往返的信物便有了分量。",
+    difference:"悉多回贈首飾盼來援軍。巴德爾歸還的是自己葬禮上的祭品，回來的只有使者。",
+    sides:[
+      {keys:["india:hanuman","india:sita","india:rama"],version:"《羅摩衍那》美妙篇・林苑相見",
+       text:"哈奴曼找到囚於楞伽的悉多。她認出使者帶來的羅摩戒指，知道丈夫仍在尋找她。臨別時她也交出一件髮飾，託哈奴曼帶回去給羅摩。",
+       source:["《羅摩衍那》格里菲斯英譯","https://www.gutenberg.org/files/24869/24869-h/24869-h.html"]},
+      {keys:["norse:baldr","norse:draupnir","norse:odin","norse:hel"],version:"《散文埃達》欺騙古魯菲・赫爾之行",
+       text:"奧丁把德勞普尼爾放在巴德爾的火葬堆上。赫爾莫德到冥界請求放人時，巴德爾把那只臂環託他帶還父親，自己卻還得等待萬物的眼淚。",
+       source:["安德森英譯《散文埃達》","https://www.gutenberg.org/files/18947/old/18947-h/18947-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"小小的藥，為何要飛上天去找？",
+    common:"兩位救援者都得趕在生命消逝前，把凡人手邊沒有的藥帶回來。",
+    difference:"哈奴曼索性帶走山頭。勒明蓋寧的母親則得分辨蜜蜂幾次取回的藥膏。",
+    sides:[
+      {keys:["india:hanuman","india:sanjivani","india:lakshmana"],version:"《羅摩衍那》戰爭篇・負山取藥",
+       text:"拉克什曼那受傷倒下，哈奴曼奉命遠飛尋找救命藥草。抵達山上卻辨不出要採的草，他便拔起整座山頭飛回軍中，讓懂得用藥的人接手。",
+       source:["《羅摩衍那》格里菲斯英譯","https://www.gutenberg.org/files/24869/24869-h/24869-h.html"]},
+      {keys:["kalevala:kv_lemminkainen","kalevala:kv_mother"],version:"《卡勒瓦拉》第十五歌・蜜蜂的旅程",
+       text:"母親從冥河撈回勒明蓋寧，重新接合他的身體，又差蜜蜂去尋藥。直到蜜蜂飛越日月星辰，取回天上的蜜膏，她才讓兒子醒來。",
+       source:["《卡勒瓦拉》克勞福德英譯","https://www.gutenberg.org/cache/epub/5186/pg5186-images.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"一位女子離家，為何引來兩軍對陣？",
+    common:"兩支軍隊跨海而來，都為了帶回被敵方王族帶走的女子。",
+    difference:"悉多遭劫持。海倫如何離開斯巴達，荷馬讓人物自己回顧，保留後悔與責任的問題。",
+    sides:[
+      {keys:["india:ravana","india:rama","india:sita","india:jatayu"],version:"《羅摩衍那》森林篇・金鹿之後",
+       text:"羅摩追逐金鹿遠離住處，拉克什曼那也被呼救聲引走。羅波那以修行者的打扮接近悉多，隨後劫她升空。老鷲闍多尤奮力攔阻，仍被砍傷。",
+       source:["《羅摩衍那》格里菲斯英譯","https://www.gutenberg.org/files/24869/24869-h/24869-h.html"]},
+      {keys:["greek:helene","greek:paris","greek:menelaos"],version:"《伊里亞德》第三卷・城牆上的回望",
+       text:"海倫在城樓上指認希臘軍中的熟人，向普里阿摩斯說起自己當初隨帕里斯離家，留下女兒和親友。城下，墨涅拉俄斯和帕里斯正要決鬥。",
+       source:["荷馬《伊里亞德》蒲柏英譯","https://www.gutenberg.org/files/6130/6130-h/6130-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"跨不過去的海，要造橋還是造船？",
+    common:"英雄都先來到海邊，親手改變原本無路可走的處境。",
+    difference:"羅摩得替整支軍隊開路。奧德修斯只有一個人，出了海仍躲不過風暴。",
+    sides:[
+      {keys:["india:rama","india:hanuman","india:ravana","india:sugriva"],version:"《羅摩衍那》戰爭篇・通往楞伽的橋",
+       text:"羅摩與蘇格利婆的軍隊來到海岸，對岸就是羅波那的城。海神指點那羅有築橋的本領，眾軍搬來樹木山石，終於有了可以渡海的道路。",
+       source:["《羅摩衍那》格里菲斯英譯","https://www.gutenberg.org/files/24869/24869-h/24869-h.html"]},
+      {keys:["greek:odysseus","greek:kalypso","greek:poseidon"],version:"《奧德賽》第五卷・漂離孤島",
+       text:"卡呂普索交給奧德修斯工具，帶他去找適合的樹。他砍木造筏，裝上船帆離開小島。波塞冬在海上發現他，又掀起巨浪打散木筏。",
+       source:["荷馬《奧德賽》巴特勒英譯","https://www.gutenberg.org/files/1727/1727-h/1727-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"親人和追隨者，應該保全哪一方？",
+    common:"在可能滅族的戰爭裡，兄弟情分和政治忠誠拉向不同方向。",
+    difference:"毘毗沙那轉投敵營，貢特爾的弟弟們則不肯犧牲自己的臣屬換取生路。",
+    sides:[
+      {keys:["india:vibhishana","india:ravana","india:rama"],version:"《羅摩衍那》戰爭篇・渡海投奔",
+       text:"毘毗沙那勸兄長羅波那送還悉多，受到斥責後離開楞伽。羅摩陣中有人懷疑他是細作，羅摩仍決意保護這位前來尋求庇護的人。",
+       source:["《羅摩衍那》格里菲斯英譯","https://www.gutenberg.org/files/24869/24869-h/24869-h.html"]},
+      {keys:["nibelungen:nb_gunther","nibelungen:nb_gernot","nibelungen:nb_giselher","nibelungen:nb_hagen"],version:"《尼伯龍根之歌》宴廳受困・交出哈根的條件",
+       text:"克里姆希爾德提出交出哈根就能脫身。她的兄弟們即使困在敵眾之中，仍不肯為保全自己而出賣同行的武士。宴廳很快陷入火海。",
+       source:["《尼伯龍根之歌》舒姆韋英譯","https://www.gutenberg.org/files/1151/1151-h/1151-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"巨獸來到船底，英雄把牠帶上來了嗎？",
+    common:"水下的龐然大物讓一趟航程中斷，英雄與牠的較量就發生在船邊。",
+    difference:"索爾的釣線被同船者割斷。維納莫伊寧留下魚骨，讓它發出樂聲。",
+    sides:[
+      {keys:["norse:thor","norse:jormungandr"],version:"《散文埃達》欺騙古魯菲・出海垂釣",
+       text:"索爾以牛頭作餌，釣到環繞世界的大蛇。雙腳用力踏穿船底，他才把蛇頭拉到船邊。巨人赫米爾見狀大驚，在雷錘落下前割斷了釣線。",
+       source:["安德森英譯《散文埃達》","https://www.gutenberg.org/files/18947/old/18947-h/18947-h.htm"]},
+      {keys:["kalevala:kv_vainamoinen","kalevala:kv_kantele"],version:"《卡勒瓦拉》第四十歌・梭魚之骨",
+       text:"眾人的船停住不動，原來船底擱在一條巨大的梭魚身上。維納莫伊寧斬魚脫困，宴後又拾起魚的顎骨和尖牙，製成第一把康特勒琴。",
+       source:["《卡勒瓦拉》克勞福德英譯","https://www.gutenberg.org/cache/epub/5186/pg5186-images.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"絲帶與繡線，怎麼制服刀槍難傷的對手？",
+    common:"尋常兵器對付不了的強敵，都因纖細柔軟的東西而陷入絕境。",
+    difference:"芬里爾擔心受騙而索取人質。齊格飛甚至不知道自己衣服上的記號已經出賣了他。",
+    sides:[
+      {keys:["norse:fenrir","norse:gleipnir","norse:tyr"],version:"《散文埃達》欺騙古魯菲・束狼",
+       text:"芬里爾曾掙斷兩道重鐵鍊。矮人拿貓的腳步聲、山的根等奇物製成細帶，牠反而起疑。提爾將手放進狼口擔保，狼才肯一試，這次卻掙不脫了。",
+       source:["安德森英譯《散文埃達》","https://www.gutenberg.org/files/18947/old/18947-h/18947-h.htm"]},
+      {keys:["nibelungen:nb_cross","nibelungen:nb_hagen","nibelungen:nb_kriemhild","nibelungen:nb_siegfried"],version:"《尼伯龍根之歌》第十五、十六歌・絲線十字",
+       text:"哈根自稱想在戰場保護齊格飛。克里姆希爾德便在丈夫衣上縫一枚小十字，標出龍血沒有沾到的地方。到泉邊俯身飲水時，標記卻替哈根指明了下手處。",
+       source:["《尼伯龍根之歌》舒姆韋英譯","https://www.gutenberg.org/files/1151/1151-h/1151-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"失去一隻手，誰能說自己贏了？",
+    common:"兩段故事都以留在敵人那裡的一截肢體，證明一場壓制已經完成。",
+    difference:"提爾主動拿手擔保，承擔眾神背約的代價。格倫德爾為逃生而失去手臂。",
+    sides:[
+      {keys:["norse:tyr","norse:fenrir"],version:"《散文埃達》欺騙古魯菲・狼口中的手",
+       text:"眾神看見細帶越掙越緊，全都笑起來，只有提爾笑不出來。沒有人願意照先前的說法解開束縛，芬里爾於是咬斷擔保人的手。",
+       source:["安德森英譯《散文埃達》","https://www.gutenberg.org/files/18947/old/18947-h/18947-h.htm"]},
+      {keys:["beowulf:bw_beowulf","beowulf:bw_grendel","beowulf:bw_arm"],version:"《貝奧武夫》鹿廳夜戰・屋頂下的戰利品",
+       text:"格倫德爾闖進廳堂，想像往常一樣抓人，卻被貝奧武夫反手扣住。怪物逃回沼地時，手臂連著肩部留在廳內，成了眾人清晨看見的證物。",
+       source:["《貝奧武夫》霍爾英譯","https://www.gutenberg.org/files/16328/16328-h/16328-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"一座寶庫沉沒，還有誰能享用它？",
+    common:"寶物從人手裡落入水中，英雄的勝負得看岸上的人還能得到什麼。",
+    difference:"哈根以沉寶阻止別人取得財力。桑波碎裂後，漂到岸上的殘片仍能帶來收成。",
+    sides:[
+      {keys:["nibelungen:nb_rhine","nibelungen:nb_hagen","nibelungen:nb_kriemhild","nibelungen:nb_hoard"],version:"《尼伯龍根之歌》第十九歌・萊茵沉寶",
+       text:"克里姆希爾德拿寶藏贈予來客，漸漸聚集支持者。哈根擔心她藉此招來替她復仇的武士，便把財寶沉入萊茵河，自己日後也沒能取回。",
+       source:["《尼伯龍根之歌》舒姆韋英譯","https://www.gutenberg.org/files/1151/1151-h/1151-h.htm"]},
+      {keys:["kalevala:kv_sampo","kalevala:kv_louhi","kalevala:kv_eagle_battle","kalevala:kv_vainamoinen"],version:"《卡勒瓦拉》第四十三歌・爭奪桑波",
+       text:"洛希化作巨鷹追上載著桑波的船。雙方在海上交戰，桑波墜海碎裂。維納莫伊寧收集被海浪送回陸地的碎片，祈求它們為田野帶來豐收。",
+       source:["《卡勒瓦拉》克勞福德英譯","https://www.gutenberg.org/cache/epub/5186/pg5186-images.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"英雄死後，寶藏應該埋給誰？",
+    common:"戰士臨終前交代珍寶的去向，留下來的人決定它能不能再進入人間。",
+    difference:"貝奧武夫相信財寶會有益於族人，結尾卻把它重新埋起來。亞瑟則堅持立即把劍還給湖水。",
+    sides:[
+      {keys:["beowulf:bw_beowulf","beowulf:bw_wiglaf","beowulf:bw_hoard","beowulf:bw_funeral"],version:"《貝奧武夫》終章・海岬墳丘",
+       text:"維格拉夫把龍穴裡的珍寶帶到垂死的國王面前。貝奧武夫為族人取得財寶而感謝上天，族人最後卻把金器放進海岬的墓丘，寶物又留在地下。",
+       source:["《貝奧武夫》霍爾英譯","https://www.gutenberg.org/files/16328/16328-h/16328-h.htm"]},
+      {keys:["arthurian:arthur","arthurian:bedivere","arthurian:excalibur"],version:"《亞瑟之死》第二十一卷・最後的命令",
+       text:"貝德維爾捨不得把華美的劍丟進湖裡，兩次空手回報。亞瑟從他描述的平靜水面聽出他沒有照辦。第三次劍終於飛出，一隻手伸出湖面把它接住。",
+       source:["馬洛禮《亞瑟之死》下卷","https://www.gutenberg.org/files/1252/1252-h/1252-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"英雄替自己挑墳地，為何一個望海，一個望林？",
+    common:"臨終的英雄把安葬地點交給最信任的同伴，留下的地標也勾勒了他生前活動的天地。",
+    difference:"羅賓漢讓箭的落點作主。貝奧武夫希望航海人從遠方就能辨認自己的墓丘。",
+    sides:[
+      {keys:["robinhood:rh_robin","robinhood:rh_last_arrow","robinhood:rh_john"],version:"派爾《羅賓漢的冒險》尾聲・窗外的一箭",
+       text:"羅賓漢在修院裡請小約翰拿來弓箭，記住箭落在哪裡，就把自己葬在哪裡。他最後一次坐直身體拉滿長弓，讓箭飛出敞開的窗。",
+       source:["派爾《羅賓漢的冒險》","https://www.gutenberg.org/cache/epub/10148/pg10148-images.html"]},
+      {keys:["beowulf:bw_beowulf","beowulf:bw_wiglaf","beowulf:bw_funeral"],version:"《貝奧武夫》終章・海員眼中的墓丘",
+       text:"貝奧武夫吩咐維格拉夫，火葬之後要在臨海高地築起醒目的墓丘。往後船隻越過海面，水手便能指著這座海岬，叫出他的名字。",
+       source:["《貝奧武夫》霍爾英譯","https://www.gutenberg.org/files/16328/16328-h/16328-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"一座窄橋和一處渡口，為什麼只能過一人？",
+    common:"狹窄水道迫使兩名武士面對面交手，誰也無法輕易繞過對方。",
+    difference:"羅賓漢輸了比試卻多得一個夥伴。庫丘林守住渡口，失去的卻是昔日同門。",
+    sides:[
+      {keys:["robinhood:rh_robin","robinhood:rh_john","robinhood:rh_pyle_story"],version:"派爾《羅賓漢的冒險》序篇・木橋相逢",
+       text:"羅賓漢和一名高大陌生人在窄橋上互不相讓。為求公平，他收起弓，另砍一根長棍較量。落水之後他反而招攬對手，林中從此多了小約翰。",
+       source:["派爾《羅賓漢的冒險》","https://www.gutenberg.org/cache/epub/10148/pg10148-images.html"]},
+      {keys:["ulster:ul_cu","ulster:ul_ford","ulster:ul_ferdiad","ulster:ul_gae_bulg"],version:"《奪牛長征記》費迪亞德之戰・渡口",
+       text:"昔日一起習武的兩人在渡口連戰多日，夜裡還互送食物與療傷之物。最後庫丘林用腳發出加耶伯格，抱起被他刺死的費迪亞德，放聲哀悼。",
+       source:["《奪牛長征記》鄧恩英譯","https://www.gutenberg.org/files/16464/16464-h/16464-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"朋友的最後一擊，該怎麼接住？",
+    common:"兩位長年並肩或一同習武的戰士，在死亡逼近時竟把兵器指向了彼此。",
+    difference:"奧利維耶已經看不清人，還來得及道歉。費迪亞德明知對面是誰，仍背負決鬥的使命。",
+    sides:[
+      {keys:["roland:rl_oliver_death","roland:rl_oliver","roland:rl_roland"],version:"《羅蘭之歌》山口之戰・誤擊",
+       text:"奧利維耶失血過多，視線模糊，一劍砍中羅蘭的頭盔。聽到朋友的聲音才明白自己打中了誰。他請求原諒，羅蘭趕緊告訴他自己沒有受傷。",
+       source:["《羅蘭之歌》英譯","https://www.gutenberg.org/cache/epub/391/pg391-images.html"]},
+      {keys:["ulster:ul_ferdiad","ulster:ul_cu","ulster:ul_scathach"],version:"《奪牛長征記》費迪亞德之戰・同門相認",
+       text:"費迪亞德原本不願迎戰，梅芙以許諾和羞辱相逼。他與庫丘林當面追憶同在斯卡塔赫門下學藝的日子，回憶終究沒能使他們放下武器。",
+       source:["《奪牛長征記》鄧恩英譯","https://www.gutenberg.org/files/16464/16464-h/16464-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"勇士最怕被說膽怯，會怎麼回應？",
+    common:"武士要保護自己的名聲，眾人卻得一起承擔他如何回答挑戰的後果。",
+    difference:"羅蘭怕吹號有損榮譽，拖延求援。貝奧武夫則用另一段經歷重新說明比賽的結果。",
+    sides:[
+      {keys:["roland:rl_horn_debate","roland:rl_oliver","roland:rl_roland","roland:rl_olifant"],version:"《羅蘭之歌》山口之戰・吹號之爭",
+       text:"奧利維耶看見敵軍人數，幾次催促羅蘭吹響象牙號。羅蘭擔心有辱家族和法蘭克人的聲譽。等他終於決定求援，朋友反過來責怪他錯失時機。",
+       source:["《羅蘭之歌》英譯","https://www.gutenberg.org/cache/epub/391/pg391-images.html"]},
+      {keys:["beowulf:bw_unferth","beowulf:bw_breca","beowulf:bw_beowulf"],version:"《貝奧武夫》鹿廳宴席・游泳之爭",
+       text:"烏恩弗斯翻出貝奧武夫與布雷卡比游泳的往事，暗示一個輸家也對付不了格倫德爾。貝奧武夫細說風浪如何分開兩人，又說自己在海上殺了多頭怪物。",
+       source:["《貝奧武夫》霍爾英譯","https://www.gutenberg.org/files/16328/16328-h/16328-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"談好的停戰，怎麼毀在一支箭或一把劍上？",
+    common:"兩軍都在等待和談結果，旁人的一個動作卻讓全軍重新開戰。",
+    difference:"特洛伊城下有人刻意破壞盟誓。亞瑟與莫德雷德兩軍則都把自衛的動作誤認成進攻信號。",
+    sides:[
+      {keys:["greek:menelaos","greek:paris","greek:athena"],version:"《伊里亞德》第三至四卷・盟誓破裂",
+       text:"雙方以帕里斯和墨涅拉俄斯的決鬥決定海倫的歸屬。決鬥未能善終，雅典娜又化身戰士，引誘潘達洛斯向墨涅拉俄斯射箭，盟約就此破裂。",
+       source:["荷馬《伊里亞德》蒲柏英譯","https://www.gutenberg.org/files/6130/6130-h/6130-h.htm"]},
+      {keys:["arthurian:arthur","arthurian:mordred"],version:"《亞瑟之死》第二十一卷・草叢中的蛇",
+       text:"亞瑟和莫德雷德剛談妥條件，一名騎士被蛇咬傷，拔劍想殺蛇。兩邊事先都接到看見對方拔劍就動手的命令，眼前的和平只維持了片刻。",
+       source:["馬洛禮《亞瑟之死》下卷","https://www.gutenberg.org/files/1252/1252-h/1252-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"戰場上最後一口水，誰能把它送到？",
+    common:"激戰結束，最後守在同伴身旁的人放下武器，試著用水喚醒傷者。",
+    difference:"圖爾平連河邊都未能抵達。維格拉夫曾讓國王再開口，卻無法用同樣的辦法留住他的生命。",
+    sides:[
+      {keys:["roland:rl_turpin","roland:rl_turpin_death","roland:rl_olifant","roland:rl_roland"],version:"《羅蘭之歌》山口之戰・號角變成水器",
+       text:"圖爾平看見羅蘭昏倒，伸手拿起象牙號，打算用它到附近河流取水。身負重傷的主教只走出幾步便跌倒。羅蘭醒來，輪到他為主教哀悼。",
+       source:["《羅蘭之歌》英譯","https://www.gutenberg.org/cache/epub/391/pg391-images.html"]},
+      {keys:["beowulf:bw_wiglaf","beowulf:bw_beowulf","beowulf:bw_last_battle"],version:"《貝奧武夫》屠龍之後・最後的交談",
+       text:"維格拉夫替負傷的國王清洗血跡。從龍穴取回財寶後，他又以水喚醒主人，聽見國王的最後託付。逃散的戰士回來時，他仍守在旁邊，用水也再喚不醒國王。",
+       source:["《貝奧武夫》霍爾英譯","https://www.gutenberg.org/files/16328/16328-h/16328-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"裝滿金銀的容器，打開後會看見什麼？",
+    common:"兩次看來微小的財物移動，先救了一個逃難的人，卻把風險留給旁人。",
+    difference:"熙德用沙箱換得出征的資金。逃亡者拿走的是真金杯，尋物的龍卻燒向整片聚落。",
+    sides:[
+      {keys:["cid:cd_chests","cid:cd_cid","cid:cd_martin"],version:"《熙德之歌》第一唱・密封的抵押品",
+       text:"熙德被逐，急需供養部下。他請馬丁安排兩只沉重箱子作抵押，要求借款人一年內不得打開。箱內鋪滿的是沙，貸款卻是真金白銀。",
+       source:["《熙德之歌》英譯","https://www.gutenberg.org/files/6088/6088-h/6088-h.htm"]},
+      {keys:["beowulf:bw_cup","beowulf:bw_dragon","beowulf:bw_last_battle"],version:"《貝奧武夫》晚年篇・少了一只杯子",
+       text:"一名逃避懲罰的人誤入龍窟，取走寶杯以求主人寬恕。守寶的龍醒來發現足跡，反覆搜查都找不回杯子，入夜後便飛出去焚燒民居。",
+       source:["《貝奧武夫》霍爾英譯","https://www.gutenberg.org/files/16328/16328-h/16328-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"看到父親手上的武器，孩子害怕什麼？",
+    common:"兩位父親在眾人面前面對自己的幼子，戰士的裝備突然成了家人間的障礙。",
+    difference:"赫克托耳可以摘下頭盔安撫孩子。泰爾卻被迫用最熟悉的武器瞄準兒子。",
+    sides:[
+      {keys:["greek:hektor","greek:andromache"],version:"《伊里亞德》第六卷・城門前的頭盔",
+       text:"安德洛瑪刻帶著奶媽和兒子與赫克托耳相見。孩子被銅盔上的馬鬃嚇得往奶媽懷裡躲。夫妻倆笑了，父親摘盔放在地上，抱起孩子向眾神祝禱。",
+       source:["荷馬《伊里亞德》蒲柏英譯","https://www.gutenberg.org/files/6130/6130-h/6130-h.htm"]},
+      {keys:["tell:tl_tell","tell:tl_walter","tell:tl_crossbow","tell:tl_apple"],version:"席勒《威廉・泰爾》第三幕・廣場上的父子",
+       text:"蓋斯勒命泰爾射落兒子頭上的蘋果。瓦爾特相信父親的箭術，拒絕被綁或蒙眼。平常仰賴弩保護家人的父親，這回必須把它舉向孩子。",
+       source:["席勒《威廉・泰爾》英譯","https://www.gutenberg.org/files/6788/6788-h/6788-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"當王命變成街上一頂帽子",
+    common:"城裡的人接到命令，必須以日常動作向一位並不在場的權力者表示服從。",
+    difference:"泰爾經過柱子沒有行禮，被當場攔下。布爾戈斯居民則隔著鎖上的門保護家人。",
+    sides:[
+      {keys:["tell:tl_hat","tell:tl_guards","tell:tl_tell","tell:tl_gessler"],version:"席勒《威廉・泰爾》第一、三幕・柱上的帽子",
+       text:"總督下令在阿爾特多夫廣場高掛帽子，過路人要像面見本人一樣致敬。泰爾帶著兒子經過時沒有行禮，守衛上前拘捕，引來居民圍觀和抗議。",
+       source:["席勒《威廉・泰爾》英譯","https://www.gutenberg.org/files/6788/6788-h/6788-h.htm"]},
+      {keys:["cid:cd_alfonso","cid:cd_burgos","cid:cd_exile"],version:"《熙德之歌》第一唱・國王的封書",
+       text:"熙德抵達以前，蓋有王印的警告已經送到城裡。居民在窗前望著他流淚，卻沒人敢開門。熙德踢向門板也無濟於事，最後在河邊落腳。",
+       source:["《熙德之歌》英譯","https://www.gutenberg.org/files/6088/6088-h/6088-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"前方有人要死，該怎麼面對預言？",
+    common:"一行人即將渡過危險的水域，領隊卻已先得知同行者的死訊。",
+    difference:"哈根試著製造反例。奧德修斯把預言藏起一半，擔心水手恐懼得放下船槳。",
+    sides:[
+      {keys:["nibelungen:nb_waterwomen","nibelungen:nb_hagen"],version:"《尼伯龍根之歌》第二十五歌・多瑙河渡船",
+       text:"水中女子預告只有隨行教士能活著回鄉。哈根把不諳水性的教士扔下船，想試試預言可靠與否。眼見他竟回到岸邊，哈根便知道旅途凶險。",
+       source:["《尼伯龍根之歌》舒姆韋英譯","https://www.gutenberg.org/files/1151/1151-h/1151-h.htm"]},
+      {keys:["greek:odysseus","greek:kirke"],version:"《奧德賽》第十二卷・海峽前的沉默",
+       text:"喀耳刻預告斯庫拉會從船上抓走六人。奧德修斯告訴同伴如何通過塞壬的水域，卻沒說接下來有這頭海怪，怕他們棄槳躲進艙底。",
+       source:["荷馬《奧德賽》巴特勒英譯","https://www.gutenberg.org/files/1727/1727-h/1727-h.htm"]}
+    ]
+  },
+  {
+    kind:"adoption", title:"唐三藏取經，僧傳中的玄奘為何一定要回家？",
+    common:"從中土到印度求法、攜帶佛經回國的旅程，成了小說安排西行故事的骨架。",
+    difference:"僧傳寫的是已在印度求學的玄奘決定東歸，小說把使命提早放在出發前的君臣對話裡。",
+    sides:[
+      {keys:["buddhism:xuanzang"],version:"《大唐大慈恩寺三藏法師傳》卷五・去留之辯",
+       text:"在印度求學多年，玄奘準備帶著經像回國。同道勸他留在佛陀的故鄉。他回答，佛法貴在流通，自己既然已經受益，怎能遺下其他還未明白教法的人？",
+       source:["《大唐大慈恩寺三藏法師傳》卷五","https://zh.wikisource.org/zh-hant/大唐大慈恩寺三藏法師傳/卷05"]},
+      {keys:["china:tangsanzang_xiyou","china:guanyin_xiyou"],version:"《西遊記》第十二回・御弟辭行",
+       text:"觀音在法會上指點西天有大乘經典，玄奘自願前去。唐太宗與他結為兄弟，送行時又把一撮故鄉的土放進酒杯，叮嚀他別忘記回來。",
+       source:["《西遊記》第 12 回","https://zh.wikisource.org/zh-hant/西遊記/第012回"]}
+    ]
+  },
+  {
+    kind:"adoption", title:"小說裡的唐僧，怎麼在取經半路先聽到《心經》？",
+    common:"讀者熟悉的漢譯經文，進入小說後變成旅人遇險時可以默誦的護持。",
+    difference:"經本題署玄奘為譯者。小說中的玄奘在浮屠山下仍是向禪師學經的弟子。",
+    sides:[
+      {keys:["buddhism:heart_sutra","buddhism:xuanzang","buddhism:avalokiteshvara","buddhism:sariputra"],version:"玄奘譯《般若波羅蜜多心經》・觀自在與舍利子",
+       text:"經文先說觀自在菩薩修行般若，照見組成身心的五蘊皆空，然後向舍利子說明色與空的關係。卷首題署譯經的人，正是後世小說的主角玄奘。",
+       source:["《般若波羅蜜多心經》玄奘譯本","https://zh.wikisource.org/zh-hant/般若波羅蜜多心經_(玄奘譯)"]},
+      {keys:["china:tangsanzang_xiyou","china:sun_wukong"],version:"《西遊記》第十九回・浮屠山授經",
+       text:"唐僧向烏巢禪師打聽西行路程，禪師說前方多難，傳給他一卷《心經》。唐僧聽一遍便記住。悟空忙著追問山路，卻越聽越覺得禪師在取笑師兄弟。",
+       source:["《西遊記》第 19 回","https://zh.wikisource.org/zh-hant/西遊記/第019回"]}
+    ]
+  },
+  {
+    kind:"adoption", title:"阿難與迦葉怎麼成了靈山的管經人？",
+    common:"兩位與教法傳承密切相關的弟子，到了小說裡一起把關經藏。",
+    difference:"結集傳統重視集體誦出、核實所聞。小說則安排一場索禮風波，追問經文的價值。",
+    sides:[
+      {keys:["buddhism:ananda","buddhism:mahakasyapa","buddhism:upali"],version:"上座部結集傳統・王舍城",
+       text:"佛陀入滅後，摩訶迦葉召集僧眾。傳說優波離先誦出戒律，阿難再依迦葉所問，說明教法在何地向誰而說。眾人藉問答整理記憶中的教誡。",
+       source:["赫克爾・摩訶迦葉與第一次結集","https://www.accesstoinsight.org/lib/authors/hecker/wheel345.html"]},
+      {keys:["china:rulai_xiyou","china:tangsanzang_xiyou","china:wujing_xiyou"],version:"《西遊記》第九十八回・無字經書",
+       text:"如來命阿儺、伽葉引師徒去取經。兩人討不到見面禮，交出去的是無字經本。師徒折返後，唐僧叫沙僧拿出唐王所贈的紫金缽盂，這才換回有字的經卷。",
+       source:["《西遊記》第 98 回","https://zh.wikisource.org/zh-hant/西遊記/第098回"]}
+    ]
+  },
+  {
+    kind:"echo", title:"龍王遇見遠來的訪客，會拿出什麼？",
+    common:"兩位水域之主都曾和陸上的修行者相遇，龐大的身體或海底的珍寶由此派上用場。",
+    difference:"目真鄰陀主動替佛陀遮雨。敖廣迎來的客人卻把誰也拿不動的鐵棒帶走了。",
+    sides:[
+      {keys:["buddhism:nagas","buddhism:siddhartha"],version:"《自說經》第二品第一經・目真鄰陀",
+       text:"佛陀覺悟後坐在樹下，忽然連日風雨。龍王目真鄰陀用身體盤繞七重，展開寬大的蛇頸替他遮蔽。天晴之後，龍王解開身軀，化作青年合掌致敬。",
+       source:["《自說經》目真鄰陀","https://www.accesstoinsight.org/tipitaka/kn/ud/ud.2.01.than.html"]},
+      {keys:["china:aoguang","china:ruyi_staff","china:sun_wukong"],version:"《西遊記》第三回・東海求兵器",
+       text:"悟空入東海向敖廣討兵器，幾樣都嫌太輕。龍婆和龍女想起海藏中近日發光的神鐵。悟空讓鐵棒隨意縮放，龍王這才發現訪客真有本事把它搬走。",
+       source:["《西遊記》第 3 回","https://zh.wikisource.org/zh-hant/西遊記/第003回"]}
+    ]
+  },
+  {
+    kind:"echo", title:"修行途中，勸人放棄的聲音說了什麼？",
+    common:"荒野中饑弱的人面對一位勸說者。誘惑先觸及飢餓和生命，再觸及名望與權力。",
+    difference:"《精勤經》逐項點出魔軍所代表的心理障礙。福音書以三次試探和經文答覆推進。",
+    sides:[
+      {keys:["buddhism:mara","buddhism:siddhartha"],version:"《經集》精勤經・尼連禪河畔",
+       text:"魔羅見修行者身形瘦削，勸他保全性命，也可以靠祭祀積福。修行者卻把欲望、不滿、飢渴、恐懼和自我吹捧一一指認為魔軍，決心留在原處。",
+       source:["《經集》精勤經","https://www.accesstoinsight.org/tipitaka/kn/snp/snp.3.02.than.html"]},
+      {keys:["demons:satan"],version:"《馬太福音》第四章・曠野試探",
+       text:"耶穌禁食後感到飢餓。試探者要他把石頭變成餅、從殿頂跳下讓天使相救，最後許以世上萬國換取敬拜。耶穌以經文逐一回應，試探者才離開。",
+       source:["《馬太福音》第 4 章","https://www.biblegateway.com/passage/?search=Matthew%204&version=NRSVUE"]}
+    ]
+  },
+  {
+    kind:"echo", title:"神通再大，怎麼會連一步也追不上？",
+    common:"追趕與移動成了修行的考題，跑得快的人第一次不知道怎樣才算走到了終點。",
+    difference:"央掘魔羅因一句關於停止傷害的回答而放下武器。悟空則從自己的筆跡發現無從逃出掌心。",
+    sides:[
+      {keys:["buddhism:angulimala","buddhism:siddhartha"],version:"《中部》第八十六經・央掘魔羅",
+       text:"央掘魔羅提刀追逐步行的佛陀，跑得氣喘仍趕不上。他要佛陀站住，佛陀反問誰才尚未停下，並說自己已停止傷害眾生。央掘魔羅遂扔掉武器，請求出家。",
+       source:["《中部》第 86 經・央掘魔羅","https://www.accesstoinsight.org/tipitaka/mn/mn.086.than.html"]},
+      {keys:["china:sun_wukong","china:rulai_xiyou","china:five_elements_mountain"],version:"《西遊記》第七回・掌中五柱",
+       text:"悟空和如來打賭，一個筋斗就能翻出手掌。他飛到五根柱子前，題字留下證據。回到出發處才看見，那行字還在如來手指上，五指隨即化為五行山。",
+       source:["《西遊記》第 7 回","https://zh.wikisource.org/zh-hant/西遊記/第007回"]}
+    ]
+  },
+  {
+    kind:"echo", title:"鎮住作亂者以後，為什麼還要放他出來？",
+    common:"山下與深淵都有看守和封記，囚禁也都有預定的期限。",
+    difference:"悟空獲釋後走上護送取經的道路。《啟示錄》中的撒但獲釋後再次召集諸國作戰。",
+    sides:[
+      {keys:["china:five_elements_mountain","china:sun_wukong","china:rulai_xiyou"],version:"《西遊記》第七回・五行山的封印",
+       text:"山壓住悟空後，他還能掙動。如來派人把金字帖貼上山頂，再安排土地和五方揭諦輪值看守、供他飲食，等待罪愆期滿，有人來救他。",
+       source:["《西遊記》第 7 回","https://zh.wikisource.org/zh-hant/西遊記/第007回"]},
+      {keys:["demons:satan"],version:"《啟示錄》第二十章・無底坑的鑰匙",
+       text:"天使帶著鑰匙和大鍊，把龍鎖在深淵中一千年，封住入口。期限過去，撒但得以暫時離開，又去迷惑四方的國民，圍住聖徒的營地。",
+       source:["《啟示錄》第 20 章","https://www.biblegateway.com/passage/?search=Revelation%2020&version=NRSVUE"]}
+    ]
+  },
+  {
+    kind:"variant", title:"伊甸園的蛇，何時有了撒但這個名字？",
+    common:"兩部經卷都以能迷惑人的蛇為關鍵角色，後世讀者也常把兩個形象連讀。",
+    difference:"《創世記》第三章沒有替蛇起名。《啟示錄》明稱大龍為古蛇和撒但，兩段文字的稱呼要分開讀。",
+    sides:[
+      {keys:["angels:serpent_genesis","angels:eve","angels:adam","angels:eden"],version:"《創世記》第三章・園中的對話",
+       text:"蛇問女人上帝究竟禁止了什麼，接著否認吃果子必死，說吃了就會分辨善惡。女人和男人吃下以後，開始遮蔽身體，躲避園中傳來的聲音。",
+       source:["《創世記》3:1–24","https://bible.usccb.org/bible/genesis/3"]},
+      {keys:["demons:satan"],version:"《啟示錄》第十二章・異象中的古蛇",
+       text:"異象裡的大紅龍追逐產子的婦人，又在天上與米迦勒的軍隊交戰。敘述者在寫牠被摔到地上時，列出古蛇、魔鬼和撒但等稱呼，並說牠迷惑全世界。",
+       source:["《啟示錄》第 12 章","https://bible.usccb.org/bible/revelation/12"]}
+    ]
+  },
+  {
+    kind:"echo", title:"群豬衝向水邊，還是人被關進豬圈？",
+    common:"岸邊的一群豬和人身的變化，讓旁觀者看見平常看不見的力量。",
+    difference:"福音書中離開人體的是污靈，豬群隨即淹死。喀耳刻改變了水手的身體，人的心智仍留在裡面。",
+    sides:[
+      {keys:["demons:legion"],version:"《馬可福音》第五章・格拉森人的地方",
+       text:"住在墳墓間的人自稱為群，因為纏住他的污靈很多。牠們求准進入附近的豬群，全群便衝下陡坡落入海裡。人們趕來時，看見那個人已穿好衣服安靜坐著。",
+       source:["《馬可福音》第 5 章","https://bible.usccb.org/bible/mark/5"]},
+      {keys:["greek:kirke","greek:odysseus","greek:hermes"],version:"《奧德賽》第十卷・喀耳刻的豬圈",
+       text:"喀耳刻把藥混在食物裡，再以杖碰觸來客，水手變成豬，卻仍知道自己是誰。奧德修斯得到赫耳墨斯指點，抵抗藥力，終於使夥伴恢復人形。",
+       source:["荷馬《奧德賽》巴特勒英譯","https://www.gutenberg.org/files/1727/1727-h/1727-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"打開生死名冊，名字還能改嗎？",
+    common:"陰間或末日的審判都出現記錄生命的書冊，讀到自己名字的時刻也就是命運揭曉之時。",
+    difference:"悟空在判官眼前親手修改簿冊。末日異象裡，死者只能依所記行為受審。",
+    sides:[
+      {keys:["china:underworld_note","china:sun_wukong"],version:"《西遊記》第三回・森羅殿銷名",
+       text:"悟空被勾魂使者帶到幽冥界後反客為主，命判官搬出生死簿。他翻到猴屬的卷冊，拿筆把有名字的猴類一概勾去，才一路打出地府。",
+       source:["《西遊記》第 3 回","https://zh.wikisource.org/zh-hant/西遊記/第003回"]},
+      {keys:["angels:revelation_note"],version:"《啟示錄》第二十章・白色大寶座",
+       text:"海、死亡和陰間都交出死者。寶座前展開多本書卷，另有一本生命冊。死者按書卷中記載的所行受審，名字是否記在生命冊上也決定了結局。",
+       source:["《啟示錄》第 20 章","https://www.biblegateway.com/passage/?search=Revelation%2020&version=NRSVUE"]}
+    ]
+  },
+  {
+    kind:"echo", title:"大地還在水下時，誰先說出了它的名字？",
+    common:"世界的輪廓從水中出現，兩篇創世敘事都讓言語參與造物。",
+    difference:"基切故事先有創世者的商議。《創世記》第一章分別寫神下令、事物成形與命名。",
+    sides:[
+      {keys:["maya:my_creators","maya:my_earth_word","maya:my_heart_sky"],version:"基切《議事之書》・山嶺浮現",
+       text:"天地未分，水面平靜，創世者在黑暗中一起商量如何讓生命得以生長。他們說出大地，大地便如霧一般凝成，山嶺從水面升起，山谷也跟著展開。",
+       source:["基切《議事之書》（Popol Vuh）克里斯滕森英譯・PDF 第 58 頁起","https://www.mesoweb.org/publications/Christenson/PopolVuh.pdf#page=58"]},
+      {keys:["angels:genesis_note","angels:divine_note"],version:"《創世記》第一章・第三日",
+       text:"神吩咐天下的水聚集到一處，旱地便露出來。祂為旱地和聚水的地方分別取名，接著命地生長青草、結種子的植物和結果子的樹。",
+       source:["《創世記》第 1 章","https://bible.usccb.org/bible/genesis/1"]}
+    ]
+  },
+  {
+    kind:"echo", title:"水面一片血紅，是殺戮開始還是結束？",
+    common:"整片水域在短時間內變色，目睹這場異變的人也將面對生死關頭。",
+    difference:"埃及故事靠調色製造假象，讓屠殺停止。第二號角響起後海水變血，卻是災禍降臨。",
+    sides:[
+      {keys:["egypt:ra","egypt:sekhmet","egypt:eye_ra"],version:"埃及《天牛之書》・夜裡染紅的田地",
+       text:"拉要阻止奉命出擊的女神繼續殺人，命人將紅赭石磨成粉末，混進大麥啤酒，連夜傾入田地。女神把紅色液體當成血，痛飲後醉倒，人類才得倖存。",
+       source:["加斯唐考古博物館・人類毀滅的故事","https://garstangmuseum.wordpress.com/2019/07/25/the-destruction-of-humanity/"]},
+      {keys:["angels:trumpet_2","angels:seven_trumpets"],version:"《啟示錄》第八章・第二枝號角",
+       text:"第二位天使吹號後，彷彿有座燃燒的大山被擲入海裡。異象連續列出三個三分之一，分別是變血的海、死去的海中生物和損毀的船隻。",
+       source:["《啟示錄》8:1–13","https://bible.usccb.org/bible/revelation/8"]}
+    ]
+  },
+  {
+    kind:"echo", title:"天秤的一頭下沉，代表誰的生命走到盡頭？",
+    common:"天秤把肉眼看不見的裁決變成一個可以觀看的瞬間。",
+    difference:"埃及亡靈圖像衡量死者的心。荷馬描寫宙斯把兩個尚在戰鬥的人的死運放上秤盤。",
+    sides:[
+      {keys:["egypt:anubis","egypt:maat","egypt:thoth","egypt:ammit"],version:"胡內弗《亡靈書》・秤心圖",
+       text:"阿努比斯引領胡內弗到天秤前，將他的心與瑪亞特的羽毛相衡。阿米特在旁等待，托特記錄結果。圖中接續出現的胡內弗已被引往歐西里斯面前。",
+       source:["Smarthistory・胡內弗的死後審判","https://smarthistory.org/hunefers-judgement-in-the-presence-of-osiris/"]},
+      {keys:["greek:zeus","greek:hektor","greek:achilleus"],version:"《伊里亞德》第二十二卷・城外的天秤",
+       text:"阿基里斯追著赫克托耳繞城，兩人再次來到泉邊。宙斯舉起金秤，分別放入兩人的死運。赫克托耳那端沉下去，守護他的阿波羅也在此時離開。",
+       source:["荷馬《伊里亞德》蒲柏英譯","https://www.gutenberg.org/files/6130/6130-h/6130-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"黑夜裡的守衛，能相信自己的耳目嗎？",
+    common:"被困在狹小空間裡的人，必須讓外頭的監視者誤判裡面的情況。",
+    difference:"雙子造出並不存在的火光。木馬裡的戰士面對熟悉的呼喚，反而得讓外面聽不到任何聲音。",
+    sides:[
+      {keys:["maya:my_dark_house","maya:my_hunahpu","maya:my_xbalanque"],version:"基切《議事之書》・黑暗屋的微光",
+       text:"冥府使者交來火把和菸捲，要雙子隔天原樣奉還。雙子用金剛鸚鵡的紅尾羽冒充火焰，又把螢火蟲放在菸捲尖端。守夜者以為火一直在燃燒。",
+       source:["基切《議事之書》（Popol Vuh）克里斯滕森英譯・PDF 第 151 頁起","https://www.mesoweb.org/publications/Christenson/PopolVuh.pdf#page=151"]},
+      {keys:["greek:trojan_horse","greek:helene","greek:odysseus","greek:menelaos"],version:"《奧德賽》第四卷・墨涅拉俄斯的回憶",
+       text:"海倫繞著木馬，學著眾英雄妻子的嗓音逐一叫出名字。藏在裡面的人差點出聲。奧德修斯伸手捂住一位同伴的嘴，直到海倫離開才放手。",
+       source:["荷馬《奧德賽》第四卷・巴特勒英譯","https://classics.mit.edu/Homer/odyssey.4.iv.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"太陽、月亮、星辰接連失去光芒，接著呢？",
+    common:"末日的訊號先打亂天體運行，人們熟悉的晝夜也跟著失去秩序。",
+    difference:"北歐故事寫狼吞日月、星辰墜落。《啟示錄》在第四號角特別限定了受擊的比例。",
+    sides:[
+      {keys:["norse:ragnarok_note","norse:sol","norse:mani"],version:"《散文埃達》欺騙古魯菲・諸神黃昏",
+       text:"嚴冬接連來到，兄弟相殘。追逐日月的狼終於吞下天上的光體，星辰從天空落下。大地與山嶽劇烈震動，禁錮怪物的束縛也隨之崩解。",
+       source:["安德森英譯《散文埃達》","https://www.gutenberg.org/files/18947/old/18947-h/18947-h.htm"]},
+      {keys:["angels:trumpet_4","angels:revelation_note"],version:"《啟示錄》第八章・第四枝號角",
+       text:"前三次號聲已波及大地、海洋和淡水。第四位天使吹號，日、月和眾星各有三分之一失去光輝，白晝與黑夜也各有一部分陷入黑暗。",
+       source:["《啟示錄》8:1–13","https://bible.usccb.org/bible/revelation/8"]}
+    ]
+  },
+  {
+    kind:"echo", title:"看得見留下的痕跡，卻看不見出力的是誰？",
+    common:"眾人眼前的物體確實移動，旁觀者卻少算了一個在場的身影。",
+    difference:"齊格飛借隱形斗篷把功勞讓給國王。敦威治的追蹤者試著使看不見的東西現形。",
+    sides:[
+      {keys:["nibelungen:nb_tarnkappe","nibelungen:nb_siegfried","nibelungen:nb_gunther","nibelungen:nb_brunhild"],version:"《尼伯龍根之歌》第七歌・看不見的助手",
+       text:"貢特爾挑戰布倫希爾德，當眾比擲槍、投石和跳遠。齊格飛藏在斗篷下替他發力，連跨越落點時也帶著國王一起跳。女王眼裡的勝者只有貢特爾。",
+       source:["《尼伯龍根之歌》舒姆韋英譯","https://www.gutenberg.org/files/1151/1151-h/1151-h.htm"]},
+      {keys:["cthulhu:dunwich_horror_note","cthulhu:dunwich","cthulhu:miskatonic_u"],version:"〈敦威治恐怖事件〉・山坡上的粉末",
+       text:"草木被壓平，地面出現巨大的足跡，村民仍看不見災害的來源。大學來的追蹤者從噴霧器放出粉末，守在遠處望遠鏡前的人才看清一瞬間的輪廓。",
+       source:["洛夫克拉夫特〈敦威治恐怖事件〉","https://www.hplovecraft.com/writings/texts/fiction/dh.aspx"]}
+    ]
+  },
+  {
+    kind:"echo", title:"一場夢能讓多少人採取行動？",
+    common:"睡夢裡的訊息越過私人經驗，進入軍議或調查檔案，開始影響另一群人。",
+    difference:"阿伽門農面對的是有意誤導的單一傳訊。安哲爾教授得把多人的夢放在一起，才發現時間上的重合。",
+    sides:[
+      {keys:["greek:zeus","greek:agamemnon","greek:nestor"],version:"《伊里亞德》第二卷・涅斯托耳的聲音",
+       text:"宙斯要讓希臘軍陷入苦戰，遣夢神化成國王敬重的涅斯托耳。夢中的老將告訴阿伽門農，攻下特洛伊的時機已到。國王醒來便召集將領商議。",
+       source:["荷馬《伊里亞德》蒲柏英譯","https://www.gutenberg.org/files/6130/6130-h/6130-h.htm"]},
+      {keys:["cthulhu:call_of_cthulhu_note","cthulhu:cthulhu","cthulhu:rlyeh"],version:"〈克蘇魯的呼喚〉第一部・夢與浮雕",
+       text:"青年雕塑家把夢中的奇異城市和形體做成浮雕。教授詢問不同地方的人，按日期整理夢境、藝術創作和異常行為。後來整理遺物的人才把這些記錄與海上事件連起來。",
+       source:["洛夫克拉夫特〈克蘇魯的呼喚〉","https://www.hplovecraft.com/writings/texts/fiction/cc.aspx"]}
+    ]
+  },
+  {
+    kind:"echo", title:"遠行者追尋的城市，會不會就是故鄉？",
+    common:"旅人執意尋找一個地方，縱使眼前已有能讓他長久停留的住處。",
+    difference:"奧德修斯清楚自己要去哪裡。卡特走遍夢境之後，才知道那座城何以如此熟悉。",
+    sides:[
+      {keys:["greek:odysseus","greek:kalypso"],version:"《奧德賽》第五卷・海邊的歸人",
+       text:"卡呂普索勸奧德修斯留在島上，還能讓他不老不死。他承認凡人的妻子比不上女神，卻仍每天在海邊望向遠方，寧可承受下一次海難也要回家。",
+       source:["荷馬《奧德賽》巴特勒英譯","https://www.gutenberg.org/files/1727/1727-h/1727-h.htm"]},
+      {keys:["cthulhu:randolph_carter","cthulhu:dreamlands","cthulhu:nyarlathotep"],version:"《夢尋祕境卡達斯》・夕陽下的城市",
+       text:"卡特屢次夢見夕照中的城市，為尋它走到諸神居處。奈亞拉托提普指出，那些屋頂、花園與街巷來自他年少時熱愛的新英格蘭。卡特最後在波士頓的房間醒來。",
+       source:["洛夫克拉夫特《夢尋祕境卡達斯》","https://www.hplovecraft.com/writings/texts/fiction/dq.aspx"]}
+    ]
+  },
+  {
+    kind:"echo", title:"一座果園能證明你是誰嗎？",
+    common:"回到童年住過的地方，熟悉的地景讓成年人的記憶有了可以核對的細節。",
+    difference:"拉厄耳忒斯要認出眼前的成年兒子。卡特卻在舊地重新成為記憶裡的孩子。",
+    sides:[
+      {keys:["greek:odysseus","greek:laertes"],version:"《奧德賽》第二十四卷・父親的果樹",
+       text:"奧德修斯向老父親表明身分，先讓他看腿上的舊疤，再逐一數出小時候父親答應送他的梨樹、蘋果樹和無花果樹。拉厄耳忒斯聽到這裡才抱住他。",
+       source:["荷馬《奧德賽》巴特勒英譯","https://www.gutenberg.org/files/1727/1727-h/1727-h.htm"]},
+      {keys:["cthulhu:silver_key","cthulhu:randolph_carter"],version:"〈銀鑰匙〉・舊宅後的山坡",
+       text:"卡特依夢中指引，在閣樓翻出祖傳銀鑰匙，開車重遊童年生活的地方。敘事逐漸換成小男孩的眼光，他摸到口袋裡的鑰匙，穿過果園再向山洞走去。",
+       source:["洛夫克拉夫特〈銀鑰匙〉","https://www.hplovecraft.com/writings/texts/fiction/sk.aspx"]}
+    ]
+  },
+  {
+    kind:"echo", title:"第一次飛上天空，誰來教人如何降落？",
+    common:"師長交給年輕人一種飛行方法，遠行之前還要教他們控制高度。",
+    difference:"伊卡洛斯飛得太高，失去翅膀。魯傑羅學會操縱鷹馬，還得在接近海面時留意浪花。",
+    sides:[
+      {keys:["greek:daidalos","greek:ikaros"],version:"《變形記》第八卷・羽毛與蠟",
+       text:"代達羅斯把羽毛連綴成翼，叮嚀兒子別太靠近海面或太陽。伊卡洛斯享受飛行，離開父親指引的路線越升越高。蠟融化後，雙臂再也托不住身體。",
+       source:["奧維德《變形記》卷八至十五・萊利英譯","https://www.gutenberg.org/cache/epub/26073/pg26073-images.html"]},
+      {keys:["roland:rl_ruggiero","roland:rl_hippogriff","roland:rl_logistilla"],version:"《瘋狂奧蘭多》第十歌・駕馭鷹馬",
+       text:"洛吉斯蒂拉替鷹馬製作銜鐵，教魯傑羅怎樣上升、下降和轉向。後來他騎著鷹馬在海邊與怪物交鋒，又怕浪濤浸濕坐騎的翅膀，得趕快改變戰法。",
+       source:["阿里奧斯托《瘋狂奧蘭多》第十歌","https://en.wikisource.org/wiki/Orlando_Furioso_(Rose)/Canto_10"]}
     ]
   }
 ];
@@ -21818,10 +22608,17 @@ function queueTransform(){
 }
 stage.addEventListener('transitionend',e=>{ if(e.propertyName==='transform'){ setSmooth(false); cullGraph(); updateText(); } });
 
+// 窄螢幕的大圖可能比原本的縮放下限更小，手勢與全覽要共用下限。
+function graphFit(r){
+  const pad=Math.min(80,r.width*.09,r.height*.09);
+  return Math.min(1,Math.max(1,r.width-pad)/totalW,Math.max(1,r.height-pad)/totalH);
+}
+function minGraphScale(){
+  return Math.min(graphFit(wrap.getBoundingClientRect()),P.minScale || (['maya','aztec'].includes(currentPantheon) ? .01 : .1));
+}
 function fitInitial(smooth){
   const r = wrap.getBoundingClientRect();
-  scale = Math.min(1, (r.width-80)/totalW, (r.height-80)/totalH);
-  scale = Math.max(scale, P.minScale || ((currentPantheon==='maya'||currentPantheon==='aztec') ? 0.01 : 0.14));
+  scale = graphFit(r);
   const scaledW = totalW*scale, scaledH = totalH*scale;
   tx = scaledW < r.width  ? (r.width  - scaledW) / 2 : 40;
   ty = scaledH < r.height ? (r.height - scaledH) / 2 : 40;
@@ -21858,7 +22655,7 @@ wrap.addEventListener('dblclick', e=>{
 });
 
 function zoomAt(mx,my,factor){
-  const newScale = Math.min(3, Math.max(P.minScale || ((currentPantheon==='maya'||currentPantheon==='aztec') ? 0.01 : 0.1), scale*factor));
+  const newScale = Math.min(3, Math.max(minGraphScale(), scale*factor));
   const ratio = newScale/scale;
   tx = mx - (mx-tx)*ratio;
   ty = my - (my-ty)*ratio;
@@ -21901,7 +22698,7 @@ wrap.addEventListener('touchmove', e=>{
   } else if(touchMode==='pinch' && e.touches.length===2){
     e.preventDefault();
     const dist = touchDist(e.touches[0], e.touches[1]);
-    const newScale = Math.min(3, Math.max(P.minScale || ((currentPantheon==='maya'||currentPantheon==='aztec') ? 0.01 : 0.1), pinchStartScale*(dist/pinchStartDist)));
+    const newScale = Math.min(3, Math.max(minGraphScale(), pinchStartScale*(dist/pinchStartDist)));
     const ratio = newScale/scale;
     tx = pinchCx - (pinchCx-tx)*ratio;
     ty = pinchCy - (pinchCy-ty)*ratio;
@@ -22072,7 +22869,16 @@ function setSheetCollapsed(sheet, collapsed){
     ? (collapsed ? '詳細を開く' : '詳細を折りたたむ')
     : (collapsed ? '展開節點說明' : '收起節點說明'));
 }
+function markRealmLink(y,id){
+  const nav=document.querySelector(y?'#ytopbar .realm-jumps':'#topbar .realm-jumps');
+  if(!nav)return;
+  for(const btn of nav.children){
+    if(btn.dataset.id===id)btn.setAttribute('aria-current','true');
+    else btn.removeAttribute('aria-current');
+  }
+}
 function openPanel(n){
+  markRealmLink(false,n.id);
   setSheetCollapsed(panel,false);
   editingNodeId = n.id;
   const owner = currentPantheon+':'+n.id;   // 同一個節點就不動表單：手機叫出鍵盤也會重新打開一次詳情
@@ -22125,6 +22931,7 @@ japanEl.addEventListener('pointerdown', e=>{
   if(n && e.pointerType==='mouse' && !panel.classList.contains('open')){ fillPanel(n); panel.offsetHeight; }
 });
 function closePanel(){
+  if(panel.classList.contains('open'))markRealmLink(false);
   panel.classList.remove('open','sheet-collapsed');
   if(!drafts[editOwner.p]) showEditForm('p');   // 有沒保存的內容就留在原位，再打開時停在同一個地方
 }
@@ -22324,7 +23131,7 @@ function fitGroup(memberNodes){
   const y1 = Math.max(...memberNodes.map(n=>n.py+(n.h||NODE_H)));
   const cw = x1-x0, ch = y1-y0;
   scale = Math.min(1.5, Math.max(24,usableW-pad*2)/cw, Math.max(24,usableH-pad*2)/ch);
-  scale = Math.max(scale, P.minScale || ((currentPantheon==='maya'||currentPantheon==='aztec') ? 0.01 : 0.14));
+  scale = Math.max(scale,minGraphScale());
   tx = usableW/2  - (x0+cw/2)*scale;
   ty = usableH/2 - (y0+ch/2)*scale;
   setSmooth(true);
@@ -22521,7 +23328,7 @@ document.addEventListener('click', e=>{
   // 觸控 pan 後 touchend 會冒出一個 click，用 touchMoved 擋掉，避免誤關 panel
   if(touchMoved){ touchMoved=false; return; }
   if(moved){ moved=false; return; }
-  if(!panel.classList.contains('sheet-collapsed') && !e.target.closest('.node, #panel, #imgLightbox')) closePanel();
+  if(!panel.classList.contains('sheet-collapsed') && !e.target.closest('.node, #panel, #imgLightbox, .realm-jumps, .realm-fold')) closePanel();
 });
 
 /* ============ 頁面切換 ============ */
@@ -22557,6 +23364,120 @@ function showViewImmediately(el){
   clearTimeout(el._viewTimer);
   viewChanging(false); el._viewTimer=null; el.style.display='block'; el.style.opacity='1'; el.style.willChange=''; el.style.transition='';
 }
+/* 各卷的題辭、紋飾、描金色、冷色與三個閱讀起點。圖形只裝飾靜止的畫布，不跟著節點縮放。 */
+const REALMS = {
+  japan:["高天原・葦原中國・黃泉國","wave","ffb4bd","83cbff","amaterasu susanoo okuninushi"],
+  yokai:["百鬼夜行・山野與街巷","flame","ffc085","b4b1ff","shutendoji tamamonomae kappa"],
+  china:["天地初開・崑崙與人間","cloud","ffd787","72dfdb","pangu nuwa fuxi"],
+  india:["乳海・眾神與化身","lotus","ffbe79","9eb4ff","brahma vishnu shiva"],
+  buddhism:["菩提樹下・十方諸佛","lotus","ffde94","80ddd9","siddhartha avalokiteshvara amitabha"],
+  greek:["奧林帕斯・愛琴海與冥府","key","ffdc97","7bcaff","zeus athena gaia"],
+  norse:["世界樹・九界與諸神黃昏","rune","92f5de","9ecbff","odin thor loki"],
+  celtic:["橡樹林・丘塚與異界","knot","efdb9b","74e6be","danu lugh morrigan"],
+  arthurian:["卡美洛・圓桌與聖杯","arch","ffe1a2","85bbff","arthur merlin lancelot"],
+  egypt:["尼羅河・太陽船與冥界","reed","ffd26a","5fdfef","ra isis horus"],
+  mesopotamia:["兩河流域・烏魯克城牆","step","ffc574","8abfff","gilgamesh enkidu inanna"],
+  persia:["聖火・光明與黑暗","flame","ffb15d","86d9f4","ahura_mazda angra_mainyu simurgh"],
+  maya:["玉米之民・英雄雙子","step","ffce80","72e6bc","my_plumed_serpent my_hunahpu my_xbalanque"],
+  aztec:["五個太陽・湖上之城","reed","ffab7a","59dee2","az_quetzalcoatl az_tezcatlipoca az_huitzilopochtli"],
+  angels:["九階天使・七重天","arch","fff1b5","a9d6ff","michael gabriel raphael"],
+  demons:["墮天・深淵與七十二柱","flame","ff8a89","bda4ff","satan lucifer beelzebub"],
+  cthulhu:["拉萊耶・深海與群星","wave","94f1cb","67c4ca","cthulhu azathoth nyarlathotep"],
+  nibelungen:["萊茵河・龍血與寶藏","rune","ffc97a","9ec2ff","nb_siegfried nb_kriemhild nb_brunhild"],
+  roland:["龍塞斯瓦耶・象牙號角","arch","ffcb87","99bdff","rl_charlemagne rl_roland rl_oliver"],
+  beowulf:["鹿廳・沼澤與龍穴","rune","ffb078","75d1ed","bw_beowulf bw_grendel bw_dragon"],
+  cid:["流放之路・瓦倫西亞","arch","ffbb85","9fcfff","cd_cid cd_jimena cd_alfonso"],
+  robinhood:["舍伍德森林・綠林弓手","knot","ffe09a","84dfb9","rh_robin rh_john rh_sheriff"],
+  tell:["四森林州湖・十字弩","rune","ff9996","a9dcff","tl_tell tl_walter tl_gessler"],
+  rostam:["錫斯坦・父子之戰","star","ffcd78","69d4f1","rs_zal rs_rostam rs_sohrab"],
+  yoshitsune:["五條大橋・源平合戰","wave","ffa099","a9c1ff","ys_yoshitsune ys_benkei ys_shizuka"],
+  gesar:["雪域・賽馬稱王","cloud","ffcf68","70ddff","gs_joru gs_drukmo gs_horse"],
+  yang:["雁門關・楊門忠烈","key","ffbc70","97c7ff","yj_ye yj_she yj_guiying"],
+  kalevala:["北國・琴歌與桑波","rune","a1f1df","88caff","kv_vainamoinen kv_ilmarinen kv_louhi"],
+  mabinogion:["威爾斯・異界四支","knot","ffe39b","80dac4","mb_pwyll mb_rhiannon mb_pryderi"],
+  manas:["草原・三代英雄","star","ffc564","98cbfa","mn_manas mn_semetey mn_seytek"],
+  mwindo:["尼揚加・神童的遠行","step","ffb958","78dbbc","mw_mwindo mw_shemwindo mw_iyangura"],
+  dede:["烏古斯・琴聲與英雄","star","f8cf84","7ed9e4","dk_korkut dk_basat dk_tepegoz"],
+  panji:["爪哇・離散與重逢","lotus","ffd090","99e1d3","pj_panji pj_candra pj_klana"],
+  hangtuah:["麻六甲・王命與情誼","wave","f8c87a","71dee3","ht_tuah ht_jebat ht_bintan"],
+  ulster:["庫利長征・渡口之戰","knot","fada84","80decd","ul_cu ul_medb ul_ferdiad"],
+  fianna:["費尼亞勇士・森林與詩歌","knot","edda97","82dec6","fn_fionn fn_oisin fn_diarmuid"]
+};
+const REALM_TRIM = {
+  wave:['19px 5px','M0 24a12 12 0 0 1 24 0a12 12 0 0 1 24 0M4 24a8 8 0 0 1 16 0m8 0a8 8 0 0 1 16 0M12 12a12 12 0 0 1 24 0M16 12a8 8 0 0 1 16 0'],
+  flame:['5px 20px','M12 23C-6 18 15 10 9 1Q32 20 12 23Q20 16 12 12Q7 19 12 23M36 1C18 6 39 14 33 23Q56 4 36 1Q44 8 36 12Q31 5 36 1'],
+  cloud:['16px 4px 16px 4px','M0 17H32a7 7 0 1 0 -7 -7h-9a3 3 0 1 0 0 6M48 21H12a7 7 0 0 1 0 -14h9M27 13h6a3 3 0 1 0 -3 -3'],
+  lotus:['22px 22px 6px 6px','M24 23Q11 12 24 1Q37 12 24 23Q5 22 4 6Q19 6 24 23Q43 22 44 6Q29 6 24 23Z'],
+  key:['3px','M0 3H43V16H26V11H36V8H21V21H48M0 21H16V8H5V16H11'],
+  rune:['2px 13px','M0 0L24 24L48 0M0 24L24 0L48 24M12 0L24 12L36 0M12 24L24 12L36 24'],
+  knot:['23px 7px','M0 12C14 -18 34 42 48 12C34 -18 14 42 0 12ZM0 12C14 -4 34 28 48 12C34 -4 14 28 0 12Z'],
+  arch:['24px 24px 4px 4px','M0 24Q0 6 12 1Q24 6 24 24Q24 6 36 1Q48 6 48 24M4 24Q4 10 12 6Q20 10 20 24M28 24Q28 10 36 6Q44 10 44 24'],
+  reed:['4px 4px 18px 18px','M0 0L12 23L24 0L36 23L48 0M3 0H21L12 6ZM12 6V23M27 0H45L36 6ZM36 6V23'],
+  step:['2px 2px 2px 14px','M0 21H6V15H12V9H18V3H30V9H36V15H42V21H48M15 21H33V17H27V12H21V17H15Z'],
+  star:['15px 3px','M1 12H47M5 5H19V19H5ZM12 2L22 12L12 22L2 12ZM29 5H43V19H29ZM36 2L46 12L36 22L26 12Z']
+};
+function setRealm(page){
+  const y=page==='yokai', host=document.getElementById(y?'yokai':'japan');
+  const bar=host.querySelector(y?'#ytopbar':'#topbar'), h=bar.querySelector('h2');
+  const ja=(y||page==='japan')&&japanLocale==='ja';
+  const [verse,motif,foil,ice,ids]=REALMS[page];
+  const [radius,path]=REALM_TRIM[motif];
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="48" height="24"><path stroke="#'+foil+'" fill="none" d="'+path+'"/></svg>';
+  host.style.setProperty('--trim','url("data:image/svg+xml,'+encodeURIComponent(svg)+'")');
+  host.style.setProperty('--scene','url("assets/scenes/'+page+'.webp")');
+  host.style.setProperty('--leaf',radius);
+  host.style.setProperty('--foil','#'+foil);
+  host.style.setProperty('--ice','#'+ice);
+  host.dataset.motif=motif;
+  h.dataset.verse=ja?(y?'百鬼夜行・山野と町並み':'高天原・葦原中国・黄泉国'):verse;
+  h.dataset.long=h.textContent.length>13?'yes':'no';
+  for(const b of bar.querySelectorAll('#yResetBtn,#resetBtn,#favFilterBtn'))b.title=b.textContent;
+  bar.querySelector('.groupPickerBtn').dataset.label=ja?'グループ':'群組';
+  const nav=bar.querySelector('.realm-jumps')||document.createElement('nav');
+  nav.setAttribute('aria-label',ja?'注目の項目':'推薦閱讀起點');
+  nav.className='realm-jumps';
+  nav.replaceChildren(...ids.split(' ').map(id=>{
+    const key=page+':'+id, btn=document.createElement('button'), label=document.createElement('span');
+    const name=crossName(key,ja);
+    label.textContent=name.split(/[（／(]/)[0];
+    btn.type='button'; btn.dataset.id=id;
+    btn.title=btn.ariaLabel=(ja?'移動先　':'前往「')+name+(ja?'':'」');
+    const src=NODE_PORTRAITS[key];
+    if(src){const img=new Image();img.src=portraitThumb(src);img.alt='';btn.append(img);}
+    btn.append(label);
+    btn.onclick=()=>{
+      if(y){
+        if(SHOW_FAV_ONLY&&!YOKAI_FAVORITES[id])toggleFavFilter();
+        yClearSearch();
+        ySelectResultRow(btn);
+      }else{
+        searchInput.value='';searchFocusIdx=-1;searchClear.style.display='none';searchResults.style.display='none';
+        focusNode(id);
+      }
+    };
+    return btn;
+  }));
+  bar.append(nav);
+  if((y?ypanel:panel).classList.contains('open'))markRealmLink(y,y?currentYokaiId:editingNodeId);
+  const fold=bar.querySelector('.realm-fold')||document.createElement('button');
+  fold.type='button'; fold.className='realm-fold';
+  fold.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 15l7-7 7 7" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
+  const syncFold=()=>{
+    const compact=host.classList.contains('realm-compact');
+    fold.setAttribute('aria-expanded',String(!compact));
+    fold.title=fold.ariaLabel=ja?(compact?'表紙を開く':'表紙をたたむ'):(compact?'展開橫幅':'收合橫幅');
+  };
+  fold.onclick=()=>{
+    const overview=!y && Math.abs(scale-graphFit(wrap.getBoundingClientRect()))<.0001;
+    host.classList.toggle('realm-compact');syncFold();
+    if(y)yApplyTransform();
+    else if(panel.classList.contains('open')&&!panel.classList.contains('sheet-collapsed')&&nodes[editingNodeId])centerNode(nodes[editingNodeId],false);
+    else if(overview)fitInitial();
+    else applyTransform();
+  };
+  syncFold();bar.append(fold);
+}
+
 function openPantheon(key,viaCross=false){
   if(!viaCross) clearCrossTrail();
   const homeEl=document.getElementById('home');
@@ -22572,6 +23493,7 @@ function openPantheon(key,viaCross=false){
     stage.style.display='none';   // 先算好哪些在畫面內再顯示，畫面外的就不必排版
     loadPantheon(key);
   }else if(viaCross) applyJapanLocale(); // 從日文圖鑑返回沿用的傳說圖譜，還原繁中工具列
+  setRealm(key);
   fitInitial();
   stage.style.display='';
   if(animate) animateViewIn(japanEl,()=>{ homeEl.style.display='none'; });
@@ -23191,6 +24113,7 @@ matchMedia('(max-width:700px)').addEventListener('change', e=>{
 function openYPanel(id){
   const y = yokais[id];
   if(!y) return;
+  markRealmLink(true,id);
   setSheetCollapsed(ypanel,false);
   currentYokaiId = id;
   const owner = 'yokai:'+id;
@@ -23225,6 +24148,7 @@ function openYPanel(id){
   document.querySelectorAll('.ycard').forEach(c=>c.classList.toggle('highlight', c.dataset.id===id));
 }
 function closeYPanel(){
+  if(ypanel.classList.contains('open'))markRealmLink(true);
   ypanel.classList.remove('open','sheet-collapsed');
   if(!drafts[editOwner.yp]) showEditForm('yp');
   document.querySelectorAll('.ycard').forEach(c=>c.classList.remove('highlight'));
@@ -23232,7 +24156,7 @@ function closeYPanel(){
 function closeYPanelAndReset(){ closeYPanel(); yResetView(); }
 document.addEventListener('click', e=>{
   if(!e.target.closest('#ysearchBox')) { const r=document.getElementById('yresults'); if(r) r.style.display='none'; }
-  if(!ypanel.classList.contains('sheet-collapsed') && !e.target.closest('.ycard, #yresults, #ypanel, #imgLightbox')) closeYPanel();
+  if(!ypanel.classList.contains('sheet-collapsed') && !e.target.closest('.ycard, #yresults, #ypanel, #imgLightbox, .realm-jumps, .realm-fold')) closeYPanel();
 });
 
 /* ============ 妖怪編輯 ============ */
@@ -23449,6 +24373,7 @@ function openYokai(viaCross=false){
   showViewImmediately(yokaiEl);
   applyJapanLocale();
   applyYokaiLocale();
+  setRealm('yokai');
   renderYokai();
   japanView.style.display='none';
   ySetSmooth(false);
@@ -23716,7 +24641,7 @@ const atlas=document.getElementById('atlas'),atlasBody=document.getElementById('
 const atlasQuery=document.getElementById('atlasQuery'),atlasPage=document.getElementById('atlasPage'),atlasKind=document.getElementById('atlasKind');
 const atlasOpen=document.getElementById('atlasOpen');
 // 交匯按加入順序儲存；新一輪發布後，把起點設成前一版的交匯總數。
-const atlasRecentStart=150;
+const atlasRecentStart=200;
 const atlasRecent=document.getElementById('atlasRecent');
 let atlasMode='list', atlasFocus='', atlasRows=[];
 atlasOpen.insertAdjacentHTML('afterbegin',crossSymbol);

@@ -56,13 +56,20 @@ export async function checkCrossStories(){
   check([...home.querySelectorAll('.myth-icon.front')].length===1&&one(home,'.front').tabIndex===0,'current cover');
   if(innerWidth===1280){
     const pages=[...Object.keys(PANTHEONS),'yokai'];
-    const covers=await Promise.all(pages.map(async page=>{
+    // Decode one page at a time so the local preview can still serve the reader.
+    check(Object.keys(REALMS).length===pages.length,'scene coverage');
+    for(const page of pages){
       const image=new Image();
       image.src='assets/atlas/'+page+'.webp';
       await image.decode().catch(()=>failures.push('cover '+page));
-      return image.naturalWidth>=300&&image.naturalHeight>=400;
-    }));
-    check(covers.every(Boolean),'cover dimensions');
+      check(image.naturalWidth>=300&&image.naturalHeight>=400,'cover dimensions '+page);
+      const ids=REALMS[page][4].split(' ');
+      check(new Set(ids).size===3&&ids.every(id=>page==='yokai'?yokais[id]:PANTHEONS[page].defs.some(d=>d[0]===id)),'shortcuts '+page);
+      const scene=new Image();
+      scene.src='assets/scenes/'+page+'.webp';
+      await scene.decode().catch(()=>failures.push('scene '+page));
+      check(scene.naturalWidth>=1000&&scene.naturalHeight>=125,'scene dimensions '+page);
+    }
   }
   atlasOpen.click();
   check(atlas.open&&atlasPage.length===Object.keys(PANTHEONS).length+2&&atlasBody.querySelectorAll('article').length===CROSS_STORIES.length&&fits(),'atlas list');
@@ -75,10 +82,10 @@ export async function checkCrossStories(){
   const ids=[...atlasBody.querySelectorAll('[data-story]')].map(b=>Number(b.dataset.story));
   check(latest.getAttribute('aria-pressed')==='true'&&ids.length===CROSS_STORIES.length-atlasRecentStart&&
     ids.every((v,i)=>v===atlasRecentStart+i)&&fits(),'latest stories');
-  input(atlasPage,'egypt');
-  input(atlasKind,'adoption');
-  input(atlasQuery,'羊角');
-  check(one(atlasBody,'[data-to="egypt:amun"]')&&one(atlasBody,'[data-to="greek:zeus"]'),'latest combined filters');
+  input(atlasPage,'india');
+  input(atlasKind,'echo');
+  input(atlasQuery,'折弓');
+  check(one(atlasBody,'[data-to="india:rama"]')&&one(atlasBody,'[data-to="arthurian:arthur"]'),'latest combined filters');
   one(atlas,'[data-mode=map]').click();
   check(one(atlasBody,'.atlas-branch')&&latest.getAttribute('aria-pressed')==='true','latest map');
   one(atlas,'[data-mode=list]').click();
@@ -226,7 +233,7 @@ export async function checkCrossStories(){
       }
     }
   }
-  check(types.size===5&&titles.size>=200&&endpoints.size>=631&&endpoints.size===crossIndex.size,'story coverage');
+  check(types.size===5&&titles.size>=250&&endpoints.size>=726&&endpoints.size===crossIndex.size,'story coverage');
   // Non-matches, including identical IDs belonging to different people.
   for(const page of ['india','buddhism']){
     openPantheon(page);openPanel(nodes.dhritarashtra);

@@ -1,4 +1,5 @@
 // Optional local diagnostic: node tests/entry-performance.mjs
+// Exercise all illustrated headers and their node shortcuts with --realms.
 // Full SVG decode uses a separate run: node tests/entry-performance.mjs --vectors
 import { spawn } from 'node:child_process';
 import { checkCrossStories } from './cross-stories.mjs';
@@ -48,6 +49,49 @@ diagnostic: try {
   for (let i = 0; i < 100 && !await evaluate(appReady); i++) await new Promise(resolve => setTimeout(resolve, 100));
   if (!await evaluate(appReady)) throw new Error('Mythology page did not initialize');
   if(pageErrors.length)throw new Error(pageErrors.join('\n'));
+  if(process.argv.includes('--realms')){
+    for(const [width,height] of [[320,692],[667,375],[390,844],[1280,840]]){
+      await request('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<=700});
+      const info=await evaluate(`(async()=>{
+        const bad=[],check=(t,d)=>{if(!t)bad.push(d);};
+        for(const key of [...Object.keys(PANTHEONS),'yokai']){
+          const y=key==='yokai';if(y)openYokai();else openPantheon(key);
+          const host=y?document.querySelector('#yokai'):japanEl;
+          const rect=el=>el.getBoundingClientRect(), view=rect(y?ycanvasWrap:wrap);
+          const bar=host.querySelector('#topbar,#ytopbar'),nav=bar.querySelector('.realm-jumps');
+          const fold=bar.querySelector('.realm-fold'),links=[...nav.querySelectorAll('button')];
+          check(links.length===3&&host.style.getPropertyValue('--scene').includes(key+'.webp'),key+' art');
+          if(!y)check(scale*totalH<=view.height+2&&scale*totalW<=view.width+2,key+' overview');
+          const controls=[...bar.querySelectorAll(':scope > button,:scope > h2,.realm-jumps button,.groupPickerBtn,input')].filter(el=>el.offsetWidth);
+          for(const [i,b] of controls.entries()){
+            const r=rect(b);check(r.right<=innerWidth+1&&r.left>=0&&r.bottom<=view.top+1,key+' bounds '+(b.id||b.className));
+            check(!controls.slice(i+1).some(el=>{const c=rect(el);return Math.min(r.bottom,c.bottom)-Math.max(r.top,c.top)>2&&Math.min(r.right,c.right)-Math.max(r.left,c.left)>2}),key+' overlap '+(b.id||b.className));
+          }
+          if(innerHeight>620){
+            fold.click();check(rect(y?ycanvasWrap:wrap).top<view.top&&nav.offsetWidth===0,key+' compact');
+            fold.click();
+            if(innerWidth===390||innerWidth===1280)for(const btn of links){
+              btn.click();
+              const sheet=y?ypanel:panel;
+              check((y?currentYokaiId:editingNodeId)===btn.dataset.id&&sheet.classList.contains('open')&&
+                btn.getAttribute('aria-current')==='true',key+' '+btn.dataset.id);
+              if(btn===links[0]){
+                fold.click();
+                check(sheet.classList.contains('open'),key+' panel closed while folding');
+                fold.click();
+              }
+            }
+          }
+          if(y)closeYPanel();else closePanel();
+        }
+        return bad;
+      })()`);
+      console.log(JSON.stringify({width,height,realmFailures:info}));
+      if(info.length)process.exitCode=1;
+    }
+    if(pageErrors.length)throw new Error(pageErrors.join('\n'));
+    break diagnostic;
+  }
   // Keep the large image decode run out of viewport emulation. Resizing after decoding
   // thousands of SVGs in the same renderer can stall even before the first mobile test.
   if(process.argv.includes('--vectors')){
@@ -1097,11 +1141,23 @@ diagnostic: try {
     console.log(JSON.stringify(hot, null, 2));
   }
 } finally {
+  // Only ask the isolated headless browser launched above to release its profile.
+  const exited=new Promise(done=>{
+    if(child.exitCode!==null||child.signalCode!==null)done();
+    else child.once('exit',done);
+  });
+  if(socket?.readyState===WebSocket.OPEN){
+    socket.send(JSON.stringify({id:0,method:'Browser.close'}));
+    const fallback=setTimeout(()=>child.kill(),3000);
+    await exited;
+    clearTimeout(fallback);
+  }else if(child.exitCode===null&&child.signalCode===null){
+    child.kill();
+  }
   socket?.close();
-  child.kill();
   if (dirname(resolve(profile)) === resolve(tmpdir()) && basename(profile).startsWith('mythology-entry-')) {
-    await new Promise(resolve => child.once('exit', resolve));
+    await exited;
     // Windows may release child-process profile handles just after the browser exits.
-    rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+    rmSync(profile, { recursive: true, force: true, maxRetries: 12, retryDelay: 250 });
   }
 }
