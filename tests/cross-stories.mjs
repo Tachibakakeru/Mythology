@@ -82,10 +82,10 @@ export async function checkCrossStories(){
   const ids=[...atlasBody.querySelectorAll('[data-story]')].map(b=>Number(b.dataset.story));
   check(latest.getAttribute('aria-pressed')==='true'&&ids.length===CROSS_STORIES.length-atlasRecentStart&&
     ids.every((v,i)=>v===atlasRecentStart+i)&&fits(),'latest stories');
-  input(atlasPage,'mabinogion');
+  input(atlasPage,'panji');
   input(atlasKind,'echo');
-  input(atlasQuery,'椋鳥');
-  check(one(atlasBody,'[data-to="mabinogion:mb_branwen"]')&&one(atlasBody,'[data-to="greek:philomela"]'),'latest combined filters');
+  input(atlasQuery,'烏鴉');
+  check(one(atlasBody,'[data-to="panji:pj_witch"]')&&one(atlasBody,'[data-to="gesar:gs_blackcrow"]'),'latest combined filters');
   one(atlas,'[data-mode=map]').click();
   check(one(atlasBody,'.atlas-branch')&&latest.getAttribute('aria-pressed')==='true','latest map');
   one(atlas,'[data-mode=list]').click();
@@ -138,7 +138,18 @@ export async function checkCrossStories(){
     ['紫微大帝 諸天','china:ziwei_dadi','buddhism:deva_ziwei'],
     ['黑門山 舍米哈札','angels:shemihazah','demons:shemihazah'],
     ['驢耳 尾巴','greek:midas','maya:my_monkey_change'],
-    ['琴 龜殼','greek:hermes','kalevala:kv_kantele']
+    ['琴 龜殼','greek:hermes','kalevala:kv_kantele'],
+    ['椋鳥 織物','mabinogion:mb_branwen','greek:philomela'],
+    ['紅狐狸 戒指','gesar:gs_fox','rostam:rs_bijan'],
+    ['科普茲琴 信物','dede:dk_kopuz','rostam:rs_token'],
+    ['安雲車 議婚','yang:yj_taihang','manas:mn_adult'],
+    ['港務官 守衛','hangtuah:ht_syahbandar','beowulf:bw_arrival'],
+    ['王印 勸進帳','robinhood:rh_edward','yoshitsune:ys_scroll'],
+    ['魚神 達甘','mesopotamia:dagan','cthulhu:dagon_ct'],
+    ['網紋 馬爾杜克','norse:kvasir','mesopotamia:marduk_net'],
+    ['聖甲蟲 哈根','egypt:book_dead','nibelungen:nb_hagen'],
+    ['塔赫米娜 塔赫米內','persia:tahmineh','rostam:rs_tahmineh'],
+    ['白髮 贖禮','rostam:rs_sam','greek:priamos']
   ]){
     input(atlasQuery,query);
     // 同一節點可能出現在多個搜尋結果中，要核對的是同一則比較內的兩個端點。
@@ -239,7 +250,7 @@ export async function checkCrossStories(){
       }
     }
   }
-  check(types.size===5&&titles.size>=300&&endpoints.size>=833&&endpoints.size===crossIndex.size,'story coverage');
+  check(types.size===5&&titles.size>=356&&endpoints.size>=964&&endpoints.size===crossIndex.size,'story coverage');
   // Non-matches, including identical IDs belonging to different people.
   for(const page of ['india','buddhism']){
     openPantheon(page);openPanel(nodes.dhritarashtra);
