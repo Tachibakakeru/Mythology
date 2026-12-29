@@ -528,7 +528,7 @@
   #japan .node::after{content:attr(data-avatar);position:absolute;right:7px;top:50%;translate:0 -50%;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 "Noto Serif TC",serif;color:#fff;letter-spacing:-.08em;opacity:.82;pointer-events:none;background:linear-gradient(145deg,hsl(var(--avatar-hue) 72% 56%),color-mix(in srgb,var(--theme-secondary) 68%,#07111f));border:1px solid color-mix(in srgb,var(--accent) 58%,white 16%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28);}
   #japan .node.note::after{opacity:.48;border-style:dashed;}
   #japan .node.has-portrait::after{content:"";background-image:var(--node-portrait);background-size:cover;background-position:center;opacity:1;}
-  #japan .node.has-portrait.sharp::after{background-image:var(--node-portrait-full),var(--node-portrait);} /* 放得很大才用原圖，載入前底下仍是小圖 */
+  #japan .node.has-portrait.sharp:not(.vector)::after{background-image:var(--node-portrait-full),var(--node-portrait);} /* 向量圖可直接放大，點陣插圖在高倍率改用原圖 */
   #japan .node.key::after{opacity:1;}
   #japan .node:hover{border-color:var(--accent);box-shadow:0 7px 15px rgba(0,0,0,.2);}
   #japan .node.key{border-color:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 70%,transparent),0 0 16px color-mix(in srgb,var(--accent) 26%,transparent);}
@@ -642,6 +642,106 @@
     #japan .node,#yokai .ycard,#panel,#ypanel,#stage.smooth,#ystage.smooth{transition-duration:.12s!important;}
   }
   /* 神話交匯只出現在詳情與對讀視窗，不參與圖譜排版。 */
+  /* 神話交匯總覽。目錄與關係圖共用相同的條件和端點。 */
+  #atlasOpen{position:absolute;left:20px;top:20px;display:flex;align-items:center;gap:7px;padding:0 15px;height:41px;font:inherit;font-size:.92rem;color:var(--accent);background:var(--bg2);border:1px solid var(--line);border-radius:22px;cursor:pointer;}
+  #atlasOpen:hover{border-color:var(--accent);background:var(--card);}
+  #atlasOpen:disabled{opacity:.56;}
+  .node.has-cross:not(.blank)::before,.ycard.has-cross::before{content:"";position:absolute;right:5px;top:3px;width:19px;height:12px;background:var(--bg2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25 16' fill='none' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6.5' stroke='%233db4f9'/%3E%3Ccircle cx='17' cy='8' r='6.5' stroke='%23e5ab49'/%3E%3C/svg%3E") center/contain no-repeat;border-radius:12px;pointer-events:none;z-index:1;}
+  .ycard.has-cross::before{top:auto;bottom:3px;}
+  #atlas{width:min(1010px,96vw);height:min(836px,94vh);height:min(836px,94dvh);max-width:none;max-height:none;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--text);font:inherit;box-shadow:0 25px 100px #01061485;}
+  #atlas[open]{display:flex;flex-direction:column;}
+  #atlas::backdrop{background:rgba(3,10,24,.74);}
+  #atlas header{padding:17px 24px 13px;border-bottom:1px solid var(--line);background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 11%,var(--bg2)),var(--bg2) 69%);}
+  #atlas :is(button,input,select){font:inherit;font-size:.89rem;color:inherit;min-width:0;border:1px solid var(--line);background:var(--bg2);border-radius:10px;padding:8px 11px;}
+  #atlas :is(button,select){cursor:pointer;}
+  #atlas :is(button:hover,button[aria-pressed=true],select:focus,input:focus){border-color:var(--accent);color:var(--accent);background:var(--card);}
+  #atlas :focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
+  #atlas .atlas-head,#atlas h2,#atlas nav,.atlas-info,.atlas-person,.atlas-branch{display:flex;align-items:center;gap:8px;}
+  #atlas h2{margin:0;font-size:1.28rem;letter-spacing:.09em;color:var(--accent);}
+  #atlas nav{margin-left:auto;gap:4px;}
+  #atlas .atlas-x{padding:0;border:0;background:transparent;font-size:1.4rem;width:40px;height:40px;color:var(--dim);}
+  .atlas-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,25%) minmax(125px,17%) auto;gap:9px;margin-top:14px;}
+  #atlas :is(select,input){width:100%;font-size:1rem;height:43px;}
+  #atlas option{background:var(--bg2);color:var(--text);}
+  .atlas-info{margin-top:12px;color:var(--dim);font-size:.84rem;justify-content:space-between;flex-wrap:wrap;}
+  .atlas-info strong{color:var(--text);font-weight:500;}
+  #atlasBody{padding:18px 24px 24px;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;overflow-wrap:anywhere;flex:1;}
+  #atlasBody::-webkit-scrollbar{display:none;}
+  .atlas-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+  .atlas-item{display:flex;flex-direction:column;gap:10px;border-radius:15px;border:1px solid var(--line);padding:16px;background:linear-gradient(124deg,color-mix(in srgb,var(--tone) 6%,var(--bg2)),var(--bg2) 68%);}
+  .atlas-item h3{margin:0;font-size:1rem;line-height:1.5;}
+  .atlas-item>div:first-child{display:flex;align-items:flex-start;gap:10px;}
+  .atlas-item .cross-tag{flex:none;}
+  .atlas-item p{font-size:.86rem;line-height:1.7;color:var(--dim);margin:0;}
+  .atlas-pair{margin-top:auto;display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);align-items:center;}
+  #atlas .atlas-person{text-align:left;padding:7px 5px;line-height:1.42;border-color:transparent;background:transparent;width:100%;font-weight:600;}
+  .atlas-person>span{min-width:0;}
+  .atlas-person img{height:42px;width:42px;border-radius:50%;border:1px solid var(--line);flex:none;}
+  .atlas-person small{display:block;font-size:.73rem;font-weight:400;color:var(--dim);margin-bottom:3px;}
+  .atlas-edge{height:1px;background:var(--tone);position:relative;}
+  .atlas-edge::after{position:absolute;content:"";border:1px solid var(--tone);background:var(--bg2);width:6px;height:6px;top:0;left:50%;transform:translate(-50%,-50%) rotate(45deg);}
+  .atlas-edge.directed::after{left:90%;border-width:1px 1px 0 0;background:none;}
+  #atlas .atlas-compare{margin:0;width:100%;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:7px;color:var(--accent);font-size:.86rem;}
+  .atlas-map{max-width:780px;margin:auto;}
+  #atlas .atlas-root{display:flex;align-items:center;gap:12px;margin:0 auto 22px;padding:6px 14px;border:1px solid var(--line);background:var(--bg2);border-radius:13px;width:fit-content;max-width:100%;}
+  .atlas-root label{white-space:nowrap;color:var(--dim);font-size:.85rem;}
+  .atlas-root select{max-width:360px;}
+  .atlas-network{display:grid;grid-template-columns:minmax(0,31%) 1fr;align-items:center;gap:42px;}
+  .atlas-hub{position:relative;}
+  #atlas .atlas-hub>.atlas-person{background:var(--card);border-color:var(--accent);padding:13px;}
+  .atlas-leaves{display:grid;gap:16px;min-width:0;}
+  .atlas-branch{flex-wrap:wrap;border:1px solid var(--line);background:var(--bg2);position:relative;border-radius:14px;padding:12px;}
+  .atlas-branch::before,.atlas-branch::after,.atlas-hub::after{content:"";position:absolute;top:50%;left:-23px;width:22px;height:1px;background:var(--accent);}
+  .atlas-hub::after{left:100%;width:22px;}
+  .atlas-branch::after{width:1px;height:calc(100% + 18px);top:-9px;}
+  .atlas-branch:first-child::after{top:50%;height:calc(50% + 9px);}
+  .atlas-branch:last-child::after{height:calc(50% + 9px);}
+  .atlas-branch:only-child::after{display:none;}
+  .atlas-branch>div{display:flex;align-items:center;gap:5px;width:100%;}
+  #atlas .atlas-more{flex:none;color:var(--accent);font-size:.78rem;}
+  .atlas-empty{padding:42px 14px;text-align:center;line-height:2;color:var(--dim);}
+  @media(max-width:900px){.atlas-list{grid-template-columns:1fr;}}
+  @media(max-width:700px){
+    #atlasOpen{left:12px;top:8px;height:36px;font-size:.84rem;padding:0 12px;}
+    #homeThemeBtn{top:7px;}
+    #atlas{width:100vw;height:100dvh;border:none;border-radius:0;}
+    #atlas header{padding:max(9px,env(safe-area-inset-top)) 12px 10px;}
+    #atlas h2{font-size:1.02rem;gap:5px;}
+    #atlas nav button{padding:7px 9px;}
+    #atlas .atlas-head{gap:4px;}
+    #atlas .atlas-x{width:34px;}
+    .atlas-tools{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:6px;margin-top:6px;}
+    #atlasQuery{grid-column:1/-1;}
+    #atlas .atlas-tools :is(button,select){padding:5px;}
+    .atlas-info{font-size:.77rem;gap:3px;margin-top:7px;}
+    #atlasBody{padding:10px 10px max(16px,env(safe-area-inset-bottom));}
+    .atlas-item{padding:11px;gap:7px;}
+    .atlas-item h3{font-size:.94rem;}
+    .atlas-person img{height:33px;width:33px;}
+    .atlas-pair{grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);}
+    #atlas .atlas-person{gap:5px;font-size:.83rem;}
+    .atlas-network{display:block;}
+    #atlas .atlas-hub>.atlas-person{width:100%;justify-content:center;}
+    .atlas-hub::after{left:9px;width:1px;top:100%;height:17px;}
+    .atlas-leaves{margin:16px 0 0 23px;}
+    .atlas-branch::before{left:-15px;width:15px;}
+    .atlas-branch::after,.atlas-branch:first-child::after{display:block;top:-17px;left:-15px;height:calc(100% + 18px);}
+    .atlas-branch:last-child::after,.atlas-branch:only-child::after{display:block;top:-17px;left:-15px;height:calc(50% + 17px);}
+    #atlas .atlas-root{margin-bottom:12px;gap:7px;padding:4px 8px;}
+  }
+  @media(max-width:499px) and (max-height:600px){
+    #home{gap:11px;padding-bottom:10px;}
+  }
+  @media(min-width:500px) and (max-height:500px){
+    #home{column-gap:9px;}
+    #homeSearchWrap{flex:1 1 125px;min-width:0;}
+    #atlasOpen{position:static;padding:0 8px;}
+    #atlas{width:100vw;height:100dvh;overflow:auto;scrollbar-width:none;border-radius:0;}
+    #atlas header{padding:5px 12px;}
+    #atlasBody{overflow:visible;}
+    .atlas-tools{grid-template-columns:minmax(0,1fr) 25% 21% auto;margin-top:4px;}
+    #atlasQuery{grid-column:auto;}
+  }
   .cross-entry,.cross-return,#crossDialog{font:inherit;color:var(--text);overflow-wrap:anywhere;}
   .cross-entry{margin:14px 0 0;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--bg2) 63%,transparent);}
   .cross-entry summary{cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:.88rem;min-height:46px;}
@@ -709,6 +809,7 @@
     <div class="home-search-bar"><span aria-hidden="true">⌕</span><input id="homeSearchInput" type="text" role="combobox" aria-label="搜尋神話或傳說頁面" aria-controls="homeSearchResults" aria-expanded="false" aria-autocomplete="list" placeholder="搜尋頁面、人物、故事、神器或地點…" autocomplete="off"><button id="homeSearchClear" aria-label="清除頁面搜尋" hidden>×</button></div>
     <div id="homeSearchResults" role="listbox" aria-label="符合的頁面" hidden></div>
   </div>
+  <button id="atlasOpen" aria-haspopup="dialog" disabled>神話交匯</button>
   <button id="homeThemeBtn" onclick="toggleTheme()" title="切換明暗模式">🌓</button>
   <div id="wheelStage">
     <button id="wheelPrev" class="wheelArrow" aria-label="上一個" onclick="wheelStep(-1)">‹</button>
@@ -1279,6 +1380,23 @@ fillCards();
 
 <div id="imgLightbox"><img alt=""><div></div></div>
 
+<dialog id="atlas" aria-labelledby="atlasTitle" lang="zh-Hant">
+  <header>
+    <div class="atlas-head">
+      <h2 id="atlasTitle">神話交匯</h2>
+      <nav aria-label="檢視方式"><button data-mode="list" aria-pressed="true">總覽</button><button data-mode="map" aria-pressed="false">關係圖</button></nav>
+      <button class="atlas-x" aria-label="關閉交匯總覽" autofocus>×</button>
+    </div>
+    <div class="atlas-tools">
+      <input type="search" id="atlasQuery" aria-label="搜尋交匯" placeholder="搜尋人物、別名、故事或物件…" autocomplete="off">
+      <select id="atlasPage" aria-label="篩選體系"><option value="">全部體系</option></select>
+      <select id="atlasKind" aria-label="篩選關係"><option value="">全部關係</option></select>
+      <button id="atlasReset">清除</button>
+    </div>
+    <div class="atlas-info"><strong id="atlasCount" role="status"></strong><span>點頭像前往節點，雙環標示交匯</span></div>
+  </header>
+  <div id="atlasBody"></div>
+</dialog>
 <dialog id="crossDialog" aria-labelledby="crossTitle"></dialog>
 <script src="assets/fgo/catalog.js?v=20261026-2"></script>
 <!-- 資料刻意分成多段 script，不要合併：瀏覽器可以邊下載邊執行，段與段之間才有空處理觸控與畫面。
@@ -13280,11 +13398,311 @@ const CROSS_STORIES = [
        text:'帝釋天請問佛陀，人、天神和阿修羅都不願與人為敵，為何依然爭鬥？佛陀指出嫉妒與慳吝的束縛。帝釋天接著追問這兩種心念從何而來，對話由戰爭轉向內心。',
        source:['《長部》第 21 經・英譯選段','https://accesstoinsight.org/tipitaka/dn/dn.21.2x.than']}
     ]
+  },
+  {
+    kind:"echo", title:"洪水退去後，怎麼知道可以下船？",
+    common:"兩則故事裡，倖存者都事先得到警告，造船保住性命。",
+    difference:"泥板讓讀者跟著鳥兒探路。希臘故事還追問，活下來的夫妻怎麼讓大地重新有人。",
+    sides:[
+      {keys:["mesopotamia:utnapishtim","mesopotamia:flood_note"],version:"《吉爾伽美什史詩》第十一泥板",
+       text:"烏特納皮什提姆回憶船上載了親族、工匠和動物。他先後放出鴿子和燕子，牠們找不到落腳處，只得飛回來。最後飛出的烏鴉沒有回來。",
+       source:["大英博物館・洪水泥板 K.3375","https://artsandculture.google.com/asset/the-flood-tablet-relating-part-of-the-epic-of-gilgamesh/wQGL1dmyVmXRYA?hl=en-GB"]},
+      {keys:["greek:deukalion"],version:"偽阿波羅多洛斯《書庫》第一卷",
+       text:"丟卡利翁聽從父親普羅米修斯的勸告備好木箱，和妻子皮拉漂流九天九夜，停在帕納索斯山。兩人向身後拋石，石頭一一變成人。",
+       source:["Theoi・丟卡利翁原典選讀","https://www.theoi.com/Heros/Deukalion.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"走進冥界，能把誰帶回家？",
+    common:"兩位旅人追隨親人越過生者的邊界，返程的結果卻截然不同。",
+    difference:"俄耳甫斯想救回深愛的妻子，卻再次失去她。姆溫多追趕曾想殺害自己的父親，找到他後放下了報復。",
+    sides:[
+      {keys:["greek:orpheus"],version:"奧維德《變形記》卷十",
+       text:"琴聲打動冥王夫婦，歐律狄刻獲准隨丈夫離去。還差幾步就能走出黑暗，俄耳甫斯怕妻子落在後頭，一回頭，眼前的她又沉回幽暗處。",
+       source:["《變形記》卷十英譯","https://www.theoi.com/Text/OvidMetamorphoses10.html"]},
+      {keys:["mwindo:mw_mwindo","mwindo:mw_underworld"],version:"尼揚加《姆溫多史詩》・追父",
+       text:"舍姆溫多曾把幼小的兒子封進鼓中拋入水裡。兒子歸來，他逃到地下。姆溫多通過考驗才尋到父親，最後讓他活著同回家鄉。",
+       source:["坎迪・魯雷克演述本導讀","https://arcana.asbn.jp/en/dr-congo/mwindo"]}
+    ]
+  },
+  {
+    kind:"echo", title:"一根燙傷的手指，怎麼帶來智慧？",
+    common:"兩位年輕人替別人烤食物，手指一燙，便無意間嘗到珍貴的一口。",
+    difference:"芬恩得到智慧，西格爾德聽懂鳥語。相似的轉折不足以證明兩則故事的傳播方向。",
+    sides:[
+      {keys:["fianna:fn_fionn"],version:"格雷戈里夫人《眾神與勇士》",
+       text:"詩人終於捕得等候已久的鮭魚，交給少年烤熟。少年沒有偷吃，卻因燙傷把拇指放進嘴裡。詩人聽完經過，認出智慧注定屬於眼前的少年。",
+       source:["古騰堡計畫・芬恩少年時代","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm"]},
+      {keys:["norse:sigurd"],version:"《散文埃達》・龍心",
+       text:"雷金讓西格爾德烤法夫尼爾的心。西格爾德試探熟度時沾到熱血，把手指放進嘴裡，忽然聽得懂樹上的鳥。牠們正在議論雷金打算如何害他。",
+       source:["古騰堡計畫・《散文埃達》","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html"]}
+    ]
+  },
+  {
+    kind:"same", title:"誰會得到鮭魚的智慧？",
+    common:"凱爾特神話裡的芬恩，就是芬尼亞勇士團故事中得到智慧鮭魚的少年。",
+    difference:"芬恩與老師在譯本裡的名字相似。留意誰是捕魚的詩人，誰是奉命烤魚的學生。",
+    sides:[
+      {keys:["celtic:fionn"],version:"愛爾蘭地方傳說・博因河",
+       text:"芬尼加斯守在河畔，希望捕到能帶來智慧的鮭魚。等他終於捕到，幫他烹調的年輕芬恩反而先嘗到魚的滋味。",
+       source:["Ask About Ireland・智慧鮭魚","https://askaboutireland.ie/reading-room/life-society/irish-language-legends/the-salmon-of-knowledge/continued/"]},
+      {keys:["fianna:fn_fionn"],version:"格雷戈里夫人整理本・芬恩之名",
+       text:"詩人問少年是否吃了魚，又問他的名字。這場對話讓老師明白預言所指的是誰，並囑咐少年吃下整尾魚。",
+       source:["古騰堡計畫・《眾神與勇士》","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm"]}
+    ]
+  },
+  {
+    kind:"variant", title:"屠龍的功勞歸誰？",
+    common:"英語詩人和北歐敘事者都講到英雄殺龍取得寶藏，卻把功業放在不同世代。",
+    difference:"英語詩歌稱頌西格蒙德，北歐故事則由他的兒子西格爾德殺死法夫尼爾。兩人不宜合併為同一節點。",
+    sides:[
+      {keys:["beowulf:bw_sigemund"],version:"《貝奧武夫》・英雄歌",
+       text:"歌者為了讚揚貝奧武夫，說起另一位勇士西格蒙德。他獨自進到岩壁下殺龍奪寶，平日並肩的菲特拉當時並不在場。",
+       source:["古騰堡計畫・《貝奧武夫》","https://www.gutenberg.org/files/981/981-h/981-h.htm"]},
+      {keys:["norse:sigurd","norse:fafnir"],version:"《散文埃達》・沃爾松家族",
+       text:"雷金向西格爾德講起法夫尼爾守著的黃金。西格爾德在巨龍爬行的路徑下挖坑，等牠經過時從下方出劍。",
+       source:["古騰堡計畫・《散文埃達》","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"母親與妻子，如何找回破碎的身體？",
+    common:"親人遇害後，尋找遺體、重新拼合軀體成了哀悼中最艱難的行動。",
+    difference:"勒明蓋寧回到生者身邊，歐西里斯復甦後的王國則在亡者的世界。",
+    sides:[
+      {keys:["egypt:isis","egypt:osiris"],version:"埃及神話・伊西斯尋夫",
+       text:"賽特把歐西里斯的身體分散各地。伊西斯與奈芙蒂斯尋回遺骸，重新拼合。歐西里斯此後成為亡者的統治者，兒子荷魯斯繼續在人間爭取王位。",
+       source:["世界歷史百科・歐西里斯","https://www.worldhistory.org/osiris/"]},
+      {keys:["kalevala:kv_mother","kalevala:kv_lemminkainen"],version:"《卡勒瓦拉》第十五歌",
+       text:"母親請鐵匠打造長耙，在冥河中一次次耙起兒子的身體。她拼合骨肉，再請蜜蜂取來療癒的蜜，終於讓兒子開口說話。",
+       source:["古騰堡計畫・第十五歌","https://www.gutenberg.org/files/5186/5186-h/5186-h.htm"]}
+    ]
+  },
+  {
+    kind:"encounter", title:"同一場天戰，誰在率軍，誰被摔落？",
+    common:"《啟示錄》第十二章讓米迦勒與大龍在天上交戰，並在戰後點出龍的身分。",
+    difference:"米迦勒率領天使，大龍則被經文明稱為古蛇、魔鬼、撒但。這段沒有稱牠為路西法。",
+    sides:[
+      {keys:["angels:michael","angels:dragon_revelation"],version:"《啟示錄》12 章 7–9 節",
+       text:"米迦勒率領天使迎戰大龍及其使者。交戰結束後，龍和牠的使者在天上再無立足之地。",
+       source:["美國天主教主教團・《啟示錄》第十二章","https://bible.usccb.org/bible/revelation/12"]},
+      {keys:["demons:satan"],version:"《啟示錄》・古蛇的身分",
+       text:"敘事先以大紅龍描繪威脅，到了第九節才揭示牠的名字。被摔到地上的是這位迷惑世界的敵手，連同追隨牠的使者。",
+       source:["《和合本》・天上的爭戰","https://www.biblegateway.com/passage/?search=Revelation+12%3A7-9&version=CUVMPT"]}
+    ]
+  },
+  {
+    kind:"encounter", title:"加百列為何來到流亡者的夢中？",
+    common:"《熙德之歌》借用讀者熟悉的天使傳信形象，在英雄離鄉之際送來鼓勵。",
+    difference:"《路加福音》的受訊者是撒迦利亞和馬利亞。熙德的夢屬於西班牙史詩的敘事。",
+    sides:[
+      {keys:["angels:gabriel"],version:"《路加福音》第一章",
+       text:"加百列先在聖殿向撒迦利亞預告約翰的誕生，後到拿撒勒向馬利亞報信。兩場相遇都先安撫聽者的驚惶。",
+       source:["美國天主教主教團・《路加福音》","https://bible.usccb.org/bible/luke/1"]},
+      {keys:["cid:cd_gabriel","cid:cd_cid"],version:"《熙德之歌》・放逐篇",
+       text:"離鄉的熙德在營地睡著，加百列在夢中勉勵他勇敢騎行，預告往後的好運。醒後熙德畫了十字，繼續趕路。",
+       source:["古騰堡計畫・《熙德之歌》英譯","https://www.gutenberg.org/files/6088/6088-h/6088-h.htm"]}
+    ]
+  },
+  {
+    kind:"encounter", title:"天使為何在羅蘭死後再次出現？",
+    common:"加百列在福音書和法國史詩裡都承擔傳達神意的使命。",
+    difference:"福音書預告新生命，史詩中的天使卻在英雄之死與下一場遠征之間出現。",
+    sides:[
+      {keys:["angels:gabriel"],version:"《路加福音》・奉差遣的使者",
+       text:"撒迦利亞質疑自己年老還能得子時，天使說出加百列的名字，解釋自己奉命帶來這個好消息。",
+       source:["《路加福音》第一章","https://bible.usccb.org/bible/luke/1"]},
+      {keys:["roland:rl_gabriel"],version:"《羅蘭之歌》・皇帝的下一道命令",
+       text:"羅蘭倒下後，加百列與其他天使接引他的靈魂。到了全詩結尾，加百列又奉命召喚年邁的查理曼再度出兵，皇帝只得為無休的辛勞嘆息。",
+       source:["古騰堡計畫・《羅蘭之歌》","https://www.gutenberg.org/cache/epub/391/pg391-images.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"一本魔法書的來歷，能追到哪裡？",
+    common:"兩部書的名稱和傳承都被寫得煞有介事，追查時卻會遇到截然不同的證據。",
+    difference:"《死靈之書》的抄本史屬於小說設定。《小鑰匙》有可比對的手稿，手稿的存在也無法證明所羅門親筆撰寫。",
+    sides:[
+      {keys:["cthulhu:necronomicon"],version:"洛夫克拉夫特〈死靈之書的歷史〉",
+       text:"作者替虛構典籍安排原作者、語言轉換、禁令和收藏地。這些彷彿能查到書架的細節，讓它在故事中格外可信。",
+       source:["H. P. Lovecraft Archive・原文","https://www.hplovecraft.com/writings/texts/fiction/hn.aspx"]},
+      {keys:["demons:goetia_note"],version:"《所羅門小鑰匙》・手稿與編次",
+       text:"編者比對手稿中的篇目與次序。記載七十二靈的《戈埃提亞》是其中一部，不能用它的篇名概括每一卷。",
+       source:["Joseph H. Peterson・手稿校勘說明","https://www.esotericarchives.com/solomon/lemegeton.htm"]}
+    ]
+  },
+  {
+    kind:"same", title:"八仙裡的呂洞賓怎麼捲進宋遼交戰？",
+    common:"仙人走進楊家將故事，原本師徒修行的線索也隨他進入戰場。",
+    difference:"民間供奉重視呂祖得道與護佑的身分，章回小說則讓仙人的決定引發兵災。",
+    sides:[
+      {keys:["china:lu_dongbin","china:zhongli_quan"],version:"八仙傳說・黃粱夢",
+       text:"臺史博收藏的孚佑帝君像以道人裝束呈現呂洞賓。傳說他在酒肆遇見漢鍾離，經黃粱夢點化，又通過試煉才得道。",
+       source:["國立臺灣歷史博物館・孚佑帝君像","https://collections.nmth.gov.tw/CollectionContent.aspx?RNO=2017.001.0528&a=132"]},
+      {keys:["yang:yj_dongbin"],version:"《楊家府演義》第二十三回",
+       text:"回中將呂洞賓傳授韜略與宋國遭逢兵禍並寫。熟悉八仙的讀者在這裡看見了會動怒、會把兵法帶進人間的仙人。",
+       source:["維基文庫・《楊家府演義》第二十三回","https://zh.wikisource.org/wiki/楊家府世代忠勇通俗演義/23"]}
+    ]
+  },
+  {
+    kind:"same", title:"誰替取經人先走了一趟西行路？",
+    common:"觀世音菩薩在佛教中以慈悲聞名，《西遊記》把救助眾生寫成一場尋找取經人的遠行。",
+    difference:"造像呈現菩薩的宗教身分，小說另寫一路收伏、勸化與安排人選的經過。",
+    sides:[
+      {keys:["buddhism:avalokiteshvara"],version:"佛教造像・觀自在與觀音",
+       text:"梵名 Avalokiteśvara 的菩薩在漢地常稱觀音。以慈悲回應眾生苦難，是理解這類造像和民間故事的重要線索。",
+       source:["大都會藝術博物館・觀音菩薩像","https://www.metmuseum.org/art/collection/search/51236"]},
+      {keys:["china:guanyin_xiyou"],version:"《西遊記》第八回",
+       text:"如來要尋人到西天取經，觀音領命往東土走，沿途遇見後來的取經同伴。師徒上路以前，路上的幾場相遇已替他們結下因緣。",
+       source:["維基文庫・我佛造經傳極樂","https://zh.wikisource.org/wiki/西遊記/第008回"]}
+    ]
+  },
+  {
+    kind:"variant", title:"迦樓羅是一位神鳥，還是一整類眾生？",
+    common:"同一個名稱可以指向神祇的坐騎，也可以在佛教經文裡以群體的身分出現。",
+    difference:"對照時要看敘事中的數量與職能。佛經裡的每一位迦樓羅眾，都不宜直接當成毘濕奴的那一位坐騎。",
+    sides:[
+      {keys:["india:garuda"],version:"印度教圖像・乘載黑天的神鳥",
+       text:"爪哇的一尊雕像把黑天安放在迦樓羅背上。黑天是毘濕奴的化身，借用了祂的坐騎與輪形兵器。",
+       source:["大都會藝術博物館・黑天與迦樓羅","https://www.metmuseum.org/art/collection/search/37609?searchField=All"]},
+      {keys:["buddhism:garudas"],version:"《長阿含經》卷十二・聽法大眾",
+       text:"佛陀說法後，經文列出歡喜奉行的眾生。迦樓羅與天、龍、阿修羅等並列，在這裡是會眾中的一類。",
+       source:["維基文庫・《長阿含經》卷十二","https://zh.wikisource.org/wiki/長阿含經_(分卷)/卷十二"]}
+    ]
+  },
+  {
+    kind:"echo", title:"羽蛇怎樣參與造人？",
+    common:"基切和墨西加傳統都讓帶有羽蛇形象的神參與人的起源。",
+    difference:"基切敘事關心人的血肉該用什麼做成。墨西加的羽蛇神則必須取回前代遺骨。兩個名字保留各自的文本脈絡。",
+    sides:[
+      {keys:["maya:my_plumed_serpent"],version:"《波波爾・烏》・玉米人",
+       text:"古庫馬茲參與創世者的商議。經歷不成功的造人嘗試後，動物引出黃玉米和白玉米的消息，磨好的玉米終於成為人的血肉。",
+       source:["Allen Christenson・《波波爾・烏》英譯","https://www.mesoweb.org/publications/Christenson/PopolVuh.pdf"]},
+      {keys:["aztec:az_quetzalcoatl","aztec:az_mictlan"],version:"墨西加傳說・冥界取骨",
+       text:"羽蛇神前往米克特蘭，向冥界之主索取骨頭。通過吹響螺號的難題後又落入陷阱，骨頭摔碎，他仍帶回碎骨，使新一代人得以誕生。",
+       source:["世界歷史百科・羽蛇神","https://www.worldhistory.org/Quetzalcoatl/"]}
+    ]
+  },
+  {
+    kind:"same", title:"白髮棄兒與養育他的神鳥",
+    common:"扎爾和札爾是同一個孩子。傳說中的神鳥西摩爾格，也就是《列王紀》頁面的西穆爾格。",
+    difference:"從神鳥看，是一次跨越物種的撫育。從英雄家族看，札爾日後離巢，仍有一根能召回援助的羽毛。",
+    sides:[
+      {keys:["persia:simurgh","persia:zal"],version:"伊朗傳說・神鳥的巢",
+       text:"薩姆因兒子的白髮而把他棄在山間。神鳥帶走嬰兒，與自己的雛鳥一同養育，直到他的父親前來尋子。",
+       source:["伊朗百科全書・神鳥 Sīmorḡ","https://www.iranicaonline.org/articles/simorg/"]},
+      {keys:["rostam:rs_simurgh","rostam:rs_zal","rostam:rs_feather"],version:"菲爾多西《列王紀》・札爾",
+       text:"面對前來接他的父親，札爾捨不得離開養母。神鳥讓他帶走羽毛，遇到危難時便能藉著火焰向她求助。",
+       source:["麻省理工學院古典文庫・札爾篇","https://classics.mit.edu/Ferdowsi/kings.3.zal.html"]}
+    ]
+  },
+  {
+    kind:"same", title:"庫丘林在淺灘等到了誰？",
+    common:"凱爾特神話裡的庫丘林，就是在《奪牛長征記》中和費迪亞德交手的守軍英雄。",
+    difference:"凱爾特總覽著重守衛阿爾斯特的英雄身分。史詩卻把焦點拉近到兩個一起學藝、如今必須相殺的人。",
+    sides:[
+      {keys:["celtic:cu_chulainn"],version:"《倫斯特之書》本・戰車駛來",
+       text:"費迪亞德的車夫聽見戰車逼近的聲勢，向主人描述那位即將來到淺灘的對手。庫丘林還沒出場，讀者先聽到他的威勢。",
+       source:["愛爾蘭科克大學 CELT・第二十九節","https://celt.ucc.ie/published/T301035/text029.html"]},
+      {keys:["ulster:ul_cu"],version:"《奪牛長征記》・同門決鬥",
+       text:"庫丘林以單挑拖住敵軍。輪到費迪亞德迎戰，兩人從昔日同門成了對手。勝負終於分明時，留下的是庫丘林對朋友的哀悼。",
+       source:["古騰堡計畫・《奪牛長征記》","https://www.gutenberg.org/files/16464/16464-h/16464-h.htm"]}
+    ]
+  },
+  {
+    kind:"encounter", title:"誰來向亞瑟王求一樁婚事？",
+    common:"在威爾斯的求婚故事裡，亞瑟和他的伙伴接受庫爾赫的請求，一同面對巨人出的難題。",
+    difference:"馬洛禮筆下的王權與騎士團有自己的興衰。閱讀威爾斯篇時，不必把獵野豬的任務硬排進馬洛禮的年表。",
+    sides:[
+      {keys:["arthurian:arthur"],version:"馬洛禮《亞瑟之死》・王與騎士",
+       text:"亞瑟召集各路騎士，宮廷也是求助者和冒險者相遇的地方。王與同伴的關係構成一系列冒險的起點。",
+       source:["古騰堡計畫・《亞瑟之死》上卷","https://www.gutenberg.org/files/1251/1251-h/1251-h.htm"]},
+      {keys:["mabinogion:mb_culhwch","mabinogion:mb_olwen"],version:"《馬比諾吉昂》・庫爾赫與奧爾溫",
+       text:"庫爾赫必須迎娶奧爾溫，前往亞瑟的宮廷求助。巨人父親提出連串要求，連追獵野豬、取得牠身上的梳剪都成了婚事的一部分。",
+       source:["古騰堡計畫・威爾斯故事集","https://www.gutenberg.org/cache/epub/5160/pg5160-images.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"英雄臨終，寶劍該交給誰？",
+    common:"羅蘭和亞瑟身受重傷，仍要為陪伴自己的劍找一個歸宿。",
+    difference:"羅蘭希望親手毀劍，劍卻堅不可摧。亞瑟要人把劍投入水中，考驗反而落到持劍的騎士身上。",
+    sides:[
+      {keys:["roland:rl_durendal"],version:"《羅蘭之歌》・杜蘭達爾",
+       text:"羅蘭怕寶劍落入敵手，一再揮劍劈向岩石。石頭裂了，劍仍完好。他回想受劍、征戰和劍柄裡珍藏的聖物。",
+       source:["古騰堡計畫・《羅蘭之歌》","https://www.gutenberg.org/cache/epub/391/pg391-images.html"]},
+      {keys:["arthurian:excalibur","arthurian:arthur"],version:"《亞瑟之死》第二十一卷",
+       text:"貝狄威爾捨不得把華美的劍拋入水中，兩度藏劍回報。直到第三次遵命，水面才伸出一隻手，接劍揮舞後沉入水中。",
+       source:["古騰堡計畫・《亞瑟之死》下卷","https://www.gutenberg.org/files/1252/1252-h/1252-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"一柄名刃如何承載王室與武士的關係？",
+    common:"兩位勇士的武器都有名字，讀者從兵器的來歷也讀到他們與宮廷的關係。",
+    difference:"法國史詩讓羅蘭自己追述授劍與征戰。馬來文學研究則從短劍讀出物質、信仰和宮廷秩序的多重意義。",
+    sides:[
+      {keys:["hangtuah:ht_keris","hangtuah:ht_tuah"],version:"《漢都亞傳》・塔明薩里",
+       text:"漢都亞佩帶的短劍不只是臨陣用的兵器。它的名聲、歸屬與持有者的身分相連，成為理解馬來宮廷文化的一條線索。",
+       source:["《馬來文學》・塔明薩里的文化意涵","https://jurnal.dbp.my/index.php/Melayu/en/article/view/6611"]},
+      {keys:["roland:rl_durendal"],version:"《羅蘭之歌》・授劍的回憶",
+       text:"羅蘭臨終對劍說話，回想皇帝曾將它交給自己，也數起以這把劍為查理曼征服的土地。武器成了封臣一生的見證。",
+       source:["古騰堡計畫・羅蘭的臨終獨白","https://www.gutenberg.org/cache/epub/391/pg391-images.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"當權者要看神射，射中以後就安全了嗎？",
+    common:"一次公開展示箭術的機會，竟讓神射手與掌權者的衝突更加尖銳。",
+    difference:"羅賓自願參賽，泰爾卻被迫瞄準兒子頭上的蘋果。兩人都命中了目標，危機卻沒有解除。",
+    sides:[
+      {keys:["robinhood:rh_golden_arrow","robinhood:rh_robin"],version:"《羅賓漢事蹟歌》・競射",
+       text:"郡長以珍貴箭矢為獎品，召集好手競賽。羅賓獲勝後一行人遭到追捕，小約翰受傷，伙伴只好尋求騎士庇護。",
+       source:["哈佛大學・《羅賓漢事蹟歌》","https://chaucer.fas.harvard.edu/gest-robyn-hode-regularized"]},
+      {keys:["tell:tl_apple"],version:"席勒《威廉・泰爾》・第二支箭",
+       text:"蓋斯勒逼泰爾射下孩子頭上的蘋果。泰爾命中後坦承，若第一箭傷了兒子，備下的第二箭就是為蓋斯勒而留。這個回答又使他被捕。",
+       source:["古騰堡計畫・席勒劇本","https://www.gutenberg.org/files/6788/6788-h/6788-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"獨眼巨人堵住去路，如何活著離開？",
+    common:"英雄發現巨人的眼睛是弱點，傷了巨眼後還得設法越過洞口。",
+    difference:"奧德修斯借羊群脫身，巴薩特還得識破巨人接連布下的陷阱。這是兩段冒險的比較，沒有合併兩位巨人的身世。",
+    sides:[
+      {keys:["greek:polyphemos","greek:odysseus"],version:"《奧德賽》第九卷",
+       text:"奧德修斯以酒灌醉波呂斐摩斯，與伙伴合力刺傷獨眼。清晨巨人伸手摸羊背檢查，他們藏在羊腹下，隨羊群離開。",
+       source:["古騰堡計畫・荷馬《奧德賽》","https://www.gutenberg.org/files/1727/1727-h/1727-h.htm"]},
+      {keys:["dede:dk_tepegoz","dede:dk_basat"],version:"《德德・科爾庫特》・巴薩特篇",
+       text:"特佩格茲仗著刀槍難傷的身體逼迫族人供食。巴薩特打聽到眼睛的弱點，用燒熱的鐵器傷他，又避過誘餌與陷阱，終於解除族人的災難。",
+       source:["維基文庫・巴薩特殺獨眼巨人篇","https://tr.wikisource.org/wiki/Kitâb-ı_Dedem_Korkut_Alâ_Lisan-ı_Tâife-i_Oğuzân/Basat_depe_g%C3%B6zi_%C3%B6ld%C3%BCrdi%C4%9Fi_toy%C4%B1_bey%C3%A2n_eder"]}
+    ]
+  },
+  {
+    kind:"echo", title:"化名遠行，重逢時如何相認？",
+    common:"長久分離的戀人或夫妻，必須面對改換容貌與身分後的重逢。",
+    difference:"潘吉在尋人途中以不同名字行動。奧德修斯已到家門，仍須用只有夫妻知道的往事證明身分。",
+    sides:[
+      {keys:["panji:pj_panji","panji:pj_candra"],version:"爪哇潘吉故事群",
+       text:"王子潘吉四處尋找失散的旃陀羅姬拉娜，途中使用化名與不同裝扮。各地抄本安排的冒險有別，離散與重逢是共同線索。",
+       source:["聯合國教科文組織・潘吉故事抄本","https://www.unesco.org/en/memory-world/panji-tales-manuscripts?hub=1081"]},
+      {keys:["greek:odysseus"],version:"《奧德賽》第二十三卷",
+       text:"奧德修斯扮作乞丐回到故鄉。當妻子試探能不能把床搬出去，他立刻說出用扎根的橄欖樹製床的經過。這件私密的往事讓兩人相認。",
+       source:["古騰堡計畫・荷馬《奧德賽》","https://www.gutenberg.org/files/1727/1727-h/1727-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"史詩怎麼在說唱者身上活下來？",
+    common:"兩個傳統都由演述者在聽眾面前重現英雄的世界，聲音和身體動作也是故事的一部分。",
+    difference:"格薩爾的演出隨地域有不同樂器和道具。瑪納斯奇則以節奏、語調和手勢串起三代英雄的故事。",
+    sides:[
+      {keys:["gesar:gs_bards"],version:"藏族與蒙古族的格薩爾說唱",
+       text:"同一場戰鬥可以由手勢、音效和吟唱呈現。藏地有演述者使用銅鏡，蒙古的說唱傳統也可有弦樂伴奏。",
+       source:["聯合國教科文組織・格薩爾史詩傳統","https://ich.unesco.org/fr/RL/la-tradition-epique-du-gesar-00204?RL=00204"]},
+      {keys:["manas:mn_manaschi"],version:"吉爾吉斯《瑪納斯》三部曲",
+       text:"演述者以聲音、節奏和動作重現英雄事蹟。三部曲從瑪納斯延續到兒孫，傳承既靠記憶，也靠一代代說唱者在現場演出。",
+       source:["聯合國教科文組織・瑪納斯三部曲","https://ich.unesco.org/en/RL/kyrgyz-epic-trilogy-manas-semetey-seytek-00876"]}
+    ]
   }
 ];
 </script>
+<script src="assets/portraits/illustrate.js"></script>
 <script>
-// 原創角色圖逐批加入；未有獨立插畫者使用依節點名稱與職能生成的唯一輕量徽章。
+// 專屬 PNG 優先，其他節點由原始資料產生向量小像。
 const NODE_PORTRAITS = {
   'mesopotamia:nammu':'assets/portraits/mesopotamia/nammu.png',
   'mesopotamia:apsu':'assets/portraits/mesopotamia/apsu.png',
@@ -14074,12 +14492,25 @@ const NODE_PORTRAITS = {
   'japan:aso_hime':'assets/portraits/japan/aso_hime.png',
   'japan:aso_kunitatsu':'assets/portraits/japan/aso_kunitatsu.png',
 };
-function portraitForNode(n, namespace=currentPantheon){ return NODE_PORTRAITS[`${namespace}:${n.id}`] || ''; }
+const portraitDefs=new Map();
+function portraitForNode(n, namespace=currentPantheon){
+  const original=NODE_PORTRAITS[namespace+':'+n.id];
+  if(original) return original;
+  if(typeof mythIllustration!=='function'||!PANTHEONS[namespace]) return '';
+  if(!portraitDefs.has(namespace)) portraitDefs.set(namespace,new Map(PANTHEONS[namespace].defs.map(d=>[d[0],d])));
+  const def=portraitDefs.get(namespace).get(n.id);
+  const appearance=namespace==='demons'?GOETIA_DETAILS[n.id]?.appearance:undefined;
+  return def?mythIllustration(namespace,def,appearance):'';
+}
 // 卡片頭像只有 32～38px，用 128px 的小圖（約 10KB）；原圖每張約 140KB，整頁一起載入要等很久
-function portraitThumb(src){ return src.replace('portraits/','portraits/thumbs/').replace('.png','.webp'); }
+function portraitThumb(src){ return src.startsWith('data:')?src:src.replace('portraits/','portraits/thumbs/').replace('.png','.webp'); }
 function portraitFigureHTML(n, namespace=currentPantheon){
   const portrait = portraitForNode(n, namespace);
   if(!portrait) return '';
+  if(portrait.startsWith('data:')){
+    const caption='原創向量示意圖，依節點題材繪製，非史料形象。';
+    return `<figure data-vector><img src="${portrait}" alt="${esc(n.name)}的向量示意圖" width="256" height="256" style="height:auto" decoding="async" data-cap="${esc(n.name)} · ${caption}"><figcaption>${caption}</figcaption></figure>`;
+  }
   const text = JP_UI[namespace==='japan' || namespace==='yokai' ? japanLocale : 'zh-TW'];
   return `<figure><img src="${esc(portrait)}" alt="${esc(n.name+text.portraitAlt)}" loading="lazy" decoding="async" style="aspect-ratio:1;background:url(${esc(portraitThumb(portrait))}) center/cover" onload="this.decode().then(()=>this.style.background='')" data-cap="${esc(n.name+text.portraitDetail)}"><figcaption>${esc(text.portraitCaption)}</figcaption></figure>`;
 }
@@ -14206,7 +14637,17 @@ function updateText(){
     if(last) n = now-last>34 ? Math.max(4,n>>1) : Math.ceil(n*1.4);   // 依上一幀的快慢調整每幀補幾張
     last=now;
     queue.splice(-n).forEach(t=>{
-      if(t.n && !t.el.firstChild) t.el.innerHTML=cardText(t.n).html;   // 卡片內文第一次顯示才建立
+      if(t.n && !t.el.firstChild){
+        t.el.innerHTML=cardText(t.n).html;
+        // 與卡片文字共用可見範圍及分幀佇列。縮到總覽時不產生整頁數百張圖。
+        if(!t.el.classList.contains('has-portrait')){
+          const src=portraitForNode(t.n);
+          if(src){
+            t.el.classList.add('has-portrait','vector');
+            t.el.style.setProperty('--node-portrait',`url("${src}")`);
+          }
+        }
+      }
       t.el.classList.remove('blank');
     });
     requestAnimationFrame(step);
@@ -14226,12 +14667,16 @@ const nodeFragment = document.createDocumentFragment();
 Object.values(nodes).forEach(n=>{
   const text = cardText(n), div = document.createElement('div');
   div.className=text.cls+' blank';
+  if(crossIndex.has(currentPantheon+':'+n.id)){
+    div.classList.add('has-cross');
+    div.title=crossJapanese(currentPantheon+':'+n.id)?'神話の交差点':'神話交匯';
+  }
   div.style.left=n.px+'px';
   div.style.top=n.py+'px';
   div.dataset.id=n.id;
   div.dataset.avatar=nodeAvatarText(n);
   div.style.setProperty('--avatar-hue',nodeAvatarHue(`${currentPantheon}:${n.id}`));
-  const portrait=portraitForNode(n);
+  const portrait=NODE_PORTRAITS[currentPantheon+':'+n.id];
   if(portrait){
     div.classList.add('has-portrait');
     div.style.setProperty('--node-portrait',`url("${portraitThumb(portrait)}")`);
@@ -15102,6 +15547,12 @@ async function exportHTML(){
       const at = new RegExp(`^const ${name} = \\{[\\s\\S]*?\\};$`,'m');
       if(!at.test(html)) throw new Error('找不到 '+name);   // 不產生漏掉編輯的檔案
       html = html.replace(at, ()=>line);   // 用 replacer 函式，避免內容的 $& 之類被當成取代樣式
+    }
+    // Blob 或單獨存放的匯出檔沒有可供解析的相對路徑。一次帶走繪圖函式即可，
+    // 不用把四千多張 SVG 的資料網址逐筆寫入。已內嵌的匯出檔再次匯出不重複加入。
+    if(typeof createMythIllustration==='function'){
+      html=html.replace(/^<script src="assets\/portraits\/illustrate\.js"><\/script>$/m,
+        ()=>`<script>\n${createMythIllustration.toString()}\nconst mythIllustration=createMythIllustration();\n<\/script>`);
     }
     download(html,'text/html','index.html');
   }catch{
@@ -15989,7 +16440,7 @@ function renderYokai(){
     members.forEach(y=>{
       const fav = !!YOKAI_FAVORITES[y.id];
       const portrait = portraitForNode(y, 'yokai');
-      html += `<div class="ycard${portrait?' has-portrait':''}${y.notable?' notable':''}${y.isNote?' note':''}${fav?' favorited':''}" data-id="${y.id}">
+      html += `<div class="ycard${portrait?' has-portrait':''}${crossIndex.has('yokai:'+y.id)?' has-cross':''}${y.notable?' notable':''}${y.isNote?' note':''}${fav?' favorited':''}" data-id="${y.id}">
         <span class="yfav${fav?' active':''}" data-id="${y.id}">${fav?'★':'☆'}</span>
         ${portrait?`<img class="ycard-portrait" src="${esc(portraitThumb(portrait))}" width="38" height="38" alt="" aria-hidden="true" loading="lazy" decoding="async">`:''}
         ${yokaiText(y)}
@@ -16369,7 +16820,9 @@ function fillCross(sheet,key){
   const stories=crossIndex.get(key), previous=crossTrail.at(-1);
   const ja=crossJapanese(key);
   back.hidden=!previous;
-  if(previous){
+  if(previous?.atlas){
+    back.textContent=ja?'↩ 神話の交差点の一覧へ':'↩ 返回神話交匯總覽';
+  }else if(previous){
     const name=crossName(previous.key,ja);
     back.textContent='↩ '+(ja?'比較元へ戻る・':'返回對照・')+name
       +(name===crossName(key,ja)?'（'+crossPage(previous.key,ja)+'）':'');
@@ -16415,7 +16868,7 @@ function compareCross(from,story){
   const ja=crossJapanese(from),t=v=>esc(crossText(v,ja));
   const sideHTML=side=>{
     const key=side.keys.includes(from)?from:side.keys[0], name=crossName(key,ja);
-    const portrait=NODE_PORTRAITS[key];
+    const portrait=crossPortrait(key);
     const avatar=portrait?`<img class="cross-avatar" src="${esc(portraitThumb(portrait))}" alt="">`:
       `<span class="cross-avatar" aria-hidden="true">${esc([...name][0])}</span>`;
     return `<section>
@@ -16475,6 +16928,13 @@ function clearCrossTrail(){
   for(const sheet of [panel,ypanel]) sheet.querySelector('.cross-return').hidden=true;
 }
 function goCross(target){
+  if(atlas.open){
+    crossTrail.push({atlas:true,node:target,scroll:atlasBody.scrollTop,outer:atlas.scrollTop,favorites:SHOW_FAV_ONLY});
+    atlas.close();
+    document.getElementById('home').style.display='none';
+    visitCross(target);
+    return;
+  }
   if(crossTrail.at(-1)?.key===target){returnCross();return;}
   const y=document.getElementById('yokai').style.display==='block';
   const sheet=y?ypanel:panel;
@@ -16488,6 +16948,17 @@ function goCross(target){
 }
 function returnCross(){
   const saved=crossTrail.pop();
+  if(saved?.atlas){
+    SHOW_FAV_ONLY=saved.favorites;
+    document.getElementById('favFilterBtn').classList.toggle('active',SHOW_FAV_ONLY);
+    closePanel();closeYPanel();
+    for(const id of ['japan','yokai']) document.getElementById(id).style.display='none';
+    document.getElementById('home').style.display='flex';
+    localStorage.setItem('mythCurrentPage','home');
+    homeSearchPages=null;
+    showAtlas(saved);
+    return;
+  }
   if(saved) visitCross(saved.key,saved);
 }
 function visitCross(target,saved){
@@ -16545,6 +17016,114 @@ for(const id of ['backBtn','yBackBtn']){
     e.stopImmediatePropagation();
     returnCross();
   },true);
+}
+
+// 總覽只在讀者開啟時查詢已收錄的端點。避免為了目錄先建立全站的全文搜尋索引。
+const atlas=document.getElementById('atlas'),atlasBody=document.getElementById('atlasBody');
+const atlasQuery=document.getElementById('atlasQuery'),atlasPage=document.getElementById('atlasPage'),atlasKind=document.getElementById('atlasKind');
+const atlasOpen=document.getElementById('atlasOpen');
+let atlasMode='list', atlasFocus='', atlasRows=[];
+atlasOpen.insertAdjacentHTML('afterbegin',crossSymbol);
+document.getElementById('atlasTitle').insertAdjacentHTML('afterbegin',crossSymbol);
+atlasOpen.disabled=false;
+function atlasSearchTerms(key){
+  const [page,id]=key.split(':'),y=page==='yokai',p=PANTHEONS[page];
+  const def=(y?YOKAI_DEFS:p.defs).find(d=>d[0]===id);
+  const names=(y?YOKAI_NAMES:p.names)[id]||{};
+  return [crossName(key,false),crossPage(key,false),def[1],def[2],...Object.values(names)].flat();
+}
+function showAtlas(resume){
+  closeRegionFilter();
+  closeHomeSearch();
+  if(!atlasKind.options[1]){
+    for(const [kind,[label]] of Object.entries(CROSS_KINDS)) atlasKind.add(new Option(label,kind));
+    for(const page of new Set([...crossIndex.keys()].map(k=>k.split(':')[0]))) atlasPage.add(new Option(crossPage(page+':',false),page));
+  }
+  atlasRows=CROSS_STORIES.map((story,i)=>{
+    const keys=story.sides.flatMap(s=>s.keys);
+    const terms=[story.title,story.common,story.difference,CROSS_KINDS[story.kind][0],...story.sides.flatMap(s=>[s.version,s.text]),...keys.flatMap(atlasSearchTerms)];
+    return {story,i,keys,terms:normalizePageSearch(terms.flat().join('|'))};
+  });
+  atlas.showModal();
+  renderAtlas();
+  if(resume){
+    atlasBody.scrollTop=resume.scroll;
+    atlas.scrollTop=resume.outer;
+    atlasBody.querySelector('[data-to="'+resume.node+'"]')?.focus({preventScroll:true});
+  }
+}
+function atlasPerson(key){
+  const name=crossName(key,false), portrait=crossPortrait(key);
+  return `<button class="atlas-person" data-to="${key}" title="前往${esc(name)}">${portrait?`<img src="${esc(portraitThumb(portrait))}" alt="" loading="lazy">`:'<span class="cross-avatar" aria-hidden="true">✦</span>'}<span><small>${esc(crossPage(key,false))}</small>${esc(name)}</span></button>`;
+}
+function atlasCompare(row){
+  return `<button class="atlas-compare" data-story="${row.i}">比較故事與出處<span aria-hidden="true">↗</span></button>`;
+}
+function atlasCard(row){
+  const {story}=row;
+  const ends=story.sides.map(s=>`<div>${s.keys.map(atlasPerson).join('')}</div>`);
+  return `<article class="atlas-item" style="--tone:${CROSS_KINDS[story.kind][2]}">
+    <div>${crossTag(story,false)}<h3>${esc(crossText(story.title,false))}</h3></div>
+    <p>${esc(crossText(story.common,false))}</p>
+    <div class="atlas-pair">${ends.join('<span class="atlas-edge'+(story.kind==='adoption'?' directed':'')+'"></span>')}</div>
+    ${atlasCompare(row)}</article>`;
+}
+function atlasGraph(rows,keys){
+  const degree=k=>rows.filter(r=>r.keys.includes(k)).length;
+  keys.sort((a,b)=>degree(b)-degree(a));
+  if(!keys.includes(atlasFocus)){
+    const q=normalizePageSearch(atlasQuery.value);
+    atlasFocus=keys.find(k=>(!atlasPage.value||k.startsWith(atlasPage.value+':'))&&normalizePageSearch(atlasSearchTerms(k).join('|')).includes(q))
+      ||keys.find(k=>k.startsWith(atlasPage.value+':'))||keys[0];
+  }
+  const options=keys.map(k=>`<option value="${k}" ${k===atlasFocus?'selected':''}>${esc(crossName(k,false))} · ${esc(crossPage(k,false))} (${degree(k)})</option>`).join('');
+  const branches=rows.filter(r=>r.keys.includes(atlasFocus)).map(row=>{
+    const s=row.story, side=s.sides.find(x=>!x.keys.includes(atlasFocus));
+    const direction=s.kind!=='adoption'?'':side===s.sides[1]?'傳入':'源自';
+    return `<article class="atlas-branch" style="--tone:${CROSS_KINDS[s.kind][2]}">${crossTag(s,false)}${direction}
+      <strong>${esc(crossText(s.title,false))}</strong>
+      ${side.keys.map(k=>`<div>${atlasPerson(k)}<button class="atlas-more" data-root="${k}">以此為中心</button></div>`).join('')}
+      ${atlasCompare(row)}</article>`;
+  });
+  return `<div class="atlas-map"><div class="atlas-root"><label for="atlasCenter">中心節點</label><select id="atlasCenter">${options}</select></div>
+    <div class="atlas-network"><div class="atlas-hub">${atlasPerson(atlasFocus)}</div><div class="atlas-leaves">${branches.join('')}</div></div></div>`;
+}
+function renderAtlas(){
+  const terms=atlasQuery.value.trim().split(/\s+/).map(normalizePageSearch);
+  const rows=atlasRows.filter(r=>(!atlasKind.value||atlasKind.value===r.story.kind)
+    &&(!atlasPage.value||r.keys.some(k=>k.startsWith(atlasPage.value+':')))&&terms.every(q=>r.terms.includes(q)));
+  const keys=[...new Set(rows.flatMap(r=>r.keys))];
+  const pages=new Set(keys.map(k=>k.split(':')[0]));
+  document.getElementById('atlasCount').textContent=`${rows.length} 組交匯 · ${keys.length} 個節點 · ${pages.size} 個體系`;
+  atlas.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===atlasMode)));
+  atlasBody.innerHTML=!keys.length?'<div class="atlas-empty">沒有符合條件的交匯。<br>請換個關鍵字或清除篩選。</div>':
+    atlasMode==='map'?atlasGraph(rows,keys):`<div class="atlas-list">${rows.map(atlasCard).join('')}</div>`;
+  atlasBody.scrollTop=0;
+}
+atlasOpen.addEventListener('click',()=>showAtlas());
+atlas.addEventListener('keydown',e=>e.stopPropagation());
+atlas.addEventListener('input',e=>{
+  atlasFocus=e.target.id==='atlasCenter'?e.target.value:'';
+  renderAtlas();
+  if(atlasFocus && e.target.id==='atlasCenter') document.getElementById('atlasCenter').focus({preventScroll:true});
+});
+atlas.addEventListener('click',e=>{
+  e.stopPropagation();
+  if(e.target===atlas){atlas.close();return;}
+  const b=e.target.closest('button');
+  if(!b) return;
+  if(b.classList.contains('atlas-x')){atlas.close();return;}
+  if(b.dataset.to){goCross(b.dataset.to);return;}
+  if(b.dataset.story){compareCross('',CROSS_STORIES[b.dataset.story]);return;}
+  if(b.dataset.mode) atlasMode=b.dataset.mode;
+  if(b.dataset.root) atlasFocus=b.dataset.root;
+  if(b.id==='atlasReset') atlasQuery.value=atlasPage.value=atlasKind.value=atlasFocus='';
+  renderAtlas();
+  if(b.dataset.root) document.getElementById('atlasCenter').focus({preventScroll:true});
+});
+function crossPortrait(key){
+  const [page,id]=key.split(':');
+  return portraitForNode({id},page);
 }
 
 /* ---- 預先準備 ----

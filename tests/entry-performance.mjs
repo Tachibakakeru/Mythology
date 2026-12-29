@@ -1,6 +1,8 @@
 // Optional local diagnostic: node tests/entry-performance.mjs
+// Full SVG decode uses a separate run: node tests/entry-performance.mjs --vectors
 import { spawn } from 'node:child_process';
 import { checkCrossStories } from './cross-stories.mjs';
+import { checkIllustrations } from './vector-portraits.mjs';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, basename, resolve } from 'node:path';
@@ -10,7 +12,7 @@ const profile = mkdtempSync(join(tmpdir(), 'mythology-entry-'));
 const port = 19339;
 const child = spawn(chrome, ['--headless=new', '--no-first-run', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, 'http://127.0.0.1:7788/'], { stdio: 'ignore' });
 let socket;
-try {
+diagnostic: try {
   let target;
   for (let i = 0; i < 80; i++) {
     try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t => t.type === 'page' && t.url.startsWith('http://127.0.0.1:7788/')); if (target) break; } catch {}
@@ -46,6 +48,14 @@ try {
   for (let i = 0; i < 100 && !await evaluate(appReady); i++) await new Promise(resolve => setTimeout(resolve, 100));
   if (!await evaluate(appReady)) throw new Error('Mythology page did not initialize');
   if(pageErrors.length)throw new Error(pageErrors.join('\n'));
+  // Keep the large image decode run out of viewport emulation. Resizing after decoding
+  // thousands of SVGs in the same renderer can stall even before the first mobile test.
+  if(process.argv.includes('--vectors')){
+    const coverage=await evaluate('('+checkIllustrations.toString()+')()');
+    console.log(JSON.stringify({coverage,pageErrors}));
+    if(coverage.failCount||coverage.vectors+coverage.originals!==coverage.total||pageErrors.length)process.exitCode=1;
+    break diagnostic;
+  }
   for(const [width,height] of [[1280,840],[768,1024],[320,568],[390,844],[667,375]]){
     await request('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<=700});
     await request('Page.navigate',{url:'http://127.0.0.1:7788/?cross'+width});

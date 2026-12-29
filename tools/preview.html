@@ -15,9 +15,10 @@ frame.addEventListener('load',()=>{
   if(typeof frame.contentWindow.openPantheon!=='function')return;
   // 同時保留既有體系與新增傳說；存檔重載時不把日本等舊頁誤換回預設。
   const existing=['japan','greek','norse','egypt','mesopotamia','persia','celtic','arthurian','india','cthulhu','angels','demons','buddhism','china','maya','aztec'];
-  if(page==='home'){
+  if(page==='home'||page==='atlas'){
     frame.contentWindow.document.getElementById('home').style.display='flex';
     for(const id of ['japan','yokai'])frame.contentWindow.document.getElementById(id).style.display='none';
+    if(page==='atlas')frame.contentWindow.showAtlas();
   }else if(page==='yokai'){
     frame.contentWindow.openYokai();
   }else{
@@ -38,7 +39,7 @@ async function check(){
     if(revision&&next!==revision){
       const view=frame.contentWindow.document.getElementById('japan');
       const yokaiView=frame.contentWindow.document.getElementById('yokai');
-      page=yokaiView.style.display==='block'&&yokaiView.style.opacity!=='0'?'yokai':view.style.display==='block'&&view.style.opacity!=='0'?view.dataset.pantheon||page:'home';
+      page=frame.contentWindow.document.getElementById('atlas')?.open?'atlas':yokaiView.style.display==='block'&&yokaiView.style.opacity!=='0'?'yokai':view.style.display==='block'&&view.style.opacity!=='0'?view.dataset.pantheon||page:'home';
       frame.src='../index.html?preview='+Date.now();
     }
     revision=next;

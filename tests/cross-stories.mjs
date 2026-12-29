@@ -36,7 +36,43 @@ export async function checkCrossStories(){
     }
     check(sheet.scrollWidth<=sheet.clientWidth+1,'panel width '+key);
   };
-  document.getElementById('home').style.display='none';
+  // 從首頁開目錄，測試別名、關係和頁面交集、多重交匯、雙向定位與返回。
+  const input=(el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));};
+  const fits=()=>[atlas,atlasBody,...atlasBody.querySelectorAll('button,article')].every(e=>e.scrollWidth<=e.clientWidth+1);
+  const home=document.getElementById('home');
+  home.style.display='flex';
+  atlasOpen.click();
+  check(atlas.open&&atlasPage.length===37&&atlasBody.querySelectorAll('article').length===CROSS_STORIES.length&&fits(),'atlas list');
+  check(new Set([...atlasBody.querySelectorAll('[data-to]')].map(b=>b.dataset.to)).size===crossIndex.size,'directory endpoints');
+  input(atlasQuery,'Siegfried');
+  check(one(atlasBody,'[data-to="nibelungen:nb_siegfried"]'),'alias');
+  input(atlasPage,'egypt');
+  check(one(atlasBody,'.atlas-empty'),'no matches');
+  one(atlas,'#atlasReset').click();
+  input(atlasQuery,'加百列');
+  one(atlas,'[data-mode="map"]').click();
+  input(one(atlas,'#atlasCenter'),'angels:gabriel');
+  check(atlasBody.querySelectorAll('.atlas-branch').length===2&&fits(),'map');
+  one(atlasBody,'[data-root="roland:rl_gabriel"]').click();
+  check(atlasFocus==='roland:rl_gabriel','recenter');
+  one(atlasBody,'[data-story]').click();
+  check(crossDialog.open&&crossDialog.querySelectorAll('[data-to]').length>=2,'compare from home');
+  one(crossDialog,'[data-to="roland:rl_gabriel"]').click();
+  await checkTarget('roland:rl_gabriel');
+  check(!atlas.open&&one(stage,'.has-cross[data-id="rl_gabriel"]'),'graph badge');
+  one(panel,'.cross-return').click();
+  check(atlas.open&&atlasFocus==='roland:rl_gabriel'&&atlasQuery.value==='加百列'&&home.style.display!=='none','restore map');
+  one(atlas,'[data-mode="list"]').click();one(atlas,'#atlasReset').click();
+  input(atlasKind,'same');input(atlasPage,'yokai');
+  check(atlasBody.querySelectorAll('article').length===1,'filters');
+  one(atlasBody,'[data-to="yokai:yamatanoorochi_y"]').click();
+  await checkTarget('yokai:yamatanoorochi_y');
+  check(one(ycontent,'.ycard.has-cross[data-id="yamatanoorochi_y"]'),'yokai badge');
+  document.getElementById('yBackBtn').click();
+  check(atlas.open&&atlasKind.value==='same'&&atlasPage.value==='yokai','restore list');
+  one(atlas,'#atlasReset').click();
+  one(atlas,'.atlas-x').click();
+  home.style.display='none';
   await document.fonts.ready;
   for(const story of CROSS_STORIES){
     types.add(story.kind);
@@ -56,7 +92,7 @@ export async function checkCrossStories(){
           const before=[scale,tx,ty],query=input.value;
           sheet.scrollTop=38;
           const scroll=sheet.scrollTop;
-          one(entry,'[data-compare]').click();
+          one(entry,'[data-compare="'+crossIndex.get(key).indexOf(story)+'"]').click();
           const columns=crossDialog.querySelectorAll('section');
           check(crossDialog.open && columns.length===2 && crossDialog.scrollWidth<=crossDialog.clientWidth+1,'dialog '+key);
           check(mobile?rect(columns[0]).bottom<=rect(columns[1]).top:rect(columns[0]).top===rect(columns[1]).top,'layout '+key);
@@ -73,7 +109,7 @@ export async function checkCrossStories(){
       }
     }
   }
-  check(types.size>=5&&endpoints.size>=11,'story coverage');
+  check(types.size===5&&endpoints.size>=68&&endpoints.size===crossIndex.size,'story coverage');
   // Non-matches, including identical IDs belonging to different people.
   for(const page of ['india','buddhism']){
     openPantheon(page);openPanel(nodes.dhritarashtra);
