@@ -616,6 +616,12 @@
     #zoomCtrl,#yzoomCtrl{right:12px;bottom:12px;padding:5px;border-radius:14px;}
     .sheet-collapsed.open+#zoomCtrl,.sheet-collapsed.open+#yzoomCtrl{bottom:56px;}
     .ygroup{padding:12px;margin-bottom:18px;}
+    /* 卡片選取時會放大並上移，捲動列也要替四邊留空間。 */
+    .ygrid{padding:8px;margin:-8px -8px -2px;scroll-padding-inline:8px;}
+    /* 妖怪卡片是原生捲動，無法像圖譜節點一樣縮小。橫放也要容得下完整的高亮卡片。 */
+    #yokai{--y-sheet-height:min(55dvh,max(90px,calc(100dvh - var(--toolbar-height) - 116px)));}
+    #ypanel{height:var(--y-sheet-height);}
+    #ycanvasWrap:has(+ #ypanel.open:not(.sheet-collapsed)) #ycontent{padding-bottom:var(--y-sheet-height);}
   }
   /* 手機橫放：標題與搜尋併成一列，卡片高度跟著畫面縮，首頁不必往下捲。不用 orientation：直放叫出鍵盤時可能被誤判成橫放 */
   @media (min-width:500px) and (max-height:500px){
@@ -634,6 +640,63 @@
   }
   @media (prefers-reduced-motion:reduce){
     #japan .node,#yokai .ycard,#panel,#ypanel,#stage.smooth,#ystage.smooth{transition-duration:.12s!important;}
+  }
+  /* 神話交匯只出現在詳情與對讀視窗，不參與圖譜排版。 */
+  .cross-entry,.cross-return,#crossDialog{font:inherit;color:var(--text);overflow-wrap:anywhere;}
+  .cross-entry{margin:14px 0 0;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--bg2) 63%,transparent);}
+  .cross-entry summary{cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:.88rem;min-height:46px;}
+  .cross-entry summary::-webkit-details-marker{display:none;}
+  .cross-entry summary::after{content:"";width:6px;height:6px;border:solid var(--dim);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-3px 3px 0 auto;}
+  .cross-entry[open] summary::after{transform:rotate(225deg);margin-top:3px;}
+  .cross-entry summary:focus-visible,.cross-source:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .cross-symbol{width:25px;height:19px;flex:none;color:var(--accent);}
+  .cross-tag,.cross-label{color:color-mix(in srgb,var(--tone) 78%,var(--text));font-size:.78rem;font-weight:600;}
+  .cross-tag{border-radius:20px;background:color-mix(in srgb,var(--tone) 11%,transparent);padding:3px 9px;}
+  :root[data-theme="light"] :is(.cross-tag,.cross-label){color:color-mix(in srgb,var(--tone) 38%,#081f35);}
+  .cross-entry article{padding:12px;border-top:1px solid var(--line);font-size:.86rem;line-height:1.7;}
+  .cross-entry article h4{font-size:.97rem;margin:0 0 8px;line-height:1.55;}
+  .cross-entry p{margin:7px 0;}
+  .cross-label{margin-right:7px;}
+  .cross-source{color:var(--text);font-size:.8rem;text-underline-offset:4px;text-decoration-color:var(--accent);}
+  .cross-source:hover{color:var(--accent);}
+  .cross-sources{display:flex;gap:6px 12px;flex-wrap:wrap;margin:10px 0;}
+  .cross-btn,.cross-return{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:7px 10px;border:1px solid var(--line);color:var(--text);background:transparent;border-radius:9px;font:inherit;font-size:.84rem;line-height:1.5;cursor:pointer;width:100%;}
+  .cross-btn+.cross-btn{margin-top:7px;}
+  .cross-btn.primary,.cross-return{background:color-mix(in srgb,var(--accent) 13%,transparent);border-color:color-mix(in srgb,var(--accent) 65%,var(--line));}
+  .cross-return{margin:5px 0 12px;justify-content:flex-start;}
+  .cross-btn:hover,.cross-return:hover,.cross-entry:has(summary:hover){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--bg2));}
+  .cross-entry[hidden],.cross-return[hidden]{display:none;}
+  #crossDialog{width:min(740px,94vw);max-width:none;max-height:90vh;max-height:90dvh;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0;border:1px solid var(--line);border-radius:20px;background:var(--bg2);box-shadow:0 18px 70px #02081477;}
+  #crossDialog::backdrop{background:rgba(3,10,24,.72);}
+  #crossDialog::-webkit-scrollbar{display:none;}
+  #crossDialog header{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:1;padding:8px 14px 8px 22px;background:var(--bg2);border-bottom:1px solid var(--line);font-size:.91rem;}
+  #crossDialog .cross-close{margin-left:auto;cursor:pointer;width:42px;height:42px;border:none;border-radius:50%;color:var(--text);background:none;font-size:1.35rem;}
+  #crossDialog .cross-close:hover{background:var(--card);}
+  .cross-body{padding:20px 22px 24px;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--tone) 9%,transparent),transparent 65%);}
+  #crossTitle{font-size:clamp(1.13rem,3.7vw,1.4rem);line-height:1.5;margin:0;}
+  .cross-body p{font-size:.93rem;line-height:1.8;margin:10px 0 0;}
+  .cross-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0;position:relative;}
+  .cross-columns section{padding:17px;border:1px solid var(--line);border-radius:14px;background:var(--card);display:flex;flex-direction:column;align-items:flex-start;}
+  .cross-columns h3{margin:0;font-size:1.08rem;}
+  .cross-heading{display:flex;align-items:center;gap:12px;}
+  .cross-heading small{display:block;color:var(--dim);font-size:.8rem;margin-bottom:3px;}
+  .cross-avatar{width:54px;height:54px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;flex:none;background:var(--bg2);font-size:1.3rem;color:var(--accent);object-fit:cover;}
+  .cross-columns h4{font-size:.9rem;margin:14px 0 0;color:var(--text);}
+  .cross-columns .cross-source{margin:auto 0 0;padding:14px 0 5px;}
+  .cross-columns p{margin-bottom:6px;}
+  .cross-columns button{margin-top:9px;}
+  .cross-direction{font-size:.87rem;letter-spacing:.04em;line-height:1.7;margin-top:10px;}
+  @media(max-width:700px){
+    #crossDialog header{padding:3px 7px 3px 15px;}
+    .cross-body{padding:16px 14px;}
+    .cross-columns{grid-template-columns:minmax(0,1fr);gap:12px;margin:12px 0;}
+    .cross-columns section{padding:14px;}
+    .cross-avatar{width:46px;height:46px;}
+    .cross-btn,.cross-return{min-height:44px;}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    #crossDialog[open]{animation:cross-in .17s ease-out;}
+    @keyframes cross-in{from{opacity:0;transform:translateY(8px)}}
   }
 </style>
 </head>
@@ -1104,9 +1167,11 @@ fillCards();
     <button class="p-close" onclick="closePanelAndReset()">✕</button>
     <div class="p-name" id="p-name"></div>
     <div class="p-kana" id="p-kana"></div>
+    <button type="button" class="cross-return" hidden></button>
     <div id="p-names" style="margin-bottom:10px;display:none;"></div>
     <div class="p-role" id="p-role"></div>
     <div class="p-desc" id="p-desc"></div>
+    <details class="cross-entry" hidden></details>
     <div class="p-figs" id="p-figs"></div>
     <div class="p-groups" id="p-groups"></div>
     <div class="p-sources" id="p-sources"></div>
@@ -1173,9 +1238,11 @@ fillCards();
     <button class="p-close" onclick="closeYPanelAndReset()">✕</button>
     <div class="p-name" id="yp-name"></div>
     <div class="p-kana" id="yp-kana"></div>
+    <button type="button" class="cross-return" hidden></button>
     <div id="yp-names" style="margin-bottom:10px;display:none;"></div>
     <div class="p-role" id="yp-role"></div>
     <div class="p-desc" id="yp-desc"></div>
+    <details class="cross-entry" hidden></details>
     <div class="p-figs" id="yp-figs"></div>
     <div class="p-groups" id="yp-groups"></div>
     <div class="p-sources" id="yp-sources"></div>
@@ -1212,6 +1279,7 @@ fillCards();
 
 <div id="imgLightbox"><img alt=""><div></div></div>
 
+<dialog id="crossDialog" aria-labelledby="crossTitle"></dialog>
 <script src="assets/fgo/catalog.js?v=20261026-2"></script>
 <!-- 資料刻意分成多段 script，不要合併：瀏覽器可以邊下載邊執行，段與段之間才有空處理觸控與畫面。
      函式只在自己那一段會提前宣告，頂層就要呼叫的函式必須放在同一段或更前面。 -->
@@ -13135,6 +13203,87 @@ let totalW = 0, totalH = 0;
 
 </script>
 <script>
+// 神話交匯：保留作品的閱讀順序，每組只登記一次。端點用「頁面:節點」，不按人名或裸 ID 配對。
+// 日本與妖怪頁的對讀文字成對提供繁中、日文；其他頁只用繁中。
+const CROSS_KINDS = {
+  same:['同一存在','同一の存在','#62bafa'],
+  variant:['異傳對應','異伝の対応','#c0a1ff'],
+  adoption:['文化交流','文化の交流','#69d8b6'],
+  encounter:['故事交會','物語の交わり','#ffab77'],
+  echo:['神話共鳴','神話の響き合い','#f2cf73']
+};
+const CROSS_STORIES = [
+  {
+    kind:'echo', title:['為何沒能一起回到人間？','なぜ二人で地上に戻れなかったのか'],
+    common:['兩人都走進亡者的世界，想帶妻子回家，卻在看了她一眼後獨自歸來。','亡き妻を連れ帰ろうと死者の国へ赴いた二人は、妻の姿を目にし、独りで帰ることになる。'],
+    difference:['一方不可窺看妻子的模樣，另一方在返回人間前不可回頭。這裡比較情節，無法據此推斷兩地有傳播關係。','一方は妻の姿を見ないように、もう一方は地上に出るまで振り返らないように言われた。類似だけでは伝播の証拠にならない。'],
+    sides:[
+      {keys:['japan:izanagi'],version:['《古事記》・黃泉國','『古事記』黄泉国'],
+       text:['伊弉冉尊要去與黃泉的神商議，臨行囑咐丈夫別看她。伊弉諾尊等不下去，點火照亮暗處，見到亡妻的身體已腐朽，驚恐逃走。最後，他用巨石堵住黃泉比良坂。','イザナミは黄泉の神に相談する間、自分の姿を見ないよう夫に頼む。待ちきれず火を灯したイザナギは、変わり果てた妻を見て逃げ出し、黄泉比良坂を大岩で塞いだ。'],
+       source:[['國學院大學・伊耶那岐神','國學院大學・伊耶那岐神'],'https://kojiki.kokugakuin.ac.jp/shinmei/izanakinokami/']},
+      {keys:['greek:orpheus'],version:['奧維德《變形記》卷十','オウィディウス『変身物語』第十巻'],
+       text:['俄耳甫斯的琴歌打動了冥府之主，歐律狄刻得以跟著他走向人間。兩人就快走出黑暗時，他擔心妻子跟不上，忍不住回頭。她伸手想抓住他，卻又沉回冥界。','オルフェウスの歌に心を動かされた冥府の王は、妻エウリュディケを彼の後に続かせた。出口の手前で、妻が遅れていないかと案じた彼は振り返る。妻は手を伸ばしながら、再び冥府へ沈んでいった。'],
+       source:[['《變形記》卷十・英譯','『変身物語』第十巻・英訳'],'https://www.theoi.com/Text/OvidMetamorphoses10.html']}
+    ]
+  },
+  {
+    kind:'same', title:['一條大蛇，兩種讀法','一匹の大蛇を二つの視点から'],
+    common:['兩頁記載的都是須佐之男以酒灌醉、拔劍斬殺的八岐大蛇。','どちらもスサノオが酒で酔わせ、剣で退治したヤマタノオロチを扱う。'],
+    difference:['系譜追蹤大蛇如何改變神明的命運，圖鑑描寫牠的形貌。兩頁共用同一段神話。','系譜では神々との関わりを、図鑑では姿や大きさをたどる。もとになるのは同じ神話である。'],
+    sides:[
+      {keys:['japan:yamatanoorochi'],version:['《古事記》・出雲的相遇','『古事記』出雲での出会い'],
+       text:['一對老夫婦的八個女兒只剩櫛名田比賣。須佐之男設下八處酒槽，等大蛇醉倒再揮劍。斬到尾部時，他意外發現一把劍，後來把這把草薙劍獻給天照大神。','老夫婦の八人の娘のうち、残ったのはクシナダヒメだけだった。スサノオは八か所に酒を用意し、酔った大蛇を斬る。尾から出た草薙の剣はアマテラスに献上した。'],
+       source:[['國學院大學・建速須佐之男命','國學院大學・建速須佐之男命'],'https://kojiki.kokugakuin.ac.jp/shinmei/takehayasusanoonomikoto/']},
+      {keys:['yokai:yamatanoorochi_y'],version:['《古事記》・足名椎的描述','『古事記』アシナヅチの語り'],
+       text:['足名椎說，大蛇只有一個身軀，卻有八頭八尾，眼睛像紅色的酸漿果。牠的背上長著杉樹與檜木，身子橫跨八座山、八條谷地，腹部總是淌著血。','アシナヅチによると、大蛇は一つの胴に八つの頭と八つの尾を持ち、目は赤いホオズキに似ていた。体には杉や檜が生え、八つの谷と八つの峰にまたがり、腹は血にただれていた。'],
+       source:[['國學院大學・八俣遠呂智','國學院大學・八俣遠呂智'],'https://kojiki.kokugakuin.ac.jp/shinmei/yamatanoorochi/']}
+    ]
+  },
+  {
+    kind:'encounter', title:['牛若丸在鞍馬山向誰學藝？','牛若丸は鞍馬山で誰に学んだのか'],
+    reference:[['刀鐔館藏備份・維基共享資源','鍔の資料・ウィキメディア・コモンズ'],'https://commons.wikimedia.org/wiki/File:Iwama_Masayoshi_-_Tsuba_with_Yoshitsune_Learning_to_Fence_from_the_King_of_the_Tengu_-_Walters_51214_(cropped).jpg'],
+    common:['年少的源義經又名牛若丸。刀鐔上的圖像與能劇都描繪了他向天狗學習武藝的傳說。','源義経の幼名は牛若丸。刀の鍔にも能にも、天狗から武芸を学ぶ姿が描かれる。'],
+    difference:['刀鐔上的僧正坊從樹上看著部下教劍。能劇由大天狗親自授藝，劇情解說沒有指名僧正坊。','鍔の僧正坊は配下の稽古を見守る。能では大天狗が自ら教え、演目解説に僧正坊の名はない。'],
+    sides:[
+      {keys:['yokai:sojobo'],version:['江戶時代・刀鐔上的師徒','江戸時代の鍔に見る師弟'],
+       text:['刀與刀柄之間的小小護手，兩面合起來才看得見完整的故事。一面是僧正坊坐在檜樹上，手握羽扇。翻到另一面，才看見他在注視什麼，原來是手下的天狗正在教義經劍術。','刀の鍔の表と裏に一つの物語が刻まれている。片面には檜の上で羽扇を手にする僧正坊。裏返すと、その視線の先で配下の天狗たちが義経に剣術を教えている。'],
+       source:[['華特斯美術館・刀鐔 51.214','ウォルターズ美術館・鍔 51.214'],'https://art.thewalters.org/object/51.214/']},
+      {keys:['yoshitsune:ys_tengu','yoshitsune:ys_yoshitsune'],version:['能劇《鞍馬天狗》','能「鞍馬天狗」'],
+       text:['眾人到山中賞花，卻因一名山伏現身而掃興離開，只有牛若留下。山伏向他表明自己是大天狗，約定傳授兵法。履行承諾後，大天狗又答應往後會守護牛若。','花見に山伏が現れ、興をそがれた一行が去った後、牛若だけが残る。山伏は自分が大天狗だと明かし、兵法を教えると約束した。やがて約束を果たし、将来も牛若を守ると誓って姿を消す。'],
+       source:[['日本能樂協會・鞍馬天狗','能楽協会・鞍馬天狗'],'https://www.nohgaku.or.jp/encyclopedia/program_db/kuramatengu']}
+    ]
+  },
+  {
+    kind:'variant', title:'屠龍之後，龍血帶來了什麼？',
+    common:'西格爾德和齊格飛是北歐與德語傳統中互相對應的英雄。兩人都曾屠龍，龍血也改變了他們的命運。',
+    difference:'北歐的英雄嘗到龍血，聽見了救命的警告。德語史詩的英雄以龍血沐浴，身上卻留下一個致命的弱點。',
+    reference:['Getty・英雄對應資料','https://www.getty.edu/cona/CONAIconographyRecord.aspx?iconid=901000807'],
+    sides:[
+      {keys:['norse:sigurd'],version:'《散文埃達》・法夫尼爾之死',
+       text:'西格爾德躲在坑裡，等法夫尼爾從頭頂爬過時以劍刺殺。雷金要他烤龍心。他用手指試探熟度，燙得把手指放進嘴裡，龍血一碰到舌頭，他便聽懂了鳥兒對雷金陰謀的警告。',
+       source:['《散文埃達》英譯・古騰堡計畫','https://www.gutenberg.org/cache/epub/18947/pg18947-images.html']},
+      {keys:['nibelungen:nb_siegfried'],version:'《尼伯龍根之歌》・背上的樹葉',
+       text:'哈根說，齊格飛殺了一條龍，沐浴龍血後刀槍難傷。妻子克里姆希爾德卻知道，一片樹葉曾落在他的兩肩之間，擋住龍血。她為了保護丈夫而標出的記號，反倒替哈根指明下手之處。',
+       source:['匹茲堡大學・史詩梗概','https://sites.pitt.edu/~dash/nibelungenlied.html']}
+    ]
+  },
+  {
+    kind:'adoption', title:'從揮動雷霆的天神到向佛陀請法的天主',
+    common:'佛教吸收了印度的因陀羅信仰。佛典中的帝釋天仍是眾天神之王，也成了聽聞與護持佛法的天神。',
+    difference:'《梨俱吠陀》以衝破阻礙的武力讚頌因陀羅。《帝釋所問經》則讓天主提出一個難題，為何眾生渴望和平，卻彼此敵對？',
+    reference:['日本國立文化財機構・帝釋天','https://emuseum.nich.go.jp/detail?content_base_id=100031&content_part_id=4&content_pict_id=0&langId=en&webView=0'],
+    sides:[
+      {keys:['india:indra'],version:'《梨俱吠陀》第一卷第 32 首',
+       text:'讚歌唱起因陀羅的戰功。弗栗多將水困住，因陀羅舉起雷霆擊倒巨蛇，劈開山間的水道。奔流而出的眾水一路奔向大海。',
+       source:['《梨俱吠陀》1.32・英譯','https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_32']},
+      {keys:['buddhism:sakka'],version:'巴利《長部》第 21 經・帝釋所問',
+       text:'帝釋天請問佛陀，人、天神和阿修羅都不願與人為敵，為何依然爭鬥？佛陀指出嫉妒與慳吝的束縛。帝釋天接著追問這兩種心念從何而來，對話由戰爭轉向內心。',
+       source:['《長部》第 21 經・英譯選段','https://accesstoinsight.org/tipitaka/dn/dn.21.2x.than']}
+    ]
+  }
+];
+</script>
+<script>
 // 原創角色圖逐批加入；未有獨立插畫者使用依節點名稱與職能生成的唯一輕量徽章。
 const NODE_PORTRAITS = {
   'mesopotamia:nammu':'assets/portraits/mesopotamia/nammu.png',
@@ -14820,6 +14969,7 @@ function fillPanel(n){   // 只填文字與圖片，不打開，也不動 editin
   const displayRole = localNodeRole(n);
   if(displayRole){ roleEl.style.display='inline-block'; roleEl.textContent = displayRole; } else { roleEl.style.display='none'; }
   document.getElementById('p-desc').textContent = n.desc||jpText('noDetail');
+  fillCross(panel,currentPantheon+':'+n.id);
   const figs = document.getElementById('p-figs');
   figs.innerHTML = portraitFigureHTML(n) + figsHTML(rec);
   figs.style.display = figs.innerHTML ? 'flex' : 'none';
@@ -15042,7 +15192,7 @@ function fitGroup(memberNodes){
   setSmooth(true);
   applyTransform();
 }
-function highlightGroup(idx){
+function highlightGroup(idx,fit=true){
   clearHighlight();
   const g = GROUPS[idx];
   if(!g) return;
@@ -15052,7 +15202,7 @@ function highlightGroup(idx){
   document.querySelectorAll('.groupbox').forEach(b=>b.classList.toggle('dim-box', +b.dataset.gi !== idx));
   document.querySelectorAll('.node').forEach(d=>d.classList.toggle('dim',!gIds.has(d.dataset.id)));
   document.querySelectorAll(`.groupbox[data-gi="${idx}"]`).forEach(b=>b.classList.add('hl'));
-  fitGroup(g[1].map(id=>nodes[id]).filter(Boolean));
+  if(fit) fitGroup(g[1].map(id=>nodes[id]).filter(Boolean));
 }
 svg.addEventListener('click', e=>{
   e.stopPropagation();
@@ -15267,7 +15417,8 @@ function showViewImmediately(el){
   clearTimeout(el._viewTimer);
   viewChanging(false); el._viewTimer=null; el.style.display='block'; el.style.opacity='1'; el.style.willChange=''; el.style.transition='';
 }
-function openPantheon(key){
+function openPantheon(key,viaCross=false){
+  if(!viaCross) clearCrossTrail();
   const homeEl=document.getElementById('home');
   const fromHome=homeEl.style.display!=='none';
   document.getElementById('yokai').style.display='none';
@@ -15276,10 +15427,10 @@ function openPantheon(key){
   const animate=fromHome&&!matchMedia('(max-width:700px)').matches;
   if(animate){ japanEl.style.display='block'; japanEl.style.opacity='0'; }
   else showViewImmediately(japanEl);
-  if(key !== currentPantheon || !Object.keys(nodes).length){
+  if(key !== currentPantheon || !Object.keys(nodes).length || (viaCross && key==='japan')){
     stage.style.display='none';   // 先算好哪些在畫面內再顯示，畫面外的就不必排版
     loadPantheon(key);
-  }
+  }else if(viaCross) applyJapanLocale(); // 從日文圖鑑返回沿用的傳說圖譜，還原繁中工具列
   fitInitial();
   stage.style.display='';
   if(animate) animateViewIn(japanEl,()=>{ homeEl.style.display='none'; });
@@ -15311,6 +15462,7 @@ function openCeltic(){ openPantheon('celtic'); }
 function openArthurian(){ openPantheon('arthurian'); }
 function openCthulhu(){ openPantheon('cthulhu'); }
 function closeJapan(){
+  clearCrossTrail();
   homeSearchPages=null;
   const japanEl = document.getElementById('japan');
   document.getElementById('home').style.display='flex';
@@ -15688,8 +15840,9 @@ function ySetSmooth(on){ ystage.classList.toggle('smooth', on); }
 // 邊界限制：內容永遠至少填滿可視範圍的一邊，避免拖曳/滾動出現無邊際的空白區域
 function yClamp(){
   const rect = ycanvasWrap.getBoundingClientRect();
+  const width=rect.width-(!yIsMobile()&&ypanel.classList.contains('open')?ypanel.offsetWidth:0);
   const scaledW = ystage.offsetWidth * yscale, scaledH = ystage.offsetHeight * yscale;
-  const minTx = Math.min(0, rect.width - scaledW), maxTx = Math.max(0, rect.width - scaledW);
+  const minTx = Math.min(0, width - scaledW), maxTx = Math.max(0, width - scaledW);
   const minTy = Math.min(0, rect.height - scaledH), maxTy = Math.max(0, rect.height - scaledH);
   ytx = Math.min(maxTx, Math.max(minTx, ytx));
   yty = Math.min(maxTy, Math.max(minTy, yty));
@@ -15760,13 +15913,21 @@ function yResetView(){
 }
 // 返回頂端＝同時重置縮放與位置（等同「重置檢視」，另外提供圖示按鈕方便隨手點擊）
 function yScrollTop(){ yResetView(); }
-function yFocusEl(el){
+function yFocusEl(el,smooth=true){
   if(!el) return;
-  if(yIsMobile()){ el.scrollIntoView({behavior:'smooth', block:'center', inline:'center'}); return; }
   const rect = ycanvasWrap.getBoundingClientRect();
-  ySetSmooth(true);
+  const open=ypanel.classList.contains('open');
+  if(yIsMobile()){
+    const visibleH=rect.height-(open?ypanel.offsetHeight:0);
+    const grid=el.parentElement, box=el.getBoundingClientRect(), row=grid.getBoundingClientRect();
+    const behavior=smooth?'smooth':'instant';
+    grid.scrollBy({left:box.left-row.left+(box.width-row.width)/2,behavior});
+    ycanvasWrap.scrollBy({top:box.top-rect.top+(box.height-visibleH)/2,behavior});
+    return;
+  }
+  ySetSmooth(smooth);
   yscale = Math.min(1.7, Math.max(yscale, 1.4));
-  ytx = rect.width/2 - (el.offsetLeft+el.offsetWidth/2)*yscale;
+  ytx = (rect.width-(open?ypanel.offsetWidth:0))/2 - (el.offsetLeft+el.offsetWidth/2)*yscale;
   yty = rect.height/2 - (el.offsetTop+el.offsetHeight/2)*yscale;
   yApplyTransform();
 }
@@ -15908,6 +16069,7 @@ function openYPanel(id){
   const roleEl = document.getElementById('yp-role');
   roleEl.style.display='inline-block'; roleEl.textContent = y.category;
   document.getElementById('yp-desc').textContent = y.desc||jpText('noDetail');
+  fillCross(ypanel,'yokai:'+id);
   const figs = document.getElementById('yp-figs');
   figs.innerHTML = portraitFigureHTML(y, 'yokai') + figsHTML(rec);
   figs.style.display = figs.innerHTML ? 'flex' : 'none';
@@ -16116,13 +16278,14 @@ function clearYGroupHighlight(){
   selectedYGroupIdx = null;
   document.querySelectorAll('.ygroup').forEach(el=>el.classList.remove('yhl','ydim'));
 }
-function yFocusGroup(idx){
+function yFocusGroup(idx,fit=true){
   selectedYGroupIdx = idx;
   document.querySelectorAll('.ygroup').forEach(el=>{
     const match = +el.dataset.gi === idx;
     el.classList.toggle('yhl', match);
     el.classList.toggle('ydim', !match);
   });
+  if(!fit) return;
   const el = document.querySelector(`.ygroup[data-gi="${idx}"]`);
   if(!el) return;
   if(yIsMobile()){ el.scrollIntoView({behavior:'smooth', block:'start'}); return; }
@@ -16137,7 +16300,8 @@ function yFocusGroup(idx){
 }
 
 /* ============ 妖怪頁：頁面切換 ============ */
-function openYokai(){
+function openYokai(viaCross=false){
+  if(!viaCross) clearCrossTrail();
   const japanView=document.getElementById('japan');
   document.getElementById('home').style.display='none';
   const yokaiEl=document.getElementById('yokai');
@@ -16152,6 +16316,7 @@ function openYokai(){
   localStorage.setItem('mythCurrentPage','yokai');
 }
 function closeYokai(){
+  clearCrossTrail();
   homeSearchPages=null;
   const yokaiEl=document.getElementById('yokai');
   document.getElementById('home').style.display='flex';
@@ -16163,6 +16328,224 @@ function backToMyth(){
   openJapan();
 }
 function toGreek(){ openGreek(); }
+
+/* 神話交匯：只在開啟詳情時查端點，展開才建立對照卡，開視窗才請求縮圖。 */
+const crossIndex = new Map(), crossTrail = [];
+for(const story of CROSS_STORIES){
+  for(const side of story.sides) for(const key of side.keys){
+    if(!crossIndex.has(key)) crossIndex.set(key,[]);
+    crossIndex.get(key).push(story);
+  }
+}
+const crossDialog = document.getElementById('crossDialog');
+const crossSymbol = '<svg class="cross-symbol" viewBox="0 0 32 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="11" r="8.5"/><circle cx="21.5" cy="11" r="8.5"/><path d="M16 6l1.4 3.6L21 11l-3.6 1.4L16 16l-1.4-3.6L11 11l3.6-1.4z" fill="currentColor" stroke="none"/></svg>';
+function crossJapanese(key){
+  return japanLocale==='ja' && (key.startsWith('japan:') || key.startsWith('yokai:'));
+}
+function crossName(key,ja){
+  const [page,id]=key.split(':');
+  if(page==='yokai') return yokais[id].name;
+  const custom=LIVE_EDITS[page][id]?.name;
+  if(custom) return custom;
+  if(ja){
+    const jp={ 'greek:orpheus':'オルフェウス','yoshitsune:ys_yoshitsune':'源義経','yoshitsune:ys_tengu':'鞍馬大天狗' };
+    if(jp[key]) return jp[key];
+  }
+  if(page==='japan' && !ja && JP_DISPLAY_NAMES_ZH[id]) return JP_DISPLAY_NAMES_ZH[id];
+  return PANTHEONS[page].defs.find(d=>d[0]===id)[1];
+}
+function crossPage(key,ja){
+  const page=key.split(':')[0];
+  if(ja) return {japan:'日本神話',yokai:'妖怪図鑑',greek:'ギリシャ神話',yoshitsune:'源義経と弁慶'}[page];
+  if(page==='yokai') return '妖怪圖鑑';
+  return PANTHEONS[page].title.replace(/^\S+\s/,'').replace(/系譜$/,'');
+}
+function crossTag(story,ja){
+  const kind=CROSS_KINDS[story.kind];
+  return `<span class="cross-tag" style="--tone:${kind[2]}">${kind[ja?1:0]}</span>`;
+}
+function fillCross(sheet,key){
+  const entry=sheet.querySelector('.cross-entry'), back=sheet.querySelector('.cross-return');
+  const stories=crossIndex.get(key), previous=crossTrail.at(-1);
+  const ja=crossJapanese(key);
+  back.hidden=!previous;
+  if(previous){
+    const name=crossName(previous.key,ja);
+    back.textContent='↩ '+(ja?'比較元へ戻る・':'返回對照・')+name
+      +(name===crossName(key,ja)?'（'+crossPage(previous.key,ja)+'）':'');
+  }
+  if(!stories && entry.hidden) return;
+  const same=entry.dataset.key===key;
+  if(!same) entry.open=false;
+  entry.hidden=!stories;
+  entry.dataset.key=key;
+  entry.replaceChildren();
+  if(!stories) return;
+  entry.innerHTML=`<summary>${crossSymbol}<strong>${ja?'神話の交差点':'神話交匯'}</strong>${stories.length===1?crossTag(stories[0],ja):stories.length}</summary>`;
+  if(entry.open) showCrossEntries(entry);
+}
+function crossText(value,ja){ return Array.isArray(value)?value[ja?1:0]:value; }
+function crossSource([label,url],ja){
+  return `<a class="cross-source" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(crossText(label,ja))} ↗</a>`;
+}
+function crossDestinations(side,from,ja){
+  if(side.keys.includes(from)) return '';
+  return side.keys.map(key=>`<button class="cross-btn" type="button" data-to="${esc(key)}">${ja?'移動':'前往'}・${esc(crossName(key,ja))} ↗</button>`).join('');
+}
+function showCrossEntries(entry){
+  if(!entry.open || entry.querySelector('article')) return;
+  const from=entry.dataset.key,ja=crossJapanese(from);
+  const t=v=>esc(crossText(v,ja));
+  entry.insertAdjacentHTML('beforeend',crossIndex.get(from).map((story,i)=>{
+    const other=story.sides.find(side=>!side.keys.includes(from));
+    const links=[...story.sides.map(s=>s.source),story.reference].filter(Boolean);
+    return `<article style="--tone:${CROSS_KINDS[story.kind][2]}">
+      ${crossIndex.get(from).length>1?crossTag(story,ja):''}
+      <span class="cross-label">${esc(crossPage(other.keys[0],ja))} · ${other.keys.map(k=>esc(crossName(k,ja))).join('、')}</span>
+      <h4>${t(story.title)}</h4>
+      <p><b class="cross-label">${ja?'共通点':'共通點'}</b>${t(story.common)}</p>
+      <p><b class="cross-label">${ja?'違い':'差異'}</b>${t(story.difference)}</p>
+      <div class="cross-sources">${links.map(link=>crossSource(link,ja)).join('')}</div>
+      <button type="button" class="cross-btn primary" data-compare="${i}" aria-haspopup="dialog">${ja?'物語を比べる':'比較故事'}</button>
+      ${crossDestinations(other,from,ja)}
+    </article>`;
+  }).join(''));
+}
+function compareCross(from,story){
+  const ja=crossJapanese(from),t=v=>esc(crossText(v,ja));
+  const sideHTML=side=>{
+    const key=side.keys.includes(from)?from:side.keys[0], name=crossName(key,ja);
+    const portrait=NODE_PORTRAITS[key];
+    const avatar=portrait?`<img class="cross-avatar" src="${esc(portraitThumb(portrait))}" alt="">`:
+      `<span class="cross-avatar" aria-hidden="true">${esc([...name][0])}</span>`;
+    return `<section>
+      <div class="cross-heading">${avatar}<div><small>${esc(crossPage(key,ja))}</small><h3>${esc(name)}</h3></div></div>
+      <h4>${t(side.version)}</h4><p>${t(side.text)}</p>
+      ${crossSource(side.source,ja)}
+      ${crossDestinations(side,from,ja)||`<button type="button" class="cross-btn" data-dismiss>${ja?'この項目に戻る':'回到目前節點'}</button>`}
+    </section>`;
+  };
+  crossDialog.style.setProperty('--tone',CROSS_KINDS[story.kind][2]);
+  crossDialog.lang=ja?'ja':'zh-Hant';
+  crossDialog.innerHTML=`<header>${crossSymbol}<strong>${ja?'神話の交差点':'神話交匯'}</strong>${crossTag(story,ja)}
+    <button type="button" autofocus class="cross-close" aria-label="${ja?'比較を閉じる':'關閉比較'}">×</button></header>
+    <div class="cross-body"><h2 id="crossTitle">${t(story.title)}</h2>
+    <p>${t(story.common)}</p>
+    ${story.kind==='adoption'?`<div class="cross-direction">${story.sides.map(s=>esc(crossPage(s.keys[0],ja))).join('　→　')}</div>`:''}
+    <div class="cross-columns">${story.sides.map(sideHTML).join('')}</div>
+    <p><b class="cross-label">${ja?'読み比べると':'對讀差異'}</b>${t(story.difference)}</p>
+    ${story.reference?`<div class="cross-sources">${crossSource(story.reference,ja)}</div>`:''}</div>`;
+  crossDialog.showModal();
+  crossDialog.scrollTop=0;
+}
+crossDialog.addEventListener('keydown',e=>e.stopPropagation());
+crossDialog.addEventListener('click',e=>{
+  e.stopPropagation();  // 避免畫布的「點擊外面」順便關掉來源或目的面板
+  if(e.target===crossDialog || e.target.closest('.cross-close,[data-dismiss]')) crossDialog.close();
+  const dest=e.target.closest('[data-to]');
+  if(dest){crossDialog.close();goCross(dest.dataset.to);}
+});
+for(const sheet of [panel,ypanel]){
+  const entry=sheet.querySelector('.cross-entry');
+  entry.addEventListener('toggle',()=>showCrossEntries(entry));
+  entry.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(e.target.closest('summary')&&!entry.open){
+      requestAnimationFrame(()=>{
+        if(!entry.open || !sheet.classList.contains('open')) return;
+        showCrossEntries(entry);
+        const box=entry.getBoundingClientRect(), pane=sheet.getBoundingClientRect();
+        if(box.bottom>pane.bottom) sheet.scrollBy({
+          top:box.top-pane.top-sheet.firstElementChild.offsetHeight-6,
+          behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'
+        });
+      });
+    }
+    const btn=e.target.closest('button');
+    if(!btn) return;
+    if(btn.dataset.to) goCross(btn.dataset.to);
+    else compareCross(entry.dataset.key,crossIndex.get(entry.dataset.key)[btn.dataset.compare]);
+  });
+  sheet.querySelector('.cross-return').addEventListener('click',e=>{e.stopPropagation();returnCross();});
+}
+// 跨頁只保存檢視位置。草稿、已編輯欄位與星號仍由各自原本的儲存流程管理。
+function clearCrossTrail(){
+  if(!crossTrail.length) return;
+  crossTrail.length=0;
+  for(const sheet of [panel,ypanel]) sheet.querySelector('.cross-return').hidden=true;
+}
+function goCross(target){
+  if(crossTrail.at(-1)?.key===target){returnCross();return;}
+  const y=document.getElementById('yokai').style.display==='block';
+  const sheet=y?ypanel:panel;
+  const key=y?'yokai:'+currentYokaiId:currentPantheon+':'+editingNodeId;
+  const view=y
+    ? {yscale,ytx,yty,top:ycanvasWrap.scrollTop,left:[...ycontent.querySelectorAll('.ygrid')].map(g=>g.scrollLeft),group:selectedYGroupIdx,query:ysearchInput.value}
+    : {scale,tx,ty,group:selectedGroupIdx,union:selectedUnionId,query:searchInput.value};
+  crossTrail.push({key,view,lang:japanLocale,favorites:SHOW_FAV_ONLY,scroll:sheet.scrollTop,
+    expanded:sheet.querySelector('.cross-entry').open,width:innerWidth,height:innerHeight});
+  visitCross(target);
+}
+function returnCross(){
+  const saved=crossTrail.pop();
+  if(saved) visitCross(saved.key,saved);
+}
+function visitCross(target,saved){
+  const [page,id]=target.split(':'),y=page==='yokai',sheet=y?ypanel:panel;
+  const view=saved?.view, sameSize=saved?.width===innerWidth && saved?.height===innerHeight;
+  if(saved && (y||page==='japan') && saved.lang!==japanLocale){
+    japanLocale=saved.lang;
+    localStorage.setItem('japanLocale',japanLocale);
+  }
+  // 目的妖怪不在收藏時只暫時解除篩選，不異動收藏。
+  if(saved || (y && !YOKAI_FAVORITES[id])){
+    SHOW_FAV_ONLY=saved?.favorites??false;
+    document.getElementById('favFilterBtn').classList.toggle('active',SHOW_FAV_ONLY);
+  }
+  if(y){
+    closePanel();
+    openYokai(true);
+    yClearSearch();
+    if(view?.query){ ysearchInput.value=view.query; showYResults(); yresults.style.display='none'; }
+    if(view?.group!=null) yFocusGroup(view.group,false);
+    openYPanel(id);
+    const card=ycontent.querySelector(`.ycard[data-id="${id}"]`);
+    if(sameSize && card){
+      ySetSmooth(false);
+      ({yscale,ytx,yty}=view);
+      yApplyTransform();
+      ycontent.querySelectorAll('.ygrid').forEach((g,i)=>g.scrollLeft=view.left[i]||0);
+      ycanvasWrap.scrollTop=view.top;
+    }else yFocusEl(card,false);
+  }else{
+    closeYPanel();
+    openPantheon(page,true);
+    searchInput.value=view?.query||'';
+    searchClear.style.display=searchInput.value?'block':'none';
+    focusNode(id,false);
+    if(view?.group!=null) highlightGroup(view.group,!sameSize);
+    if(view?.union!=null) highlightUnion(view.union);
+    if(sameSize){
+      setSmooth(false);
+      ({scale,tx,ty}=view);
+      applyTransform();
+    }
+  }
+  const entry=sheet.querySelector('.cross-entry');
+  entry.open=!!saved?.expanded;
+  if(entry.open) showCrossEntries(entry);
+  sheet.scrollTop=saved?.scroll||0;
+  const focus=saved?entry.querySelector('summary'):sheet.querySelector('.cross-return');
+  focus?.focus({preventScroll:true});
+}
+// 第一層返回鍵也可回到對照起點，即使已收起目的地的說明。
+for(const id of ['backBtn','yBackBtn']){
+  document.getElementById(id).addEventListener('click',e=>{
+    if(!crossTrail.length) return;
+    e.stopImmediatePropagation();
+    returnCross();
+  },true);
+}
 
 /* ---- 預先準備 ----
    卡片停在正面後，趁空檔先把該頁與左右兩頁的文字排過一遍，點下去就能直接開；隨時可中斷。

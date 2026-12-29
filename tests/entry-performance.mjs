@@ -1,5 +1,6 @@
 // Optional local diagnostic: node tests/entry-performance.mjs
 import { spawn } from 'node:child_process';
+import { checkCrossStories } from './cross-stories.mjs';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, basename, resolve } from 'node:path';
@@ -44,6 +45,20 @@ try {
   const appReady = 'typeof appReady!=="undefined"&&appReady';
   for (let i = 0; i < 100 && !await evaluate(appReady); i++) await new Promise(resolve => setTimeout(resolve, 100));
   if (!await evaluate(appReady)) throw new Error('Mythology page did not initialize');
+  if(pageErrors.length)throw new Error(pageErrors.join('\n'));
+  for(const [width,height] of [[1280,840],[768,1024],[320,568],[390,844],[667,375]]){
+    await request('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<=700});
+    await request('Page.navigate',{url:'http://127.0.0.1:7788/?cross'+width});
+    for(let i=0;i<120;i++){
+      if(await evaluate(`location.search==='?cross${width}'&&${appReady}`).catch(()=>false))break;
+      await new Promise(r=>setTimeout(r,50));
+    }
+    if(!await evaluate(appReady))throw new Error('Cross-story test page did not initialize');
+    const crossStories=await evaluate('('+checkCrossStories.toString()+')()');
+    console.log(JSON.stringify({width,crossStories}));
+    if(crossStories.failures.length||pageErrors.length)process.exitCode=1;
+  }
+  await request('Emulation.clearDeviceMetricsOverride');
   if(pageErrors.length)throw new Error(pageErrors.join('\n'));
   {
     // 圖譜資料還在下載時首頁就要能轉動，先點的卡片在資料到齊後自己打開；妖怪頁在日本神話靜止時先準備好。
