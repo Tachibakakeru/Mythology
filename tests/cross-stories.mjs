@@ -48,10 +48,42 @@ export async function checkCrossStories(){
   const fits=()=>[atlas,atlasBody,...atlasBody.querySelectorAll('button,article')].every(e=>e.scrollWidth<=e.clientWidth+1);
   const home=document.getElementById('home');
   home.style.display='flex';
+  const shortcut=()=>document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'/',bubbles:true,cancelable:true}));
+  shortcut();
+  check(document.activeElement===homeSearchInput,'home shortcut');
+  const title=one(home,'h1');
+  check(title.textContent.replace(/\s/g,'')==='神話星圖'&&title.getAttribute('aria-label')==='神話星圖','wordmark');
+  check([...home.querySelectorAll('.myth-icon.front')].length===1&&one(home,'.front').tabIndex===0,'current cover');
+  if(innerWidth===1280){
+    const pages=[...Object.keys(PANTHEONS),'yokai'];
+    const covers=await Promise.all(pages.map(async page=>{
+      const image=new Image();
+      image.src='assets/atlas/'+page+'.webp';
+      await image.decode().catch(()=>failures.push('cover '+page));
+      return image.naturalWidth>=300&&image.naturalHeight>=400;
+    }));
+    check(covers.every(Boolean),'cover dimensions');
+  }
   atlasOpen.click();
   check(atlas.open&&atlasPage.length===Object.keys(PANTHEONS).length+2&&atlasBody.querySelectorAll('article').length===CROSS_STORIES.length&&fits(),'atlas list');
   check(new Set([...atlasBody.querySelectorAll('[data-to]')].map(b=>b.dataset.to)).size===crossIndex.size,'directory endpoints');
   const press=(el,key)=>el.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
+  shortcut();
+  check(document.activeElement===atlasQuery,'atlas shortcut');
+  const latest=one(atlas,'#atlasRecent');
+  latest.click();
+  const ids=[...atlasBody.querySelectorAll('[data-story]')].map(b=>Number(b.dataset.story));
+  check(latest.getAttribute('aria-pressed')==='true'&&ids.length===CROSS_STORIES.length-atlasRecentStart&&
+    ids.every((v,i)=>v===atlasRecentStart+i)&&fits(),'latest stories');
+  input(atlasPage,'egypt');
+  input(atlasKind,'adoption');
+  input(atlasQuery,'羊角');
+  check(one(atlasBody,'[data-to="egypt:amun"]')&&one(atlasBody,'[data-to="greek:zeus"]'),'latest combined filters');
+  one(atlas,'[data-mode=map]').click();
+  check(one(atlasBody,'.atlas-branch')&&latest.getAttribute('aria-pressed')==='true','latest map');
+  one(atlas,'[data-mode=list]').click();
+  one(atlas,'#atlasReset').click();
+  check(latest.getAttribute('aria-pressed')==='false'&&atlasBody.querySelectorAll('.atlas-item').length===CROSS_STORIES.length,'reset recent');
   const picker=select=>{
     const trigger=one(atlas,'#'+select.id+'Choice');
     trigger.click();
@@ -89,7 +121,12 @@ export async function checkCrossStories(){
     ['鍾馗 克蘇魯','china:wudaozi_zhongkui','cthulhu:call_of_cthulhu_note'],
     ['白水素女 金螺','china:whitewater_maiden','panji:pj_snail_form'],
     ['六甲 宗保','china:jiutian_xuannv','yang:yj_zongbao'],
-    ['雅克普 珀耳修斯','manas:mn_jakyp','greek:perseus']
+    ['雅克普 珀耳修斯','manas:mn_jakyp','greek:perseus'],
+    ['玉藻前 妲己','yokai:tamamonomae','china:daji_fengshen'],
+    ['天照 洛希','japan:amaterasu','kalevala:kv_louhi'],
+    ['者行孫 沒有人','china:purple_gourd_xiyou','greek:odysseus'],
+    ['刑天 葫蘆樹','china:xingtian','maya:my_calabash_head'],
+    ['磨石 庫勒沃','maya:my_wood_revolt','kalevala:kv_kullervo']
   ]){
     input(atlasQuery,query);
     const item=one(atlasBody,'[data-to="'+left+'"]')?.closest('.atlas-item');
@@ -189,7 +226,7 @@ export async function checkCrossStories(){
       }
     }
   }
-  check(types.size===5&&titles.size>=150&&endpoints.size>=489&&endpoints.size===crossIndex.size,'story coverage');
+  check(types.size===5&&titles.size>=200&&endpoints.size>=631&&endpoints.size===crossIndex.size,'story coverage');
   // Non-matches, including identical IDs belonging to different people.
   for(const page of ['india','buddhism']){
     openPantheon(page);openPanel(nodes.dhritarashtra);

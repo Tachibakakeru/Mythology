@@ -115,6 +115,35 @@ diagnostic: try {
       return {opening:!window.wheelFlew&&normal(),fewer:show(['other']),pair:show(presentRegions.slice(1)),all:show([])};
     })()`);
     console.log(JSON.stringify({cardSteady}));if(Object.values(cardSteady).some(v=>!v))process.exitCode=1;
+    // 轉動還沒完成便反向拖曳。停在動畫中段檢查接續角度，避免靠固定延遲猜測畫格。
+    const carousel=await evaluate(`(()=>{
+      const angle=()=>{
+        const m=new DOMMatrixReadOnly(getComputedStyle(wheelEl).transform);
+        return -Math.atan2(m.m31,m.m11)*180/Math.PI/WHEEL_STEP;
+      };
+      const start=wheelIndex;
+      wheelStep(1);
+      const anim=wheelEl.getAnimations().find(a=>a.transitionProperty==='transform');
+      if(!anim)return {transition:false};
+      anim.pause();anim.currentTime=100;
+      const before=angle();
+      wheelDragStart(100);wheelDragMove(112);
+      const continuous=Math.abs(angle()-(before-.1))<.002;
+      wheelStage.dispatchEvent(new Event('touchcancel'));
+      const cancelled=!wheelDrag&&!wheelEl.classList.contains('dragging')&&Number.isInteger(wheelIndex);
+      hiddenRegions=new Set(presentRegions);applyRegionFilter();
+      const empty=!WHEEL_N&&!emptySky.hidden;
+      hiddenRegions.clear();applyRegionFilter();
+      return {continuous,cancelled,empty,restored:WHEEL_N>1&&emptySky.hidden&&wheelIndex===start};
+    })()`);
+    await request('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    carousel.reduced=await evaluate(`(()=>{
+      document.getElementById('wheelNext').click();
+      return reducedMotion.matches&&!wheelEl.getAnimations().length&&wheelCards[1].classList.contains('front')
+        &&wheelCards[1].tabIndex===0&&wheelCards[0].tabIndex===-1;
+    })()`);
+    await request('Emulation.setEmulatedMedia',{features:[]});
+    console.log(JSON.stringify({carousel}));if(Object.values(carousel).some(v=>!v))process.exitCode=1;
   }
   for(const width of [320,390]){
     await request('Emulation.setDeviceMetricsOverride',{width,height:700,deviceScaleFactor:1,mobile:true});
