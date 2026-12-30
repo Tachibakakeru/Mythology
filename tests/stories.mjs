@@ -29,6 +29,56 @@ function checkPanels(){
   }
   return {nodes:keys.size,relations,missing};
 }
+function checkPicker(){
+  const el=id=>document.getElementById(id),dialog=el('systemPicker'),list=el('filters');
+  const open=()=>el('toggleFilters').click();
+  const type=(id,term)=>{el(id).value=term;el(id).dispatchEvent(new Event('input'));};
+  const first=document.querySelector('.book'),top=first.offsetTop;
+  open();
+  dialog.getAnimations().forEach(a=>a.finish());
+  const box=dialog.getBoundingClientRect();
+  const fits=dialog.open&&box.left>=0&&box.right<=innerWidth+1&&box.top>=0&&box.bottom<=innerHeight+1&&
+    list.clientHeight>=44&&list.scrollHeight>list.clientHeight&&list.scrollWidth<=list.clientWidth+1;
+  list.scrollTop=list.scrollHeight;
+  const scroll=list.scrollTop>0&&list.lastElementChild.getBoundingClientRect().bottom<=box.bottom+1;
+  type('systemQuery','沒有這個體系');
+  const empty=!el('noSystems').hidden;
+  el('closePicker').click();
+  const stable=!dialog.open&&first.isConnected&&top===first.offsetTop;
+  type('query','塔');
+  open();
+  type('systemQuery','中國');
+  el('systemQuery').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));
+  const match=!dialog.open&&el('query').value==='塔'&&el('toggleFilters').textContent.includes('中國神話')&&
+    !!document.querySelector('.book[href$="#pagoda"]');
+  el('clearSystem').click();
+  const clear=el('query').value==='塔'&&el('clearSystem').hidden;
+  type('query','');
+  return {fits,scroll,empty,stable,match,clear};
+}
+async function checkRoutes(){
+  const el=id=>document.getElementById(id);
+  const first=document.querySelector('.book'),moving=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const errors=[];
+  const check=(ok,label)=>{if(!ok)errors.push(label);};
+  const pulse=id=>el(id).getAnimations().some(a=>a.playState==='running');
+  const shelf=location.pathname;
+  scrollTo(0,367);
+  first.click();
+  check(!!el('reader').querySelector('article')&&pulse('reader')===moving,'article entry');
+  const id=location.hash;
+  document.querySelector('.closing a:last-child').click();
+  check(location.hash!==id&&el('reader').getAnimations().length<=1,'next');
+  el('library').click();
+  check(location.pathname===shelf&&!location.hash&&first===document.querySelector('.book')&&Math.abs(scrollY-367)<2,'return to same shelf');
+  check(pulse('books')===moving,'shelf entry');
+  for(let i=0;i<3;i++){first.click();el('library').click();}
+  check(first===document.querySelector('.book')&&!el('shelf').hidden&&el('reader').hidden,'rapid navigation');
+  check(document.querySelectorAll('.book img[loading=lazy]').length===2*STORY_CATALOG.length,'lazy covers');
+  scrollTo(0,0);
+  return errors;
+}
+
 function checkArticle(){
   const errors=[];
   const links=[...document.querySelectorAll('.cast a')];
@@ -70,12 +120,17 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
   };
   const run=f=>evaluate('('+f.toString()+')()');
   const catalog=await evaluate('STORY_CATALOG');
-  assert.ok(catalog.length>=76);
+  assert.ok(catalog.length>=100);
   assert.ok(new Set(catalog.map(s=>s.page)).size>=36);
   assert.equal(new Set(catalog.map(s=>s.id)).size,catalog.length);
   const panels=await run(checkPanels);
   console.log(panels);
   assert.deepEqual(panels.missing,[]);
+  for(const [width,height] of [[320,568],[320,280],[667,375],[768,1024],[390,844],[1280,840]]){
+    await request('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<700});
+    await navigate('stories.html?picker='+width+'x'+height);
+    assert.deepEqual(await run(checkPicker),{fits:true,scroll:true,empty:true,stable:true,match:true,clear:true},'picker '+width+'x'+height);
+  }
   for(const [width,height] of [[390,844],[1280,840]]){
     await request('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<700});
     await navigate('stories.html?width='+width);
@@ -90,6 +145,7 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
     assert.ok(titles.includes('天岩戶')&&titles.includes('八岐大蛇與草薙劍'));
     const checks=await run(()=>{
       const shared=['angels','demons',''].every(key=>{
+        document.getElementById('toggleFilters').click();
         document.querySelector('#filters button[value="'+key+'"]').click();
         return ['traveler','dragon'].every(id=>document.querySelector('.book[href$="#'+id+'"]'));
       });
@@ -101,6 +157,11 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
       return {shared,alias};
     });
     assert.deepEqual(checks,{shared:true,alias:true});
+    for(const value of ['reduce','no-preference']){
+      await request('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value}]});
+      assert.deepEqual(await run(checkRoutes),[],'story motion '+width+' '+value);
+    }
+    await request('Emulation.setEmulatedMedia',{features:[]});
     const visits=catalog.flatMap(s=>s.cast.map(([id],i)=>({s,id,i})).filter(({id,i})=>!i||id.includes(':')));
     for(const {s,id,i} of visits){
       await navigate('stories.html?width='+width+'&check='+s.id+'#'+s.id);

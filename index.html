@@ -746,6 +746,7 @@
   .atlas-info strong{color:var(--text);font-weight:500;}
   #atlasBody{padding:18px 24px 24px;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;overflow-wrap:anywhere;flex:1;}
   #atlasBody::-webkit-scrollbar{display:none;}
+  #atlas .atlas-next{display:block;min-height:44px;margin:18px auto 0;color:var(--accent);}
   .atlas-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
   .atlas-item{display:flex;flex-direction:column;gap:10px;border-radius:15px;border:1px solid var(--line);padding:16px;background:linear-gradient(124deg,color-mix(in srgb,var(--tone) 6%,var(--bg2)),var(--bg2) 68%);}
   .atlas-item h3{margin:0;font-size:1rem;line-height:1.5;}
@@ -1263,6 +1264,7 @@
   #japan #stage:not(.far) .node.scroll-side::after{left:auto;right:7px;}
   #japan #stage:not(.far) .node.scroll-side.has-cross:not(.blank)::before{left:auto;right:17px;}
 </style>
+<link rel="stylesheet" href="assets/motion.css?v=102">
 </head>
 <body>
 
@@ -13857,6 +13859,7 @@ function applyJapanLocale(){
   document.getElementById('ysearchInput').placeholder=t.searchYokai;
 }
 function toggleJapanLocale(){
+  atlasTerms.clear();
   japanLocale = japanLocale==='ja' ? 'zh-TW' : 'ja';
   localStorage.setItem('japanLocale', japanLocale);
   applyJapanLocale();
@@ -13866,6 +13869,7 @@ function toggleJapanLocale(){
     const fit=Math.abs(scale-graphFit(wrap.getBoundingClientRect()))<.0001;
     layoutNodes(); renderGraph(); if(fit)fitInitial();else applyTransform(); if(editingNodeId) openPanel(nodes[editingNodeId]);
   }
+  revealRealm(document.getElementById(document.getElementById('yokai').style.display==='block'?'yokai':'japan'));
   if(document.getElementById('yokai').style.display==='block'){
     applyYokaiLocale();
     renderYokai(); if(currentYokaiId) openYPanel(currentYokaiId);
@@ -19847,11 +19851,479 @@ const CROSS_STORIES = [
        text:"杜姆魯爾聽說青年死於阿茲拉伊勒之手，揚言要和使者較量。輪到自己面對死亡，他只得改口祈求寬限，四處尋找願意代他死的人。",
        source:["《科爾庫特之書》第五篇・德利杜姆魯爾","https://tr.wikisource.org/wiki/Kit%C3%A2b-%C4%B1_Dedem_Korkut_Al%C3%A2_Lisan-%C4%B1_T%C3%A2ife-i_O%C4%9Fuz%C3%A2n/Duha_Koca_ogl%C4%B1_deli_domrdul_boy%C4%B1n%C4%B1_bey%C3%A2n_eder"]}
     ]
+  },
+  {
+    kind:"echo", title:"打贏了，怎麼反而要向對手行禮？",
+    common:"兩場交手都得等到分出勝負，雙方才知道該用什麼身分相待。",
+    difference:"木閣寨的勝者拜見長輩，五條橋的敗者拜少年為主。",
+    sides:[
+      {keys:["yang:yj_guiying","yang:yj_liulang"], version:"《楊家府》第二十九回・馬前鬆綁",
+       text:"穆桂英回身放箭，射落宋將。等孟良趕到，才知道俘虜正是宗保的父親六郎。她趕緊下馬解縛，向方才的對手賠罪。",
+       source:["《楊家府世代忠勇通俗演義》第二十九回","https://zh.wikisource.org/wiki/楊家府世代忠勇通俗演義/29"]},
+      {keys:["yoshitsune:ys_yoshitsune","yoshitsune:ys_benkei"], version:"能《橋弁慶》・少年報名",
+       text:"弁慶帶著薙刀來對付橋上攔路的人，卻被身著女裝的少年逼得認輸。他這才詢問對手的來歷，聽完牛若丸的回答，便與他立下主從之約。",
+       source:["能・演目事典《橋弁慶》・劇情與異傳","https://www.the-noh.com/jp/plays/data/program_080.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"要是早一刻喊出「父親」呢？",
+    common:"對方的親屬身分要等到武器傷人之後才能確認。",
+    difference:"一場誤會還趕得上用鬆綁收場，另一場只剩求藥的時間。",
+    sides:[
+      {keys:["yang:yj_liulang","yang:yj_mengliang"], version:"《楊家府》・孟良一句話",
+       text:"六郎手臂中箭，已被綁上路。孟良迎面叫他將軍，桂英才追問這人的身分。只要知道眼前是誰，雙方的人馬立刻就能合兵。",
+       source:["《楊家府世代忠勇通俗演義》第二十九回","https://zh.wikisource.org/wiki/楊家府世代忠勇通俗演義/29"]},
+      {keys:["rostam:rs_sohrab","rostam:rs_token"], version:"《列王紀》・鎧甲下的寶石",
+       text:"索赫拉布早已當面問過父親的名字，卻得不到實話。他受了致命傷，魯斯塔姆才在他臂上見到自己多年前交給孩子母親的信物。",
+       source:["菲爾多西《列王紀》・齊默恩重述〈魯斯塔姆與索赫拉布〉","https://classics.mit.edu/Ferdowsi/kings.8.rustemsohrab.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"說好接應的人，怎麼走到半路就不見了？",
+    common:"守約的人只管照約定往前走，直到危險逼近，才發現原先的安全保證落了空。",
+    difference:"陳家谷的伏兵自行離開，阿爾斯特的擔保人則被一場刻意安排的酒宴留下。",
+    sides:[
+      {keys:["yang:yj_panrenmei","yang:yj_chengu"], version:"《楊家府》第八回・谷口",
+       text:"潘仁美等人從天未亮守到中午，眼見前方毫無動靜，便離開谷口。楊家父子在重圍中退到約定地點，面前空無一兵。",
+       source:["《楊家府世代忠勇通俗演義》第八回・狼牙谷死節","https://zh.wikisource.org/wiki/楊家府世代忠勇通俗演義/08"]},
+      {keys:["celtic:conchobar","celtic:fergus"], version:"《烏斯尼諸子流亡記》・歸途",
+       text:"康拿哈爾讓人邀弗格斯赴宴，歸國的三兄弟卻已約定要先吃國王的飯。他們繼續趕路，擔保人被留在後方，伏兵就在王城外等著。",
+       source:["科克大學 CELT《烏斯尼諸子流亡記》・早期愛爾蘭故事英譯","https://celt.ucc.ie/published/T301020B.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"山谷的碑和路旁的石頭，為何成了故事的終點？",
+    common:"人物最後能作的選擇，只剩拒絕讓敵人決定自己往後的去處。",
+    difference:"小說中的老將面對的是被俘。愛爾蘭故事中的女子面對的是被交給殺害愛人的人。",
+    sides:[
+      {keys:["yang:yj_ye","yang:yj_stele"], version:"《楊家府》・狼牙谷",
+       text:"楊令公自知不能突圍，先勸部下回去見家人。眾人不肯，他向南拜別君主，卸下頭盔，撞向李陵碑。此處依小說情節。",
+       source:["《楊家府世代忠勇通俗演義》第八回・狼牙谷死節","https://zh.wikisource.org/wiki/楊家府世代忠勇通俗演義/08"]},
+      {keys:["celtic:deirdre","celtic:naoise"], version:"《烏斯尼諸子流亡記》・車前",
+       text:"國王要黛爾德拉去陪殺死納歐斯的伊歐甘，還在同行途中奚落她。她望見車前的巨石，結束了自己的生命。",
+       source:["科克大學 CELT《烏斯尼諸子流亡記》・早期愛爾蘭故事英譯","https://celt.ucc.ie/published/T301020B.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"一件離開主人的首飾，怎會改變一場戰爭？",
+    common:"旁人把首飾拿到一位男子面前，讓他相信一段自己沒有親眼見過的經歷。",
+    difference:"黑老鴰帶回髮夾，引來搶婚的軍隊。牧人拿出手環，卻讓軍中一位大將失去理智。",
+    sides:[
+      {keys:["gesar:gs_drukmo","gesar:gs_blackcrow"], version:"《格薩爾》・灶邊的髮夾",
+       text:"珠牡撒灰趕鳥，松石髮夾意外落地。黑老鴰叼走髮夾向白帳王覆命。珠牡連說親都不願聽，信物卻先一步進了對方的宮廷。",
+       source:["降邊嘉措、曉麗〈霍嶺大戰〉上・中國作家網","https://www.chinawriter.com.cn/n1/2018/0525/c404100-30014622.html"]},
+      {keys:["roland:rl_roland","roland:rl_angelica"], version:"《瘋狂奧蘭多》第二十三歌・借宿",
+       text:"牧人說起安潔莉卡和梅多羅的相戀經過，又取出女子留下的手環。羅蘭原本還能替樹上成雙的名字找藉口，自己送出的禮物卻認不錯。",
+       source:["阿里奧斯托《瘋狂奧蘭多》第二十三歌・刻字","https://en.wikisource.org/wiki/Orlando_Furioso_(Rose)/Canto_23"]}
+    ]
+  },
+  {
+    kind:"echo", title:"不肯奉命，究竟替誰留了退路？",
+    common:"領命的人先想到照辦的後果，決定不把差事辦到底。",
+    difference:"鸚鵡能勸退兩位同伴，攔不住最後一隻鳥。宰臣藏起一個人，後來竟給君王留下求援的機會。",
+    sides:[
+      {keys:["gesar:gs_parrot","gesar:gs_whiteking"], version:"《格薩爾》・岔路上的鳥",
+       text:"白帳王只說要尋找美女。鸚鵡卻想到對方若不願出嫁，國王就會發兵。牠和兩隻鳥各自飛回家，只有黑老鴰繼續找人。",
+       source:["降邊嘉措、曉麗〈霍嶺大戰〉上・中國作家網","https://www.chinawriter.com.cn/n1/2018/0525/c404100-30014622.html"]},
+      {keys:["hangtuah:ht_king","hangtuah:ht_bendahara"], version:"《漢都亞傳》・未執行的死令",
+       text:"蘇丹命宰臣處死漢都亞，班達哈拉暗中留下他的性命。等到惹拔占住王宮，蘇丹才從宰臣口中聽見，自己需要的武士還活著。",
+       source:["馬來西亞理科大學・Silat Warriors as Malay Cultural Heroes，第 133 頁","https://ejournal.usm.my/kajh/article/download/kajh_vol31-no-1-2024_7/pdf#page=7"]}
+    ]
+  },
+  {
+    kind:"echo", title:"王宮等著迎娶的人，為何對不上眼前的新娘？",
+    common:"一方記得的是公主的名字，眼前所見卻不足以認出她。",
+    difference:"嶺國讓另一個人扮演王妃，潘吉舞臺則讓同一個人經歷多次變裝。",
+    sides:[
+      {keys:["gesar:gs_drukmo","gesar:gs_substitute"], version:"〈霍嶺大戰〉上・退兵之計",
+       text:"珠牡把相貌近似的里瓊吉裝扮成自己，送進霍爾營帳。白帳王帶著替身撤軍。有人認出破綻卻保持沉默，也有人特地發箭告密。",
+       source:["降邊嘉措、曉麗〈霍嶺大戰〉上・中國作家網","https://www.chinawriter.com.cn/n1/2018/0525/c404100-30014622.html"]},
+      {keys:["panji:pj_candra","panji:pj_semirang_identity"], version:"東協潘吉藝術節・公主的男裝",
+       text:"塞卡爾塔吉換裝成潘吉・塞米朗，王子在路上遇見了她。下一幕王子身邊的新娘卻是加露。公主要等到另一次變身，才以本來面貌重逢。",
+       source:["印尼政府 InfoPublik・2023 東協潘吉藝術節合作演出逐幕節目","https://infopublik.id/kategori/nasional-sosial-budaya/787214/asean-panji-festival-2023-hadirkan-pertunjukan-kolaborasi-sembilan-negara-dan-seminar-internasional-panji"]}
+    ]
+  },
+  {
+    kind:"echo", title:"有人失蹤太久，送去一件小東西能把人帶回來嗎？",
+    common:"一枚戒指和一顆堅果，都能讓動物形態的使者把救援帶到遠方。",
+    difference:"狐狸送去的是喚醒記憶的東西。隼帶回來的那顆堅果就是失蹤者本人。",
+    sides:[
+      {keys:["gesar:gs_joru","gesar:gs_fox"], version:"〈霍嶺大戰〉下・珠牡的戒指",
+       text:"紅狐狸帶來珠牡的金戒指，說明故鄉發生的事。格薩爾決心不再喝梅薩的藥酒。可他能提防杯子，卻沒能防住飯食。",
+       source:["降邊嘉措、曉麗〈霍嶺大戰〉下・中國作家網","https://www.chinawriter.com.cn/n1/2018/0601/c404100-30029139.html"]},
+      {keys:["norse:idunn","norse:loki"], version:"《散文埃達》・隼爪",
+       text:"洛基披上隼衣，趁巨人出海找到伊登。他把她化作堅果，用爪子抓住飛回去。守在城裡的神看到的，只是一隻被鷹追趕的隼。",
+       source:["《散文埃達》〈詩語法〉・夏基與伊登，Anderson 英譯","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"一個人的身體，可以在別處找到對應的位置嗎？",
+    common:"讀懂身體和外物的對應，既可能用來救人，也可能用來傷人。",
+    difference:"牛身的損傷隔空作用在活人身上，墓上的藥草則記住了死者的身體。",
+    sides:[
+      {keys:["gesar:gs_yeshe","gesar:gs_bull"], version:"〈霍嶺大戰〉下・王宮外的牛",
+       text:"吉尊益西指點格薩爾對付寄魂牛。牛角被砍，霍爾三王便病倒。釘子再釘入牛頭，宮裡的病情也跟著加重，才有了借卜卦開宮門的機會。",
+       source:["降邊嘉措、曉麗〈霍嶺大戰〉下・中國作家網","https://www.chinawriter.com.cn/n1/2018/0601/c404100-30029139.html"]},
+      {keys:["celtic:miach","celtic:airmid"], version:"《第二次莫伊圖拉戰役》・墓園",
+       text:"米亞赫死後，墓上依照身體的關節和筋絡長出藥草。艾爾米德把草依藥性排在斗篷上，只差一步就能讓人看懂它們的用處。",
+       source:["科克大學 CELT《第二次莫伊圖拉戰役》原典英譯・努阿達療傷段","https://celt.ucc.ie/published/T300010.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"舞臺上換了人，故事裡還是同一個人嗎？",
+    common:"演員和角色的身分並不總是一一對應。看清換裝前後誰在演誰，才能讀出相遇和離別的意味。",
+    difference:"潘吉由不同國家的演員接力演同一位公主。能劇讓一名演員先後演出兩個人物。",
+    sides:[
+      {keys:["panji:pj_semirang_identity","panji:pj_gambuh_identity"], version:"2023 東協潘吉藝術節・接力",
+       text:"公主改名塞米朗，又以甘布的身分與王子碰面。演員與表演方式幾度更換，串起各段的卻是同一位離開王宮的女子。",
+       source:["印尼政府 InfoPublik・2023 東協潘吉藝術節合作演出逐幕節目","https://infopublik.id/kategori/nasional-sosial-budaya/787214/asean-panji-festival-2023-hadirkan-pertunjukan-kolaborasi-sembilan-negara-dan-seminar-internasional-panji"]},
+      {keys:["yoshitsune:ys_shizuka","yoshitsune:ys_tomomori"], version:"能《船弁慶》・前後場",
+       text:"前場的靜御前手執折扇，為愛人的旅程祈願。後場由同一位主角演員扮成平知盛的亡靈，揮長刀衝向那位剛剛送別的武將。",
+       source:["日本能樂協會・能《船弁慶》的舞臺與情節","https://www.nohgaku.or.jp/guide/commentary_funabenkei"]}
+    ]
+  },
+  {
+    kind:"echo", title:"比老師更出色，作品就能留下來嗎？",
+    common:"年輕人的手藝已經無從挑剔。原本最能看懂成果的人，反而親手毀了它。",
+    difference:"醫神使藥草失序，後人再難辨明用途。織造女神撕破掛毯，織女卻仍在結網。",
+    sides:[
+      {keys:["celtic:dian_cecht","celtic:miach"], version:"愛爾蘭・父子的醫術",
+       text:"狄安克特替王裝上銀手，米亞赫又治好原來的手。父親殺害兒子，連他墓上按身體部位生出的藥草，也被父親攪亂了次序。",
+       source:["科克大學 CELT《第二次莫伊圖拉戰役》原典英譯・努阿達療傷段","https://celt.ucc.ie/published/T300010.html"]},
+      {keys:["greek:arachne","greek:athena"], version:"《變形記》第六卷・比賽之後",
+       text:"雅典娜找不出阿剌克涅作品的瑕疵，卻看見眾神的欺瞞被一一織在布上。她撕裂掛毯。織女化作蜘蛛，依舊能從身體抽絲。",
+       source:["奧維德《變形記》第六卷・織藝之爭，Riley 英譯","https://www.gutenberg.org/cache/epub/21765/pg21765-images.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"人手做出的翅膀，能像銀手那樣可靠嗎？",
+    common:"工匠要用手邊的材料，重現身體原本做得出的動作，或添上人從來沒有的能力。",
+    difference:"銀手貼近日常動作就算成功。羽翼還得經得住海上的濕氣和高空的日曬。",
+    sides:[
+      {keys:["celtic:nuada","celtic:credne"], version:"《第二次莫伊圖拉戰役》・替王造手",
+       text:"努阿達在交戰時被斬去一手，金屬匠克雷德涅協助醫神安裝銀手。衡量這件作品的標準很明白，原有的手能做什麼，銀手就能做什麼。",
+       source:["科克大學 CELT《第二次莫伊圖拉戰役》原典英譯・努阿達療傷段","https://celt.ucc.ie/published/T300010.html"]},
+      {keys:["greek:daidalos","greek:ikaros"], version:"《變形記》第八卷・父子試飛",
+       text:"代達羅斯依鳥翼排列羽毛，靠線和蠟把它們固定起來。兒子飛得比預期更高，一旦蠟融化，原本能托起全身的翅膀便散成一根根羽毛。",
+       source:["奧維德《變形記》第八卷・代達羅斯與伊卡洛斯，Riley 英譯","https://www.gutenberg.org/cache/epub/26073/Met_VIII-XI.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"兒子長大了，父親還要和他一起做首領嗎？",
+    common:"難以管束的孩子顯出過人的本領，最後得由族人決定父子應當怎樣分配權力。",
+    difference:"圖邦多決定父子分治，瑪納斯的父親則當場拒絕共同掌權。",
+    sides:[
+      {keys:["mwindo:mw_mwindo","mwindo:mw_shemwindo"], version:"尼揚加史詩・回村議事",
+       text:"舍姆溫多曾想除掉兒子，後來又被兒子一路追進地下。兩人回來之後，議事會把領地分作兩半，讓他們各管一方。",
+       source:["Arcana・尼揚加史詩的地下追逐與分治","https://arcana.asbn.jp/en/dr-congo/mwindo"]},
+      {keys:["manas:mn_manas","manas:mn_jakyp"], version:"《瑪納斯》・長老的條件",
+       text:"雅克普推薦兒子擔任首領。長老要求父子一同領軍，這位父親卻流淚請眾人尊重自己的決定，把汗位交給瑪納斯一人。",
+       source:["Iraj Bashiri《Manas, The Kyrgyz Epic》牧童篇","https://epic-of-manas.vercel.app/books/Manas_The_Kyrgyz_Epic.pdf#page=13"]}
+    ]
+  },
+  {
+    kind:"echo", title:"父子在戰亂中走散，回程還能帶回誰？",
+    common:"父子在戰亂裡失散。回程得重新走過一片因他們而改變的土地。",
+    difference:"姆溫多有能力修復自己造成的傷害。楊家父子想等人回來，接應的谷口卻早已撤空。",
+    sides:[
+      {keys:["mwindo:mw_mwindo","mwindo:mw_reconcile"], version:"姆溫多史詩・地下歸途",
+       text:"追到父親以後，姆溫多帶著他依原路返回。他在沿途重建毀壞的事物，也讓喪命的人重新活過來。回到村子，父子還得一起面對族人。",
+       source:["Arcana・尼揚加史詩的地下追逐與分治","https://arcana.asbn.jp/en/dr-congo/mwindo"]},
+      {keys:["yang:yj_ye","yang:yj_chengu","yang:yj_liulang"], version:"《楊家府》・等不到的援軍",
+       text:"陳家谷沒人接應，兩個兒子相繼出去求援。六郎終於在路上遇見願意幫忙的人，父親卻已在另一次突圍中走錯山路。",
+       source:["《楊家府世代忠勇通俗演義》第八回・狼牙谷死節","https://zh.wikisource.org/wiki/楊家府世代忠勇通俗演義/08"]}
+    ]
+  },
+  {
+    kind:"echo", title:"一個人同時是兩方的朋友，該向誰討公道？",
+    common:"出手救人的一方，傷害了另一段交情。旁人眼中應當並肩的人，最後反而兵戎相見。",
+    difference:"雷電把朋友帶上天受教，馬六甲的兩名武士卻有一人死在對方手上。",
+    sides:[
+      {keys:["mwindo:mw_nkuba","mwindo:mw_mwindo","mwindo:mw_kirimu"], version:"姆溫多史詩・雷電的兩位朋友",
+       text:"恩庫巴曾幫助姆溫多追趕父親，卻也與基里穆交好。當姆溫多為了救回獵人而殺龍，這位盟友便帶走了他，要他為殺害另一位朋友負責。",
+       source:["Arcana・尼揚加史詩的天空之旅","https://arcana.asbn.jp/en/dr-congo/mwindo"]},
+      {keys:["hangtuah:ht_jebat","hangtuah:ht_tuah"], version:"《漢都亞傳》・王宮重逢",
+       text:"惹拔為了都亞所受的冤屈起事，都亞獲赦後卻奉命討伐惹拔。兩個人在交手之際爭辯，究竟對君王還是對朋友負有更重的責任。",
+       source:["馬來西亞理科大學・Silat Warriors as Malay Cultural Heroes，第 133 頁","https://ejournal.usm.my/kajh/article/download/kajh_vol31-no-1-2024_7/pdf#page=7"]}
+    ]
+  },
+  {
+    kind:"echo", title:"獨自面對日曬和飢餓時，能動用手裡的力量嗎？",
+    common:"離開熟悉的人群，故事用身體的極限來追問，一個有能力的人願不願意給自己設下界線。",
+    difference:"姆溫多帶著日後的承諾回村。曠野中的耶穌則拒絕用奇蹟證明身分。",
+    sides:[
+      {keys:["mwindo:mw_mwindo","mwindo:mw_sun_rain"], version:"姆溫多史詩・天空試煉",
+       text:"新首領被帶到天上，輪番受烈日與寒雨折磨。這一版本裡，他在一年後作出不再殺生的承諾，才重獲返回村中的機會。",
+       source:["Encyclopedia.com・Mwindo 的日曬與雨寒試煉","https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/mwindo"]},
+      {keys:["demons:satan"], version:"《馬太福音》第四章・曠野",
+       text:"四十晝夜過去，撒但要飢餓的耶穌把石頭變成餅。耶穌以經文回應，沒有為了讓對方承認自己的身分而改變石頭。",
+       source:["《馬太福音》四章一至十一節・NRSVUE","https://www.biblegateway.com/passage/?search=Matthew%204&version=NRSVUE"]}
+    ]
+  },
+  {
+    kind:"echo", title:"一頓肉吃下去，誰得付帳？",
+    common:"兩場聚餐都有人擅自拿走別人看守的食物。事後收拾局面的人，遠不只飯桌邊的幾個。",
+    difference:"牧人把孩子退還父親。大鷹卻把一頓飯變成劫走女神的契約。",
+    sides:[
+      {keys:["manas:mn_manas","manas:mn_oshpur"], version:"《瑪納斯》・牧場宴客",
+       text:"瑪納斯天天請夥伴吃飯，宰的是奧什普爾照管的羊。老人還得四處找被藏起的菸斗，終於忍無可忍，請孩子的父親來接人。",
+       source:["Iraj Bashiri《Manas, The Kyrgyz Epic》牧童篇","https://epic-of-manas.vercel.app/books/Manas_The_Kyrgyz_Epic.pdf#page=13"]},
+      {keys:["norse:loki","norse:thiazi"], version:"《散文埃達》・大鷹分肉",
+       text:"夏基化鷹索取牛肉。洛基嫌牠拿得太多，揮棍打去，反被拖上天。他為求脫身，答應把伊登帶到城外。",
+       source:["《散文埃達》〈詩語法〉・夏基與伊登，Anderson 英譯","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"橋上傳出惡名，反而引來了誰？",
+    common:"橋把過路人引到同一處。只要有人站在橋上邀鬥，消息很快就會傳出去。",
+    difference:"五條橋的名聲讓武僧找上門。乾河上的勇士久等不到敵手，最後自己向死亡叫陣。",
+    sides:[
+      {keys:["yoshitsune:ys_benkei","yoshitsune:ys_bridge"], version:"能《橋弁慶》・隨從勸阻",
+       text:"隨從想用五條橋的傳聞把弁慶留住。弁慶怕人以為自己膽怯，反而決心連夜前往，結果敗給橋上那名少年。",
+       source:["能・演目事典《橋弁慶》・劇情與異傳","https://www.the-noh.com/jp/plays/data/program_080.html"]},
+      {keys:["dede:dk_dumrul","dede:dk_bridge"], version:"《科爾庫特之書》・收費橋",
+       text:"杜姆魯爾把橋架在乾河上，繞道的人反倒要多付錢。他想引出一個強手，最後從橋旁牧民的哭聲裡，聽到取走靈魂的使者之名。",
+       source:["《科爾庫特之書》第五篇・德利杜姆魯爾","https://tr.wikisource.org/wiki/Kit%C3%A2b-%C4%B1_Dedem_Korkut_Al%C3%A2_Lisan-%C4%B1_T%C3%A2ife-i_O%C4%9Fuz%C3%A2n/Duha_Koca_ogl%C4%B1_deli_domrdul_boy%C4%B1n%C4%B1_bey%C3%A2n_eder"]}
+    ]
+  },
+  {
+    kind:"echo", title:"船就要離岸，誰可以跟著走？",
+    common:"一個人來到船邊，要求離開人群。船上的人得決定，這一次該帶他走，還是讓他回家。",
+    difference:"湖上的船帶走逃亡者，福音書裡痊癒的人卻受託留在當地。",
+    sides:[
+      {keys:["demons:legion"], version:"《馬可福音》第五章・靠岸與離岸",
+       text:"被稱作軍團的污靈離去之後，那人想跟著耶穌上船。耶穌請他回家告訴親人自己的經歷，他後來把故事傳遍低加波利。",
+       source:["《馬可福音》五章一至二十節・USCCB","https://bible.usccb.org/bible/mark/5"]},
+      {keys:["tell:tl_tell","tell:tl_baumgarten"], version:"席勒《威廉・泰爾》・追兵抵達前",
+       text:"鮑姆加爾滕若留在岸上，隨時會被騎兵追上。泰爾借來漁夫的船，趕在追兵到來之前，親自把他送進風浪裡。",
+       source:["席勒《威廉・泰爾》第一幕第一場・湖畔","https://www.gutenberg.org/files/6788/6788-h/6788-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"水邊出現的身影，代表多少人？",
+    common:"水邊出現了眾多亡者或污靈。有人開口，才知道眼前所見牽連了多少人。",
+    difference:"福音書用集體的名字回答提問。能劇把海面變成昔日戰場，讓一位武將從中現身。",
+    sides:[
+      {keys:["demons:legion"], version:"《馬可福音》・墳墓間來的人",
+       text:"耶穌問眼前那人名字，答覆卻從一個名字轉到眾多的聲音。軍團這個稱呼，說明為什麼從一人身上離去的污靈能進入整群豬。",
+       source:["《馬可福音》五章一至二十節・USCCB","https://bible.usccb.org/bible/mark/5"]},
+      {keys:["yoshitsune:ys_benkei","yoshitsune:ys_funabenkei"], version:"能《船弁慶》・壇之浦再現",
+       text:"弁慶望見海上浮現已經覆亡的平家軍隊。眾多亡魂之中，提著長刀逼近的是平知盛。弁慶捻動念珠，直至整群身影退入潮水。",
+       source:["日本能樂協會・能《船弁慶》的舞臺與情節","https://www.nohgaku.or.jp/guide/commentary_funabenkei"]}
+    ]
+  },
+  {
+    kind:"echo", title:"掌管深處的王，名字裡藏了什麼？",
+    common:"只消說出領主的名號，讀者就能感覺闖進了什麼地方。",
+    difference:"《啟示錄》把同一位王的名字寫成兩種語言，基切敘事中的兩個名字則分屬兩位領主。",
+    sides:[
+      {keys:["demons:abaddon"], version:"《啟示錄》九章十一節・深淵的使者",
+       text:"煙霧中飛出的蝗群有一位王。文本先記希伯來名亞巴頓，接著寫出希臘名亞玻倫，兩個稱呼指向同一位深淵使者。",
+       source:["《啟示錄》九章一至十二節・USCCB","https://bible.usccb.org/bible/revelation/9"]},
+      {keys:["maya:my_one_death","maya:my_seven_death"], version:"《波波爾・烏》・西巴爾巴的領主",
+       text:"一死和七死分坐冥府領主之列。兄弟在蝙蝠屋過夜、再到球場迎戰，得面對的是這群能安排試煉、也會被對手騙過的統治者。",
+       source:["《波波爾・烏》・蝙蝠屋與球場，Christenson 譯本","https://www.mesoweb.org/publications/Christenson/PopolVuh.pdf"]}
+    ]
+  },
+  {
+    kind:"echo", title:"聲音傳出去，誰會跟著出動？",
+    common:"一聲響動越過了原來的界線，遠處原本看不見的力量隨即來到眼前。",
+    difference:"號角依次吹響，歌聲引出的鶴鳴卻是一場本可避免的意外。",
+    sides:[
+      {keys:["angels:trumpet_5","angels:revelation_note"], version:"《啟示錄》第九章・第五號",
+       text:"第五號角天使吹號之後，約翰看見星得到鑰匙，深淵開啟，黑煙和蝗群相繼湧出。這一聲在連續的異象裡有固定的位置。",
+       source:["《啟示錄》九章一至十二節・USCCB","https://bible.usccb.org/bible/revelation/9"]},
+      {keys:["kalevala:kv_louhi","kalevala:kv_lemminkainen"], version:"《卡勒瓦拉》・海上放歌",
+       text:"勒明蓋寧以為已經安全，按捺不住唱起歌。鶴受驚飛走，一路高叫，喚醒北地的洛希。追逐從那一刻才真正開始。",
+       source:["《卡勒瓦拉》第四十二、四十三歌・Crawford 英譯","https://www.gutenberg.org/cache/epub/5186/pg5186-images.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"非得做一件危險的事，才算是神的兒子嗎？",
+    common:"身分受到質疑後，眼前都出現了一次在高處證明自己的機會。",
+    difference:"耶穌留在殿頂，法厄同卻堅持登上太陽車。",
+    sides:[
+      {keys:["demons:satan"], version:"《馬太福音》第四章・聖殿",
+       text:"撒但要耶穌從殿頂跳下，又引用天使將托住他的經文。耶穌回答不可試探神，沒有讓這場身分考驗變成一次墜落。",
+       source:["《馬太福音》四章一至十一節・NRSVUE","https://www.biblegateway.com/passage/?search=Matthew%204&version=NRSVUE"]},
+      {keys:["greek:phaethon","greek:helios"], version:"《變形記》・日宮的誓言",
+       text:"法厄同聽過同伴的嘲笑，來到赫利俄斯面前求證。父親已經承認了他，他卻要親手駕駛太陽車，讓眾人都能看見證明。",
+       source:["奧維德《變形記》第一卷末、第二卷初・Riley 英譯","https://www.gutenberg.org/cache/epub/21765/pg21765-images.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"四面都被封住，逃生的路在哪裡？",
+    common:"看守者相信海面能隔絕囚犯和自由，卻沒算進囚犯自己最熟練的本事。",
+    difference:"代達羅斯另造一條空中路線。泰爾則接過押送他的那條船，找到了能跳上去的岩臺。",
+    sides:[
+      {keys:["greek:daidalos","greek:minos"], version:"《變形記》第八卷・海島",
+       text:"彌諾斯能管住陸路和海路，代達羅斯就把羽毛由短到長排列，做出兩副能振動的翅膀。他準備從王權還管不到的天空離開。",
+       source:["奧維德《變形記》第八卷・代達羅斯與伊卡洛斯，Riley 英譯","https://www.gutenberg.org/cache/epub/26073/Met_VIII-XI.html"]},
+      {keys:["tell:tl_tell","tell:tl_leap"], version:"《威廉・泰爾》第四幕・岩岸",
+       text:"暴風裡的押船人只求保命，替泰爾鬆了綁。他掌舵後一面看水勢，一面找落腳處，終於扳過船尾，一躍上岸。",
+       source:["席勒《威廉・泰爾》第四幕第一場・泰爾的自述","https://www.gutenberg.org/files/6788/6788-h/6788-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"要讓兩個人飛回家，得準備幾雙翅膀？",
+    common:"救人者先得解決一個實際問題，自己飛得走，同行的那一位該怎麼辦？",
+    difference:"工匠教兒子獨立飛行，洛基則把伊登變小，兩人共用一雙翅膀。",
+    sides:[
+      {keys:["greek:daidalos","greek:ikaros"], version:"奧維德・兩雙羽翼",
+       text:"代達羅斯先試飛，再替伊卡洛斯綁好另一雙翅膀。他飛在前面示範，時時回頭看兒子，卻無法阻止他飛得太高。",
+       source:["奧維德《變形記》第八卷・代達羅斯與伊卡洛斯，Riley 英譯","https://www.gutenberg.org/cache/epub/26073/Met_VIII-XI.html"]},
+      {keys:["norse:loki","norse:freyja"], version:"《散文埃達》・一件隼衣",
+       text:"弗蕾亞借出隼的羽衣，洛基獨自出發。找到伊登之後，他把女神化作堅果，收在爪下。回程的飛行全由他一人負責。",
+       source:["《散文埃達》〈詩語法〉・夏基與伊登，Anderson 英譯","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"剛剛還在問罪，怎麼轉眼就得向他求救？",
+    common:"群體陷入危險，原先被問罪或拘押的人反倒成了最需要的人手。",
+    difference:"眾神逼洛基彌補自己促成的劫持。總督的隨從則得請囚犯幫忙應付天候。",
+    sides:[
+      {keys:["norse:loki","norse:thiazi"], version:"北歐・眾神的追問",
+       text:"眾神查出伊登最後跟洛基一起離開。那個把她引到巨人手裡的人，如今得設法把她帶回來，還得在夏基的追趕下飛得比鷹更快。",
+       source:["《散文埃達》〈詩語法〉・夏基與伊登，Anderson 英譯","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html"]},
+      {keys:["tell:tl_gessler","tell:tl_leap"], version:"席勒・船上的囚犯",
+       text:"蓋斯勒已下令逮捕泰爾，風浪一來，船上卻屬囚犯最能掌舵。為了讓他救人，總督不得不先把束縛解開。",
+       source:["席勒《威廉・泰爾》第四幕第一場・泰爾的自述","https://www.gutenberg.org/files/6788/6788-h/6788-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"接過一把名劍，等於接過了主人什麼？",
+    common:"主人的命運改變時，武器先到了另一位戰士手中。接劍的人必須自己決定，如何回應原主的遭遇。",
+    difference:"惹拔佩上短劍，替好友向君王討公道。貝德維爾拿到王劍，卻得親手放棄它。",
+    sides:[
+      {keys:["hangtuah:ht_jebat","hangtuah:ht_keris"], version:"《漢都亞傳》・蘇丹賜劍",
+       text:"塔明薩里短劍從漢都亞手中取回，經蘇丹之命轉交惹拔。他得了君王的賞賜，卻難以忘記前一位持劍人的冤屈。",
+       source:["馬來亞大學《媒體研究期刊》・漢都亞與惹拔的形象，第 140–141 頁","https://jpmm.um.edu.my/index.php/JPMM/article/download/32743/13700/77239#page=2"]},
+      {keys:["arthurian:bedivere","arthurian:excalibur"], version:"《亞瑟之死》・最後的差事",
+       text:"亞瑟交劍給貝德維爾，命他把寶劍投入水中。劍柄上的珍寶讓騎士兩度違命，直到第三次，他才讓水裡的手取回它。",
+       source:["馬洛禮《亞瑟之死》第二十一卷第四至七章","https://www.gutenberg.org/cache/epub/1252/pg1252-images.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"戰勝一位國王，就能決定孩子的去留嗎？",
+    common:"兩場跨國婚姻牽涉戰事，孩子同時屬於交戰的兩方。大人談論和平或復仇時，孩子卻沒有發言的機會。",
+    difference:"珠牡求的是帶兒子回家。布蘭溫的兒子一度被推上王位，寄託了兩國停戰的希望。",
+    sides:[
+      {keys:["gesar:gs_drukmo","gesar:gs_child"], version:"〈霍嶺大戰〉下・離宮",
+       text:"格薩爾要珠牡回國，卻不許她帶走與白帳王所生的孩子。母親請他放過孩子，終究被迫把兒子留下。格薩爾還是折返殺了他。",
+       source:["降邊嘉措、曉麗〈霍嶺大戰〉下・中國作家網","https://www.chinawriter.com.cn/n1/2018/0601/c404100-30029139.html"]},
+      {keys:["mabinogion:mb_branwen","mabinogion:mb_gwern"], version:"《馬比諾吉昂》第二支・和談宴席",
+       text:"格韋恩是愛爾蘭王與布蘭溫的孩子。雙方同意讓他繼位，孩子在宴席上走近舅舅們，卻被其中一人扔進火裡。和議也隨之破裂。",
+       source:["《馬比諾吉昂》第二支〈布蘭溫〉・Guest 英譯","https://www.gutenberg.org/cache/epub/5160/pg5160-images.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"鳥飛過國界時，帶的是求援信還是開戰的理由？",
+    common:"兩名女子和遠方的軍隊之間，只有一隻鳥能把消息帶過去。",
+    difference:"嶺國的鳥拿走女子無意交出的髮夾，威爾斯的椋鳥則是女子自己養大的信使。",
+    sides:[
+      {keys:["gesar:gs_parrot","gesar:gs_blackcrow"], version:"《格薩爾》・銜走髮夾",
+       text:"鸚鵡預見替國王尋妃可能招致戰爭，決定退出。黑老鴰卻把珠牡失手掉落的髮夾帶回霍爾，讓遠方的國王起了奪人的念頭。",
+       source:["降邊嘉措、曉麗〈霍嶺大戰〉上・中國作家網","https://www.chinawriter.com.cn/n1/2018/0525/c404100-30014622.html"]},
+      {keys:["mabinogion:mb_branwen","mabinogion:mb_bran"], version:"《馬比諾吉昂》・鳥翼下的信",
+       text:"布蘭溫在異國受虐，海上消息斷絕。她把椋鳥教養到能認出自己的哥哥，再把信繫上鳥翼。布蘭讀完妹妹的信，立刻召集人馬。",
+       source:["《馬比諾吉昂》第二支〈布蘭溫〉・Guest 英譯","https://www.gutenberg.org/cache/epub/5160/pg5160-images.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"有了治傷的藥草，誰能讓它發揮作用？",
+    common:"草藥必須有人識別、分類或遞給需要的人。親近的人既能搭一把手，也能把機會奪走。",
+    difference:"醫神把女兒排好的藥草攪亂，決鬥的勇士卻願意把藥送給明天的對手。",
+    sides:[
+      {keys:["celtic:miach","celtic:airmid"], version:"《第二次莫伊圖拉戰役》・斗篷",
+       text:"艾爾米德按藥性整理從兄長墓上長出的草。父親伸手攪混了她排好的次序，米亞赫身上的醫術便很難再由這些藥草傳給別人。",
+       source:["科克大學 CELT《第二次莫伊圖拉戰役》原典英譯・努阿達療傷段","https://celt.ucc.ie/published/T300010.html"]},
+      {keys:["ulster:ul_ferdiad","ulster:ul_cu"], version:"《奪牛長征記》・渡口兩岸",
+       text:"日暮休戰，庫丘林把收到的藥草分給費迪亞德，費迪亞德也送來食物。兩人都知道，明天對方又會帶著武器站在面前。",
+       source:["《奪牛長征記》・渡口決鬥，Dunn 英譯","https://www.gutenberg.org/cache/epub/16464/pg16464-images.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:["同樣是蜘蛛絲，為什麼一邊是武器，一邊是手藝？","同じ蜘蛛の糸が、なぜ武器にも手仕事にもなるのか？"],
+    common:["兩個故事都讓細絲把妖異的身體與人間的技藝連在一起。","細い糸が、異形の体と人の技を結びつけている。"],
+    difference:["土蜘蛛用絲纏住病榻上的敵人。阿剌克涅變身後依舊紡絲，把原來的手藝帶進新身體。","土蜘蛛は病床の敵を糸で縛ろうとする。アラクネは蜘蛛になっても糸を紡ぎ、姿が変わる前の技を受け継ぐ。"],
+    sides:[
+      {keys:["yokai:tsuchigumo"], version:["能《土蜘蛛》・枕邊","能『土蜘蛛』・枕元"],
+       text:["僧人吟起蜘蛛的古歌，忽然撒出無數細絲。賴光在絲網包圍前拔刀反擊。怪物逃走以後，留下的血跡讓武士一路追到古塚。","僧が蜘蛛を詠んだ古歌を口ずさんだかと思うと、無数の糸が飛んだ。頼光は網に包まれる前に太刀を抜いた。逃げた化け物の血が、武者を古塚へと導く。"],
+       source:[["日本能樂協會・能《土蜘蛛》","能楽協会・土蜘蛛"],"https://www.nohgaku.or.jp/encyclopedia/program_db/tsuchigumo"]},
+      {keys:["greek:arachne","greek:athena"], version:["奧維德《變形記》・織機旁","オウィディウス『変身物語』・機のそばで"],
+       text:["阿剌克涅的織物無可挑剔，雅典娜卻把它撕了。織女被變成蜘蛛，身體縮小，仍懸在絲上繼續織網。","アラクネの織物には非の打ちどころがなかった。それでもアテナは布を引き裂いた。蜘蛛に変えられた織り手は、小さな体で糸にぶら下がり、なおも網を織り続ける。"],
+       source:[["奧維德《變形記》第六卷・織藝之爭，Riley 英譯","『変身物語』第六巻・ライリー英訳"],"https://www.gutenberg.org/cache/epub/21765/pg21765-images.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:["同一個人換了面貌，還是不同的人做了相同的動作？","同じ人が姿を変えたのか、別の人が同じ仕草をしたのか？"],
+    common:["第二次相遇時，熟悉的細節迫使觀眾回想第一次看見的人。","二度目の出会いで、どこか見覚えのあるものが、初めに会った人のことを思い出させる。"],
+    difference:["怪談把兩張不同的臉抹成一樣的空白。潘吉舞臺讓不同的扮相逐一回到同一位公主身上。","怪談では二つの顔が同じように消える。パンジの舞台では、さまざまな扮装の人物が一人の王女に重なる。"],
+    sides:[
+      {keys:["yokai:mujina","yokai:noppera_bo"], version:["小泉八雲〈貉〉・兩次抹臉","小泉八雲「貉」・二度の仕草"],
+       text:["商人逃開了沒有五官的女子，跑到亮著燈的蕎麥麵攤。攤販重做了一次女子的動作。臉又消失了，故事也沒說他們是否是同一隻妖怪。","目鼻のない女から逃げた商人は、灯のともる蕎麦屋に駆け込む。蕎麦屋が女と同じ仕草をすると、また顔が消えた。二人が同じ化け物だったかどうかは語られない。"],
+       source:[["Lafcadio Hearn · Kwaidan, “Mujina”","小泉八雲『怪談』英語原文"],"https://www.gutenberg.org/cache/epub/1210/pg1210-images.html"]},
+      {keys:["panji:pj_candra","panji:pj_gambuh_identity"], version:["東協潘吉藝術節・甘布現身","東南アジア諸国のパンジ共同公演・ガンブーの登場"],
+       text:["王子面對的是甘布，觀眾卻看見這個角色重新變回塞卡爾塔吉。一路換過的名字、裝扮與表演者，到這裡才有了共同的歸宿。","王子が出会ったガンブーは、観客の前でスカルタジ姫の姿に戻る。何度も変わった名前や扮装、演じ手が、ここで一人の姫に結びつく。"],
+       source:[["印尼政府 InfoPublik・2023 東協潘吉藝術節合作演出逐幕節目","インドネシア政府広報・二〇二三年パンジ芸術祭"],"https://infopublik.id/kategori/nasional-sosial-budaya/787214/asean-panji-festival-2023-hadirkan-pertunjukan-kolaborasi-sembilan-negara-dan-seminar-internasional-panji"]}
+    ]
+  },
+  {
+    kind:"echo", title:["女子消失在石頭前，故事就結束了嗎？","女が石の前で消えたら、物語はそこで終わるのか？"],
+    common:["兩段敘事都把女子的消失和一塊石頭連在一起。","二つの物語は、女が姿を消す場面に大きな石を置く。"],
+    difference:["愛爾蘭的流亡故事在巨石前落幕，能劇卻在石頭裂開之後，讓失去人形的主角自己開口。","アイルランドの物語は岩の前で幕を閉じる。能では石が割れ、人の姿を失った主人公が自ら語り出す。"],
+    sides:[
+      {keys:["yokai:tamamonomae"], version:["能《殺生石》・那須野","能『殺生石』・那須野"],
+       text:["路旁女子自稱是石魂，隱入石中。玄翁祈禱後，石頭裂開，玉藻前化成狐靈，親口說出自己當年為何從宮中逃到荒野。","女は石の魂だと名乗り、石の中に消える。玄翁が祈ると石が割れ、玉藻前が狐の姿で現れる。都から野原へ逃げたわけを語るのは、その狐自身である。"],
+       source:[["日本藝術文化振興會・能《殺生石》","日本芸術文化振興会・能『殺生石』"],"https://www2.ntj.jac.go.jp/dglib/contents/learn/edc9/play/program/gobandate/goban06.html"]},
+      {keys:["celtic:deirdre","celtic:naoise"], version:["《烏斯尼諸子流亡記》・最後一程","『ウシュナハの息子たちの流浪』・最後の旅"],
+       text:["納歐斯遇害後，黛爾德拉又將被交給殺害他的人。前往集會的路上，她撞向一塊巨石。早期文本在她的死訊後收筆。","ノイシュを失ったディアドラは、彼を殺した男に引き渡される。集会に向かう途中で彼女は大岩に頭を打ちつける。古い物語はその死を告げて終わる。"],
+       source:[["科克大學 CELT《烏斯尼諸子流亡記》・早期愛爾蘭故事英譯","コーク大学 CELT・ウシュナハの息子たちの流浪"],"https://celt.ucc.ie/published/T301020B.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:["狐狸帶來的消息，該不該相信？","狐の知らせを信じていいのか？"],
+    common:["同樣有狐狸現身，故事中的人都得判斷，眼前的話和看見的形貌有多少可信。","狐が現れたとき、目の前の姿と言葉をどこまで信じてよいのかが問われる。"],
+    difference:["狐靈說明自己過去怎樣騙人，紅狐狸則帶來讓英雄想起故鄉的信物。","狐の霊はかつて人を欺いたいきさつを語り、赤狐は英雄に故郷を思い出させる品を届ける。"],
+    sides:[
+      {keys:["yokai:tamamonomae"], version:["能《殺生石》・石中的自白","能『殺生石』・石の中から"],
+       text:["狐狸曾以玉藻前的面貌侍奉上皇。到了那須野，又有女子現身勸和尚別靠近危險的石頭。最後現出狐形，才說出自己與那塊石頭的關係。","玉藻前の姿で院に仕えた狐。那須野では女が僧を引き止め、危うい石に近づくなと告げる。最後に狐の姿を現して、自分と石との関わりを語る。"],
+       source:[["日本藝術文化振興會・能《殺生石》","日本芸術文化振興会・能『殺生石』"],"https://www2.ntj.jac.go.jp/dglib/contents/learn/edc9/play/program/gobandate/goban06.html"]},
+      {keys:["gesar:gs_joru","gesar:gs_fox"], version:["〈霍嶺大戰〉下・北方的訪客","『ホルとリンの戦い』後編・北の地への使い"],
+       text:["紅狐狸給格薩爾帶來珠牡的金戒指與故鄉的消息。英雄相信了牠，決心戒掉梅薩的藥酒，卻還沒想到也要提防飯裡的藥。","赤狐はゲサルにドゥクモの金の指輪と故郷の知らせを届ける。狐を信じた王は薬入りの酒を断つ決心をするが、食事にまで薬が入るとは思っていなかった。"],
+       source:[["降邊嘉措、曉麗〈霍嶺大戰〉下・中國作家網","中国作家網・『ホルとリンの戦い』後編"],"https://www.chinawriter.com.cn/n1/2018/0601/c404100-30029139.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:["對付現身的妖異，拔刀管用嗎？","怪異を前に太刀は役に立つのか？"],
+    common:["兩齣能劇裡，武將看到逼近的異形都伸手拔刀。接下來，卻要靠身邊的人用不同方式把危險帶走。","二つの能で、武将は迫る怪異に太刀を抜く。危機を最後に退けるのは、それぞれ別の手段を選んだ従者である。"],
+    difference:["一刀讓土蜘蛛留下可追的血跡，面對海上的亡靈，弁慶改用念珠誦經。","土蜘蛛は一太刀浴びて血の跡を残す。海上の亡霊に対して、弁慶は数珠を手に経を唱える。"],
+    sides:[
+      {keys:["yokai:tsuchigumo"], version:["能《土蜘蛛》・追血跡","能『土蜘蛛』・血の跡"],
+       text:["賴光從枕邊抽出膝丸，砍傷放出蛛絲的怪僧。刀沒有當場取走怪物的性命，卻給獨武者留下了通往古塚的線索。","頼光は枕元の膝丸を抜き、糸を繰り出す僧に傷を負わせる。一命を奪うには至らなかったが、独武者は血の跡を追って古塚にたどり着いた。"],
+       source:[["日本能樂協會・能《土蜘蛛》","能楽協会・土蜘蛛"],"https://www.nohgaku.or.jp/encyclopedia/program_db/tsuchigumo"]},
+      {keys:["yoshitsune:ys_benkei","yoshitsune:ys_tomomori"], version:["能《船弁慶》・退潮","能『船弁慶』・引き潮"],
+       text:["義經想揮刀對付平知盛。弁慶認為這樣敵不過怨靈，捻動念珠不斷祈禱。直到潮水退去，海面才只剩白浪。","義経が太刀で平知盛に立ち向かう。弁慶は怨霊にはかなわぬと、数珠を揉んで祈り続ける。やがて潮が引き、海には白波だけが残った。"],
+       source:[["日本能樂協會・能《船弁慶》的舞臺與情節","能楽協会・船弁慶"],"https://www.nohgaku.or.jp/guide/commentary_funabenkei"]}
+    ]
+  },
+  {
+    kind:"echo", title:["以為有人要替你解惑，為什麼連眼前的景物也不見了？","謎が解けると思ったら、なぜ目の前の景色まで消えたのか？"],
+    common:["受驚或受挫的人好不容易見到能解答疑問的對象。解答一出，連原本可以依靠的場景都消失了。","ようやく事情を説明できそうな相手に会えたのに、答えが出た途端、頼りにしていた目印まで失われる。"],
+    difference:["蕎麥麵攤的燈一滅，怪談留下疑問。巨人的城堡消失前，主人卻把每一場比賽的機關都說明白了。","蕎麦屋の灯が消えた後には謎が残る。巨人は城が消える前に、一つ一つの勝負の仕掛けを明かす。"],
+    sides:[
+      {keys:["yokai:mujina","yokai:noppera_bo"], version:["小泉八雲〈貉〉・燈下","小泉八雲「貉」・灯の下"],
+       text:["商人想向麵攤主人說明自己剛才遇到了什麼。對方伸手抹去五官，替他補完了說不出口的後半句。緊接著，唯一的一盞燈也滅了。","商人が出会ったものをうまく説明できずにいると、蕎麦屋は自分の顔をなでて目鼻を消し、言えずにいた話の続きを見せた。たった一つの灯も消えた。"],
+       source:[["Lafcadio Hearn · Kwaidan, “Mujina”","小泉八雲『怪談』英語原文"],"https://www.gutenberg.org/cache/epub/1210/pg1210-images.html"]},
+      {keys:["norse:thor","norse:utgard_loki"], version:["《散文埃達》・城外","『スノッリのエッダ』・城の外"],
+       text:["巨人告訴索爾，角杯通向海洋，老婦人就是衰老。索爾舉錘要打，解說的人已不見了。他回頭去找城堡，眼前只剩空地。","角杯は海につながり、老婆の正体は老いだったと巨人はトールに教えた。鎚を振り上げると相手は消え、城があったはずの場所には野原が広がっていた。"],
+       source:[["《散文埃達》〈欺騙古魯菲〉・Anderson 英譯","『スノッリのエッダ』・アンダーソン英訳"],"https://www.gutenberg.org/cache/epub/18947/pg18947-images.html"]}
+    ]
   }
 ];
 </script>
 <script src="assets/portraits/illustrate.js"></script>
-<script src="assets/stories/catalog.js"></script>
+<script src="assets/stories/catalog.js?v=102"></script>
 <script>
 // 專屬 PNG 優先，其他節點由原始資料產生向量小像。
 const NODE_PORTRAITS = {
@@ -24929,6 +25401,8 @@ function pageTexts(key){
   return list;
 }
 function measureTexts(list, real){
+  // 同一字形、同一樣式的量測只需排版一次。暖機實際字型仍保留所有字。
+  if(!real)list=[...new Map(list.map(t=>[t.key,t])).values()];
   const box = document.createElement('div');
   box.style.cssText = 'position:fixed;visibility:hidden;contain:strict;width:0;height:0';
   box.innerHTML = list.map(t=>`<div class="groupbox"><div class="${t.cls}" style="${t.style||''}">${real ? t.html : t.shape}</div></div>`).join('');
@@ -25006,7 +25480,7 @@ if(unknown.length) measureTexts(unknown);
 reserveCardSpace();
 // 重畫前先清乾淨（字型載入完成後會再跑一次，屆時方塊高度才是最終值）
 stage.querySelectorAll('.node,.groupbox,.edge-label').forEach(e=>e.remove());
-while(svg.firstChild) svg.removeChild(svg.firstChild);
+svg.replaceChildren();
 const nodeFragment = document.createDocumentFragment();
 const cells=overviewCells(currentPantheon);
 Object.values(nodes).forEach(n=>{
@@ -25922,6 +26396,7 @@ function fillNodeForm(owner){
 }
 function cancelNodeEdit(){ delete drafts[editOwner.p]; showEditForm('p'); }
 function saveNodeEdit(){
+  atlasTerms.clear();
   if(!editingNodeId) return;
   const id = editingNodeId;
   const ov = {
@@ -25963,6 +26438,7 @@ function saveNodeEdit(){
   openPanel(n);
 }
 function resetNodeEdit(){
+  atlasTerms.clear();
   if(!editingNodeId) return;
   const id = editingNodeId, own = P.builtin?.[id];
   // 檔案本身帶著這個節點的編輯時（匯出檔），要留一筆紀錄蓋過它；只刪掉的話，重新整理又會讀回來
@@ -26292,37 +26768,44 @@ document.addEventListener('click', e=>{
 });
 
 /* ============ 頁面切換 ============ */
-// 動畫期間以 body 的遮罩擋點擊；改 el 的 pointer-events 會繼承給整張圖，一次重算約 0.1 秒
+// 只有退出時暫擋圖譜誤觸。進入時直接接受操作，不必等動畫結束。
 const viewChanging = on=>document.body.classList.toggle('view-changing',on);
-function animateViewIn(el,onDone){
-  if(reducedMotion.matches){showViewImmediately(el);onDone?.();return;}
-  clearTimeout(el._viewTimer);
-  viewChanging(true);
-  el.style.opacity='0';
-  el.style.willChange='opacity';
-  el.style.transition='none';
-  getComputedStyle(el).opacity;
-  el.style.transition='opacity .3s cubic-bezier(.2,.8,.25,1)';
-  el.style.opacity='1';
-  el._viewTimer=setTimeout(()=>{
-    viewChanging(false); el.style.willChange=''; el.style.transition=''; el._viewTimer=null; onDone?.();
-  },330);
+// 只在可視視窗做透明度合成。避免為啟動 CSS transition 強制整張系譜重算樣式。
+function animateView(el,leaving,onDone){
+  el._arrival?.cancel();
+  el._fade?.cancel();
+  const finish=()=>{
+    el._fade?.cancel();el._fade=null;
+    viewChanging(false);
+    if(leaving)el.style.display='none';
+    onDone?.();
+  };
+  if(reducedMotion.matches||!el.animate){finish();return;}
+  viewChanging(leaving);
+  const fade=el._fade=el.animate([{opacity:leaving?1:0},{opacity:leaving?0:1}],
+    {duration:leaving?170:235,easing:'cubic-bezier(.2,.68,.26,1)',fill:'both'});
+  fade.onfinish=()=>{if(el._fade===fade)finish();};
 }
-function animateViewOut(el,onDone){
-  if(reducedMotion.matches){showViewImmediately(el);el.style.display='none';onDone?.();return;}
-  clearTimeout(el._viewTimer);
-  viewChanging(true);
-  el.style.willChange='opacity';
-  el.style.transition='opacity .24s ease-in';
-  getComputedStyle(el).opacity;
-  el.style.opacity='0';
-  el._viewTimer=setTimeout(()=>{
-    viewChanging(false); el.style.display='none'; el.style.opacity='1'; el.style.willChange=''; el.style.transition=''; el._viewTimer=null; onDone?.();
-  },270);
-}
+reducedMotion.addEventListener('change',()=>{
+  if(!reducedMotion.matches)return;
+  for(const id of ['japan','yokai']){
+    const view=document.getElementById(id);
+    view._arrival?.cancel();
+    view._fade?.finish();
+  }
+});
+function animateViewOut(el,onDone){animateView(el,true,onDone);}
 function showViewImmediately(el){
-  clearTimeout(el._viewTimer);
-  viewChanging(false); el._viewTimer=null; el.style.display='block'; el.style.opacity='1'; el.style.willChange=''; el.style.transition='';
+  el._arrival?.cancel();
+  el._fade?.cancel();el._fade=null;
+  viewChanging(false);el.style.display='block';
+}
+function revealRealm(el){
+  // 體系互換時保留底色，只淡入新內容，避免透出空白首頁。
+  if(!reducedMotion.matches&&el.animate){
+    el._arrival?.cancel();
+    el._arrival=el.animate([{opacity:.56},{opacity:1}],{duration:220,easing:'ease-out'});
+  }
 }
 /* 各卷的題辭、紋飾、描金色、冷色與三個閱讀起點。圖形只裝飾靜止的畫布，不跟著節點縮放。 */
 const REALMS = {
@@ -26529,7 +27012,7 @@ function setRealm(page){
   syncFold();bar.append(fold);
 }
 
-function openPantheon(key,viaCross=false){
+function openPantheon(key,viaCross=false,targetId){
   if(!viaCross) clearCrossTrail();
   const homeEl=document.getElementById('home');
   const fromHome=homeEl.style.display!=='none';
@@ -26537,9 +27020,7 @@ function openPantheon(key,viaCross=false){
   const japanEl = document.getElementById('japan');
   japanEl.dataset.pantheon=key;
   document.getElementById('panel').style.setProperty('--page-art','url("assets/atlas/'+key+'.webp")');
-  const animate=fromHome&&!matchMedia('(max-width:700px)').matches;
-  if(animate){ japanEl.style.display='block'; japanEl.style.opacity='0'; }
-  else showViewImmediately(japanEl);
+  showViewImmediately(japanEl);
   if(key !== currentPantheon || !Object.keys(nodes).length || (viaCross && key==='japan')){
     stage.style.display='none';   // 先算好哪些在畫面內再顯示，畫面外的就不必排版
     loadPantheon(key);
@@ -26548,10 +27029,14 @@ function openPantheon(key,viaCross=false){
     closePanel();clearHighlight();
   }
   setRealm(key);
-  fitInitial();
+  // 交匯、故事或搜尋已知道目的地時，先裁掉畫面外的元素再讓瀏覽器排版。
+  if(targetId&&nodes[targetId]){
+    scale=graphFit(wrap.getBoundingClientRect());
+    focusNode(targetId,false);
+  }else fitInitial();
   stage.style.display='';
-  if(animate) animateViewIn(japanEl,()=>{ homeEl.style.display='none'; });
-  else homeEl.style.display='none';
+  if(fromHome)animateView(japanEl,false,()=>{homeEl.style.display='none';});
+  else revealRealm(japanEl);
   localStorage.setItem('mythCurrentPage', key);
 }
 // 開發預覽可直接看近景，不打開會遮住半張圖的說明欄。正式入口不掛載預覽控制。
@@ -26584,9 +27069,7 @@ function openCounterpart(){
   const target = P.counterpart;
   if(!target) return;
   const id = editingNodeId;
-  openPantheon(target);
-  // openPantheon 會在下一幀執行 fitInitial；等它結束後才聚焦，否則縮放會被初始檢視覆蓋。
-  if(id) requestAnimationFrame(()=>requestAnimationFrame(()=>{ if(nodes[id]) focusNode(id); }));
+  openPantheon(target,false,id);
 }
 function openIndia(){ openPantheon('india'); }
 function openBuddhism(){ openPantheon('buddhism'); }
@@ -27115,7 +27598,10 @@ ycanvasWrap.addEventListener('touchend', e=>{
 const ycontent = document.getElementById('ycontent');
 const yokaiHeading = ([label,,,special])=>(special?'🌟 ':'')+localGroupLabel(label);
 const yokaiText = y=>`<div class="yname">${y.name}</div>${y.kana?`<div class="ykana">${y.kana}</div>`:''}<div class="ycat">${y.category}</div>`;
+let renderedYokaiLocale,renderedFavoritesOnly;
 function renderYokai(){
+  renderedYokaiLocale=japanLocale;
+  renderedFavoritesOnly=SHOW_FAV_ONLY;
   let html = '';
   YOKAI_GROUPS.forEach((group, gi)=>{
     const [, ids, color, special] = group;
@@ -27264,6 +27750,7 @@ function patchYokaiCard(id){
   });
 }
 function saveYokaiEdit(){
+  atlasTerms.clear();
   homeSearchPages=null;
   if(!currentYokaiId) return;
   const id = currentYokaiId;
@@ -27293,6 +27780,7 @@ function saveYokaiEdit(){
   openYPanel(id);
 }
 function resetYokaiEdit(){
+  atlasTerms.clear();
   homeSearchPages=null;
   if(!currentYokaiId) return;
   const id = currentYokaiId;
@@ -27448,7 +27936,13 @@ function openYokai(viaCross=false){
   applyJapanLocale();
   applyYokaiLocale();
   setRealm('yokai');
-  renderYokai();
+  if(renderedYokaiLocale!==japanLocale||renderedFavoritesOnly!==SHOW_FAV_ONLY)renderYokai();
+  else{
+    clearYGroupHighlight();
+    for(const el of ycontent.querySelectorAll('.ycard.highlight,.ycard.dim'))el.classList.remove('highlight','dim');
+    for(const group of ycontent.querySelectorAll('.ygrid'))if(group.scrollLeft)group.scrollLeft=0;
+  }
+  revealRealm(yokaiEl);
   japanView.style.display='none';
   ySetSmooth(false);
   yscale=1; ytx=0; yty=0;
@@ -27495,6 +27989,9 @@ function crossName(key,ja){
       'china:painted_skin_ghost':'人皮をまとう鬼','china:painted_human_skin':'彩色した人皮','china:wangsheng_painted':'王生',
       'china:bainiangzi_huaben':'白娘子','china:xuxuan_huaben':'許宣','china:bowl_white_snake':'法海の鉢','china:bajie_xiyou':'猪八戒',
       'china:sun_wukong':'孫悟空','china:aoguang':'東海龍王・敖広','china:ruyi_staff':'如意金箍棒',
+      'panji:pj_candra':'チャンドラ・キラナ（スカルタジ）','panji:pj_gambuh_identity':'ガンブーに扮した王女',
+      'celtic:deirdre':'ディアドラ','celtic:naoise':'ノイシュ','gesar:gs_joru':'ゲサル王','gesar:gs_fox':'赤狐と金の指輪',
+      'norse:thor':'トール','norse:utgard_loki':'ウートガルザ・ロキ','greek:arachne':'アラクネ',
       'greek:medusa':'メドゥーサ','greek:perseus':'ペルセウス','greek:athena':'アテナ','greek:iphigeneia':'イピゲネイア',
       'greek:orpheus':'オルフェウス','greek:persephone':'ペルセポネ','yoshitsune:ys_yoshitsune':'源義経','yoshitsune:ys_tengu':'鞍馬大天狗',
       'kalevala:kv_louhi':'ロウヒ','kalevala:kv_ilmarinen':'イルマリネン','kalevala:kv_sun_moon':'日月の解放',
@@ -27508,6 +28005,7 @@ function crossName(key,ja){
 function crossPage(key,ja){
   const page=key.split(':')[0];
   if(ja) return {japan:'日本神話',yokai:'妖怪図鑑',greek:'ギリシャ神話',yoshitsune:'源義経と弁慶',china:'中国神話',mesopotamia:'メソポタミア神話',kalevala:'カレワラ',
+    panji:'パンジ物語',celtic:'ケルト神話',gesar:'ゲサル王伝',norse:'北欧神話',
     buddhism:'仏教世界',aztec:'アステカ神話',persia:'ペルシア神話',india:'インド神話'}[page];
   if(page==='yokai') return '妖怪圖鑑';
   return PANTHEONS[page].title.replace(/^\S+\s/,'').replace(/系譜$/,'');
@@ -27731,10 +28229,9 @@ function visitCross(target,saved){
     }else yFocusEl(card,false);
   }else{
     closeYPanel();
-    openPantheon(page,true);
+    openPantheon(page,true,id);
     searchInput.value=view?.query||'';
     searchClear.style.display=searchInput.value?'block':'none';
-    focusNode(id,false);
     if(view?.group!=null) highlightGroup(view.group,!sameSize);
     if(view?.union!=null) highlightUnion(view.union);
     if(sameSize){
@@ -27764,9 +28261,20 @@ const atlas=document.getElementById('atlas'),atlasBody=document.getElementById('
 const atlasQuery=document.getElementById('atlasQuery'),atlasPage=document.getElementById('atlasPage'),atlasKind=document.getElementById('atlasKind');
 const atlasOpen=document.getElementById('atlasOpen');
 // 交匯按加入順序儲存；新一輪發布後，把起點設成前一版的交匯總數。
-const atlasRecentStart=423;
+const atlasRecentStart=457;
 const atlasRecent=document.getElementById('atlasRecent');
-let atlasMode='list', atlasFocus='', atlasRows=[];
+let atlasMode='list', atlasFocus='';
+const atlasRows=CROSS_STORIES.map((story,i)=>({story,i,keys:story.sides.flatMap(s=>s.keys)}));
+// 先顯示首屏。搜尋文字分幀準備，跨篩選、切換模式與返回共用。
+const atlasTerms=new Map();
+function atlasSearchText(row){
+  if(!atlasTerms.has(row)){
+    const {story,keys}=row;
+    const parts=[story.title,story.common,story.difference,CROSS_KINDS[story.kind][0],...story.sides.flatMap(s=>[s.version,s.text]),...keys.flatMap(atlasSearchTerms)];
+    atlasTerms.set(row,normalizePageSearch(parts.flat().join('|')));
+  }
+  return atlasTerms.get(row);
+}
 atlasOpen.insertAdjacentHTML('afterbegin',crossSymbol);
 document.getElementById('atlasTitle').insertAdjacentHTML('afterbegin',crossSymbol);
 atlasOpen.disabled=false;
@@ -27776,6 +28284,20 @@ function atlasSearchTerms(key){
   const names=(y?YOKAI_NAMES:p.names)[id]||{};
   return [crossName(key,false),crossPage(key,false),def[1],def[2],...Object.values(names)].flat();
 }
+// 首次輸入不用在同一幀整理所有譯名。關閉後不再佔用空檔。
+let atlasPreparing=false;
+function prepareAtlasSearch(){
+  if(atlasPreparing||atlasTerms.size===atlasRows.length)return;
+  atlasPreparing=true;
+  let i=0;
+  whenIdle(function step(idle){
+    if(!atlas.open||i===atlasRows.length||atlasTerms.size===atlasRows.length){atlasPreparing=false;return;}
+    const end=performance.now()+4;
+    do{atlasSearchText(atlasRows[i++]);}
+    while(i<atlasRows.length&&idle.timeRemaining()>2&&performance.now()<end);
+    whenIdle(step);
+  });
+}
 function showAtlas(resume){
   closeRegionFilter();
   closeHomeSearch();
@@ -27783,13 +28305,11 @@ function showAtlas(resume){
     for(const [kind,[label]] of Object.entries(CROSS_KINDS)) atlasKind.add(new Option(label,kind));
     for(const page of new Set([...crossIndex.keys()].map(k=>k.split(':')[0]))) atlasPage.add(new Option(crossPage(page+':',false),page));
   }
-  atlasRows=CROSS_STORIES.map((story,i)=>{
-    const keys=story.sides.flatMap(s=>s.keys);
-    const terms=[story.title,story.common,story.difference,CROSS_KINDS[story.kind][0],...story.sides.flatMap(s=>[s.version,s.text]),...keys.flatMap(atlasSearchTerms)];
-    return {story,i,keys,terms:normalizePageSearch(terms.flat().join('|'))};
-  });
+  // 從節點返回時，保留已經捲到的批次與焦點。一般重開則重置到首批。
+  if(!resume)renderAtlas();
+  if(!atlasQuery.value)prepareAtlasSearch();
   atlas.showModal();
-  renderAtlas();
+  if(!resume)atlasBody.scrollTop=0;
   if(resume){
     atlasBody.scrollTop=resume.scroll;
     atlas.scrollTop=resume.outer;
@@ -27814,7 +28334,10 @@ function atlasCard(row){
     ${atlasCompare(row)}</article>`;
 }
 function atlasGraph(rows,keys){
-  const degree=k=>rows.filter(r=>r.keys.includes(k)).length;
+  // 排序與選單共用一次計數，避免每次比較都巡覽整份清單。
+  const counts=new Map();
+  for(const {keys} of rows)for(const key of keys)counts.set(key,(counts.get(key)||0)+1);
+  const degree=k=>counts.get(k);
   keys.sort((a,b)=>degree(b)-degree(a));
   if(!keys.includes(atlasFocus)){
     const q=normalizePageSearch(atlasQuery.value);
@@ -27946,20 +28469,46 @@ atlas.addEventListener('close',closeAtlasChoices);
 atlas.addEventListener('scroll',closeAtlasChoices);
 atlasBody.addEventListener('scroll',()=>{if(atlasOwner?.id==='atlasCenter')closeAtlasChoices();});
 window.addEventListener('resize',closeAtlasChoices);
+// 全部交匯都參與搜尋與統計。捲動接近尾端才追加卡片，鍵盤與舊瀏覽器也能手動續讀。
+const atlasBatch=12;
+const atlasObserver=window.IntersectionObserver&&new IntersectionObserver(entries=>{
+  for(const e of entries)if(e.isIntersecting&&atlas.open&&e.target.isConnected)appendAtlas(e.target);
+},{root:atlasBody,rootMargin:'900px 0px'});
+let atlasResults=[];
+function appendAtlas(more){
+  const list=more.previousElementSibling;
+  const start=list.childElementCount;
+  const batch=atlasResults.slice(start,start+atlasBatch);
+  list.insertAdjacentHTML('beforeend',batch.map(atlasCard).join(''));
+  if(document.activeElement===more)list.children[start].querySelector('button')?.focus({preventScroll:true});
+  if(list.childElementCount>=atlasResults.length){
+    atlasObserver?.unobserve(more);
+    more.remove();
+  }else{
+    more.textContent='顯示更多交匯　'+list.childElementCount+' / '+atlasResults.length;
+    atlasObserver?.observe(more);
+  }
+}
 function renderAtlas(){
   closeAtlasChoices();
-  const terms=atlasQuery.value.trim().split(/\s+/).map(normalizePageSearch);
+  if(atlas.open)atlasBody.scrollTop=0;
+  const terms=atlasQuery.value.trim().split(/\s+/).map(normalizePageSearch).filter(Boolean);
   const recent=atlasRecent.getAttribute('aria-pressed')==='true';
   const rows=atlasRows.filter(r=>(!recent||r.i>=atlasRecentStart)&&(!atlasKind.value||atlasKind.value===r.story.kind)
-    &&(!atlasPage.value||r.keys.some(k=>k.startsWith(atlasPage.value+':')))&&terms.every(q=>r.terms.includes(q)));
+    &&(!atlasPage.value||r.keys.some(k=>k.startsWith(atlasPage.value+':')))&&terms.every(q=>atlasSearchText(r).includes(q)));
   const keys=[...new Set(rows.flatMap(r=>r.keys))];
   const pages=new Set(keys.map(k=>k.split(':')[0]));
   document.getElementById('atlasCount').textContent=`${rows.length} 組交匯 · ${keys.length} 個節點 · ${pages.size} 個體系`;
   atlas.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===atlasMode)));
-  atlasBody.innerHTML=!keys.length?'<div class="atlas-empty">沒有符合條件的交匯。<br>請換個關鍵字或清除篩選。</div>':
-    atlasMode==='map'?atlasGraph(rows,keys):`<div class="atlas-list">${rows.map(atlasCard).join('')}</div>`;
+  atlasObserver?.disconnect();
+  atlasResults=rows;
+  if(!keys.length)atlasBody.innerHTML='<div class="atlas-empty">沒有符合條件的交匯。<br>請換個關鍵字或清除篩選。</div>';
+  else if(atlasMode==='map')atlasBody.innerHTML=atlasGraph(rows,keys);
+  else{
+    atlasBody.innerHTML='<div class="atlas-list"></div><button type="button" class="atlas-next"></button>';
+    appendAtlas(atlasBody.lastElementChild);
+  }
   syncAtlasChoices();
-  atlasBody.scrollTop=0;
 }
 atlasOpen.addEventListener('click',()=>showAtlas());
 atlas.addEventListener('keydown',e=>e.stopPropagation());
@@ -27976,6 +28525,8 @@ atlas.addEventListener('click',e=>{
   if(b.classList.contains('atlas-x')){atlas.close();return;}
   if(b.dataset.to){goCross(b.dataset.to);return;}
   if(b.dataset.story){compareCross('',CROSS_STORIES[b.dataset.story]);return;}
+  if(b.classList.contains('atlas-next')){appendAtlas(b);return;}
+  if(b.dataset.mode===atlasMode)return;
   if(b.dataset.mode) atlasMode=b.dataset.mode;
   if(b.dataset.root) atlasFocus=b.dataset.root;
   if(b===atlasRecent){
@@ -28128,9 +28679,8 @@ function openHomeSearchResult(i){
       if(card){openYPanel(id);yFocusEl(card);}
     }
   }else{
-    openPantheon(page.key);
+    openPantheon(page.key,false,target?.groupIndex==null?id:null);
     if(target?.groupIndex!=null)highlightGroup(target.groupIndex);
-    else if(id)focusNode(id,false);
   }
 }
 homeSearchInput.addEventListener('input',renderHomeSearch);

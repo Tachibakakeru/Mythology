@@ -72,6 +72,15 @@ export async function checkCrossStories(){
     }
   }
   atlasOpen.click();
+  // 首屏使用真實清單，手動觸發後續批次，確認沒有漏列或重複且排序相同。
+  const loadAll=()=>{
+    let remaining=CROSS_STORIES.length;
+    while(one(atlasBody,'.atlas-next')&&remaining-->0)one(atlasBody,'.atlas-next').click();
+  };
+  check(atlasBody.querySelectorAll('article').length===atlasBatch&&one(atlasBody,'.atlas-next'),'bounded first render');
+  const first=one(atlasBody,'article');
+  loadAll();
+  check(one(atlasBody,'article')===first&&[...atlasBody.querySelectorAll('[data-story]')].every((b,i)=>Number(b.dataset.story)===i),'stable append order');
   check(atlas.open&&atlasPage.length===Object.keys(PANTHEONS).length+2&&atlasBody.querySelectorAll('article').length===CROSS_STORIES.length&&fits(),'atlas list');
   check(new Set([...atlasBody.querySelectorAll('[data-to]')].map(b=>b.dataset.to)).size===crossIndex.size,'directory endpoints');
   const press=(el,key)=>el.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
@@ -79,17 +88,19 @@ export async function checkCrossStories(){
   check(document.activeElement===atlasQuery,'atlas shortcut');
   const latest=one(atlas,'#atlasRecent');
   latest.click();
+  loadAll();
   const ids=[...atlasBody.querySelectorAll('[data-story]')].map(b=>Number(b.dataset.story));
   check(latest.getAttribute('aria-pressed')==='true'&&ids.length===CROSS_STORIES.length-atlasRecentStart&&
     ids.every((v,i)=>v===atlasRecentStart+i)&&fits(),'latest stories');
-  input(atlasPage,'arthurian');
+  input(atlasPage,'yang');
   input(atlasKind,'echo');
-  input(atlasQuery,'還劍');
-  check(one(atlasBody,'[data-to="arthurian:bedivere"]')&&one(atlasBody,'[data-to="rostam:rs_token"]'),'latest combined filters');
+  input(atlasQuery,'打贏了');
+  check(one(atlasBody,'[data-to="yang:yj_guiying"]')&&one(atlasBody,'[data-to="yoshitsune:ys_benkei"]'),'latest combined filters');
   one(atlas,'[data-mode=map]').click();
   check(one(atlasBody,'.atlas-branch')&&latest.getAttribute('aria-pressed')==='true','latest map');
   one(atlas,'[data-mode=list]').click();
   one(atlas,'#atlasReset').click();
+  loadAll();
   check(latest.getAttribute('aria-pressed')==='false'&&atlasBody.querySelectorAll('.atlas-item').length===CROSS_STORIES.length,'reset recent');
   const picker=select=>{
     const trigger=one(atlas,'#'+select.id+'Choice');
@@ -122,6 +133,8 @@ export async function checkCrossStories(){
   // A query may draw one term from each side. Both destinations must be on the same card.
   for(const [query,left,right] of [
     ['舉杖 十字','yoshitsune:ys_beating','nibelungen:nb_cross'],
+    ['木閣寨 五條橋','yang:yj_guiying','yoshitsune:ys_benkei'],
+    ['戒指 堅果','gesar:gs_fox','norse:idunn'],
     ['還劍 鎧甲','arthurian:bedivere','rostam:rs_token'],
     ['月球 角杯','roland:rl_astolfo','norse:utgard_loki'],
     ['因幡 兔影','japan:inaba_usagi','aztec:az_moon_rabbit'],
@@ -218,6 +231,7 @@ export async function checkCrossStories(){
   one(atlas,'[data-mode="list"]').click();one(atlas,'#atlasReset').click();
   input(atlasKind,'same');input(atlasPage,'yokai');
   const sameYokai=CROSS_STORIES.filter(s=>s.kind==='same'&&s.sides.some(side=>side.keys.some(k=>k.startsWith('yokai:'))));
+  loadAll();
   check(atlasBody.querySelectorAll('article').length===sameYokai.length&&
     one(atlasBody,'[data-to="yokai:sugawara_michizane_y"]'),'filters');
   one(atlasBody,'[data-to="yokai:yamatanoorochi_y"]').click();
@@ -264,7 +278,7 @@ export async function checkCrossStories(){
       }
     }
   }
-  check(types.size===5&&titles.size>=457&&endpoints.size>=1114&&endpoints.size===crossIndex.size,'story coverage');
+  check(types.size===5&&titles.size>=493&&endpoints.size>=1127&&endpoints.size===crossIndex.size,'story coverage');
   // Non-matches, including identical IDs belonging to different people.
   for(const page of ['india','buddhism']){
     openPantheon(page);openPanel(nodes.dhritarashtra);
@@ -279,6 +293,10 @@ export async function checkCrossStories(){
   check(fire.textContent.includes('シーター')&&fire.textContent.includes('インド神話')&&!fire.textContent.includes('悉多'),'Japanese fire comparison');
   const sea=await open('japan:hoori');
   check(sea.textContent.includes('孫悟空')&&sea.textContent.includes('中国神話'),'Japanese sea comparison');
+  toggleJapanLocale();
+  const fox=await open('yokai:tamamonomae');
+  toggleJapanLocale();
+  check(fox.textContent.includes('ディアドラ')&&fox.textContent.includes('ゲサル王')&&!fox.textContent.includes('珠牡'),'Japanese fox comparisons');
   toggleJapanLocale();
   const src=await open('japan:izanagi');
   toggleJapanLocale();

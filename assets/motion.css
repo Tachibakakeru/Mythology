@@ -1,0 +1,31 @@
+/* 不擷取整頁快照。目錄與內文由 reader.js 控制，避免快速往返時等待上一頁。 */
+@media (prefers-reduced-motion:no-preference){
+  #home .skybar,body>header{animation:rise-in .22s ease-out}
+  #home #wheelStage{animation:veil-in .24s ease-out}
+  @keyframes rise-in{from{opacity:.45;translate:0 9px}}
+  @keyframes underline-in{from{opacity:.25;scale:.18 1}}
+  @keyframes veil-in{from{opacity:0}}
+  dialog[open]::backdrop{animation:veil-in .18s ease-out}
+  /* 讓原生 close() 立即更新狀態。支援離散過渡的瀏覽器可繼續畫完淡出。 */
+  @supports (transition-behavior:allow-discrete){
+    :is(#systemPicker,#atlas,#crossDialog):not([open]),
+    :is(#systemPicker,#atlas,#crossDialog):not([open])::backdrop{
+      opacity:0;pointer-events:none;
+      transition:opacity .14s ease-out,display .14s allow-discrete,overlay .14s allow-discrete;
+    }
+  }
+  #atlasBody>.atlas-map,#atlasBody>.atlas-list,#atlasBody>.atlas-empty,
+  #atlasOptions:not([hidden]),.reading-links:not(:empty){animation:rise-in .21s cubic-bezier(.2,.78,.22,1)}
+  #atlas [data-mode]{position:relative}
+  #atlas [data-mode][aria-pressed=true]::after{
+    content:"";position:absolute;bottom:1px;left:20%;right:20%;height:2px;
+    background:var(--accent);box-shadow:0 0 9px var(--accent);border-radius:3px;animation:underline-in .26s ease-out;
+  }
+  #atlas .atlas-choice[aria-expanded=true],#atlas #atlasRecent[aria-pressed=true]{box-shadow:0 0 0 3px #4eaaff22}
+  #atlasOptions [role=option]{transition:background-color .15s,color .15s}
+  .reading-links a,.cross-entry summary{transition:background-color .18s,border-color .18s,scale .18s}
+  .reading-links a:active,.cross-entry summary:active,
+  :is(#home,#atlas,#crossDialog,#panel,#ypanel,#topbar,#ytopbar) button:not(:disabled,.p-sheet-grip):active{
+    scale:.96;transition-duration:35ms
+  }
+}

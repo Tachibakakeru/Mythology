@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const pages={"japan":"日本神話","yokai":"妖怪圖鑑","greek":"希臘神話","mesopotamia":"美索不達米亞","china":"中國神話","norse":"北歐神話","egypt":"埃及神話","arthurian":"亞瑟王傳說","beowulf":"貝奧武夫","roland":"羅蘭之歌","robinhood":"羅賓漢","rostam":"列王紀","tell":"威廉・泰爾","nibelungen":"尼伯龍根之歌","india":"印度神話","demons":"惡魔圖鑑","angels":"天使系譜","buddhism":"佛教世界","persia":"波斯神話","maya":"瑪雅／基切神話","aztec":"阿茲特克神話","celtic":"凱爾特神話","cthulhu":"克蘇魯神話","yoshitsune":"源義經與弁慶","yang":"楊家將演義","gesar":"格薩爾王傳","hangtuah":"漢都亞傳","panji":"潘吉傳奇","manas":"瑪納斯","mwindo":"姆溫多史詩","dede":"科爾庫特之書","ulster":"阿爾斯特傳奇","fianna":"芬恩傳奇","mabinogion":"馬比諾吉昂","cid":"熙德之歌","kalevala":"卡勒瓦拉"};
 let story=STORY_CATALOG.find(s=>s.id===location.hash.slice(1));
-const from=new URLSearchParams(location.search).get('from');
+let from=new URLSearchParams(location.search).get('from');
 const esc=s=>String(s).replace(/[&<>"']/g,t=>'&#'+t.charCodeAt(0)+';');
 const number=n=>String(n).padStart(2,'0');
 const portrait=(s,id)=>'assets/portraits/thumbs/'+storyKey(s,id==='hades'?'hades-v2':id).replace(':','/')+'.webp';
@@ -22,6 +22,38 @@ const shelf=$('shelf'),reader=$('reader'),query=$('query');
 let filter=get('filter');
 if(!Object.hasOwn(pages,filter))filter='';
 
+const bookCards=new Map();
+let shownBooks=[];
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+function arrive(el,distance=10){
+  el._arrival?.cancel();
+  if(motion.matches||!el.animate)return;
+  el._arrival=el.animate([{opacity:.52,translate:'0 '+distance+'px'},{opacity:1,translate:'0 0'}],
+    {duration:230,easing:'cubic-bezier(.2,.75,.25,1)'});
+}
+motion.addEventListener('change',()=>{
+  if(motion.matches)for(const el of [reader,$('books'),document.querySelector('.mast'),$('cast')])el?._arrival?.cancel();
+});
+function displayBooks(books){
+  if(shownBooks.length===books.length&&books.every((s,i)=>shownBooks[i]===s))return;
+  shownBooks=books;
+  // 篩選與返回沿用原卡片，清單只保留命中項。
+  $('books').replaceChildren(...books.map(s=>{
+    if(!bookCards.has(s.id)){
+      const card=document.createElement('a');
+      card.className='book';
+      card.href=bookUrl(s);
+      card.innerHTML=`<div class="scenery"><img loading="lazy" decoding="async" class="scene" alt="" src="${scene(s)}">
+      <img loading="lazy" decoding="async" alt="" class="coin" src="${portrait(s,s.cover)}">
+      <span>${pages[s.page]}</span></div>
+    <div class="intro"><h2>${s.title}</h2><p>${s.lead}</p>
+      <small>${STORY_CHAPTERS[s.id].zh.length} 章${s.ja?'　繁中 / 日本語':''}<span>閱讀　→</span></small>
+    </div>`;
+      bookCards.set(s.id,card);
+    }
+    return bookCards.get(s.id);
+  }));
+}
 function renderBooks(){
   const words=normalize(query.value);
   const books=STORY_CATALOG.filter(s=>{
@@ -37,24 +69,74 @@ function renderBooks(){
   $('filters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.value===filter));
   $('empty').hidden=!!books.length;
   $('count').textContent=books.length+' 篇故事';
-  $('toggleFilters').textContent=(pages[filter]||'全部體系')+(filtersOpen?'　▴':'　▾');
-  $('books').innerHTML=books.map(s=>`<a class="book" href="${bookUrl(s)}">
-    <div class="scenery"><img class="scene" alt="" src="${scene(s)}">
-      <img alt="" class="coin" src="${portrait(s,s.cover)}">
-      <span>${pages[s.page]}</span></div>
-    <div class="intro"><h2>${s.title}</h2><p>${s.lead}</p>
-      <small>${STORY_CHAPTERS[s.id].zh.length} 章${s.ja?'　繁中 / 日本語':''}<span>閱讀　→</span></small>
-    </div></a>`).join('');
+  $('toggleFilters').querySelector('span').textContent=pages[filter]||'全部體系';
+  $('clearSystem').hidden=!filter;
+  displayBooks(books);
   save('filter',filter);
   save('query',query.value);
 }
-let filtersOpen=false;
-function setFilters(open){
-  filtersOpen=open;
-  $('toggleFilters').setAttribute('aria-expanded',open);
-  $('filters').classList.toggle('expanded',open);
-  renderBooks();
+const picker=$('systemPicker'),filters=$('filters'),systemQuery=$('systemQuery');
+function narrowSystems(){
+  const term=normalize(systemQuery.value);
+  let matches=0;
+  for(const button of filters.children){
+    button.hidden=!normalize(button.textContent).includes(term)&&!button.value.includes(term);
+    if(!button.hidden)matches++;
+  }
+  $('noSystems').hidden=matches>0;
+  filters.scrollTop=0;
 }
+function selectSystem(value){
+  filter=value;
+  picker.close();
+  renderBooks();
+  arrive($('books'),7);
+  $('toggleFilters').focus({preventScroll:true});
+}
+// 部分行動瀏覽器的鍵盤只縮小 visualViewport，底部面板須跟著可見範圍移動。
+function fitPicker(){
+  const view=window.visualViewport;
+  const reduced=view&&view.scale===1&&view.height<innerHeight-80;
+  picker.classList.toggle('typing',!!reduced);
+  if(reduced){
+    picker.style.setProperty('--view-top',view.offsetTop+'px');
+    picker.style.setProperty('--view-height',view.height+'px');
+  }
+}
+$('toggleFilters').onclick=()=>{
+  systemQuery.value='';
+  narrowSystems();
+  picker.showModal();
+  fitPicker();
+  window.visualViewport?.addEventListener('resize',fitPicker);
+  window.visualViewport?.addEventListener('scroll',fitPicker);
+  $('toggleFilters').setAttribute('aria-expanded',true);
+  const active=filters.querySelector('[aria-pressed=true]');
+  active.scrollIntoView({block:'nearest'});
+  // 觸控裝置點搜尋框才叫出鍵盤，避免一開啟就遮住選項。
+  if(matchMedia('(pointer:fine)').matches)systemQuery.focus({preventScroll:true});
+};
+$('closePicker').onclick=()=>picker.close();
+picker.onclick=e=>{if(e.target===picker)picker.close();};
+picker.onclose=()=>{
+  if(picker.open)return;
+  window.visualViewport?.removeEventListener('resize',fitPicker);
+  window.visualViewport?.removeEventListener('scroll',fitPicker);
+  $('toggleFilters').setAttribute('aria-expanded',false);
+};
+$('clearSystem').onclick=()=>selectSystem('');
+systemQuery.oninput=narrowSystems;
+systemQuery.onkeydown=e=>{
+  if(e.isComposing||!['Enter','ArrowDown'].includes(e.key))return;
+  e.preventDefault();
+  const options=filters.querySelectorAll('button:not([hidden])');
+  if(e.key==='Enter'&&options.length===1)options[0].click();
+  else options[0]?.focus();
+};
+filters.onclick=e=>{
+  const choice=e.target.closest('button');
+  if(choice)selectSystem(choice.value);
+};
 function showShelf(){
   window.onresize=null;
   shelf.hidden=false;
@@ -65,15 +147,8 @@ function showShelf(){
   $('locale').hidden=$('library').hidden=true;
   $('home').href='index.html';
   $('home').textContent='← 神話星圖';
-  $('toggleFilters').onclick=()=>setFilters(!filtersOpen);
-  const filters=$('filters');
-  filters.innerHTML=Object.entries({'':'全部',...pages}).map(([key,name])=>
+  if(!filters.childElementCount)filters.innerHTML=Object.entries({'':'全部體系',...pages}).map(([key,name])=>
     `<button type="button" value="${key}">${name}</button>`).join('');
-  filters.onclick=e=>{
-    if(e.target.tagName!=='BUTTON')return;
-    filter=e.target.value;
-    setFilters(false);
-  };
   query.value=get('query');
   query.oninput=renderBooks;
   renderBooks();
@@ -114,6 +189,7 @@ function chapterHTML([heading,...body],i){
   return '<section><h2><i>'+number(i+1)+'</i>'+esc(heading)+'</h2>'+paragraphs+'</section>';
 }
 function showStory(){
+  if(picker.open)picker.close();
   const {id,page,cast,title}=story, edition=STORY_CHAPTERS[id], chapters=ja?edition.ja:edition.zh;
   const name=tr(title,story.ja);
   const place=tr(pages[page],page==='yokai'?'妖怪図鑑':'日本神話');
@@ -148,7 +224,7 @@ function showStory(){
   </aside><article>
     ${chapters.map(chapterHTML).join('')}
     <footer><h2>${tr('改寫依據','参考資料')}</h2>
-      ${edition.sources.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`).join('')}
+      ${edition.sources.map(([label,url,labelJa])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(ja&&labelJa||label)} ↗</a>`).join('')}
     </footer>
     <nav class="closing"><a href="stories.html">${tr('故事目錄','物語一覧')}</a>
     <a href="${bookUrl(next)}">${tr('下一篇','次の物語')}　${tr(next.title,next.ja||next.title)} →</a></nav>
@@ -160,7 +236,7 @@ function showStory(){
     toggle.textContent=open?tr('收合','閉じる'):tr('展開全部','すべて表示');
     toggle.setAttribute('aria-expanded',open);
   };
-  toggle.onclick=()=>{list.classList.toggle('expanded');sync();};
+  toggle.onclick=()=>{list.classList.toggle('expanded');sync();arrive(list,5);};
   window.onresize=sync;
   sync();
 }
@@ -170,17 +246,39 @@ function render(){
   const y=Number(get(story?.id||'shelf'));
   // 圖像高寬已預留，不必等圖片解碼或延後一幀再捲動。
   scrollTo(0,y);
+  if(story)arrive(reader);
+  else{
+    arrive(document.querySelector('.mast'),-7);
+    arrive($('books'),8);
+  }
 }
 $('locale').onclick=()=>{
   ja=!ja;
   try{localStorage.japanLocale=ja?'ja':'zh-TW';}catch{}
   showStory();
+  arrive(reader,6);
 };
 function remember(){save(story?.id||'shelf',scrollY);}
-document.addEventListener('click',e=>{if(e.target.closest('a'))remember();},true);
-window.addEventListener('pagehide',remember);
-window.addEventListener('hashchange',()=>{
+// 目錄、內文、下一篇共用同一份資料。保留新分頁、外部連結與瀏覽器上一頁行為。
+let currentURL=location.href;
+function followLocation(){
+  if(currentURL===location.href)return;
+  currentURL=location.href;
+  from=new URLSearchParams(location.search).get('from');
   story=STORY_CATALOG.find(s=>s.id===location.hash.slice(1));
   render();
+}
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a');
+  if(!link||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||link.target)return;
+  remember();
+  if(link.origin!==location.origin||link.pathname!==location.pathname)return;
+  e.preventDefault();
+  if(link.href===location.href)return;
+  history.pushState(null,'',link.href);
+  followLocation();
 });
+window.addEventListener('pagehide',remember);
+window.addEventListener('popstate',()=>{remember();followLocation();});
+window.addEventListener('hashchange',followLocation);
 render();

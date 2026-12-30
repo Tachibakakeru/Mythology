@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>神話故事｜神話星圖</title>
-  <link rel="stylesheet" href="assets/stories/reader.css">
-  <script defer src="assets/stories/catalog.js"></script>
-  <script defer src="assets/stories/chapters.js"></script>
-  <script defer src="assets/stories/reader.js"></script>
+  <link rel="stylesheet" href="assets/stories/reader.css?v=102">
+  <link rel="stylesheet" href="assets/motion.css?v=102">
+  <script defer src="assets/stories/catalog.js?v=102"></script>
+  <script defer src="assets/stories/chapters.js?v=102"></script>
+  <script defer src="assets/stories/reader.js?v=102"></script>
 </head>
 <body>
   <header>
@@ -28,9 +29,28 @@
       </div>
       <div class="catalog-line">
         <span id="count" role="status"></span>
-        <button id="toggleFilters" aria-expanded="false" aria-controls="filters" type="button">全部體系</button>
+        <div class="filter-tools">
+          <button id="clearSystem" hidden type="button" aria-label="清除體系篩選">清除</button>
+          <button id="toggleFilters" aria-haspopup="dialog" aria-expanded="false" aria-controls="systemPicker" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+            <span>全部體系</span>
+          </button>
+        </div>
       </div>
-      <nav id="filters" aria-label="依體系篩選"></nav>
+      <dialog id="systemPicker" aria-labelledby="pickerTitle">
+        <div class="picker-body">
+          <div class="picker-head">
+            <h2 id="pickerTitle">依體系篩選</h2>
+            <button type="button" id="closePicker" aria-label="關閉篩選" autofocus>✕</button>
+          </div>
+          <label class="system-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input id="systemQuery" type="search" aria-label="搜尋體系名稱" placeholder="搜尋體系名稱" autocomplete="off">
+          </label>
+          <div id="filters" role="group" aria-label="選擇體系"></div>
+          <p id="noSystems" role="status" hidden>沒有相符的體系，請改用其他名稱。</p>
+        </div>
+      </dialog>
       <div id="books"></div>
       <p role="status" id="empty" hidden>找不到符合的故事。試試其他名稱或切換體系。</p>
     </section>

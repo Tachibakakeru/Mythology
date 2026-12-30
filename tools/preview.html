@@ -99,7 +99,7 @@ async function check(){
   try{
     const reading=frame.contentWindow.location.pathname.endsWith('/stories.html');
     const files=reading?['stories.html','assets/stories/reader.js','assets/stories/reader.css','assets/stories/chapters.js']:['index.html'];
-    files.push('assets/stories/catalog.js');
+    files.push('assets/stories/catalog.js','assets/motion.css');
     const next=await Promise.all(files.map(async file=>{
       const response=await fetch('../'+file,{method:'HEAD',cache:'no-store'});
       if(!response.ok)throw new Error('HTTP '+response.status);
