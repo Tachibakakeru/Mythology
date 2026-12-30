@@ -1,11 +1,11 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const pages={"japan":"日本神話","yokai":"妖怪圖鑑","greek":"希臘神話","mesopotamia":"美索不達米亞","china":"中國神話","norse":"北歐神話","egypt":"埃及神話","arthurian":"亞瑟王傳說","beowulf":"貝奧武夫","roland":"羅蘭之歌","robinhood":"羅賓漢","rostam":"列王紀","tell":"威廉・泰爾","nibelungen":"尼伯龍根之歌","india":"印度神話"};
+const pages={"japan":"日本神話","yokai":"妖怪圖鑑","greek":"希臘神話","mesopotamia":"美索不達米亞","china":"中國神話","norse":"北歐神話","egypt":"埃及神話","arthurian":"亞瑟王傳說","beowulf":"貝奧武夫","roland":"羅蘭之歌","robinhood":"羅賓漢","rostam":"列王紀","tell":"威廉・泰爾","nibelungen":"尼伯龍根之歌","india":"印度神話","demons":"惡魔圖鑑","angels":"天使系譜","buddhism":"佛教世界","persia":"波斯神話","maya":"瑪雅／基切神話","aztec":"阿茲特克神話","celtic":"凱爾特神話","cthulhu":"克蘇魯神話","yoshitsune":"源義經與弁慶","yang":"楊家將演義","gesar":"格薩爾王傳","hangtuah":"漢都亞傳","panji":"潘吉傳奇","manas":"瑪納斯","mwindo":"姆溫多史詩","dede":"科爾庫特之書","ulster":"阿爾斯特傳奇","fianna":"芬恩傳奇","mabinogion":"馬比諾吉昂","cid":"熙德之歌","kalevala":"卡勒瓦拉"};
 let story=STORY_CATALOG.find(s=>s.id===location.hash.slice(1));
 const from=new URLSearchParams(location.search).get('from');
 const esc=s=>String(s).replace(/[&<>"']/g,t=>'&#'+t.charCodeAt(0)+';');
 const number=n=>String(n).padStart(2,'0');
-const portrait=(s,id)=>'assets/portraits/thumbs/'+s.page+'/'+(id==='hades'?'hades-v2':id)+'.webp';
+const portrait=(s,id)=>'assets/portraits/thumbs/'+storyKey(s,id==='hades'?'hades-v2':id).replace(':','/')+'.webp';
 const scene=s=>'assets/scenes/'+s.page+'.webp';
 const bookUrl=s=>'stories.html#'+s.id;
 const normalize=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\s・·《》／/\-’']/g,'');
@@ -25,12 +25,12 @@ if(!Object.hasOwn(pages,filter))filter='';
 function renderBooks(){
   const words=normalize(query.value);
   const books=STORY_CATALOG.filter(s=>{
-    if(filter&&filter!==s.page)return false;
+    if(filter&&filter!==s.page&&!s.cast.some(([id])=>id.startsWith(filter+':')))return false;
     if(!words)return true;
     if(!searchText.has(s.id)){
       const entry=STORY_CHAPTERS[s.id];
       searchText.set(s.id,normalize([s.title,s.ja,s.lead,s.leadJa,pages[s.page],
-        ...s.cast.flat(),...(entry.aliases||[]),...entry.zh.flat(),...(entry.ja||[]).flat()].join('|')));
+        ...s.cast.flat(),...s.cast.map(([id])=>pages[storyKey(s,id).split(':')[0]]),...(entry.aliases||[]),...entry.zh.flat(),...(entry.ja||[]).flat()].join('|')));
     }
     return searchText.get(s.id).includes(words);
   });
@@ -82,11 +82,11 @@ function nodeUrl(id,back=true){
   const url=new URL('index.html',location.href);
   url.searchParams.set('story',story.id);
   if(!back)url.searchParams.set('return','1');
-  url.searchParams.set('node',story.page+':'+id);
+  url.searchParams.set('node',storyKey(story,id));
   if(back&&storyHasNode(story,from))url.searchParams.set('from',from);
   return url.href;
 }
-// 每章僅為角色第一次完整出現的名字加連結，避免短字誤連及通篇底線。
+// 只採用這篇故事列出的稱呼。每章同一角色連結一次，不自動拆出同名或過短的片段。
 function formatParagraph(text,remaining){
   let html='';
   while(text){
@@ -107,7 +107,8 @@ function formatParagraph(text,remaining){
   return html;
 }
 function chapterHTML([heading,...body],i){
-  const names=story.cast.map(t=>[t[0],t[ja?2:1]]).filter(([,n])=>n.length>=2);
+  const mentions=STORY_CHAPTERS[story.id].mentions;
+  const names=story.cast.map(([id,zh,jp])=>[id,ja?jp:(mentions?.[id]||zh)]).filter(([,n])=>n.length>=2);
   const remaining=new Map(names);
   const paragraphs=body.map(p=>'<p>'+formatParagraph(p,remaining)+'</p>').join('');
   return '<section><h2><i>'+number(i+1)+'</i>'+esc(heading)+'</h2>'+paragraphs+'</section>';
@@ -124,7 +125,7 @@ function showStory(){
   $('library').textContent=tr('故事目錄','物語一覧');
   $('locale').hidden=!story.ja;
   $('locale').textContent=tr('日本語','繁體中文');
-  const origin=cast.find(([key])=>page+':'+key===from);
+  const origin=cast.find(([key])=>storyKey(story,key)===from);
   if(origin){
     $('home').textContent='← '+origin[ja?2:1];
     $('home').href=nodeUrl(origin[0],false);

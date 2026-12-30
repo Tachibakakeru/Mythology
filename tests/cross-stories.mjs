@@ -82,10 +82,10 @@ export async function checkCrossStories(){
   const ids=[...atlasBody.querySelectorAll('[data-story]')].map(b=>Number(b.dataset.story));
   check(latest.getAttribute('aria-pressed')==='true'&&ids.length===CROSS_STORIES.length-atlasRecentStart&&
     ids.every((v,i)=>v===atlasRecentStart+i)&&fits(),'latest stories');
-  input(atlasPage,'japan');
+  input(atlasPage,'yoshitsune');
   input(atlasKind,'echo');
-  input(atlasQuery,'因幡');
-  check(one(atlasBody,'[data-to="japan:inaba_usagi"]')&&one(atlasBody,'[data-to="aztec:az_moon_rabbit"]'),'latest combined filters');
+  input(atlasQuery,'舉杖');
+  check(one(atlasBody,'[data-to="yoshitsune:ys_beating"]')&&one(atlasBody,'[data-to="nibelungen:nb_cross"]'),'latest combined filters');
   one(atlas,'[data-mode=map]').click();
   check(one(atlasBody,'.atlas-branch')&&latest.getAttribute('aria-pressed')==='true','latest map');
   one(atlas,'[data-mode=list]').click();
@@ -121,6 +121,9 @@ export async function checkCrossStories(){
   check(one(atlasBody,'[data-to="arthurian:sword_stone"]')&&one(atlasBody,'[data-to="norse:gram"]'),'swords on anvil');
   // A query may draw one term from each side. Both destinations must be on the same card.
   for(const [query,left,right] of [
+    ['因幡 兔影','japan:inaba_usagi','aztec:az_moon_rabbit'],
+    ['獅子 坐騎','cid:cd_lion','rostam:rs_rakhsh'],
+    ['船上的帆 號角','greek:theseus','roland:rl_olifant'],
     ['斯穆卡內 紅蟻','maya:my_xmucane_grinding','aztec:az_red_ant'],
     ['托特 赫耳墨斯','egypt:thoth','greek:hermes'],
     ['第五號角 亞巴頓','angels:trumpet_5','demons:abaddon'],
@@ -197,7 +200,9 @@ export async function checkCrossStories(){
   input(atlasQuery,'加百列');
   one(atlas,'[data-mode="map"]').click();
   input(one(atlas,'#atlasCenter'),'angels:gabriel');
-  check(atlasBody.querySelectorAll('.atlas-branch').length===2&&fits(),'map');
+  const gabrielBranches=CROSS_STORIES.filter(s=>s.sides.some(side=>side.keys.includes('angels:gabriel')));
+  check(atlasBody.querySelectorAll('.atlas-branch').length===gabrielBranches.length&&fits()&&
+    ['cid:cd_gabriel','roland:rl_gabriel','manas:mn_manas'].every(key=>one(atlasBody,'[data-root="'+key+'"]')),'map');
   one(atlasBody,'[data-root="roland:rl_gabriel"]').click();
   check(atlasFocus==='roland:rl_gabriel','recenter');
   one(atlasBody,'[data-story]').click();
@@ -256,7 +261,7 @@ export async function checkCrossStories(){
       }
     }
   }
-  check(types.size===5&&titles.size>=391&&endpoints.size>=1048&&endpoints.size===crossIndex.size,'story coverage');
+  check(types.size===5&&titles.size>=423&&endpoints.size>=1082&&endpoints.size===crossIndex.size,'story coverage');
   // Non-matches, including identical IDs belonging to different people.
   for(const page of ['india','buddhism']){
     openPantheon(page);openPanel(nodes.dhritarashtra);

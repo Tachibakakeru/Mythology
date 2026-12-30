@@ -56,8 +56,60 @@ const STORY_CATALOG = [
   {"id":"echo","page":"greek","cover":"echo","title":"厄科與水中的少年","lead":"一人只能重複最後幾個字，一人只能看見對方重複自己的動作。",
     "cast":[["echo","厄科"],["narkissos","那耳喀索斯"],["teiresias","忒瑞西阿斯"],["hera","赫拉"],["zeus","宙斯"],["nemesis","涅墨西斯"]]},
   {"id":"tortoise","page":"greek","cover":"hermes","title":"赫耳墨斯的第一天","lead":"清晨出生，中午造琴，傍晚新生的神已經在打哥哥牛群的主意。",
-    "cast":[["hermes","赫耳墨斯"],["maia","邁亞"],["apollon","阿波羅"],["zeus","宙斯"]]}
+    "cast":[["hermes","赫耳墨斯"],["maia","邁亞"],["apollon","阿波羅"],["zeus","宙斯"]]},
+  {"id":"traveler","page":"demons","cover":"asmodeus","title":"多俾亞的新婚之夜","lead":"當父親在庭院裡偷偷挖墳，一對新人正在房內祈禱。",
+    "cast":[["asmodeus","阿斯摩太"],["angels:raphael","拉斐爾"]]},
+  {"id":"annunciation","page":"angels","cover":"gabriel","title":"加百列帶來的兩個消息","lead":"一人走出聖所時失去了聲音，另一人穿過山區，去向親人問安。",
+    "cast":[["gabriel","加百列"],["gabriel_zechariah","向撒迦利亞預告約翰出生"],["gabriel_mary","向馬利亞宣告受孕"],["gabriel_missions","加百列的三次啟示使命"]]},
+  {"id":"running","page":"buddhism","cover":"angulimala","title":"追不上佛陀的強盜","lead":"前面的人照常走路，後面的央掘魔羅使盡全力，距離卻沒有縮短。",
+    "cast":[["angulimala","央掘魔羅"],["siddhartha","釋迦牟尼佛"],["sangha_note","佛陀弟子與僧團"]]},
+  {"id":"downpour","page":"persia","cover":"tishtrya","title":"白馬為何輸給黑馬","lead":"等雨的人仰望天狼星，星神卻在海邊等待人們呼喚他的名字。",
+    "cast":[["tishtrya","提什特里亞"],["apaosha","阿帕奧沙"],["ahura_mazda","阿胡拉·馬茲達"]]},
+  {"id":"macaw","page":"maya","cover":"my_seven_macaw","title":"七鸚鵡的牙齒","lead":"自稱能照亮世界的鳥，需要一位能替他止牙痛的醫生。",
+    "cast":[["my_seven_macaw","七鸚鵡"],["my_false_sun","七鸚鵡僭稱日月"],["my_chimalmat","奇瑪爾瑪特"],["my_hunahpu","胡納普"],["my_xbalanque","修巴蘭奎"],["my_twins","英雄雙子"],["my_macaw_teeth","七鸚鵡的寶石牙齒"],["my_white_elders","扮醫者的白髮長者"]]},
+  {"id":"bonfire","page":"aztec","cover":"az_nanahuatzin","title":"火堆前的第五次嘗試","lead":"兩位神在火堆前站定。先答應赴火的那一位，已經退回來四次了。",
+    "cast":[["az_nanahuatzin","納納瓦津"],["az_tecuciztecatl","特庫西斯特卡特爾"],["az_sun_birth","提奧提華坎：日月誕生"],["az_fire","神聖火塘"],["az_moon_rabbit","月面的兔子"],["az_sun_motion","眾神犧牲與日月運行"],["az_eagle","追隨投火的鷹"],["az_jaguar","追隨投火的美洲豹"]]},
+  {"id":"theeye","page":"celtic","cover":"lugh","title":"魯格與巴羅的眼睛","lead":"守門人說，王宮裡什麼人才都有。陌生人於是換了個問題。",
+    "cast":[["lugh","盧訶（魯格）"],["balor","巴羅"],["nuada","努阿達"],["dagda","達格達"],["mag_tuired_second","第二次莫伊圖拉戰役"]]},
+  {"id":"relief","page":"cthulhu","cover":"cthulhu","title":"浮雕、剪報與海員的手記","lead":"從一盒遺物、一張舊報到一份手稿，三處相隔甚遠的記錄拼出了同一座城。",
+    "cast":[["cthulhu","克蘇魯"],["call_of_cthulhu_note","克蘇魯的呼喚"],["rlyeh","拉萊耶"]]},
+  {"id":"border","page":"yoshitsune","cover":"ys_benkei","title":"安宅關前的勸進帳","lead":"弁慶得在關吏面前，從一卷無關的文字裡讀出一份勸募文書。",
+    "cast":[["ys_benkei","武藏坊弁慶"],["ys_yoshitsune","源義經"],["ys_yoritomo","源賴朝"],["ys_ataka_story","北陸道上的偽山伏"],["ys_ataka","安宅關"],["ys_togashi","富樫左衛門"],["ys_scroll","即興朗讀的勸進帳"],["ys_beating","為掩護主人而杖打"],["ys_dance","延年之舞與飛六方"]]},
+  {"id":"borrowed","page":"yang","cover":"yj_mengliang","title":"四郎借髮救六郎","lead":"一把頭髮要從遼營帶回宋營，先得有個人假裝生病。",
+    "cast":[["yj_mengliang","孟良"],["yj_hair","蕭太后髮與九眼琉璃井"],["yj_silang","楊四郎／延朗"],["yj_liulang","楊六郎／楊景"],["yj_she","佘太君／楊令婆"],["yj_jiaozan","焦贊"],["yj_yuesheng","岳勝"],["yj_zhongli","鍾離道士"]]},
+  {"id":"race","page":"gesar","cover":"gs_joru","title":"窮孩子贏得嶺國的賽馬","lead":"想結束流放，覺如得先讓最不希望他回來的人同意辦一場比賽。",
+    "cast":[["gs_joru","格薩爾／覺如"],["gs_origin","覺如的流放與歸來"],["gs_ling","嶺國"],["gs_nene","娜門嘎姆（音譯）"],["gs_trothung","晁通"],["gs_race","賽馬稱王"],["gs_drukmo","珠牡"],["gs_horse","姜噶佩布"],["gs_gagmo","嘎莫"]]},
+  {"id":"island","page":"hangtuah","cover":"ht_tuah","title":"五個少年與三艘海盜船","lead":"海上看來毫無勝算。漢都亞把船頭轉向小島，讓敵人以為他們只顧逃命。",
+    "cast":[["ht_tuah","漢都亞"],["ht_five","五友抗海盜"],["ht_jebat","漢惹拔"],["ht_kasturi","漢卡斯杜里"],["ht_lekir","漢勒基爾"],["ht_lekiu","漢勒基烏"],["ht_youth","從雙溪杜容到民丹"],["ht_weapons","投槍與吹箭"]]},
+  {"id":"snail","page":"panji","cover":"pj_candra","title":"金螺與每天出現的飯菜","lead":"老婦人照常帶著漁網出門，走到半路卻悄悄折返。",
+    "cast":[["pj_candra","旃陀羅姬拉娜／塞卡爾塔吉"],["pj_panji","潘吉・伊努・克爾塔帕蒂"],["pj_snail_story","被變成金螺的公主"],["pj_snail_form","公主的金螺形態"],["pj_old_woman","達達潘老婦"],["pj_witch","施咒女巫與烏鴉偽裝"],["pj_dewi_galuh","黛薇・加露（《金螺》版）"],["pj_old_man","指路老人"],["pj_daha","達哈／潘加盧"]]},
+  {"id":"birth","page":"manas","cover":"mn_manas","title":"瑪納斯握在手裡的東西","lead":"孩子落在毯上，兩手都帶著血。取名那天，全族長者卻得等一位陌生人開口。",
+    "cast":[["mn_manas","瑪納斯"],["mn_birth_story","阿爾泰的夢兆與誕生"],["mn_jakyp","雅克普"],["mn_chiyirdi","奇爾迪"],["mn_akbalta","阿克巴爾塔"],["mn_esen","埃森汗"]]},
+  {"id":"river","page":"mwindo","cover":"mw_mwindo","title":"順流而下的鼓","lead":"一個出生就能說話的孩子，從父親替他封死的鼓裡開始了遠行。",
+    "cast":[["mw_mwindo","姆溫多"],["mw_birth","被禁止的男孩出生"],["mw_shemwindo","舍姆溫多"],["mw_nyamwindo","尼亞姆溫多"],["mw_drum","投入河中的鼓"],["mw_refuge","河流彼端的庇護"],["mw_iyangura","伊揚古拉"],["mw_conga","孔加權杖／拂子"]]},
+  {"id":"bull","page":"dede","cover":"dk_bogach","title":"公牛給他的名字","lead":"少年靠力氣擋住公牛，卻在想到一根屋柱時才找到取勝的辦法。",
+    "cast":[["dk_bogach","博加奇汗"],["dk_bogach_story","鬥牛得名與讒言"],["dk_dirse","迪爾塞汗"],["dk_bayindir","巴因德爾汗"],["dk_korkut","德德・科爾庫特"],["dk_bogach_mother","博加奇之母"],["dk_hizir","灰馬騎者赫茲爾"],["dk_retainers","讒言與叛變的四十家臣"]]},
+  {"id":"watchdog","page":"ulster","cover":"ul_cu","title":"庫林的新看門犬","lead":"宴會已經開席。國王忘了告訴鐵匠，門外還有一個孩子要來。",
+    "cast":[["ul_cu","庫丘林"],["ul_culann","庫林"],["ul_conchobar","康霍巴爾"],["ul_youth","塞坦塔成為庫林之犬"]]},
+  {"id":"salmon","page":"fianna","cover":"fn_fionn","title":"芬恩與智慧鮭魚","lead":"詩人等了七年才釣到的魚，竟讓一個負責看火的少年得到智慧。",
+    "cast":[["fn_fionn","芬恩・麥克庫爾"],["fn_finegas","菲涅加斯"],["fn_salmon","知識鮭魚"],["fn_thumb","知識拇指"],["fn_youth","失父少年取得知識"]]},
+  {"id":"change","page":"mabinogion","cover":"mb_pwyll","title":"普伊爾借來的一年","lead":"打獵時搶走別人的獵物，補償的代價是替另一個人當一整年國王。",
+    "cast":[["mb_pwyll","普伊爾"],["mb_arawn","阿拉溫"],["mb_first","戴維德與安努恩的交換"],["mb_hounds","白身紅耳的異界獵犬"]]},
+  {"id":"lion","page":"cid","cover":"cd_cid","title":"熙德醒來時，獅子已經出籠","lead":"守衛圍住睡榻。兩位女婿一個鑽到長椅底下，另一個逃出了門。",
+    "cast":[["cd_cid","羅德里戈・熙德"],["cd_lion","脫籠的獅子"],["cd_fernando","費爾南多・岡薩雷斯"],["cd_diego","迭戈・岡薩雷斯"],["cd_valencia","瓦倫西亞"],["cd_marriages","婚姻期待與傷害的轉折"]]},
+  {"id":"bee","page":"kalevala","cover":"kv_mother","title":"母親在冥河裡打撈兒子","lead":"家中的梳子流出血來。母親帶上一把鐵耙，要去找回獵天鵝的兒子。",
+    "cast":[["kv_mother","勒明蓋寧之母"],["kv_lemminkainen","勒明蓋寧"],["kv_louhi","洛希"],["kv_swan","圖奧內拉天鵝"],["kv_tuonela","圖奧內拉"],["kv_rake","尋屍巨耙"],["kv_bee","取蜜的蜜蜂"],["kv_ilmarinen","伊爾瑪里寧"]]},
+  {"id":"harp","page":"kalevala","cover":"kv_vainamoinen","title":"大魚的顎骨變成琴","lead":"眾人吃完了魚，老歌者卻在想，那副顎骨還能做些什麼？",
+    "cast":[["kv_vainamoinen","維納莫伊寧"],["kv_kantele","魚骨康特勒琴"],["kv_ilmarinen","伊爾瑪里寧"],["kv_lemminkainen","勒明蓋寧"]]},
+  {"id":"feather","page":"rostam","cover":"rs_zal","title":"西穆爾格留給札爾的羽毛","lead":"白髮孩子被父親遺棄在山上。多年後，巨鳥得把他交還給同一個人。",
+    "cast":[["rs_zal","札爾"],["rs_sam","薩姆"],["rs_simurgh","西穆爾格"],["rs_feather","西穆爾格的羽毛"]]},
+  {"id":"maze","page":"greek","cover":"theseus","title":"走出迷宮的那條線","lead":"殺死牛頭人只是試煉的一半。活著走出宮門，還得靠手中那條細線。",
+    "cast":[["theseus","忒修斯"],["ariadne","阿里阿德涅"],["minotauros","彌諾陶洛斯"],["minos","彌諾斯"],["aigeus","埃勾斯"],["daidalos","代達羅斯"],["labyrinth","克諾索斯迷宮"],["dionysos","狄俄倪索斯"]]}
 ];
+// 若參與者在另一張系譜，使用「體系:節點」指定，兩端共用相同識別方式。
+function storyKey(story,id){
+  return id.includes(':')?id:story.page+':'+id;
+}
 function storyHasNode(story,key){
-  return story.cast.some(([id])=>story.page+':'+id===key);
+  return story.cast.some(([id])=>storyKey(story,id)===key);
 }

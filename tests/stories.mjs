@@ -7,10 +7,10 @@ function checkPanels(){
   const style=document.createElement('style');
   style.textContent='*,*::before,*::after{animation:none!important;transition:none!important}';
   document.head.append(style);
-  for(const {page,cast} of STORY_CATALOG){
-    for(const [id] of cast){
+  for(const story of STORY_CATALOG){
+    for(const [member] of story.cast){
       ++relations;
-      const key=page+':'+id;
+      const key=storyKey(story,member),[page,id]=key.split(':');
       if(keys.has(key))continue;
       keys.add(key);
       const y=page==='yokai';
@@ -40,9 +40,13 @@ function checkArticle(){
   check([...document.images].every(i=>i.naturalWidth>0),'images');
   check(links.length===story.cast.length&&story.cast.every(([id],i)=>{
     const p=new URL(links[i].href).searchParams;
-    return p.get('node')===story.page+':'+id&&p.get('story')===story.id;
+    return p.get('node')===storyKey(story,id)&&p.get('story')===story.id;
   }),'cast');
   check([...document.querySelectorAll('.mention')].every(a=>links.some(l=>l.href===a.href)),'inline link');
+  for(const [id,term] of Object.entries(body.mentions||{})){
+    check([...document.querySelectorAll('.mention')].some(a=>a.textContent===term&&
+      new URL(a.href).searchParams.get('node')===storyKey(story,id)),'missing mention '+term);
+  }
   if(story.ja){
     document.getElementById('locale').click();
     check(body.ja.length===body.zh.length&&document.documentElement.lang==='ja'&&
@@ -66,7 +70,8 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
   };
   const run=f=>evaluate('('+f.toString()+')()');
   const catalog=await evaluate('STORY_CATALOG');
-  assert.ok(catalog.length>=28);
+  assert.ok(catalog.length>=52);
+  assert.ok(new Set(catalog.map(s=>s.page)).size>=36);
   assert.equal(new Set(catalog.map(s=>s.id)).size,catalog.length);
   const panels=await run(checkPanels);
   console.log(panels);
@@ -83,21 +88,43 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
       return titles;
     })()`);
     assert.ok(titles.includes('天岩戶')&&titles.includes('八岐大蛇與草薙劍'));
-    for(const s of catalog){
+    const shared=await evaluate(`['angels','demons',''].map(key=>{
+      document.querySelector('#filters button[value="'+key+'"]').click();
+      return !!document.querySelector('.book[href$="#traveler"]');
+    })`);
+    assert.deepEqual(shared,[true,true,true]);
+    const visits=catalog.flatMap(s=>s.cast.map(([id],i)=>({s,id,i})).filter(({id,i})=>!i||id.includes(':')));
+    for(const {s,id,i} of visits){
       await navigate('stories.html?width='+width+'&check='+s.id+'#'+s.id);
       await wait('document.querySelector(".cast a")');
       assert.deepEqual(await run(checkArticle),[]);
       await evaluate('scrollTo(0,253)');
       await wait('scrollY===253');
-      await evaluate('document.querySelector(".cast a").click()');
+      await evaluate('document.querySelectorAll(".cast a")['+i+'].click()');
       await wait('location.search.includes("node=")&&'+appReady);
-      const y=s.page==='yokai',sheet=y?'ypanel':'panel';
-      await wait((y?'currentYokaiId':'editingNodeId')+'==='+JSON.stringify(s.cast[0][0])+
+      const [page,node]=id.includes(':')?id.split(':'):[s.page,id];
+      const y=page==='yokai',sheet=y?'ypanel':'panel';
+      await wait((y?'currentYokaiId':'editingNodeId')+'==='+JSON.stringify(node)+
         '&&'+sheet+'.classList.contains("open")&&document.querySelector("'+(y?'.ycard':'.node')+'.highlight")');
       await evaluate(sheet+'.querySelector(".cross-return").click()');
       await wait('location.pathname.endsWith("stories.html")&&location.hash==="#'+s.id+'"&&document.querySelector("article")&&Math.abs(scrollY-253)<2');
     }
-    console.log({width,roundTrips:catalog.length});
+    console.log({width,roundTrips:visits.length});
+  }
+  // 模擬目錄請求失敗。首頁、系譜與既有的交匯入口仍應可用。
+  await request('Network.enable');
+  await request('Network.setBlockedURLs',{urls:['*/assets/stories/catalog.js*']});
+  try{
+    await navigate('index.html?story=traveler&node=angels%3Araphael');
+    await wait(appReady);
+    assert.equal(await evaluate("typeof STORY_CATALOG"),"undefined");
+    assert.ok(await evaluate(`(()=>{
+      openPantheon('angels');
+      focusNode('raphael',false);
+      return editingNodeId==='raphael'&&panel.classList.contains('open')&&!panel.querySelector('.cross-entry').hidden;
+    })()`));
+  }finally{
+    await request('Network.setBlockedURLs',{urls:[]});
   }
   assert.deepEqual(pageErrors,[]);
 }
