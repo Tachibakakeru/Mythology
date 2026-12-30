@@ -120,7 +120,7 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
   };
   const run=f=>evaluate('('+f.toString()+')()');
   const catalog=await evaluate('STORY_CATALOG');
-  assert.ok(catalog.length>=100);
+  assert.ok(catalog.length>=130);
   assert.ok(new Set(catalog.map(s=>s.page)).size>=36);
   assert.equal(new Set(catalog.map(s=>s.id)).size,catalog.length);
   const panels=await run(checkPanels);
@@ -154,9 +154,14 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
         q.value=term;q.dispatchEvent(new Event('input'));
         return document.querySelector('.book[href$="#moon"]');
       });
-      return {shared,alias};
+      const additions=[['armour','黃金甲'],['foal','馬背石'],['pearl','獻珠'],['seat','危險席']].every(([id,term])=>{
+        q.value=term;q.dispatchEvent(new Event('input'));
+        return document.querySelector('.book[href$="#'+id+'"]');
+      });
+      q.value='';q.dispatchEvent(new Event('input'));
+      return {shared,alias,additions};
     });
-    assert.deepEqual(checks,{shared:true,alias:true});
+    assert.deepEqual(checks,{shared:true,alias:true,additions:true});
     for(const value of ['reduce','no-preference']){
       await request('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value}]});
       assert.deepEqual(await run(checkRoutes),[],'story motion '+width+' '+value);

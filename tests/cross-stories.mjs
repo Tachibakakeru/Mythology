@@ -92,10 +92,10 @@ export async function checkCrossStories(){
   const ids=[...atlasBody.querySelectorAll('[data-story]')].map(b=>Number(b.dataset.story));
   check(latest.getAttribute('aria-pressed')==='true'&&ids.length===CROSS_STORIES.length-atlasRecentStart&&
     ids.every((v,i)=>v===atlasRecentStart+i)&&fits(),'latest stories');
-  input(atlasPage,'yang');
+  input(atlasPage,'nibelungen');
   input(atlasKind,'echo');
-  input(atlasQuery,'打贏了');
-  check(one(atlasBody,'[data-to="yang:yj_guiying"]')&&one(atlasBody,'[data-to="yoshitsune:ys_benkei"]'),'latest combined filters');
+  input(atlasQuery,'送出去的劍');
+  check(one(atlasBody,'[data-to="nibelungen:nb_rudiger"]')&&one(atlasBody,'[data-to="cid:cd_tizona"]'),'latest combined filters');
   one(atlas,'[data-mode=map]').click();
   check(one(atlasBody,'.atlas-branch')&&latest.getAttribute('aria-pressed')==='true','latest map');
   one(atlas,'[data-mode=list]').click();
@@ -278,7 +278,7 @@ export async function checkCrossStories(){
       }
     }
   }
-  check(types.size===5&&titles.size>=493&&endpoints.size>=1127&&endpoints.size===crossIndex.size,'story coverage');
+  check(types.size===5&&titles.size>=535&&endpoints.size>=1127&&endpoints.size===crossIndex.size,'story coverage');
   // Non-matches, including identical IDs belonging to different people.
   for(const page of ['india','buddhism']){
     openPantheon(page);openPanel(nodes.dhritarashtra);
