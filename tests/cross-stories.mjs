@@ -82,10 +82,10 @@ export async function checkCrossStories(){
   const ids=[...atlasBody.querySelectorAll('[data-story]')].map(b=>Number(b.dataset.story));
   check(latest.getAttribute('aria-pressed')==='true'&&ids.length===CROSS_STORIES.length-atlasRecentStart&&
     ids.every((v,i)=>v===atlasRecentStart+i)&&fits(),'latest stories');
-  input(atlasPage,'yoshitsune');
+  input(atlasPage,'arthurian');
   input(atlasKind,'echo');
-  input(atlasQuery,'舉杖');
-  check(one(atlasBody,'[data-to="yoshitsune:ys_beating"]')&&one(atlasBody,'[data-to="nibelungen:nb_cross"]'),'latest combined filters');
+  input(atlasQuery,'還劍');
+  check(one(atlasBody,'[data-to="arthurian:bedivere"]')&&one(atlasBody,'[data-to="rostam:rs_token"]'),'latest combined filters');
   one(atlas,'[data-mode=map]').click();
   check(one(atlasBody,'.atlas-branch')&&latest.getAttribute('aria-pressed')==='true','latest map');
   one(atlas,'[data-mode=list]').click();
@@ -121,6 +121,9 @@ export async function checkCrossStories(){
   check(one(atlasBody,'[data-to="arthurian:sword_stone"]')&&one(atlasBody,'[data-to="norse:gram"]'),'swords on anvil');
   // A query may draw one term from each side. Both destinations must be on the same card.
   for(const [query,left,right] of [
+    ['舉杖 十字','yoshitsune:ys_beating','nibelungen:nb_cross'],
+    ['還劍 鎧甲','arthurian:bedivere','rostam:rs_token'],
+    ['月球 角杯','roland:rl_astolfo','norse:utgard_loki'],
     ['因幡 兔影','japan:inaba_usagi','aztec:az_moon_rabbit'],
     ['獅子 坐騎','cid:cd_lion','rostam:rs_rakhsh'],
     ['船上的帆 號角','greek:theseus','roland:rl_olifant'],
@@ -261,7 +264,7 @@ export async function checkCrossStories(){
       }
     }
   }
-  check(types.size===5&&titles.size>=423&&endpoints.size>=1082&&endpoints.size===crossIndex.size,'story coverage');
+  check(types.size===5&&titles.size>=457&&endpoints.size>=1114&&endpoints.size===crossIndex.size,'story coverage');
   // Non-matches, including identical IDs belonging to different people.
   for(const page of ['india','buddhism']){
     openPantheon(page);openPanel(nodes.dhritarashtra);

@@ -70,7 +70,7 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
   };
   const run=f=>evaluate('('+f.toString()+')()');
   const catalog=await evaluate('STORY_CATALOG');
-  assert.ok(catalog.length>=52);
+  assert.ok(catalog.length>=76);
   assert.ok(new Set(catalog.map(s=>s.page)).size>=36);
   assert.equal(new Set(catalog.map(s=>s.id)).size,catalog.length);
   const panels=await run(checkPanels);
@@ -88,11 +88,19 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
       return titles;
     })()`);
     assert.ok(titles.includes('天岩戶')&&titles.includes('八岐大蛇與草薙劍'));
-    const shared=await evaluate(`['angels','demons',''].map(key=>{
-      document.querySelector('#filters button[value="'+key+'"]').click();
-      return !!document.querySelector('.book[href$="#traveler"]');
-    })`);
-    assert.deepEqual(shared,[true,true,true]);
+    const checks=await run(()=>{
+      const shared=['angels','demons',''].every(key=>{
+        document.querySelector('#filters button[value="'+key+'"]').click();
+        return ['traveler','dragon'].every(id=>document.querySelector('.book[href$="#'+id+'"]'));
+      });
+      const q=document.getElementById('query');
+      const alias=['阿斯托福','理智瓶','Astolpho',''].every(term=>{
+        q.value=term;q.dispatchEvent(new Event('input'));
+        return document.querySelector('.book[href$="#moon"]');
+      });
+      return {shared,alias};
+    });
+    assert.deepEqual(checks,{shared:true,alias:true});
     const visits=catalog.flatMap(s=>s.cast.map(([id],i)=>({s,id,i})).filter(({id,i})=>!i||id.includes(':')));
     for(const {s,id,i} of visits){
       await navigate('stories.html?width='+width+'&check='+s.id+'#'+s.id);
