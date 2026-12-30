@@ -10,7 +10,7 @@ import { join, dirname, basename, resolve } from 'node:path';
 
 const chrome = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const profile = mkdtempSync(join(tmpdir(), 'mythology-entry-'));
-const port = 19339;
+const port = process.argv.includes('--stories') ? 19340 : 19339;
 const child = spawn(chrome, ['--headless=new', '--no-first-run', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, 'http://127.0.0.1:7788/'], { stdio: 'ignore' });
 let socket;
 diagnostic: try {
@@ -49,6 +49,11 @@ diagnostic: try {
   for (let i = 0; i < 100 && !await evaluate(appReady); i++) await new Promise(resolve => setTimeout(resolve, 100));
   if (!await evaluate(appReady)) throw new Error('Mythology page did not initialize');
   if(pageErrors.length)throw new Error(pageErrors.join('\n'));
+  if(process.argv.includes('--stories')){
+    const {checkStories}=await import('./stories.mjs');
+    await checkStories({request,evaluate,appReady,pageErrors});
+    break diagnostic;
+  }
   if(process.argv.includes('--realms')){
     for(const [width,height] of [[320,692],[667,375],[390,844],[1280,840]]){
       await request('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<=700});

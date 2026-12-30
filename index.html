@@ -204,6 +204,17 @@
     .wheelArrow{width:39px;height:39px;min-height:39px;}
     #homeSearchResults{max-height:calc(100svh - 64px);}
   }
+  @media(max-width:775px){.atlas-logo span{display:none;}}
+  @media(max-width:465px){
+    #home .skybar{justify-content:space-between;gap:3px;}
+    .atlas-logo,#storiesOpen svg,#regionFilterBtn svg{display:none;}
+    #regionFilterList{transform:none;}
+    .skybar button:not(#homeThemeBtn){padding:0 8px;}
+  }
+  @media(min-width:500px) and (max-height:500px){
+    #storiesOpen{position:absolute;bottom:8px;left:14px;z-index:35;}
+    .orbit-progress{width:calc(100% - 246px);align-self:center;}
+  }
   #regionFilterList.open{display:block;}
   #regionFilterList{scrollbar-width:none;-ms-overflow-style:none;}
   #regionFilterList::-webkit-scrollbar{display:none;width:0;height:0;}
@@ -824,6 +835,9 @@
   .cross-btn+.cross-btn{margin-top:7px;}
   .cross-btn.primary,.cross-return{background:color-mix(in srgb,var(--accent) 13%,transparent);border-color:color-mix(in srgb,var(--accent) 65%,var(--line));}
   .cross-return{margin:5px 0 12px;justify-content:flex-start;}
+  .reading-links:not(:empty){display:grid;gap:6px;margin:8px 0 12px;}
+  .reading-links a{display:flex;align-items:center;min-height:42px;color:var(--accent);padding:6px 10px;text-decoration:none;border-radius:9px;border:1px solid var(--line);font-size:.9rem;background:color-mix(in srgb,var(--accent) 7%,transparent);}
+  .reading-links a:hover,.reading-links a:focus-visible{border-color:var(--accent);}
   .cross-btn:hover,.cross-return:hover,.cross-entry:has(summary:hover){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--bg2));}
   .cross-entry[hidden],.cross-return[hidden]{display:none;}
   #crossDialog{width:min(740px,94vw);max-width:none;max-height:90vh;max-height:90dvh;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0;border:1px solid var(--line);border-radius:20px;background:var(--bg2);box-shadow:0 18px 70px #02081477;}
@@ -1286,6 +1300,7 @@
       </button>
       <div id="regionFilterList" role="listbox" aria-label="選擇要顯示的地區"></div>
     </div>
+    <button id="storiesOpen" onclick="location.assign('stories.html')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></svg>神話故事</button>
     <button id="atlasOpen" aria-haspopup="dialog" disabled>神話交匯</button>
     <button id="homeThemeBtn" onclick="toggleTheme()" aria-label="切換明暗模式" title="切換明暗模式"><svg class="mode-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.6 1.6m10.8 10.8L19 19M5 19l1.6-1.6M17.4 6.6L19 5"/></g><path class="moon" d="M21 14a9 9 0 0 1-11-11 9.2 9.2 0 1 0 11 11Z"/></svg></button>
   </header>
@@ -18519,10 +18534,466 @@ const CROSS_STORIES = [
        text:"伊里斯來到哭聲不斷的特洛伊王宮，傳達宙斯的意思，要普里阿摩斯帶著贖禮去見阿基里斯。老王到了敵營，請對方想一想自己年邁的父親，終於領回赫克托耳的遺體。",
        source:["荷馬《伊里亞德》威廉・考珀英譯","https://www.gutenberg.org/files/16452/16452-h/16452-h.htm"]}
     ]
+  },
+  {
+    kind:"adoption", title:["大黑天怎麼從手捧髑髏的護法，變成站在米袋上的福神？","髑髏杯を持つ護法神が、なぜ米俵に乗る福の神に？"],
+    common:["兩種形象都稱為大黑天，手上的東西卻讓人認出兩種不同的守護。","どちらも大黒天だが、手にする品から見えてくる守りの姿は異なる。"],
+    difference:["日本的「大黑」與「大國」因讀音相通而結緣。西藏畫中的持物另有宗教寓意，不能據此把大國主神與所有瑪哈嘎拉等同。","日本では大黒と大国の読みが縁を結んだ。チベットの尊像には別の文脈があり、大国主神とあらゆるマハーカーラを同一視はできない。"],
+    sides:[
+      {keys:["japan:okuninushi","japan:shichifukujin_note"], version:["大國魂神社・七福神的大黑天","大國魂神社・七福神の大黒天"],
+       text:["頭戴布帽的福神踩在米袋上，右手舉小槌，左手握住肩上大袋的袋口。神社解說提到，來自印度的大黑天，在日本因「大黑」與「大國」讀音相通，逐漸與大國主神相連。","頭巾をかぶり、右に小槌、左に背負った袋の口を握って米俵に乗る。神社の解説は、インドに由来する大黒天が「大黒」と「大国」の音を通じて大国主神と重ねられたと伝える。"],
+       source:[["大國魂神社・七福神","大國魂神社・七福神について"],"https://www.ookunitamajinja.or.jp/mame/q07.php"]},
+      {keys:["buddhism:guardian_mahakala"], version:["西藏黑地畫・帳幕怙主","チベットの黒地絵・パンジャラナータ"],
+       text:["大都會藝術博物館所藏的畫裡，瑪哈嘎拉右手持鉞刀，左手托髑髏杯，腳踏一具遺體。館方將這對持物解為斬斷迷惑與無明的法器。","メトロポリタン美術館所蔵の絵では、マハーカーラは遺体を踏み、右に鉞刀、左に髑髏杯を持つ。館の解説によれば、二つの法具は迷いと無明を断つためのものだ。"],
+       source:[["大都會藝術博物館・帳幕怙主","メトロポリタン美術館・パンジャラナータ"],"https://www.metmuseum.org/art/collection/search/73202"]}
+    ]
+  },
+  {
+    kind:"same", title:["七福神裡的武將，為什麼在四天王中又叫多聞天？","七福神の武者は、なぜ四天王では多聞天と呼ばれるのか"],
+    common:["從七福神巡禮走進佛寺，毘沙門天與多聞天這兩個名字指向同一位守護者。","七福神巡りと四天王の礼拝では、毘沙門天と多聞天という二つの名が同じ守護神を指す。"],
+    difference:["在四天王之中，他鎮守北方。到了七福神的巡禮，人們也會為勝運和生意興隆來參拜。","四天王の一尊としては北方を守り、七福神巡りでは勝運や商売繁盛を願う人も訪れる。"],
+    sides:[
+      {keys:["japan:shichifukujin_note"], version:["京都山科・毘沙門堂","京都山科・毘沙門堂"],
+       text:["毘沙門堂把印度的財寶神、佛教守護北方的天王與日本的七福神串在一起。參拜者還會留意「寅」，寺方以方位與毘沙門天出現的傳說解釋虎的緣起。","毘沙門堂では、インドの財宝神、仏法を守る北方の天王、日本の七福神という三つの顔を紹介する。虎との縁には、方角を表す寅と出現の伝承がある。"],
+       source:[["京都毘沙門堂門跡・毘沙門天","毘沙門堂門跡・毘沙門天とは"],"https://www.bishamon.or.jp/about_bishamondo/"]},
+      {keys:["buddhism:vaishravana"], version:["三井寺藏《多聞天像》","三井寺蔵「多聞天像」"],
+       text:["這幅畫裡，多聞天踏著邪鬼，一手持寶棒，一手托寶塔。仔細看他兩旁，還有吉祥天和善膩師童子相伴。這裡的三尊構圖，又與四天王並列的樣子不同。","邪鬼を踏んで右手に宝棒、左手に宝塔を掲げる。左右に侍るのは吉祥天と善膩師童子。四天王の一員として並ぶ姿とはまた違う三尊形式の多聞天だ。"],
+       source:[["三井寺藏《多聞天像》","三井寺蔵「多聞天像」"],"https://www.shiga-miidera.or.jp/treasure/picture/08.htm"]}
+    ]
+  },
+  {
+    kind:"adoption", title:["背著布袋的遊方僧，怎麼會是未來佛？","袋を背負う旅の僧がなぜ未来仏なのか"],
+    common:["七福神的布袋與兜率天的菩薩，都連向彌勒信仰。","七福神の布袋と兜率天の菩薩は、どちらも弥勒信仰につながる。"],
+    difference:["一邊講的是人們如何在日常遇見化身，另一邊描繪菩薩等待下生的形象。布袋是其中一種傳承。","一方は身近な僧に化身を見る伝承、もう一方は下生を待つ菩薩の姿。布袋は弥勒の表現の一つだ。"],
+    sides:[
+      {keys:["japan:shichifukujin_note"], version:["尾形光琳筆《布袋》","尾形光琳筆「布袋」"],
+       text:["布袋之名來自他隨身攜帶的布囊。傳說這位笑口常開的僧人在中國四明山一帶遊行，少許家當全裝在袋裡。後人把他視為彌勒的化身。","布袋の名は持ち歩く袋に由来する。中国の四明山一帯を歩いたという笑顔の僧は、わずかな持ち物を袋に収めていた。やがて弥勒の化身と信じられるようになった。"],
+       source:[["大都會藝術博物館・尾形光琳《布袋》","メトロポリタン美術館・尾形光琳「布袋」"],"https://www.metmuseum.org/art/collection/search/53422"]},
+      {keys:["buddhism:maitreya"], version:["日本鎌倉時代・彌勒菩薩像","鎌倉時代・弥勒菩薩像"],
+       text:["這尊彌勒以菩薩的身分示人。他住在兜率天，等待來到世間成佛的時機。館方把這種常作王子裝束的造像，與彌勒將來要成佛的身分連在一起。","ここでの弥勒は兜率天に住み、地上に生まれて仏となる時を待つ菩薩。美術館は、王子のように装うことの多いこの姿を未来の仏として紹介している。"],
+       source:[["大都會藝術博物館・彌勒菩薩","メトロポリタン美術館・弥勒菩薩"],"https://www.metmuseum.org/art/collection/search/45597"]}
+    ]
+  },
+  {
+    kind:"echo", title:["兔子留下的傷痕，為何一處能治好，一處留在天上？","兎の傷は癒えたのに、月の兎の跡はなぜ残るのか"],
+    common:["兩則故事都有兔子，也都有神明在別人受傷時做出的選擇。","どちらの話にも兎が登場し、神々の振る舞いが誰かの体に跡を残す。"],
+    difference:["因幡的兔子自己受了傷，得到救助後還能開口預言。墨西加故事裡，被擊中而留下記號的卻是月亮。","因幡では兎が傷つき、助けられて予言をする。メシカの話で打たれ、跡が残るのは月の方だ。"],
+    sides:[
+      {keys:["japan:inaba_usagi","japan:okuninushi","japan:yagamihime"], version:["《古事記》・因幡白兔","『古事記』稲羽の素兎"],
+       text:["白兔被剝去毛皮，又聽信眾神的話，讓海水和風吹得傷口更疼。大國主神教牠用河水洗身、在蒲黃上打滾。復原的白兔預言，八上姬將選擇這位替兄長們背行李的人。","皮を剝がれた兎は、兄神たちの言うまま潮を浴びて風に当たり、ますます苦しむ。大穴牟遅神が真水と蒲の花粉を教えると、治った兎は荷を背負う彼こそ八上比売に選ばれると予言した。"],
+       source:[["國學院大學・菟神","國學院大學・菟神"],"https://kojiki.kokugakuin.ac.jp/shinmei/usagigami/"]},
+      {keys:["aztec:az_moon_rabbit"], version:["《佛羅倫斯抄本》・月面上的兔影","『フィレンツェ絵文書』月の兎"],
+       text:["抄本在描述月亮時也記下一則短短的解釋。眾神曾拿月亮取笑，把兔子往月亮臉上一打，兔子的形狀便留在那裡。抬頭望見的斑紋，是那次惡作劇的痕跡。","月の説明に添えられた小話では、神々が月をからかって兎を顔にぶつけたため、その形が残ったという。夜空に見える模様を神々のいたずらの跡として語る。"],
+       source:[["《佛羅倫斯抄本》第七冊第 2 葉背面","『フィレンツェ絵文書』第七巻二葉裏"],"https://florentinecodex.getty.edu/book/7/folio/2v"]}
+    ]
+  },
+  {
+    kind:"echo", title:["食物從哪裡來，為何要從一場死亡說起？","食べ物の起源を、なぜ死から語るのか"],
+    common:["兩個傳統都用身體的不同部位，說明田裡怎麼會有這麼多種作物。","二つの伝承は体のどこから何が生じたかを語り、畑の作物の多様さを説明する。"],
+    difference:["大宜都比賣神的故事接到取種和養蠶。伊朗的原初公牛留下了穀物、藥草，還有動物的生命。","大宜都比売神の話は種と養蚕に続く。イランの原初の牛は穀物や薬草のほか、動物の命にもつながる。"],
+    sides:[
+      {keys:["japan:ogetsuhime","japan:kamimusubi","japan:susanoo"], version:["《古事記》・食物神的種子","『古事記』大宜都比売神の種"],
+       text:["素戔嗚尊看見大宜都比賣神從身體取出食物，誤以為她拿髒東西招待自己，便殺了她。女神頭上生出蠶，兩眼生出稻種，雙耳生出粟。神產巢日神命人取來這些種子。","須佐之男命は体から食べ物を出す大宜都比売神を見て、汚した物を出すのかと怒り、殺してしまう。頭には蚕、両目には稲種、耳には粟が生じ、神産巣日御祖命が種を取らせた。"],
+       source:[["國學院大學・大宜都比賣神","國學院大學・大宜都比売神"],"https://kojiki.kokugakuin.ac.jp/shinmei/ogetsuhimenokami/"]},
+      {keys:["persia:primordial_ox"], version:["伊朗《創世書》・原初公牛","イランの『ブンダヒシュン』原初の牛"],
+       text:["在這一版創世敘事裡，原初公牛死後，從骨髓長出五十五種穀物和十二種藥草。另有延續牛群的種子送往月亮淨化，讓失去的生命以不同方式延續。","この創世物語では原初の牛が死ぬと、骨髄から五十五種の穀物と十二種の薬草が生える。牛の種は月で清められ、失われた命が別の形で続いていく。"],
+       source:[["《伊朗百科全書》・原初公牛","イラン百科事典・原初の牛"],"https://www.iranicaonline.org/articles/gaw-iewdad/"]}
+    ]
+  },
+  {
+    kind:"echo", title:["走進火焰，誰來證明妻子說的話？","炎の中で妻の言葉を証しするのは誰か"],
+    common:["丈夫起了疑心，眾目所及的火焰成了回答。","夫に疑いをかけられた妻の言葉を、炎が証しする。"],
+    difference:["木花開耶姬用孩子的平安降生回答身世之疑。悉多則由火神親自抱出，在羅摩面前為她作證。","木花之佐久夜毘売は無事な出産で子の父を示す。シーターの場合は火神が彼女を抱き、ラーマの前で証言する。"],
+    sides:[
+      {keys:["japan:konohanasakuyahime","japan:ninigi","japan:umisachi_note"], version:["《古事記》・烈火中的產屋","『古事記』火中の出産"],
+       text:["只共度一夜就懷了身孕，瓊瓊杵尊因而懷疑孩子的父親是誰。木花開耶姬把產屋封住，親手點火，立誓若是天神之子就能平安出生。三個孩子在烈焰中誕生。","一夜で身ごもったため、邇邇芸命はわが子かと疑った。木花之佐久夜毘売は産屋を塞ぎ、天つ神の子なら無事に生まれると誓って自ら火を放つ。炎の中で三柱の子が生まれた。"],
+       source:[["國學院大學・木花開耶姬","國學院大學・木花之佐久夜毘売"],"https://kojiki.kokugakuin.ac.jp/shinmei/konohananosakuyabime/"]},
+      {keys:["india:sita","india:agni","india:rama"], version:["《羅摩衍那》・火神交還悉多","『ラーマーヤナ』火神とシーター"],
+       text:["火神阿耆尼從燃燒的柴堆中現身，懷裡抱著毫髮無傷的悉多，連衣飾和花鬘也完好如初。他告訴羅摩，悉多即使被帶走，心意也從未改變。","燃える薪の中から火神アグニがシーターを抱いて現れる。衣も花輪も損なわれていない。連れ去られても彼女の心は夫から離れなかったとラーマに告げる。"],
+       source:[["《羅摩衍那》戰爭篇第 118 章","『ラーマーヤナ』戦争篇第118章"],"https://www.valmikiramayan.net/utf8/yuddha/sarga118/yuddharoman118.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:["下海借寶的人，回到岸上時多了什麼本事？","海の宮から持ち帰った宝で、何ができるようになったか"],
+    common:["失去釣鉤的獵人與找不到趁手兵器的猴王，都把難題帶到了海神面前。","釣り針をなくした狩人も、手に合う武器が欲しい猿王も、海の宮を訪ねる。"],
+    difference:["海神主動教山幸彥如何制伏兄長。悟空則在龍宮自己試出鐵棒能隨心變化。","海神は山幸彦に兄を制する方法を教える。悟空は龍宮で自ら鉄棒の不思議な性質を試す。"],
+    sides:[
+      {keys:["japan:hoori","japan:hoderi","japan:owatatsumi"], version:["《古事記》・潮水的兩顆寶珠","『古事記』塩盈珠と塩乾珠"],
+       text:["山幸彥借來的釣鉤掉進海裡，海幸彥只肯收回原物。弟弟從海神那裡帶回釣鉤和兩顆寶珠。兄長來攻時，他用一顆使水漲起，等兄長求饒，再用另一顆退潮救人。","兄が求めたのは貸した釣り針そのもの。山幸彦はそれに加え、海神から二つの珠を授かる。攻めてきた兄を塩盈珠で溺れさせ、詫びると塩乾珠で水を引かせて救った。"],
+       source:[["國學院大學・火照命","國學院大學・火照命"],"https://kojiki.kokugakuin.ac.jp/shinmei/hoderinomikoto/"]},
+      {keys:["china:sun_wukong","china:aoguang","china:ruyi_staff"], version:["《西遊記》第三回・龍宮試寶","『西遊記』第三回・龍宮での試し"],
+       text:["敖廣拿出的兵器，孫悟空一件件嫌輕。到了海藏，兩頭有金箍的鐵棒終於讓他動心。他嫌太粗太長，話音一落，棒身竟真的縮小了。","敖広の出す武器を次々に軽すぎると退けた悟空は、海の蔵で両端に金の輪のある鉄棒を見つける。もう少し細く短ければと口にしたとたん、棒はその通りに縮んだ。"],
+       source:[["《西遊記》第三回","『西遊記』第三回"],"https://zh.wikisource.org/zh-hant/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC003%E5%9B%9E"]}
+    ]
+  },
+  {
+    kind:"echo", title:["海上有人伸手要東西，船家為何先把器具弄壞？","海で柄杓を求められたら、なぜ底を抜いて渡すのか"],
+    common:["幽靈出現在船邊，能用來舀水、驅敵的東西都得換個用法。","船に亡霊が迫った時、水を汲む道具も敵を防ぐ武器も普段どおりには使えない。"],
+    difference:["霞浦的船家要防幽靈把水舀進船。能劇裡，弁慶認為對付亡靈該放下刀劍，改用念珠。","霞ヶ浦の船人は水を汲み込まれない工夫をする。能の弁慶は亡霊に太刀は通じないと数珠を手に取る。"],
+    sides:[
+      {keys:["yokai:funayurei"], version:["霞浦・借水瓢的船幽靈","霞ヶ浦・柄杓を借りる船幽霊"],
+       text:["傳說下雨的傍晚，三叉沖會浮現一艘船，有人伸手來借水瓢。若照辦，幽靈就會把水舀進你的船裡。當地人過這片水域，會先備好一把沒有底的水瓢。","雨の夕方、三叉沖に幽霊船が現れ、柄杓を貸せと手を伸ばす。渡すと水を汲み入れられ、船を沈められる。そこで通りかかる船には底の抜けた柄杓を用意したという。"],
+       source:[["國際日本文化研究中心・船幽靈 1230148","日文研・船幽霊 1230148"],"https://www.nichibun.ac.jp/cgi-bin/YoukaiDB3/youkai_card.cgi?ID=1230148"]},
+      {keys:["yoshitsune:ys_tomomori","yoshitsune:ys_funabenkei","yoshitsune:ys_benkei"], version:["能《船弁慶》・海上的薙刀","能『船弁慶』海上の薙刀"],
+       text:["平知盛的怨靈揮舞薙刀，義經拔刀迎戰。弁慶認為這樣無法克敵，揉動念珠，向五大明王祈禱。追船的亡靈才隨潮水退向遠海。","平知盛の怨霊が薙刀を振るい、義経が太刀で応じる。弁慶はそれではかなうまいと数珠を揉み、五大明王に祈る。亡霊はようやく潮に引かれて沖へ消える。"],
+       source:[["能樂協會・船弁慶","能楽協会・船弁慶"],"https://www.nohgaku.or.jp/guide/commentary_funabenkei"]}
+    ]
+  },
+  {
+    kind:"echo", title:["剛才向我哭訴的人，臉孔究竟是怎麼來的？","目の前の女の顔はどこから来たのか"],
+    common:["夜路上的商人和清晨出門的王生，都被一名女子的困境吸引，後來才知道自己看見的臉並不可靠。","夜道の商人も早朝の王生も、困っている様子の女に気を取られ、やがて顔の不確かさを知る。"],
+    difference:["小泉八雲把恐怖寫成五官一再消失。蒲松齡讓王生親眼看見，逼真的五官竟是畫上去的。","小泉八雲の恐怖は目鼻が繰り返し消えることにある。蒲松齢の王生は、顔が描かれるところを目撃する。"],
+    sides:[
+      {keys:["yokai:noppera_bo","yokai:mujina"], version:["小泉八雲〈貉〉・坡道與麵攤","小泉八雲「むじな」坂道と蕎麦屋"],
+       text:["商人想安慰一名掩面哭泣的女子，她一轉身，臉上竟沒有眼鼻嘴巴。他奔向亮著燈的蕎麥麵攤求救，攤販問是不是這個樣子，伸手一抹，自己的臉也變得像顆蛋。","商人が顔を隠して泣く女を慰めようとすると、振り向いた顔には目も鼻も口もない。屋台の灯へ逃げ込むと、蕎麦屋までが自分の顔を撫でて、つるりと卵のような顔になった。"],
+       source:[["小泉八雲《怪談》英文原著","小泉八雲『怪談』英語原文"],"https://www.gutenberg.org/cache/epub/1210/pg1210-images.html"]},
+      {keys:["china:painted_skin_ghost","china:painted_human_skin","china:wangsheng_painted"], version:["蒲松齡〈畫皮〉・窗外偷看","蒲松齢「画皮」窓の外から"],
+       text:["王生帶一名自稱逃離苦境的女子回家。道士提醒他身上有邪氣，他起初還不信。回去隔窗一看，房中青面利齒的鬼正把人皮鋪在床上，畫好往身上一披，又成了那位女子。","つらい境遇から逃げたという女を連れ帰った王生は道士の忠告を疑う。窓から覗くと、青い顔に鋭い歯の鬼が寝台に人皮を広げて彩り、それをまとうと先ほどの女になった。"],
+       source:[["《聊齋志異》卷一・畫皮","『聊斎志異』巻一「画皮」"],"https://zh.wikisource.org/zh-hant/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC01%E5%8D%B7"]}
+    ]
+  },
+  {
+    kind:"echo", title:["丈夫揭穿妻子的身分，為什麼一人說了句話，一人得拿一隻缽？","妻の正体を明かしたのは、昔話か、それとも鉢か"],
+    common:["異類與人結成夫妻，家中的一個舉動就使婚姻走到盡頭。","人と人ならぬ者の夫婦が、家の中の出来事を境に別れを迎える。"],
+    difference:["巳之吉無意間說破禁忌，雪女因孩子而放他一命。許宣卻已決定求法海出手，親手執行了收伏的第一步。","巳之吉は知らずに禁を破り、雪女は子を思って命を許す。許宣は法海に助けを求め、自ら妻を封じにかかる。"],
+    sides:[
+      {keys:["yokai:yukionna"], version:["小泉八雲〈雪女〉・燈下的往事","小泉八雲「雪女」灯の下の昔話"],
+       text:["巳之吉望著妻子阿雪，想起當年雪夜饒他性命的女子，忘了自己答應過絕不說出口。阿雪承認那就是自己。看在熟睡的孩子們份上，她沒有殺他，留下叮嚀便消失了。","巳之吉は妻のお雪を見て、雪の晩に命を助けられた話をしてしまう。口止めしたのは自分だと明かしたお雪は、眠る子らに免じて彼を許し、子を大事にと言い残して消えた。"],
+       source:[["小泉八雲《怪談》英文原著","小泉八雲『怪談』英語原文"],"https://www.gutenberg.org/cache/epub/1210/pg1210-images.html"]},
+      {keys:["china:bainiangzi_huaben","china:xuxuan_huaben","china:bowl_white_snake"], version:["《警世通言》・白娘子永鎮雷峰塔","『警世通言』白娘子と雷峰塔"],
+       text:["許宣依照法海的指示，從背後把缽盂罩在白娘子頭上。在這篇話本裡，白娘子恢復蛇身，同行的小青則現出青魚原形，法海把兩者一起收入缽中。","許宣は法海の教えどおり、背後から白娘子の頭に鉢をかぶせる。この話では白娘子は白蛇に、小青は青い魚に戻る。法海は二匹を鉢に収めた。"],
+       source:[["《警世通言》卷二十八","『警世通言』巻二十八"],"https://zh.wikisource.org/zh-hant/%E8%AD%A6%E4%B8%96%E9%80%9A%E8%A8%80/%E7%AC%AC28%E5%8D%B7"]}
+    ]
+  },
+  {
+    kind:"echo", title:["頭顱離開身體，還能做出最後一擊嗎？","体を離れた首にはまだ力が残るのか"],
+    common:["冒險者帶著一顆頭離開險地。到了人群中，這顆頭又決定了誰是加害者。","危地を脱した主人公は首を携えて人里に出る。そこで今度は、誰が人を害したのかが問われる。"],
+    difference:["僧人想甩掉咬住衣袖的頭，反而成了嫌犯。珀耳修斯刻意讓逼迫母親的人看見美杜莎。","僧は袖の首を外せず、殺人を疑われる。ペルセウスは母を苦しめた王にわざとメドゥーサの顔を見せる。"],
+    sides:[
+      {keys:["yokai:rokurokubi"], version:["小泉八雲〈轆轤首〉・衣袖的牙印","小泉八雲「ろくろ首」袖に食い込む歯"],
+       text:["八雲筆下的頭會脫離身體飛行。僧人回龍與飛頭交手，一顆頭咬住他的左袖，死後牙關仍不鬆開。回龍就這樣走進人煙稠密之處，官府要他交代這樁疑似命案。","八雲の話では首が体を離れて飛ぶ。僧の回龍に襲いかかった首は左の袖に食いつき、死んでも顎が開かない。そのまま人里へ出た回龍は、役人に人殺しを疑われる。"],
+       source:[["小泉八雲《怪談》英文原著","小泉八雲『怪談』英語原文"],"https://www.gutenberg.org/cache/epub/1210/pg1210-images.html"]},
+      {keys:["greek:medusa","greek:perseus","greek:athena"], version:["《書庫》・回到塞里福斯島","『ビブリオテーケー』セリポス島への帰還"],
+       text:["珀耳修斯發現母親為躲避國王而逃到祭壇。他走進宮殿，自己轉開臉，向聚會眾人展示美杜莎的頭，見者立刻化為石像。後來雅典娜把這顆頭安在盾牌中央。","母が王の乱暴を逃れて祭壇に身を寄せたと知り、ペルセウスは宮殿へ向かう。自分は顔を背けて首を示し、見た者を石に変えた。後にアテナはその首を盾の中央に据えた。"],
+       source:[["阿波羅多洛斯《書庫》第二卷","アポロドロス『ビブリオテーケー』第二巻"],"https://www.theoi.com/Text/Apollodorus2.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:["蜘蛛撒下天羅地網，誰還能循線反追？","蜘蛛の糸を浴びた後、どうやって敵を追うのか"],
+    common:["人形的妖怪突然吐絲，武藝高強的人也失去了動作的空間。","人の姿の妖怪が糸を放ち、腕自慢の者も動きを封じられる。"],
+    difference:["能劇裡追兵靠的是另一條線索，受傷的蜘蛛留下血跡。《西遊記》刻意把八戒被絆倒的每一步都寫成笑料。","能で追手を導くのは糸ではなく血の跡。『西遊記』は八戒が足を取られるたびに転び方を変えて笑わせる。"],
+    sides:[
+      {keys:["yokai:tsuchigumo"], version:["能《土蜘蛛》・古塚的入口","能『土蜘蛛』古塚への道"],
+       text:["源賴光臥病時，一個可疑的僧人走近，忽然向他擲出蛛絲。賴光拔刀斬傷對方，怪僧撒網消失。趕來的武士順著血跡追查，終於找到土蜘蛛棲身的古塚。","病床の源頼光に怪僧が糸を投げかける。頼光が太刀で斬りつけると僧は網を投げて消えた。駆けつけた独武者は血の跡をたどり、土蜘蛛の潜む古塚を突き止める。"],
+       source:[["能樂協會・土蜘蛛","能楽協会・土蜘蛛"],"https://www.nohgaku.or.jp/encyclopedia/program_db/tsuchigumo"]},
+      {keys:["china:bajie_xiyou"], version:["《西遊記》第七十二回・盤絲洞","『西遊記』第七十二回・盤糸洞"],
+       text:["蜘蛛精從肚臍冒出絲繩，在亭上結成大篷，把豬八戒扣在裡面。上方封住，腳下也全是絆索。他左跌右撞，剛爬起來又翻了個跟頭，最後連爬都爬不動。","蜘蛛の妖怪たちは臍から糸を繰り出し、亭を覆う大きな天幕で猪八戒を包む。足元にも糸が張り巡らされ、起きては転び、とうとう這うこともできなくなった。"],
+       source:[["《西遊記》第七十二回","『西遊記』第七十二回"],"https://zh.wikisource.org/zh-hant/%E8%A5%BF%E9%81%8A%E8%A8%98/%E7%AC%AC072%E5%9B%9E"]}
+    ]
+  },
+  {
+    kind:"echo", title:["船隊走不了時，誰得為風浪付出代價？","船が進めない時、風波の代償を払うのは誰か"],
+    common:["航行受阻，人們把平息神怒的希望放在一位女子身上。","航海が阻まれた時、一人の女性の運命に船出がかかる。"],
+    difference:["走水傳說把焦點留給自願入海的弟橘媛和漂回來的梳子。保薩尼亞斯記下的奧利斯傳說，則讓女神在最後一刻調換祭品。","走水では自ら海に入った弟橘比売と流れ着いた櫛を語り、アウリスの一伝では女神が祭壇の供犠をすり替える。"],
+    sides:[
+      {keys:["japan:ototachibana","japan:yamatotakeru"], version:["《古事記》與走水神社・七日後的梳子","『古事記』と走水神社・七日後の櫛"],
+       text:["日本武尊渡海時遇上風浪，弟橘媛為平息海神而投海。船終於能繼續前行。七天後，她的一把梳子漂到岸邊，人們拾起梳子，為她築陵安放。","倭建命の船が波に阻まれ、弟橘比売が海神を鎮めようと海に入った。船は進めるようになり、七日後に櫛が浜へ流れ着く。人々は櫛を拾い、御陵を造って納めた。"],
+       source:[["國學院大學・走水神社","國學院大學・走水神社"],"https://kojiki.kokugakuin.ac.jp/jinjya/hashirimizujinja/"]},
+      {keys:["greek:iphigeneia","greek:artemis"], version:["保薩尼亞斯筆下的奧利斯祭壇","パウサニアスの記すアウリスの祭壇"],
+       text:["希臘人的船隊困在奧利斯。依照先知卡爾卡斯的指示，眾人正要在祭壇上獻出伊菲革涅亞，阿耳忒彌斯卻換上一頭鹿，讓鹿代替少女成為祭品。","アウリスで船出を待つギリシア勢が、予言者カルカスの言葉に従いイピゲネイアを捧げようとすると、アルテミスは身代わりの鹿を祭壇に置いた。"],
+       source:[["保薩尼亞斯《希臘志》第九卷","パウサニアス『ギリシア案内記』第九巻"],"https://www.theoi.com/Text/Pausanias9A.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"剛出生就全副武裝，第一個要面對誰？",
+    common:"眾神沒有等孩子長大。出生的瞬間，戰士已帶著兵器站在大家面前。",
+    difference:"雅典娜舉矛時，眾神和天地都為之震動。蛇山上的新生兒則立刻捲進一場要奪走母親性命的家族衝突。",
+    sides:[
+      {keys:["aztec:az_coatlicue","aztec:az_huitzilopochtli","aztec:az_coyolxauhqui","aztec:az_coatepec"], version:"墨西加的蛇山・為母親而戰",
+       text:"科阿特利庫埃懷孕後，女兒科約爾紹基率兄弟前來殺她。維齊洛波奇特利就在此刻出生，已穿戴齊整，手持兵器。他擊敗姊姊，將她從山上拋下。",
+       source:["Smarthistory・特諾奇提特蘭大神廟","https://smarthistory.org/templo-mayor-at-tenochtitlan-the-coyolxauhqui-stone-and-an-olmec-mask/"]},
+      {keys:["greek:athena","greek:zeus"], version:"《荷馬讚歌》第二十八首・持矛的女神",
+       text:"雅典娜從宙斯頭上躍出，一身金甲熠熠生輝。她站到父親面前揮動長矛，奧林帕斯山動搖，大地發出聲響，海浪也翻騰起來。讚歌讓整個世界見證她的降生。",
+       source:["《荷馬讚歌》第二十八首・雅典娜","https://www.theoi.com/Text/HomericHymns3.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"變成兩株玉米、再變成一條水中生物，能躲過追捕嗎？",
+    common:"追捕者得在不斷變化的外形裡認出同一個對象。",
+    difference:"修洛特爾逃的是自己的死期。墨涅拉奧斯抓住海中老人，為的是問清楚自己回不了家的原因。",
+    sides:[
+      {keys:["aztec:az_xolotl_escape","aztec:az_xolotl"], version:"《佛羅倫斯抄本》・藏身作物之間",
+       text:"修洛特爾先躲進田裡，變成一根長出兩株的玉米，又在龍舌蘭間變成一株雙身的龍舌蘭。最後他入水化作美西螈，還是被找了出來，沒能逃過死亡。",
+       source:["《佛羅倫斯抄本》第七冊第 6 葉背面","https://florentinecodex.getty.edu/es/book/7/folio/6v"]},
+      {keys:["greek:proteus","greek:menelaos"], version:"《奧德賽》第四卷・海豹群裡的埋伏",
+       text:"墨涅拉奧斯和同伴披著海豹皮，混進海豹群中等待普羅透斯。老人被抓住，接連變成獅子、蛇、豹、野豬，甚至變成水和樹。眾人始終不肯鬆手，終於等到他恢復原貌答話。",
+       source:["荷馬《奧德賽》巴特勒英譯","https://www.gutenberg.org/files/1727/1727-h/1727-h.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"在石頭上刻下世界的年紀，應該從哪一天算起？",
+    common:"太陽石和瑪雅銘文都把眼前的日子放進比王朝更久遠的時間裡。",
+    difference:"墨西加的石雕在中心周圍排出過去的四個時代。瑪雅銘文則給久遠的創世事件安上一個可以換算的日期。",
+    sides:[
+      {keys:["aztec:az_sun_stone","aztec:az_movement_sun","aztec:az_suns"], version:"墨西加太陽石・四運動",
+       text:"順著石雕中央向外讀，可以認出代表當前太陽的「四運動」。圍著中央的四個區塊還各有一個名字，分別指向已經結束的四個太陽。現在這一輪世界也有前史。",
+       source:["Smarthistory・太陽石","https://smarthistory.org/the-sun-stone-the-calendar-stone-aztec/"]},
+      {keys:["maya:my_classic_creation_date"], version:"古典瑪雅・寫在石雕與陶器上的開端",
+       text:"一些石雕和陶器上的銘文把重要創世事件繫於一個神話日期，常換算為西元前 3114 年 8 月 11 日左右。這個日期比記下它的城市和文字都古老得多，寫的是神話中的時間。",
+       source:["大都會藝術博物館・瑪雅藝術中的神祇","https://www.metmuseum.org/zh/exhibitions/gods-divinity-maya-art/visiting-guide"]}
+    ]
+  },
+  {
+    kind:"echo", title:"月亮裡那隻兔子，手上拿的是什麼？",
+    common:"同樣看見月中的兔影，一面銅鏡與一頁抄本留下了兩種回答。",
+    difference:"唐鏡給兔子安排了一份差事。《佛羅倫斯抄本》講的則是它的輪廓怎麼留在月面上。",
+    sides:[
+      {keys:["china:jade_rabbit","china:change"], version:"唐代銅鏡・搗藥的玉兔",
+       text:"翻到鏡背，嫦娥身旁還有蟾蜍與兔子。兔子有杵也有臼，正在研磨長生藥的材料。鏡面映照人間，背面卻把嫦娥奔月之後的生活留了下來。",
+       source:["大都會藝術博物館・唐代嫦娥玉兔鏡","https://www.metmuseum.org/art/collection/search/61405"]},
+      {keys:["aztec:az_moon_rabbit"], version:"《佛羅倫斯抄本》第七冊・留痕",
+       text:"抄本用眾神的一次玩笑解釋月亮的樣子。眾神把兔子打在月亮的臉上，兔形就此印在上頭。這個版本說明的是一個看得見的印記，沒有安排兔子在月中製藥。",
+       source:["《佛羅倫斯抄本》第七冊第 2 葉背面~『フィレンツェ絵文書』第七巻二葉裏","https://florentinecodex.getty.edu/book/7/folio/2v"]}
+    ]
+  },
+  {
+    kind:"echo", title:"雷雨之神手裡的兵器，還有自己的身分嗎？",
+    common:"雨神舉斧、雷神掄鎚，天空的力量都變成手裡能揮動的東西。",
+    difference:"查克的斧頭有時直接呈現另一位神的樣子。索爾的鎚子則有專名，還有鍛造者親口保證的本領。",
+    sides:[
+      {keys:["maya:my_chahk","maya:my_kawiil"], version:"古典瑪雅・化作斧頭的閃電",
+       text:"低地城鎮既仰賴降雨補充水庫，又得承受狂風暴雨。掌管風雨的查克常被畫成高舉斧頭的樣子。仔細看斧頭，有時還能認出閃電神卡維爾的形貌。",
+       source:["大都會藝術博物館・風暴與閃電之神","https://www.metmuseum.org/ja/exhibitions/gods-divinity-maya-art/visiting-guide"]},
+      {keys:["norse:thor","norse:mjolnir"], version:"北歐故事改寫・交到索爾手中的鎚子",
+       text:"布洛克把鎚子交給索爾，說它能擊破高山，丟得再遠也會回到手中。諸神評選禮物時，想到霜巨人的威脅，便知道這件武器能替大家做什麼。",
+       source:["《北方人講述的故事》・諸神的禮物","https://www.gutenberg.org/cache/epub/29551/pg29551-images.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"蛇抬起頭來，誰從牠的嘴邊現身？",
+    common:"王室圖像裡的蛇都抬起了頭，觀看的位置卻很不一樣。",
+    difference:"埃及的眼鏡蛇護住佩戴者的額頭。雅克斯奇蘭的蛇張口顯現一名武裝人物，人物身分仍有不同解讀。",
+    sides:[
+      {keys:["egypt:uraeus_note","egypt:wadjet"], version:"埃及王冠聖蛇・展開的頸部",
+       text:"瓦吉特以眼鏡蛇形象出現。戴到君王額前時，蛇頭昂起，頸部張開，彷彿隨時能迎擊。現存這件小小的王室飾物，是以金和金銀合金的薄片、細條組成的。",
+       source:["大都會藝術博物館・王冠聖蛇","https://www.metmuseum.org/art/collection/search/546039"]},
+      {keys:["maya:my_lintel25_serpent","maya:my_lintel25_ancestor"], version:"雅克斯奇蘭第 25 號門楣・蛇口的人影",
+       text:"門楣把王后儀式中的異象刻在石上。蛇口現出一個持盾、握矛、頭戴戰盔的人物。研究者有的把他解作祖先，有的認為可能是國王，光憑武裝仍無法斷定。",
+       source:["Smarthistory・雅克斯奇蘭的門楣","https://smarthistory.org/yaxchilan-lintels/"]}
+    ]
+  },
+  {
+    kind:"echo", title:"保護孩子的神，怎麼長著令人害怕的面孔？",
+    common:"危險的力量也能轉過來守護母子。兩件小型文物各自留下了辨認守護者的線索。",
+    difference:"埃及護神把幾種動物的特徵集於一身。鬼子母神令人畏懼的地方在於她皈依前的故事，畫面上反而正在哺乳。",
+    sides:[
+      {keys:["egypt:taweret"], version:"聖甲蟲上的塔沃里特",
+       text:"一頭直立的河馬，帶著獅子的鬃毛與爪、鱷魚的尾巴，腹部如同孕婦。博物館據此推測這是保護產婦與孩子的塔沃里特。她腳前還刻著表示保護的象形文字。",
+       source:["大都會藝術博物館・塔沃里特與哈托爾聖甲蟲","https://www.metmuseum.org/art/collection/search/553379"]},
+      {keys:["buddhism:deva_hariti"], version:"犍陀羅圓形浮雕・鬼子母神",
+       text:"鬼子母神曾奪取別人的孩子為食，經佛陀教化後成為兒童的守護者。這件浮雕選了另一個時刻，讓她坐在兩旁有蓮花的寶座上，正把一個孩子抱在懷中餵奶。",
+       source:["大都會藝術博物館・鬼子母神浮雕","https://www.metmuseum.org/art/collection/search/38221"]}
+    ]
+  },
+  {
+    kind:"echo", title:"孩子站在毒物身上，河水還能放心碰嗎？",
+    common:"兩件作品都讓孩子站上危險動物的身體，水與毒也都進了故事。",
+    difference:"孟加拉畫作中的黑天要解除河流的威脅。古埃及人則相信讓水流過荷魯斯石碑，能把神明的保護帶給傷者。",
+    sides:[
+      {keys:["india:krishna"], version:"孟加拉畫作・黑天降伏蛇王",
+       text:"蛇王迦利耶毒害牧民洗浴的亞穆納河。村民向黑天求助，希望河水恢復潔淨。畫家把勝負濃縮在一個動作裡，黑天已在蛇王帶血的頸冠上跳起舞來。",
+       source:["大都會藝術博物館・黑天降伏迦利耶","https://www.metmuseum.org/art/collection/search/624580"]},
+      {keys:["egypt:horus","egypt:bes"], version:"埃及的荷魯斯石碑・流過圖像的水",
+       text:"幼年荷魯斯踩著兩條鱷魚，手中抓住蛇、蠍等危險動物，頭上還有貝斯的面孔。部分同類石碑有使用說明，記錄古埃及人如何把流過石碑的水用於對抗蛇毒和蠍毒的儀式。",
+       source:["大都會藝術博物館・荷魯斯魔法石碑","https://www.metmuseum.org/art/collection/search/545766"]}
+    ]
+  },
+  {
+    kind:"echo", title:"為什麼四個空罐和四尊武像，都能守住一處要地？",
+    common:"成組出現的守護者，能讓人從擺設看出受保護的範圍。",
+    difference:"內臟罐即使不再盛裝器官，仍可代表荷魯斯四子的守護。四天王守的是方位，在佛殿裡也圍繞著主尊。",
+    sides:[
+      {keys:["egypt:four_sons"], version:"埃及第三中間期・裝不下內臟的罐子",
+       text:"狒狒頭蓋子能掀開，罐內卻小得放不下一個器官。當時有把處理好的內臟放回遺體的做法，但仍隨葬一組四罐，讓荷魯斯四子繼續護衛死者。",
+       source:["大都會藝術博物館・狒狒頭內臟罐","https://www.metmuseum.org/art/collection/search/559935"]},
+      {keys:["buddhism:four_kings_note"], version:"日本平安時代・四天王立像",
+       text:"四天王各守一個方向。在日本佛殿常見的配置裡，四位身披甲冑、分持兵器的武將圍繞主壇，有時還踏著降伏的邪鬼。站位本身就說明了他們的職責。",
+       source:["大都會藝術博物館・平安時代四天王像","https://www.metmuseum.org/art/collection/search/49116"]}
+    ]
+  },
+  {
+    kind:"adoption", title:"替國王造金字塔的人，為何會與希臘醫神相認？",
+    common:"希臘人曾把埃及的印和闐與自己求醫時敬奉的阿斯克勒庇俄斯相提並論。",
+    difference:"印和闐的記憶從主持工程的官員擴展到神格。希臘的療癒聖地則留下神像和求助者夜宿之處的記錄。",
+    sides:[
+      {keys:["egypt:imhotep"], version:"托勒密時代・印和闐坐像",
+       text:"印和闐曾主持早期大型石造金字塔工程。後人尊他為書寫與智慧的庇護者，又向他祈求解除病痛和不孕。到了這尊坐像的年代，他已擁有自己的祭祀，希臘人也把他比作本國醫神。",
+       source:["大都會藝術博物館・印和闐坐像","https://www.metmuseum.org/art/collection/search/548300"]},
+      {keys:["greek:asklepios"], version:"《希臘志》・埃皮達魯斯的醫神聖所",
+       text:"保薩尼亞斯記下神像一手持杖，另一手伸向蛇頭上方，旁邊臥著一隻狗。他又指出神殿對面有供求助者睡眠的地方。從造像走到殿外，仍能看出信眾來這裡的目的。",
+       source:["保薩尼亞斯《希臘志》第二卷","https://www.theoi.com/Text/Pausanias2B.html"]}
+    ]
+  },
+  {
+    kind:"adoption", title:"伊俄走到埃及後，頭上的牛角讓人想起了誰？",
+    common:"兩位希臘語作者都把伊俄和伊西斯放在一起，一位講流浪的終點，一位請讀者比較畫像。",
+    difference:"《書庫》把名字的對應寫入伊俄在埃及的生活。希羅多德比較的是女性形象和牛角，並沒有把兩地所有故事合成一部。",
+    sides:[
+      {keys:["greek:io"], version:"《書庫》第二卷・伊俄的長路",
+       text:"伊俄化成白牛，被牛虻驅趕，四處奔走。她又為失去的兒子走遍敘利亞一帶，找到孩子後回到埃及。故事說她在當地為得墨忒耳立像，並把她的名字和伊西斯相連。",
+       source:["阿波羅多洛斯《書庫》第二卷","https://www.theoi.com/Text/Apollodorus2.html"]},
+      {keys:["egypt:isis"], version:"希羅多德《歷史》第二卷第 41 節・牛角",
+       text:"說到埃及人如何看待母牛時，希羅多德借希臘讀者熟悉的畫面作說明。伊西斯的像是一名長著牛角的女子，和希臘人畫伊俄的方式相似。",
+       source:["伊利諾大學藏《歷史》第二卷・牛角女神","https://brittlebooks.library.illinois.edu/brittlebooks_open/Books2009-05/hero0001hisher/hero0001hisherv00001/hero0001hisherv00001.pdf#page=142"]}
+    ]
+  },
+  {
+    kind:"adoption", title:"提豐怎麼從宙斯的對手變成宴會的主人？",
+    common:"希臘文獻會用提豐這個名字講述埃及賽特的故事。讀到同一個名字，得先看看他正在對付誰。",
+    difference:"希臘詩歌把他寫成能以許多聲音威脅天界的怪物。普魯塔克筆下，他會偷偷量身、安排同謀，耐心等待賓客上鉤。",
+    sides:[
+      {keys:["greek:typhon","greek:zeus"], version:"赫西俄德等希臘文獻・眾口發聲的提豐",
+       text:"提豐肩膀上長出許多蛇頭，每個頭都能發出聲音，有時像神，有時像牛、獅子或犬隻。面對這位足以爭奪天地統治權的敵手，宙斯動用了雷霆。",
+       source:["Theoi・提豐原典選讀","https://www.theoi.com/Gigante/Typhoeus.html"]},
+      {keys:["egypt:set","egypt:osiris"], version:"普魯塔克《論伊西斯與歐西里斯》・宴席的賭注",
+       text:"作者用提豐之名稱呼設宴的人。他先暗量歐西里斯的身材，做了裝飾華美的箱子，又說誰躺進去正合適，就把箱子送誰。客人輪流試躺，一場謀殺因此看來像是遊戲。",
+       source:["普魯塔克《論伊西斯與歐西里斯》13","https://atlas.perseus.tufts.edu/library/passage/urn%3Acts%3AgreekLit%3Atlg0007.tlg089.perseus-eng3%3A10-14/"]}
+    ]
+  },
+  {
+    kind:"echo", title:"公主換了身分，戀人要到哪一刻才認得她？",
+    common:"女子以武裝或男性身分行動，重逢時，眼前這張臉已不足以讓情人相認。",
+    difference:"爪哇的故事讓公主經歷變身，打敗入侵者才恢復原貌。英格蘭歌謠只需要一句熟悉的邀請。",
+    sides:[
+      {keys:["panji:pj_kuda_identity","panji:pj_klana","panji:pj_reunion"], version:"爪哇戲本・庫達・納拉旺薩",
+       text:"旃陀羅姬拉娜失蹤後變成名叫庫達・納拉旺薩的男子。外來的克拉納又帶著妖眾闖入。直到潘吉打敗克拉納一行，公主才以原來的模樣回到他身邊。",
+       source:["萊頓大學特藏・潘吉的抄本與演出","https://www.leidenspecialcollectionsblog.nl/articles/the-elusive-panji-pops-up-in-leiden"]},
+      {keys:["robinhood:rh_marian","robinhood:rh_robin"], version:"柴爾德歌謠第 150 首・林中比劍",
+       text:"瑪麗安帶齊弓箭、劍和盾去找羅賓漢。兩人都換了裝束，狹路相逢反倒拔劍打了一個多鐘頭。羅賓漢開口邀她入夥，她聽出戀人的聲音，這才表明身分。",
+       source:["Child 150・〈羅賓漢與瑪麗安〉公版歌謠","https://sacred-texts.com/neu/eng/child/ch150.htm"]}
+    ]
+  },
+  {
+    kind:"echo", title:"同一位英雄換了名字，抄本還算同一部作品嗎？",
+    common:"在世界記憶名錄裡，東南亞的兩位英雄都留下不只一份文本。",
+    difference:"潘吉的名字和身分會隨故事而變。漢都亞的例子可以反過來讀，從同一個書名找到兩份有各自館藏編號的實物。",
+    sides:[
+      {keys:["panji:pj_manuscripts","panji:pj_panji","panji:pj_candra"], version:"《潘吉故事》・跟著海商走的故事群",
+       text:"潘吉找尋旃陀羅姬拉娜，一路改裝、換名，最後再與公主團聚。這組故事隨海上往來從爪哇流傳到峇里、馬來世界與東南亞大陸，辨認它時得看離散與重逢的情節。",
+       source:["UNESCO 世界記憶・潘吉故事抄本","https://www.unesco.org/en/memory-world/panji-tales-manuscripts?hub=1081"]},
+      {keys:["hangtuah:ht_memory","hangtuah:ht_mss1658","hangtuah:ht_mss1713"], version:"《漢都亞傳》・馬來西亞國家圖書館",
+       text:"漢都亞既是效忠君主的勇士，也是作品用來描寫馬六甲盛時的人物。馬來西亞國家圖書館保存兩份抄本，編號分別為 MSS 1658 和 MSS 1713。兩個編號指向兩件藏品。",
+       source:["UNESCO 世界記憶・漢都亞傳","https://www.unesco.org/en/memory-world/hikayat-hang-tuah"]}
+    ]
+  },
+  {
+    kind:"echo", title:"王子成了村裡的青年，英雄還能替今天的人做什麼？",
+    common:"英雄故事在現場演出時，可以直接回應觀眾眼前的生活。",
+    difference:"爪哇偶戲改換主角的身分來談災害。格薩爾的歌者則依場合選取史詩裡相應的段落。",
+    sides:[
+      {keys:["panji:pj_biyung_bibi","panji:pj_heritage"], version:"萊頓演出見聞・《潘吉・比勇・比比》",
+       text:"演出中，出身高貴的潘吉化為尋常的村中青年，以這個身分向面對火山爆發、乾旱與地震的鄉親進言。戲名裡的「比勇・比比」還是當地人稱呼默拉皮火山的名字。",
+       source:["萊頓大學特藏・潘吉的抄本與演出","https://www.leidenspecialcollectionsblog.nl/articles/the-elusive-panji-pops-up-in-leiden"]},
+      {keys:["gesar:gs_tradition","gesar:gs_bards"], version:"《格薩爾》・為新生兒唱的章節",
+       text:"一個家庭有孩子出生，歌者可以選唱格薩爾降世的段落。聽眾此刻迎接的孩子，和歌裡剛來到人間的英雄，就在同一場演唱裡相遇。",
+       source:["UNESCO 非物質文化遺產・格薩爾說唱傳統","https://ich.unesco.org/en/RL/gesar-epic-tradition-00204?RL=00204"]}
+    ]
+  },
+  {
+    kind:"echo", title:"把史詩印成一本書，會漏掉哪些聲音？",
+    common:"兩部長篇史詩都有靠聲音、節奏和身體動作才呈現得出來的部分。",
+    difference:"姆溫多的雙語本讓讀者追索一次演述留下的文字。瑪納斯傳統還講述一個人如何受到召喚，成為下一位說唱者。",
+    sides:[
+      {keys:["mwindo:mw_edition","mwindo:mw_objects"], version:"《姆溫多史詩》・散文中的歌和諺語",
+       text:"加州大學出版社的雙語本記錄尼揚加族人演唱、敘述和表演的英雄故事。散文敘事之間穿插詩行、歌和諺語，聽眾會隨著講述人的聲音，一再從敘述走進歌唱。",
+       source:["加州大學出版社・《姆溫多史詩》演述本","https://www.ucpress.edu/books/the-mwindo-epic-from-the-banyanga/epub-pdf"]},
+      {keys:["manas:mn_heritage"], version:"《瑪納斯》三部曲・從一場夢開始",
+       text:"說唱者有時把預示來臨的夢理解為史詩英雄的召喚。接下這份使命之後，還得跟隨師長口傳學習。正式演述時，節拍、聲調和手勢一起帶出人物所處的年代。",
+       source:["UNESCO 非物質文化遺產・瑪納斯三部曲","https://ich.unesco.org/en/RL/kyrgyz-epic-trilogy-manas-semetey-seytek-00876?RL=00876"]}
+    ]
+  },
+  {
+    kind:"echo", title:"闖到敵人家門口，誰先教英雄破解考驗？",
+    common:"兩位年輕女子都知道父親會怎樣對付外來者，並把破局的辦法交給了對方。",
+    difference:"卡欣多給的是對付冥界試煉的話語。美狄亞先要求伊阿宋許下婚約，再交出護身之物和作戰方法。",
+    sides:[
+      {keys:["mwindo:mw_kahindo","mwindo:mw_muisa","mwindo:mw_mwindo"], version:"《姆溫多史詩》・穆伊薩的女兒",
+       text:"姆溫多追著父親來到地下。冥界主宰穆伊薩曾經幫過他的父親。穆伊薩的女兒卡欣多卻教了來客帶有力量的話語，使他有辦法應付她父親設下的難題。",
+       source:["《姆溫多史詩》演述本導讀","https://arcana.asbn.jp/en/dr-congo/mwindo"]},
+      {keys:["greek:medeia","greek:jason","greek:golden_fleece"], version:"《書庫》・科爾基斯的試煉",
+       text:"美狄亞要伊阿宋發誓帶她回去成婚。她教他在身上和兵器上塗藥，好駕馭噴火的銅蹄牛。等龍牙化成武士，再向人群中拋石，讓他們先彼此打起來。",
+       source:["《書庫》第一卷・伊阿宋","https://www.theoi.com/Text/Apollodorus1.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"擲完骰子，贏家真能決定另一個人的命運嗎？",
+    common:"骰局不只影響坐在場上的兩個人，還牽動一名不在場的親人。",
+    difference:"姆溫多的勝利讓他更接近父親。《摩訶婆羅多》裡，德羅帕蒂用下注的先後順序質疑整場賭局的效力。",
+    sides:[
+      {keys:["mwindo:mw_sheburungu","mwindo:mw_shemwindo"], version:"姆溫多追父・第三個領域",
+       text:"追到曾庇護父親的第三位對手時，姆溫多在一場遊戲中擊敗舍布倫古。導讀特別指出，畢布伊克在一九九二年的敘述裡將它稱為骰戲。接下來父子終於相見。",
+       source:["《姆溫多史詩》演述本導讀","https://arcana.asbn.jp/en/dr-congo/mwindo"]},
+      {keys:["india:yudhishthira","india:draupadi"], version:"《摩訶婆羅多》大會篇・請使者回去問",
+       text:"使者來請德羅帕蒂到會場，說堅戰先輸掉兄弟，再輸掉自己，最後押上了她。她要使者回去問清楚，他先輸掉的是自己還是妻子？若早已失去自由，又憑什麼拿她下注？",
+       source:["《摩訶婆羅多》大會篇・第六十六節","https://sacred-texts.com/book/the-mahabharata-book-2-sabha-parva/section-lxvi"]}
+    ]
+  },
+  {
+    kind:"echo", title:"援軍聽見危急的消息，怎麼還是晚了一步？",
+    common:"戰士守在險地，主力能否及時回援，取決於誰在指揮官身邊解讀戰況。",
+    difference:"王侁把看不清的戰局當成追功的機會。加尼隆卻是早知伏擊計畫，故意把求援聲說成玩笑。",
+    sides:[
+      {keys:["yang:yj_histye","yang:yj_wangshen","yang:yj_panmei"], version:"《宋史》楊業傳・陳家谷口",
+       text:"楊業約定讓步兵與強弩在谷口接應。王侁派人登臺眺望，誤以為契丹軍敗走，急忙離開谷口爭功，潘美沒能制止。楊業從中午苦戰到黃昏，抵達約定地點時已空無一人。",
+       source:["《宋史》卷272・楊業、延昭、文廣及王貴","https://zh.wikisource.org/zh-hant/宋史/卷272"]},
+      {keys:["roland:rl_ganelon","roland:rl_charlemagne","roland:rl_ronceval"], version:"《羅蘭之歌》・被說成獵兔的號聲",
+       text:"查理曼聽見遠方的號聲，知道後衛出了事。加尼隆卻說羅蘭平日追一隻野兔就能吹上一天號，還愛在同伴面前誇口。他要國王把求救聲當成不必回頭的玩鬧。",
+       source:["《羅蘭之歌》牛津本公版英譯（C. K. Scott Moncrieff，1919）","https://www.gutenberg.org/cache/epub/391/pg391-images.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"要守住一座城，嚴冬是幫手還是期限？",
+    common:"守城者和築城者都得算準一個季節還剩下多少時間。",
+    difference:"楊延昭等一夜結冰，就讓薄弱的城牆變得難以攀登。阿斯嘉特的工匠若趕在冬末完工，諸神反而得支付沉重的代價。",
+    sides:[
+      {keys:["yang:yj_histyanzhao"], version:"《宋史》楊延昭傳・一夜冰城",
+       text:"遂城小而欠缺防備，契丹軍圍攻數日。楊延昭召集城中壯丁登城，分發兵甲，又趁天寒把水澆在城上。次日水已凝成又硬又滑的冰，攻城的人再也爬不上去。",
+       source:["《宋史》卷272・楊業、延昭、文廣及王貴","https://zh.wikisource.org/zh-hant/宋史/卷272"]},
+      {keys:["norse:asgard","norse:mason_giant_note"], version:"《散文埃達》・冬季的築城契約",
+       text:"工匠答應只花一個冬天為諸神築起巨人攻不破的城。他白天施工，夜裡讓馬拖來大石。眼看工程將要完成，諸神才驚覺，照約付出的將是芙蕾雅、太陽與月亮。",
+       source:["《散文埃達》布羅德英譯","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"剪下一把頭髮，怎麼牽動了整座軍營和眾神的寶庫？",
+    common:"失去的髮絲都被帶到當事人意料之外的地方，換來了重要的東西。",
+    difference:"蕭太后親自剪髮，卻不曉得真正要用髮的人是誰。希芙被人暗中剪髮，索爾要始作俑者交出賠償。",
+    sides:[
+      {keys:["yang:yj_hair","yang:yj_silang","yang:yj_mengliang","yang:yj_jiaozan"], version:"《楊家府》・駙馬的心病",
+       text:"楊四郎假稱心痛，告訴公主可用太后的髮絲代替藥引。蕭太后立刻剪下一把。他假裝用掉一些，把剩下的交給孟良，再由焦贊星夜送回九龍谷。",
+       source:["《楊家府》第二十七回・孟良入遼求髮","https://zh.wikisource.org/wiki/楊家府世代忠勇通俗演義/27"]},
+      {keys:["norse:sif","norse:loki","norse:thor"], version:"北歐故事改寫・矮人的金絲",
+       text:"洛基剪去希芙的頭髮，惹怒索爾，只得去找矮人。他要的是能在希芙頭上生長的金髮。矮人動手鍛造時，這筆賠償又牽出了替其他神明製作寶物的競賽。",
+       source:["《北方人講述的故事》・諸神的禮物","https://www.gutenberg.org/cache/epub/29551/pg29551-images.html"]}
+    ]
+  },
+  {
+    kind:"echo", title:"箱子抬不動、騎士自稱沒錢，誰手上真有黃金？",
+    common:"急需現金的人和掌握錢財的人彼此試探，能否贖回家業或帶人上路，就在這一步。",
+    difference:"熙德的同行者把沉重的沙子說成黃金。理查爵士反過來先裝作無力償債，等對方親口降價才倒出金錢。",
+    sides:[
+      {keys:["cid:cd_chests","cid:cd_raquel","cid:cd_vidas"], version:"《熙德之歌》・兩只抵押箱",
+       text:"被逐的熙德要養活追隨者，手頭卻沒有足夠的錢。馬丁拿兩只裝沙的重箱去找拉克爾與維達斯，把箱裡的東西說成金銀，又約定一段時間不得開箱，換得六百馬克。",
+       source:["《熙德之歌》三歌・Rose／Bacon 1919公版英譯","https://www.gutenberg.org/files/6088/6088-h/6088-h.htm"]},
+      {keys:["robinhood:rh_richard_lea","robinhood:rh_prior"], version:"派爾《羅賓漢》・修院的債款",
+       text:"理查爵士為抵押的莊園欠下四百鎊。他帶著已經籌到的錢去見修院長，先試探能否寬限。對方答應收三百鎊了結時，爵士才把袋裡的金幣一口氣倒在桌上。",
+       source:["Howard Pyle 1883《羅賓漢快樂冒險》公版全文","https://www.gutenberg.org/cache/epub/10148/pg10148-images.html"]}
+    ]
   }
 ];
 </script>
 <script src="assets/portraits/illustrate.js"></script>
+<script src="assets/stories/catalog.js"></script>
 <script>
 // 專屬 PNG 優先，其他節點由原始資料產生向量小像。
 const NODE_PORTRAITS = {
@@ -26159,7 +26630,15 @@ function crossName(key,ja){
   const custom=LIVE_EDITS[page][id]?.name;
   if(custom) return custom;
   if(ja){
-    const jp={ 'greek:orpheus':'オルフェウス','greek:persephone':'ペルセポネ','yoshitsune:ys_yoshitsune':'源義経','yoshitsune:ys_tengu':'鞍馬大天狗',
+    const jp={
+      'buddhism:guardian_mahakala':'大黒天（マハーカーラ）','buddhism:vaishravana':'多聞天（毘沙門天）','buddhism:maitreya':'弥勒菩薩',
+      'aztec:az_moon_rabbit':'月の兎','persia:primordial_ox':'原初の牛','india:sita':'シーター','india:agni':'アグニ','india:rama':'ラーマ',
+      'yoshitsune:ys_tomomori':'平知盛の怨霊','yoshitsune:ys_funabenkei':'船弁慶','yoshitsune:ys_benkei':'武蔵坊弁慶',
+      'china:painted_skin_ghost':'人皮をまとう鬼','china:painted_human_skin':'彩色した人皮','china:wangsheng_painted':'王生',
+      'china:bainiangzi_huaben':'白娘子','china:xuxuan_huaben':'許宣','china:bowl_white_snake':'法海の鉢','china:bajie_xiyou':'猪八戒',
+      'china:sun_wukong':'孫悟空','china:aoguang':'東海龍王・敖広','china:ruyi_staff':'如意金箍棒',
+      'greek:medusa':'メドゥーサ','greek:perseus':'ペルセウス','greek:athena':'アテナ','greek:iphigeneia':'イピゲネイア',
+      'greek:orpheus':'オルフェウス','greek:persephone':'ペルセポネ','yoshitsune:ys_yoshitsune':'源義経','yoshitsune:ys_tengu':'鞍馬大天狗',
       'kalevala:kv_louhi':'ロウヒ','kalevala:kv_ilmarinen':'イルマリネン','kalevala:kv_sun_moon':'日月の解放',
       'greek:herakles':'ヘラクレス','greek:hydra':'ヒュドラ','greek:odysseus':'オデュッセウス','greek:polyphemos':'ポリュペモス','greek:artemis':'アルテミス',
       'mesopotamia:gilgamesh':'ギルガメシュ','mesopotamia:plant_life':'若返りの草','china:daji_fengshen':'妲己','china:nine_tailed_fox':'九尾の狐' };
@@ -26170,7 +26649,8 @@ function crossName(key,ja){
 }
 function crossPage(key,ja){
   const page=key.split(':')[0];
-  if(ja) return {japan:'日本神話',yokai:'妖怪図鑑',greek:'ギリシャ神話',yoshitsune:'源義経と弁慶',china:'中国神話',mesopotamia:'メソポタミア神話',kalevala:'カレワラ'}[page];
+  if(ja) return {japan:'日本神話',yokai:'妖怪図鑑',greek:'ギリシャ神話',yoshitsune:'源義経と弁慶',china:'中国神話',mesopotamia:'メソポタミア神話',kalevala:'カレワラ',
+    buddhism:'仏教世界',aztec:'アステカ神話',persia:'ペルシア神話',india:'インド神話'}[page];
   if(page==='yokai') return '妖怪圖鑑';
   return PANTHEONS[page].title.replace(/^\S+\s/,'').replace(/系譜$/,'');
 }
@@ -26178,12 +26658,45 @@ function crossTag(story,ja){
   const kind=CROSS_KINDS[story.kind];
   return `<span class="cross-tag" style="--tone:${kind[2]}">${kind[ja?1:0]}</span>`;
 }
+function storyAddress(story,from){
+  return 'stories.html'+(from?'?from='+encodeURIComponent(from):'')+'#'+story.id;
+}
+function openStoryTarget(){
+  const query=new URLSearchParams(location.search), key=query.get('node');
+  const story=STORY_CATALOG.find(s=>s.id===query.get('story')&&storyHasNode(s,key));
+  if(!story)return false;
+  const from=query.get('from');
+  if(!query.has('return'))crossTrail.push({read:story,from:storyHasNode(story,from)?from:null});
+  document.getElementById('home').style.display='none';
+  visitCross(key);
+  return true;
+}
+function fillStoryLinks(sheet,key,ja,previous){
+  let nav=sheet.querySelector('.reading-links');
+  if(!nav){
+    nav=document.createElement('nav');
+    nav.className='reading-links';
+    sheet.querySelector('.cross-return').after(nav);
+  }
+  nav.replaceChildren();
+  nav.setAttribute('aria-label',ja?'関連する物語':'參與的故事');
+  for(const story of STORY_CATALOG){
+    if(!storyHasNode(story,key)||story===previous?.read)continue;
+    const a=document.createElement('a');
+    a.href=storyAddress(story,key);
+    a.textContent=(ja?'物語を読む・':'閱讀故事・')+(ja?story.ja:story.title)+' ›';
+    nav.append(a);
+  }
+}
 function fillCross(sheet,key){
   const entry=sheet.querySelector('.cross-entry'), back=sheet.querySelector('.cross-return');
   const stories=crossIndex.get(key), previous=crossTrail.at(-1);
   const ja=crossJapanese(key);
+  fillStoryLinks(sheet,key,ja,previous);
   back.hidden=!previous;
-  if(previous?.atlas){
+  if(previous?.read){
+    back.textContent=ja?'↩ 物語に戻る・'+previous.read.ja:'↩ 回到故事・'+previous.read.title;
+  }else if(previous?.atlas){
     back.textContent=ja?'↩ 神話の交差点の一覧へ':'↩ 返回神話交匯總覽';
   }else if(previous){
     const name=crossName(previous.key,ja);
@@ -26311,6 +26824,10 @@ function goCross(target){
 }
 function returnCross(){
   const saved=crossTrail.pop();
+  if(saved?.read){
+    location.assign(storyAddress(saved.read,saved.from));
+    return;
+  }
   if(saved?.atlas){
     SHOW_FAV_ONLY=saved.favorites;
     document.getElementById('favFilterBtn').classList.toggle('active',SHOW_FAV_ONLY);
@@ -26386,7 +26903,7 @@ const atlas=document.getElementById('atlas'),atlasBody=document.getElementById('
 const atlasQuery=document.getElementById('atlasQuery'),atlasPage=document.getElementById('atlasPage'),atlasKind=document.getElementById('atlasKind');
 const atlasOpen=document.getElementById('atlasOpen');
 // 交匯按加入順序儲存；新一輪發布後，把起點設成前一版的交匯總數。
-const atlasRecentStart=300;
+const atlasRecentStart=356;
 const atlasRecent=document.getElementById('atlasRecent');
 let atlasMode='list', atlasFocus='', atlasRows=[];
 atlasOpen.insertAdjacentHTML('afterbegin',crossSymbol);
@@ -26832,7 +27349,7 @@ wheelEl.querySelectorAll('.loading').forEach(c=>c.classList.remove('loading'));
 if(waitingCard?.classList.contains('front')) waitingCard.click();
 if(homeSearchInput.value.trim()) renderHomeSearch();
 fillCards();
-warmNearby();
+if(!openStoryTarget())warmNearby();
 </script>
 </body>
 </html>

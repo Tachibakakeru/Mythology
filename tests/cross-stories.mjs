@@ -82,10 +82,10 @@ export async function checkCrossStories(){
   const ids=[...atlasBody.querySelectorAll('[data-story]')].map(b=>Number(b.dataset.story));
   check(latest.getAttribute('aria-pressed')==='true'&&ids.length===CROSS_STORIES.length-atlasRecentStart&&
     ids.every((v,i)=>v===atlasRecentStart+i)&&fits(),'latest stories');
-  input(atlasPage,'panji');
+  input(atlasPage,'japan');
   input(atlasKind,'echo');
-  input(atlasQuery,'烏鴉');
-  check(one(atlasBody,'[data-to="panji:pj_witch"]')&&one(atlasBody,'[data-to="gesar:gs_blackcrow"]'),'latest combined filters');
+  input(atlasQuery,'因幡');
+  check(one(atlasBody,'[data-to="japan:inaba_usagi"]')&&one(atlasBody,'[data-to="aztec:az_moon_rabbit"]'),'latest combined filters');
   one(atlas,'[data-mode=map]').click();
   check(one(atlasBody,'.atlas-branch')&&latest.getAttribute('aria-pressed')==='true','latest map');
   one(atlas,'[data-mode=list]').click();
@@ -149,7 +149,13 @@ export async function checkCrossStories(){
     ['網紋 馬爾杜克','norse:kvasir','mesopotamia:marduk_net'],
     ['聖甲蟲 哈根','egypt:book_dead','nibelungen:nb_hagen'],
     ['塔赫米娜 塔赫米內','persia:tahmineh','rostam:rs_tahmineh'],
-    ['白髮 贖禮','rostam:rs_sam','greek:priamos']
+    ['白髮 贖禮','rostam:rs_sam','greek:priamos'],
+    ['烏鴉 珠牡','panji:pj_witch','gesar:gs_blackcrow'],
+    ['大國主 髑髏杯','japan:okuninushi','buddhism:guardian_mahakala'],
+    ['海幸 金箍','japan:hoderi','china:ruyi_staff'],
+    ['玉兔 兔影','china:jade_rabbit','aztec:az_moon_rabbit'],
+    ['楊四郎 希芙','yang:yj_hair','norse:sif'],
+    ['熙德 理查','cid:cd_chests','robinhood:rh_richard_lea']
   ]){
     input(atlasQuery,query);
     // 同一節點可能出現在多個搜尋結果中，要核對的是同一則比較內的兩個端點。
@@ -250,7 +256,7 @@ export async function checkCrossStories(){
       }
     }
   }
-  check(types.size===5&&titles.size>=356&&endpoints.size>=964&&endpoints.size===crossIndex.size,'story coverage');
+  check(types.size===5&&titles.size>=391&&endpoints.size>=1048&&endpoints.size===crossIndex.size,'story coverage');
   // Non-matches, including identical IDs belonging to different people.
   for(const page of ['india','buddhism']){
     openPantheon(page);openPanel(nodes.dhritarashtra);
@@ -261,6 +267,10 @@ export async function checkCrossStories(){
   const yomi=await open('japan:izanami');
   toggleJapanLocale();
   check(yomi.textContent.includes('ペルセポネ')&&!yomi.textContent.includes('珀耳塞福涅'),'Japanese underworld');
+  const fire=await open('japan:konohanasakuyahime');
+  check(fire.textContent.includes('シーター')&&fire.textContent.includes('インド神話')&&!fire.textContent.includes('悉多'),'Japanese fire comparison');
+  const sea=await open('japan:hoori');
+  check(sea.textContent.includes('孫悟空')&&sea.textContent.includes('中国神話'),'Japanese sea comparison');
   toggleJapanLocale();
   const src=await open('japan:izanagi');
   toggleJapanLocale();

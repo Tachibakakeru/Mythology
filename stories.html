@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>神話故事｜神話星圖</title>
+  <link rel="stylesheet" href="assets/stories/reader.css">
+  <script defer src="assets/stories/catalog.js"></script>
+  <script defer src="assets/stories/chapters.js"></script>
+  <script defer src="assets/stories/reader.js"></script>
+</head>
+<body>
+  <header>
+    <a id="home" href="index.html">← 神話星圖</a>
+    <nav>
+      <button id="locale" type="button" hidden>日本語</button>
+      <a href="stories.html" id="library" hidden>故事目錄</a>
+    </nav>
+  </header>
+  <main>
+    <section id="shelf">
+      <div class="mast">
+        <b>MYTH ATLAS</b>
+        <h1>神話故事</h1>
+        <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="query" type="search" aria-label="搜尋故事、人物、物件或體系" placeholder="搜尋故事、人物、物件或體系" autocomplete="off">
+        </label>
+      </div>
+      <div class="catalog-line">
+        <span id="count" role="status"></span>
+        <button id="toggleFilters" aria-expanded="false" aria-controls="filters" type="button">全部體系</button>
+      </div>
+      <nav id="filters" aria-label="依體系篩選"></nav>
+      <div id="books"></div>
+      <p role="status" id="empty" hidden>找不到符合的故事。試試其他名稱或切換體系。</p>
+    </section>
+    <section id="reader" hidden></section>
+    <noscript>請啟用 JavaScript 以載入故事與系譜。</noscript>
+  </main>
+</body>
+</html>
