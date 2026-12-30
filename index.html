@@ -1264,7 +1264,7 @@
   #japan #stage:not(.far) .node.scroll-side::after{left:auto;right:7px;}
   #japan #stage:not(.far) .node.scroll-side.has-cross:not(.blank)::before{left:auto;right:17px;}
 </style>
-<link rel="stylesheet" href="assets/motion.css?v=103">
+<link rel="stylesheet" href="assets/motion.css?v=104">
 </head>
 <body>
 
@@ -20865,11 +20865,557 @@ const CROSS_STORIES = [
        text:"維格拉夫在別人逃開時前來應援。戰鬥結束後，他解開國王的頭盔，取水替主君洗去血跡，聽他交代最後的願望。",
        source:["《貝奧武夫》第三十一至四十三節・龍穴、遺命與葬禮","https://www.gutenberg.org/files/981/981-h/981-h.htm"]}
     ]
+  },
+  {
+    kind:'echo', title:"做出一張人臉，還缺什麼才算活人？",
+    common:"創造者逐件檢查自己的作品。眼睛、嘴巴和四肢一應俱全，缺少的東西卻無法直接從外表看見。",
+    difference:"木偶能說話，卻不會想起造他們的人。金像連話也不能回答，躺到身邊又缺了人的體溫。",
+    sides:[
+      {keys:["maya:my_wood_people","maya:my_mud_people"], version:"《波波爾・烏》・第二次嘗試",
+       text:"泥身遇水就散，換成木頭後，造物終於能行走、繁衍。創造者等待的回應卻始終沒有到來。",
+       source:["Christenson 英譯《波波爾・烏》〈木偶人的形成與毀滅〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=66"]},
+      {keys:["kalevala:kv_ilmarinen","kalevala:kv_gold_bride"], version:"《卡勒瓦拉》・金像",
+       text:"伊爾瑪里寧仔細打出手腳與五官。直到入夜，靠近新娘的半邊身體冷得發僵，他才決定把她送走。",
+       source:["克勞福德英譯《卡勒瓦拉》第三十七歌〈黃金新娘〉","https://www.gutenberg.org/cache/epub/5186/pg5186-images.html"]}
+    ]
+  },
+  {
+    kind:'echo', title:"讓眼睛看得見，和讓眼睛看不遠，哪個更難？",
+    common:"兩位造物者都停在眼睛這道工序上。一邊打量自己的作品，一邊決定還要不要再改動。",
+    difference:"鐵匠無法讓金眼睛看見任何東西。天之心反而得限制已經能看見一切的人眼。",
+    sides:[
+      {keys:["maya:my_vision_limit","maya:my_heart_sky"], version:"《波波爾・烏》・鏡上的霧",
+       text:"初人站在原地便看透遠山。天之心把視線弄得模糊，像鏡子蒙上呼氣，人往後只能看清近處。",
+       source:["Christenson 英譯《波波爾・烏》〈玉米人的創造與視力的界限〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=179"]},
+      {keys:["kalevala:kv_gold_bride"], version:"《卡勒瓦拉》・眼睛",
+       text:"鐵匠能精確地打出一雙眼睛，卻不能讓金像望向自己。每添一個器官，材料的限制便多顯露一分。",
+       source:["克勞福德英譯《卡勒瓦拉》第三十七歌〈黃金新娘〉","https://www.gutenberg.org/cache/epub/5186/pg5186-images.html"]}
+    ]
+  },
+  {
+    kind:'echo', title:"挖好一個坑，怎樣才能知道對手真的落網？",
+    common:"陷阱的布置者以為地面之下的一切都已安排妥當，卻漏算了獵物最後還能做的一件事。",
+    difference:"西帕克納送上假證據，讓設陷的人放心慶祝。魯斯塔姆已無法生還，仍能利用弟弟的輕信討回弓箭。",
+    sides:[
+      {keys:["maya:my_zipacna","maya:my_four_hundred"], version:"《波波爾・烏》・柱洞",
+       text:"四百少年把巨木搗進洞裡。側洞中的巨人剪下毛髮和指甲交給螞蟻，讓地上的人以為他已經死去。",
+       source:["Christenson 英譯《波波爾・烏》〈四百少年與西帕克納之死〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=88"]},
+      {keys:["rostam:rs_rostam","rostam:rs_shaghad"], version:"《列王紀》・圍獵",
+       text:"魯斯塔姆攀出陷坑，看出弟弟的喜色。他以防備野獸為由要回弓箭，把沙格哈德連人帶樹射穿。",
+       source:["費爾多西《列王紀》齊默恩英譯第十八篇〈魯斯塔姆之死〉","https://classics.mit.edu/Ferdowsi/kings.18.deathrustem.html"]}
+    ]
+  },
+  {
+    kind:'echo', title:"隔著厚厚的土，坑裡的聲音傳出了什麼消息？",
+    common:"當同伴和敵人都只能從地面觀察時，坑裡傳出來的細小線索就格外重要。",
+    difference:"一個人得讓旁人相信自己已死，另一個人卻因為忽然笑出聲，讓守在坑外的人知道救援到了。",
+    sides:[
+      {keys:["maya:my_zipacna"], version:"《波波爾・烏》・慘叫",
+       text:"西帕克納先在柱洞旁掏好藏身處。木頭落下的一瞬，他還刻意叫了一聲，叫守在上面的人聽個清楚。",
+       source:["Christenson 英譯《波波爾・烏》〈四百少年與西帕克納之死〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=88"]},
+      {keys:["rostam:rs_manizheh","rostam:rs_bijan"], version:"《列王紀》・笑聲",
+       text:"比詹在食物中摸到救兵的戒指，笑聲直達坑外。瑪妮傑還得回去問商人一句話，才敢相信他認對了人。",
+       source:["費爾多西《列王紀》齊默恩英譯第十三篇〈比詹與瑪妮傑〉","https://classics.mit.edu/Ferdowsi/kings.13.byzunmanijeh.html"]}
+    ]
+  },
+  {
+    kind:'echo', title:"咬下第一口以前，誰能看見藏在食物裡的陷阱？",
+    common:"做飯的人在普通的食物裡添了來自地面的東西，吃飯的人卻直到伸手取用才知道代價。",
+    difference:"白土讓撼山者失去力氣。石頭折斷了牧童的刀，反倒讓準備午餐的人成了報復的對象。",
+    sides:[
+      {keys:["maya:my_cabrakan","maya:my_cabrakan_food"], version:"《波波爾・烏》・烤鳥",
+       text:"少年給其中一隻鳥抹上白土，烤好後單獨交給卡布拉坎。等他走到東方山腳，往日的力量已經消失。",
+       source:["Christenson 英譯《波波爾・烏》〈卡布拉坎的敗亡〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=94"]},
+      {keys:["kalevala:kv_kullervo","kalevala:kv_bread"], version:"《卡勒瓦拉》・硬石",
+       text:"庫勒沃以為自己切的是普通麵包。刀刃撞到烤在麵包裡的石頭，這把父親的遺物再也不能用了。",
+       source:["克勞福德英譯《卡勒瓦拉》第三十二、三十三歌〈庫勒沃牧牛〉","https://www.gutenberg.org/cache/epub/5186/pg5186-images.html"]}
+    ]
+  },
+  {
+    kind:'echo', title:"搬得動山的人，怎麼會敗在腳下的土？",
+    common:"對手沒有正面比力氣，先讓自信滿滿的英雄走到指定位置，再讓大地成為牢籠。",
+    difference:"卡布拉坎一路走向自己想推倒的高山。悟空飛到想像中的世界盡頭，仍在對方掌握之中。",
+    sides:[
+      {keys:["maya:my_cabrakan"], version:"《波波爾・烏》・東方的新山",
+       text:"卡布拉坎自稱任何山都能推倒。少年拿新山引他同行，給他吃下抹土的鳥，最後把使不上力氣的巨人埋入土裡。",
+       source:["Christenson 英譯《波波爾・烏》〈卡布拉坎的敗亡〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=94"]},
+      {keys:["china:sun_wukong","china:five_elements_mountain"], version:"《西遊記》・翻掌",
+       text:"孫悟空飛回來時還在說天邊的五根柱子。如來讓他看清手上的題字，隨後翻掌，把他壓在山下。",
+       source:["《西遊記》第7回〈八卦爐中逃大聖〉","https://zh.wikisource.org/zh-hant/西遊記/第007回"]}
+    ]
+  },
+  {
+    kind:'echo', title:"分到一隻鳥，是中了圈套還是等到救兵？",
+    common:"當事人吃到一隻特別準備的鳥。送食的人藏了東西，還得等對方親自發現它的作用。",
+    difference:"撼山者入口後才發覺自己失去力量。囚徒摸到藏物，卻第一次知道有力氣救他的人已在附近。",
+    sides:[
+      {keys:["maya:my_cabrakan_food"], version:"《波波爾・烏》・分食",
+       text:"烤鳥的香氣讓卡布拉坎也想分一隻。少年刻意把抹土的那隻給他，直等到山腳才看出效果。",
+       source:["Christenson 英譯《波波爾・烏》〈卡布拉坎的敗亡〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=94"]},
+      {keys:["rostam:rs_bijan","rostam:rs_rostam"], version:"《列王紀》・商人的禮物",
+       text:"瑪妮傑帶回的雞裡藏著印戒。比詹憑印記認出魯斯塔姆，又請人回去用坐騎的名字確認一次。",
+       source:["費爾多西《列王紀》齊默恩英譯第十三篇〈比詹與瑪妮傑〉","https://classics.mit.edu/Ferdowsi/kings.13.byzunmanijeh.html"]}
+    ]
+  },
+  {
+    kind:'echo', title:"送回去的心和頭顱，能證明孩子的生死嗎？",
+    common:"掌權者遠在事發現場之外。使者送回來的東西，決定他會如何看待一個不在身邊的孩子。",
+    difference:"血女和使者造出假心，幫她逃離父親的判決。伊拉治的兄長送回真頭顱，故意讓老父看見分封的代價。",
+    sides:[
+      {keys:["maya:my_xkik","maya:my_owl_messengers"], version:"《波波爾・烏》・紅樹汁",
+       text:"聚血把女兒交給冥府處置。貓頭鷹改用一碗凝結的紅汁交差，領主們忙著聞香，血女已經離開。",
+       source:["Christenson 英譯《波波爾・烏》〈血女與葫蘆樹、貓頭鷹使者〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=112"]},
+      {keys:["persia:iraj","persia:fereydun"], version:"《列王紀》・歸來的使者",
+       text:"費里頓等著迎接前去求和的兒子，收到的卻是兩位兄長送回的頭顱，還附上要他為愛子加冠的譏諷。",
+       source:["費爾多西《列王紀》齊默恩英譯第二篇〈費里頓〉","https://classics.mit.edu/Ferdowsi/kings.2.feridoun.html"]}
+    ]
+  },
+  {
+    kind:'echo', title:"看見遺體就能確定誰殺了人嗎？",
+    common:"一件精心留下的證物讓旁觀者以為事情已經結束。真正的當事人此時還活著，正趁機離開。",
+    difference:"貓頭鷹讓一個無辜的人逃生。白骨精留下假屍，把追擊者變成了師父眼中的殺人兇手。",
+    sides:[
+      {keys:["maya:my_owl_messengers","maya:my_red_tree"], version:"《波波爾・烏》・覆命",
+       text:"貓頭鷹本該帶著血女的心回去。樹汁在碗裡凝出一顆心的形狀，讓牠們有了能交給冥府的證據。",
+       source:["Christenson 英譯《波波爾・烏》〈血女與葫蘆樹、貓頭鷹使者〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=112"]},
+      {keys:["china:baigujing_xiyou","china:corpse_escape_whitebone"], version:"《西遊記》・解屍法",
+       text:"悟空的棒子落下，白骨精脫身，留下女子的身體。唐僧看得見倒在地上的人，卻看不見逃走的妖精。",
+       source:["《西遊記》第27回〈屍魔三戲唐三藏〉","https://zh.wikisource.org/zh-hant/西遊記/第027回"]}
+    ]
+  },
+  {
+    kind:'echo', title:"明明只有一穗，為什麼還能交出滿網的糧食？",
+    common:"收成的數字前後對不上，家裡掌管糧食的人便親自回到田裡，把留在枝頭的果實重新數過。",
+    difference:"血女被懷疑摘光玉米，留下的那一穗替她作證。悟空始終堅稱只吃了三顆，復活的樹替他找回第四顆。",
+    sides:[
+      {keys:["maya:my_xmucane","maya:my_one_ear_maize"], version:"《波波爾・烏》・田裡的網痕",
+       text:"斯穆卡內看見一網玉米，立刻趕去田地。原來的玉米還好好長著，只有地面留下放過網子的痕跡。",
+       source:["Christenson 英譯《波波爾・烏》〈血女在斯穆卡內家接受考驗〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=121"]},
+      {keys:["china:ginseng_fruit_tree","china:qingfeng_xiyou"], version:"《西遊記》・再數人參果",
+       text:"清風和明月重新數了一遍，樹上多出一顆。悟空先前失手把第一顆敲到地上，如今那顆也回到樹上。",
+       source:["《西遊記》第26回〈甘泉活樹〉","https://zh.wikisource.org/zh-hant/西遊記/第026回"]}
+    ]
+  },
+  {
+    kind:'echo', title:"同樣是猴子，什麼時候算回到了家？",
+    common:"家門就在眼前，得先有一群熟人認可，回來的人才能再次在族人中找到自己的位置。",
+    difference:"花果山眾猴承認領頭跳進瀑布的石猴為王。兩名變成猴子的兄長卻被親人的笑聲一次次趕回林間。",
+    sides:[
+      {keys:["maya:my_hun_batz","maya:my_grandmother_laugh"], version:"《波波爾・烏》・庭院",
+       text:"祖母想再見兩個孫子，卻在他們應笛聲而來時笑了出來。第四次呼喚，院子裡已經沒有身影。",
+       source:["Christenson 英譯《波波爾・烏》〈一巴茨與一喬文變猴〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=126"]},
+      {keys:["china:sun_wukong","china:water_curtain_cave"], version:"《西遊記》・水簾洞",
+       text:"石猴從洞裡出來，帶群猴一同搬家。等牠們搶完鍋碗，他又提醒大家記起約定，新家也就有了第一位猴王。",
+       source:["《西遊記》第1回〈靈根育孕源流出〉","https://zh.wikisource.org/zh-hant/西遊記/第001回"]}
+    ]
+  },
+  {
+    kind:'echo', title:"一場叫好的變身，怎麼反倒拆散了一家人？",
+    common:"觀看變身的人一時沒能忍住笑聲或喝采。表演到此結束，回到原來生活的路也跟著斷了。",
+    difference:"祖母的笑讓兩個猴孫無法回家。師兄們的喝采引來祖師，讓變得出松樹的悟空從此離開師門。",
+    sides:[
+      {keys:["maya:my_hun_chouen","maya:my_xmucane"], version:"《波波爾・烏》・忍笑",
+       text:"孫子們舞得越賣力，祖母越難忍住。她第三次幾乎成功了，卻還是破功，兩個孫子一去不返。",
+       source:["Christenson 英譯《波波爾・烏》〈一巴茨與一喬文變猴〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=126"]},
+      {keys:["china:subhuti_xiyou","china:seventy_two_changes"], version:"《西遊記》・松樹下",
+       text:"悟空應師兄們的邀請變成松樹。祖師聽見叫好聲，想到這番炫耀往後會招來的麻煩，便要他回花果山。",
+       source:["《西遊記》第2回〈悟徹菩提真妙理〉","https://zh.wikisource.org/zh-hant/西遊記/第002回"]}
+    ]
+  },
+  {
+    kind:'echo', title:"躲在高處的人怎樣讓地面上的朋友看懂？",
+    common:"一邊想幫忙，一邊又不能讓旁人察覺藏身處。小小的物件替他們在上下兩端傳遞消息。",
+    difference:"雙子從醬汁的倒影跟著老鼠的動作。迪爾姆德把提示直接落在該動的棋子上，第三次卻露出了破綻。",
+    sides:[
+      {keys:["maya:my_rat_ballgear"], version:"《波波爾・烏》・屋梁",
+       text:"雙子面前盛著辣椒醬，低下頭就能看見老鼠在上面的動靜。他們等繩子咬斷，取回家裡人藏起的球具。",
+       source:["Christenson 英譯《波波爾・烏》〈雙子開田與找回球具〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=133"]},
+      {keys:["fianna:fn_diarmuid","fianna:fn_oisin"], version:"芬恩傳・樹下對局",
+       text:"歐辛幾次快要落敗，都有果子從樹上落下來，打中能解圍的棋子。芬恩也從這幾著棋猜出了藏身者。",
+       source:["格雷戈里夫人《眾神與戰士》第七卷・杜布羅斯的花楸樹","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm"]}
+    ]
+  },
+  {
+    kind:'echo', title:"兩個長得一樣的來客，為什麼都會喊痛？",
+    common:"面前有真假難分的身影，最直接的試法，就是看他們會不會一起對疼痛作出反應。",
+    difference:"蚊子先把不會痛的木像排除，再藉驚呼聽出姓名。兩個悟空卻都會頭痛，連咒語也分不出真偽。",
+    sides:[
+      {keys:["maya:my_dummy_lords","maya:my_xibalba_court"], version:"《波波爾・烏》・座次",
+       text:"打扮得像領主的木偶挨叮也不動。等真正的領主叫出聲，鄰座一個接一個喊出了彼此的名字。",
+       source:["Christenson 英譯《波波爾・烏》〈蚊子辨認冥府領主〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=146"]},
+      {keys:["china:six_ear_macaque","china:guanyin_xiyou"], version:"《西遊記》・南海",
+       text:"觀音念起緊箍咒，兩個行者都喊痛。兩人連受苦時的動作也如此相像，還得再去找人辨認。",
+       source:["《西遊記》第58回〈二心攪亂大乾坤〉","https://zh.wikisource.org/zh-hant/西遊記/第058回"]}
+    ]
+  },
+  {
+    kind:'echo', title:"誰能聽見旁人聽不見的名字？",
+    common:"辨認一個強大對手，需要有人先去聽。知道了答案之後，還有一個難題，能否當場說出來？",
+    difference:"雙子知道領主姓名就能安全過關。諦聽即使認出冒名者，還得考慮揭破之後誰能收拾局面。",
+    sides:[
+      {keys:["maya:my_one_death","maya:my_seven_death"], version:"《波波爾・烏》・探聽",
+       text:"一死與七死先後被叮，互相問候時也洩露了名號。雙子這才走進大廳，照次序一一叫出名字。",
+       source:["Christenson 英譯《波波爾・烏》〈蚊子辨認冥府領主〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=146"]},
+      {keys:["china:diting_xiyou","china:six_ear_macaque"], version:"《西遊記》・地府",
+       text:"地藏座下的諦聽伏地聽出原委，卻擔心假行者發難。牠知道冥府的力量有限，把這樁爭執指往靈山。",
+       source:["《西遊記》第58回〈二心攪亂大乾坤〉","https://zh.wikisource.org/zh-hant/西遊記/第058回"]}
+    ]
+  },
+  {
+    kind:'echo', title:"守衛為什麼沒注意到這些小動物？",
+    common:"花園和麥田都有人看管。小動物靠著數量，一夜間就能搬走一整季的心血。",
+    difference:"守花的鳥忽略腳下的螞蟻，讓雙子交足彩頭。馬納維丹親自守到第三夜，從一隻落後的母鼠找到解咒的機會。",
+    sides:[
+      {keys:["maya:my_blade_house"], version:"《波波爾・烏》・夜裡的採花人",
+       text:"切葉蟻到領主的花園剪花。守鳥始終防著兩個少年，沒留意腳下的小隊伍已經把花送了出去。",
+       source:["Christenson 英譯《波波爾・烏》〈球賽、刀刃屋與花園〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=152"]},
+      {keys:["mabinogion:mb_manawydan","mabinogion:mb_mouse"], version:"《馬比諾吉昂》・麥田",
+       text:"兩塊麥田相繼只剩下光稈。馬納維丹守在最後一塊田，終於看清鼠群如何搬走麥穗，還捉到落在後面的母鼠。",
+       source:["格斯特英譯《馬比諾吉昂》第三支〈李爾之子馬納維丹〉","https://www.gutenberg.org/cache/epub/5160/pg5160-images.html"]}
+    ]
+  },
+  {
+    kind:'echo', title:"守著花園和果樹的人，最後怎麼失了手？",
+    common:"一方想帶走園中之物，另一方特意安排了守衛。等花果到了外人手上，背後的幫手也露出了線索。",
+    difference:"冥府守鳥看錯了防守對象。花楸樹下的巨人遭到正面挑戰，果子一出現，追兵便猜得出是誰有這本領。",
+    sides:[
+      {keys:["maya:my_one_death","maya:my_seven_death"], version:"《波波爾・烏》・領主的花園",
+       text:"一死和七死以為守鳥整夜啼叫就能保住鮮花。天亮收下四碗花，才發現雙子拿來的是自家園中的花。",
+       source:["Christenson 英譯《波波爾・烏》〈球賽、刀刃屋與花園〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=152"]},
+      {keys:["fianna:fn_sherbhan","fianna:fn_berries"], version:"芬恩傳・巨人守樹",
+       text:"舍爾萬不許逃亡者碰花楸果。迪爾姆德除掉他後分出一批果子，芬恩見了便知道該往哪裡找人。",
+       source:["格雷戈里夫人《眾神與戰士》第七卷・杜布羅斯的花楸樹","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm"]}
+    ]
+  },
+  {
+    kind:'echo', title:"火焰吞過的人，回來時還認得出來嗎？",
+    common:"眾人當面看著主角走進大火，等著看火焰能替他們解決什麼問題。",
+    difference:"王子必須以原貌走出來，才足以證明自己的清白。雙子卻靠著改換模樣，再次接近殺死自己的人。",
+    sides:[
+      {keys:["rostam:rs_siyavash","rostam:rs_fire"], version:"《列王紀》・火道",
+       text:"西亞瓦什穿白衣騎黑馬入火，再從另一頭現身。父王看見他毫髮無損，終於當眾向他請求原諒。",
+       source:["費爾多西《列王紀》齊默恩英譯第九篇〈西亞瓦什〉","https://classics.mit.edu/Ferdowsi/kings.9.saiawush.html"]},
+      {keys:["maya:my_ground_bones","maya:my_poor_performers"], version:"《波波爾・烏》・歸來",
+       text:"雙子投火而死，遺骨磨細後撒入河中。再次來到領主面前的兩個窮舞者，誰也沒認出就是昔日對手。",
+       source:["Christenson 英譯《波波爾・烏》〈雙子的死、復生與冥府的敗亡〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=163"]}
+    ]
+  },
+  {
+    kind:'echo', title:"已經見過一次奇蹟，為什麼還要再看一次？",
+    common:"表演者先讓觀眾評估眼前的動作。下一次演示的成敗，取決於誰有權決定示範如何結束。",
+    difference:"兩位領主以為能指定自己死而復生，卻只等到一半。龍女先讓聽眾同意獻珠很快，接著邀他們親自觀察。",
+    sides:[
+      {keys:["maya:my_one_death","maya:my_seven_death"], version:"《波波爾・烏》・點戲",
+       text:"一死和七死見舞者能讓同伴復活，便要他們在自己身上再演一遍。等到第一位領主倒下，舞者卻不肯使他站起來。",
+       source:["Christenson 英譯《波波爾・烏》〈雙子的死、復生與冥府的敗亡〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=163"]},
+      {keys:["buddhism:sariputra","buddhism:deva_sagara"], version:"《法華經》・獻珠之後",
+       text:"龍女先請舍利弗和智積判斷送珠與收珠的快慢。等兩人答話後，才請他們見證更迅速的成佛過程。",
+       source:["《妙法蓮華經》提婆達多品第十二・日蓮佛教圖書館英譯","https://www.nichirenlibrary.org/en/lsoc/Content/12"]}
+    ]
+  },
+  {
+    kind:'echo', title:"誰有權替姑娘決定婚事？",
+    common:"兩場婚約都在眾人覺得事情已經說定後，才讓讀者聽見當事人的意願。",
+    difference:"艾諾的哥哥在外頭拿她換取生路。葛蘭妮得知新郎是誰後，反過來向另一名男子下了約束他的誓命。",
+    sides:[
+      {keys:["kalevala:kv_joukahainen","kalevala:kv_aino"], version:"《卡勒瓦拉》・讓路的代價",
+       text:"尤卡海寧陷進泥沼，直到答應讓妹妹嫁給對手才得救。母親為婚事欣喜，艾諾卻在一旁落淚。",
+       source:["克勞福德英譯《卡勒瓦拉》第三歌〈鬥歌〉","https://www.gutenberg.org/cache/epub/5186/pg5186-images.html"]},
+      {keys:["fianna:fn_grainne","fianna:fn_diarmuid"], version:"芬恩傳・婚宴",
+       text:"葛蘭妮用酒讓大部分賓客睡去，要求迪爾姆德帶她出走。被許配的女子自己作了決定，新的難題落到武士身上。",
+       source:["格雷戈里夫人《眾神與戰士》第七卷第一章〈逃離塔拉〉","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm"]}
+    ]
+  },
+  {
+    kind:'echo', title:"兩難之間，能向誰討一句真心話？",
+    common:"兩個年輕人都擔心自己的決定會傷害同袍或親人，下決心前得先面對最有理由反對自己的人。",
+    difference:"伊拉治選擇當面請求兄長和好，未能生還。迪爾姆德先問過首領的兒孫，連他們也支持他履行誓命。",
+    sides:[
+      {keys:["persia:iraj","persia:tur"], version:"《列王紀》・王帳",
+       text:"伊拉治願意放下王位，圖爾卻早已聽見士兵誇讚這個弟弟，連當面表示讓步也沒能止住他的妒意。",
+       source:["費爾多西《列王紀》齊默恩英譯第二篇〈費里頓〉","https://classics.mit.edu/Ferdowsi/kings.2.feridoun.html"]},
+      {keys:["fianna:fn_diarmuid","fianna:fn_oscar"], version:"芬恩傳・出走之前",
+       text:"迪爾姆德不願背叛首領，又不能違背誓命。他向芬恩的孫子奧斯卡請教，得到的答覆是應該遵守誓命。",
+       source:["格雷戈里夫人《眾神與戰士》第七卷第一章〈逃離塔拉〉","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm"]}
+    ]
+  },
+  {
+    kind:'echo', title:"誰能看出果子裡藏著一個人的行蹤？",
+    common:"沒有親眼看見取果的人，仍能從果子出現的位置和數目，推回園裡先前發生的事。",
+    difference:"芬恩依照難度猜出出手者。清風、明月卻得等到樹木復活，才知道數目一直對不上的原因。",
+    sides:[
+      {keys:["fianna:fn_berries","fianna:fn_fionn"], version:"芬恩傳・來獻果的人",
+       text:"兩個求取花楸果的年輕人捧著果子回來，聲稱已除掉守樹巨人。芬恩認為他們辦不到，隨即率眾前往樹下。",
+       source:["格雷戈里夫人《眾神與戰士》第七卷・杜布羅斯的花楸樹","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm"]},
+      {keys:["china:qingfeng_xiyou","china:mingyue_xiyou"], version:"《西遊記》・少掉的第四顆",
+       text:"道童只數到二十二顆人參果，認定悟空偷了四顆。等樹根復原，入土的果子重現，他們才知道悟空所說屬實。",
+       source:["《西遊記》第26回〈甘泉活樹〉","https://zh.wikisource.org/zh-hant/西遊記/第026回"]}
+    ]
+  },
+  {
+    kind:'echo', title:"捧水的人遲了一步，還能起死回生嗎？",
+    common:"關鍵落在一隻手上。救援者得先取到水，親手把它帶到受傷者身邊，療救才能開始。",
+    difference:"芬恩一再讓水流掉，終究趕不上最後一口氣。悟空伸進樹根下的手卻帶出了能救活仙樹的水。",
+    sides:[
+      {keys:["fianna:fn_grainne","fianna:fn_water"], version:"芬恩傳・指縫",
+       text:"芬恩每逢想起葛蘭妮，就把捧起的泉水漏光。等到第三次終於走完這一小段山路，傷者已再也喝不了水。",
+       source:["格雷戈里夫人《眾神與戰士》第七卷第八章〈本布爾本的野豬〉","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm"]},
+      {keys:["china:sun_wukong","china:guanyin_xiyou"], version:"《西遊記》・掌心的符",
+       text:"觀音菩薩在悟空手上畫符，讓當初推倒人參果樹的那隻手探入根下。見到水湧出來，才接著灑甘露救樹。",
+       source:["《西遊記》第26回〈甘泉活樹〉","https://zh.wikisource.org/zh-hant/西遊記/第026回"]}
+    ]
+  },
+  {
+    kind:'echo', title:"同樣去取水，誰回來得及？",
+    common:"負傷的人就在附近，救援者卻沒有一個現成的杯子。能不能把水帶回來，成了故事分岔的地方。",
+    difference:"費萊斯捨得弄濕漂亮的新帽子。芬恩明明只能用手捧水，卻因舊事兩度鬆開手指。",
+    sides:[
+      {keys:["cid:cd_felez","cid:cd_rescue"], version:"《熙德之歌》・泉邊",
+       text:"費萊斯聽見兩姊妹要水，拿新帽盛水回去。等她們恢復一點力氣，三人才能離開林地。",
+       source:["《熙德之歌》第三歌・科爾佩斯林受辱與費萊斯救援","https://www.gutenberg.org/cache/epub/6088/pg6088-images.html"]},
+      {keys:["fianna:fn_diarmuid","fianna:fn_fionn"], version:"芬恩傳・野豬之獵",
+       text:"迪爾姆德提醒芬恩，從他掌中飲水就能復原。取水的人恰好也是那個多年來一直沒能忘記私奔往事的人。",
+       source:["格雷戈里夫人《眾神與戰士》第七卷第八章〈本布爾本的野豬〉","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm"]}
+    ]
+  },
+  {
+    kind:'echo', title:"為了幾個字，得先學會怎麼進門？",
+    common:"年輕猴王與老歌者都在找一段別人不肯輕傳的話。抵達老師跟前，還得想辦法讓他開口。",
+    difference:"悟空靠讀懂暗示，取得一次私下聽講的機會。維納莫伊寧進錯了地方，只好在巨人腹裡敲出一份協議。",
+    sides:[
+      {keys:["kalevala:kv_vipunen"], version:"《卡勒瓦拉》・古歌",
+       text:"維普寧吞下來客，肚子裡便多了一座鐵匠鋪。為了請走不肯罷工的訪客，他得先唱出失傳的歌詞。",
+       source:["克勞福德英譯《卡勒瓦拉》第十六、十七歌〈尋找失落的詞〉","https://www.gutenberg.org/cache/epub/5186/pg5186-images.html"]},
+      {keys:["china:subhuti_xiyou"], version:"《西遊記》・後門",
+       text:"祖師敲了三下，又背手離去。悟空把動作讀成時辰和方位，等三更到了後門，才有機會獨自聽師父傳授。",
+       source:["《西遊記》第2回〈悟徹菩提真妙理〉","https://zh.wikisource.org/zh-hant/西遊記/第002回"]}
+    ]
+  },
+  {
+    kind:'echo', title:"同樣在飯裡藏了硬物，誰笑了，誰哭了？",
+    common:"一個年輕人離家受苦，吃飯時碰到硬物，從那東西立刻想起自己和故鄉的關係。",
+    difference:"石頭毀掉牧童保留的家傳小刀。印戒卻讓比詹確認，故鄉的援手已經就在坑外。",
+    sides:[
+      {keys:["kalevala:kv_kullervo","kalevala:kv_bread"], version:"《卡勒瓦拉》・刀刃",
+       text:"庫勒沃切開帶去牧場的麵包，刀子磕上石頭斷成兩截。他在草地痛哭，為的是父親留下的最後一件紀念。",
+       source:["克勞福德英譯《卡勒瓦拉》第三十二、三十三歌〈庫勒沃牧牛〉","https://www.gutenberg.org/cache/epub/5186/pg5186-images.html"]},
+      {keys:["rostam:rs_manizheh","rostam:rs_bijan"], version:"《列王紀》・印戒",
+       text:"瑪妮傑以為自己只帶回一頓飯。比詹卻在雞肉裡摸到熟悉的印記，笑得連地面的人都聽得見。",
+       source:["費爾多西《列王紀》齊默恩英譯第十三篇〈比詹與瑪妮傑〉","https://classics.mit.edu/Ferdowsi/kings.13.byzunmanijeh.html"]}
+    ]
+  },
+  {
+    kind:'echo', title:"證據就在眼前，還能推說是法術嗎？",
+    common:"一個蒙受指控的人把證據帶到親近的人眼前，卻還有人能把同一件證據解釋成魔法。",
+    difference:"國王先向兒子道歉，王后事後再提異議。唐僧當場就被八戒說動，寫下逐徒的文書。",
+    sides:[
+      {keys:["rostam:rs_siyavash","rostam:rs_sudabeh"], version:"《列王紀》・衣無煙痕",
+       text:"西亞瓦什從火中穿過，白衣完好。蘇達貝仍堅稱王子只是靠法術才逃過了火焰。",
+       source:["費爾多西《列王紀》齊默恩英譯第九篇〈西亞瓦什〉","https://classics.mit.edu/Ferdowsi/kings.9.saiawush.html"]},
+      {keys:["china:tangsanzang_xiyou","china:bajie_xiyou"], version:"《西遊記》・白骨上的字",
+       text:"唐僧一度相信悟空打死的是妖怪。八戒提醒他，師兄擅長變化，地上的白骨也可能是剛剛變出來的。",
+       source:["《西遊記》第27回〈屍魔三戲唐三藏〉","https://zh.wikisource.org/zh-hant/西遊記/第027回"]}
+    ]
+  },
+  {
+    kind:'echo', title:"從大火裡走出來的人，眼睛和衣服留下了什麼？",
+    common:"旁觀者盼著烈火替自己解決難題。火焰退去後，所有人都在找倖存者身上留下的痕跡。",
+    difference:"王子連衣角都沒有沾上煙灰，得以洗清指控。悟空避開爐火，眼睛卻留下了受煙燻的痕跡。",
+    sides:[
+      {keys:["rostam:rs_siyavash","rostam:rs_kavus"], version:"《列王紀》・白衣黑馬",
+       text:"眾臣怒視國王時，火的另一頭忽然露出金盔。父親查看兒子的頭髮衣裳，才肯承認他沒有罪。",
+       source:["費爾多西《列王紀》齊默恩英譯第九篇〈西亞瓦什〉","https://classics.mit.edu/Ferdowsi/kings.9.saiawush.html"]},
+      {keys:["china:sun_wukong","china:daode_tianzun"], version:"《西遊記》・八卦爐",
+       text:"太上老君等了四十九天。悟空從巽位跳出來，身上沒被煉化，眼睛卻從此落下火眼金睛的毛病。",
+       source:["《西遊記》第7回〈八卦爐中逃大聖〉","https://zh.wikisource.org/zh-hant/西遊記/第007回"]}
+    ]
+  },
+  {
+    kind:'echo', title:"兩位父親，怎麼把孩子的性命交給外人判斷？",
+    common:"父親對孩子的話起了疑心，便交給旁人處理。等到危險真的降臨，孩子已經得靠自己找生路。",
+    difference:"火道讓王子直接回到父親面前。血女得讓父親相信她已死，才有機會保住自己與孩子。",
+    sides:[
+      {keys:["rostam:rs_kavus","rostam:rs_fire"], version:"《列王紀》・王宮",
+       text:"面對蘇達貝的指控，國王容許兒子走入大火。兒子平安歸來後，父親扶他上座，請他寬恕自己。",
+       source:["費爾多西《列王紀》齊默恩英譯第九篇〈西亞瓦什〉","https://classics.mit.edu/Ferdowsi/kings.9.saiawush.html"]},
+      {keys:["maya:my_xkik","maya:my_gathered_blood"], version:"《波波爾・烏》・父親的裁決",
+       text:"聚血不接受女兒關於懷孕的說明，把她交給領主發落。血女與使者合力製造假心，從此走向地上的家族。",
+       source:["Christenson 英譯《波波爾・烏》〈血女與葫蘆樹、貓頭鷹使者〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=112"]}
+    ]
+  },
+  {
+    kind:'echo', title:"一頓飯怎麼幫兩名武士保住祕密？",
+    common:"兩位有名有姓的武士暫時放下身分，一人來討飯，一人來送飯。要讓誰先知道真名，他們都另有打算。",
+    difference:"加雷斯隱瞞家世，等待自己能出手效勞的日子。魯斯塔姆裝成商人，等一名照顧囚徒的姑娘帶回消息。",
+    sides:[
+      {keys:["arthurian:gareth"], version:"《亞瑟之死》・無名來客",
+       text:"加雷斯到了王廷，只先討一年的食宿。凱爵士把他送去廚房，一年後，王廷才看見他的武藝。",
+       source:["馬洛禮《亞瑟之死》卷七第一至五章・美手的請求","https://www.gutenberg.org/files/1251/1251-h/1251-h.htm"]},
+      {keys:["rostam:rs_manizheh","rostam:rs_rostam"], version:"《列王紀》・偽裝的商人",
+       text:"瑪妮傑來找商人求助。魯斯塔姆把自己的印戒放進食物，直到她帶回關於名馬的問句，才肯表明身分。",
+       source:["費爾多西《列王紀》齊默恩英譯第十三篇〈比詹與瑪妮傑〉","https://classics.mit.edu/Ferdowsi/kings.13.byzunmanijeh.html"]}
+    ]
+  },
+  {
+    kind:'echo', title:"隔著海與巨石，如何憑一枚戒指認出援軍？",
+    common:"救援者和受困者不能直接相見，卻能透過熟悉的印記，確認送東西來的人值得信任。",
+    difference:"羅摩的戒指由使者當面交付。魯斯塔姆刻意瞞著送飯的人，請坑底的囚徒先辨認。",
+    sides:[
+      {keys:["india:hanuman","india:sita"], version:"《羅摩衍那》・戒指",
+       text:"哈奴曼越海找到悉多，拿出刻有羅摩名字的戒指。認出丈夫的信物，她才向眼前的使者連聲追問家人近況。",
+       source:["蟻垤《羅摩衍那》美妙篇第三十六章・戒指","https://www.valmikiramayan.net/utf8/sundara/sarga36/sundara_36_prose.htm"]},
+      {keys:["rostam:rs_bijan","rostam:rs_rakhsh"], version:"《列王紀》・回話",
+       text:"比詹摸到印戒，請瑪妮傑問商人是否就是拉赫什的主人。對方的回答把看不見的援軍帶到了眼前。",
+       source:["費爾多西《列王紀》齊默恩英譯第十三篇〈比詹與瑪妮傑〉","https://classics.mit.edu/Ferdowsi/kings.13.byzunmanijeh.html"]}
+    ]
+  },
+  {
+    kind:'echo', title:"要靠一位長輩的提醒，才知道怎樣出手？",
+    common:"英雄還能再戰，卻得先聽清一件武器的限制。知道它能做到什麼，也就知道自己將為此失去什麼。",
+    difference:"神鳥警告的是殺死特定對手的後果。太陽神教兒子拿護甲換來的神槍，則連出手的次數都有限制。",
+    sides:[
+      {keys:["rostam:rs_simurgh"], version:"《列王紀》・海邊的樹",
+       text:"西穆爾格先說出殺死王子後將有的苦難，才帶魯斯塔姆折取箭材。得知敵人弱點，並沒有消除他對決鬥的顧慮。",
+       source:["費爾多西《列王紀》齊默恩英譯第十七篇〈魯斯塔姆與伊斯凡迪亞爾〉","https://classics.mit.edu/Ferdowsi/kings.17.rustemisfendiyar.html"]},
+      {keys:["india:karna","india:surya"], version:"《摩訶婆羅多》・夢中的勸告",
+       text:"蘇利耶勸不動迦爾納，便教他向索甲的神索取武器。交出去的防護一直有效，換回來的神槍卻只夠殺一名強敵。",
+       source:["《摩訶婆羅多》森林篇第三百節・太陽神的勸告","https://www.wisdomlib.org/hinduism/book/the-mahabharata-mohan/d/doc7583.html"]}
+    ]
+  },
+  {
+    kind:'echo', title:"神箭和長矛，為何得先弄清對方的身體？",
+    common:"尋常兵器奈何不了的戰士，偏偏能被一件按特定方法做成的武器擊中。",
+    difference:"布洛黛薇德從丈夫口中問到祕密，再把他引到指定的位置。魯斯塔姆在敗退後求援，由神鳥指出眼睛的弱點。",
+    sides:[
+      {keys:["mabinogion:mb_blodeuwedd","mabinogion:mb_lleu"], version:"《馬比諾吉昂》・長矛",
+       text:"勒伊把造矛的日子與自己受傷的條件全告訴妻子。等他示範怎樣站上桶沿和羊背，埋伏的人已握著長矛。",
+       source:["格斯特英譯《馬比諾吉昂》第四支〈馬斯〉","https://www.gutenberg.org/cache/epub/5160/pg5160-images.html"]},
+      {keys:["rostam:rs_esfandiyar","rostam:rs_arrow"], version:"《列王紀》・檉柳箭",
+       text:"兩人第一次交戰，魯斯塔姆的武器沒能重傷王子。神鳥帶他折枝製箭，告訴他只有射中眼睛才有勝算。",
+       source:["費爾多西《列王紀》齊默恩英譯第十七篇〈魯斯塔姆與伊斯凡迪亞爾〉","https://classics.mit.edu/Ferdowsi/kings.17.rustemisfendiyar.html"]}
+    ]
+  },
+  {
+    kind:'echo', title:"身旁的人為什麼把弓交給垂死的射手？",
+    common:"傷者最後一次向旁人索弓。交出武器的人知道他活不久，卻未必知道那支箭要飛往哪裡。",
+    difference:"小約翰替朋友見證最後的安葬地。沙格哈德想躲到樹後，自己卻成了兄長瞄準的目標。",
+    sides:[
+      {keys:["rostam:rs_shaghad","rostam:rs_deathtrap"], version:"《列王紀》・坑旁",
+       text:"魯斯塔姆聲稱要防獅子。弟弟遞上弓箭，轉身躲藏，仍讓一箭釘在樹上。",
+       source:["費爾多西《列王紀》齊默恩英譯第十八篇〈魯斯塔姆之死〉","https://classics.mit.edu/Ferdowsi/kings.18.deathrustem.html"]},
+      {keys:["robinhood:rh_john","robinhood:rh_last_arrow"], version:"派爾《羅賓漢》・窗外",
+       text:"小約翰把弓交給已經無法自己離開的朋友。他要看清箭落的地方，照羅賓漢交代的辦理身後事。",
+       source:["派爾《羅賓漢奇遇記》尾聲・羅賓漢的死","https://www.gutenberg.org/cache/epub/10148/pg10148-images.html"]}
+    ]
+  },
+  {
+    kind:'echo', title:"要對付設局的人，為何兩位弓手都準備了兩支箭？",
+    common:"本可收走兵器的人多問了一句，或答應了一個請求，給了弓手向設局者還手的機會。",
+    difference:"泰爾預留第二支箭，先承認用途而遭押走。魯斯塔姆主動要來兩支箭，用一個藉口瞞過了設陷的人。",
+    sides:[
+      {keys:["rostam:rs_rostam"], version:"《列王紀》・兩支箭",
+       text:"重傷的英雄請弟弟在身旁放下弓和兩支箭。他對野獸的顧慮聽來合理，弟弟沒察覺自己已被識破。",
+       source:["費爾多西《列王紀》齊默恩英譯第十八篇〈魯斯塔姆之死〉","https://classics.mit.edu/Ferdowsi/kings.18.deathrustem.html"]},
+      {keys:["tell:tl_tell","tell:tl_second_arrow"], version:"席勒《威廉・泰爾》・備用箭",
+       text:"射中蘋果後，泰爾答應解釋另一支箭。他本來打算若兒子喪命，便把它射向發號施令的人。",
+       source:["席勒劇作《威廉・泰爾》第三幕第三場、第四幕第一與第三場，Theodore Martin 英譯","https://www.gutenberg.org/files/6788/6788-h/6788-h.htm"]}
+    ]
+  },
+  {
+    kind:'echo', title:"一匹馬和一隻猴子，怎樣提醒主人別再往前？",
+    common:"能辨識危險的同伴忽然違抗命令。旅途中的領頭人只看見不服從，沒有看見前面埋伏了什麼。",
+    difference:"拉赫什不能開口解釋土味，終究和主人一起落坑。悟空能說出原委，卻仍被師父逐出隊伍。",
+    sides:[
+      {keys:["rostam:rs_rakhsh"], version:"《列王紀》・泥土的氣味",
+       text:"拉赫什在獵道上接連後退。魯斯塔姆誤以為牠膽怯，催牠躍向剛剛鋪回土的陷坑。",
+       source:["費爾多西《列王紀》齊默恩英譯第十八篇〈魯斯塔姆之死〉","https://classics.mit.edu/Ferdowsi/kings.18.deathrustem.html"]},
+      {keys:["china:sun_wukong","china:tangsanzang_xiyou"], version:"《西遊記》・山路",
+       text:"唐僧看見老婦和老翁，悟空看見同一個妖怪。師父越要他住手，徒弟越要搶在妖怪接近前揮棒。",
+       source:["《西遊記》第27回〈屍魔三戲唐三藏〉","https://zh.wikisource.org/zh-hant/西遊記/第027回"]}
+    ]
+  },
+  {
+    kind:'echo', title:"握有憑證，就能讓別人承認自己的身分嗎？",
+    common:"隊伍需要認得領頭的人。文書可以被搶走，領土也能拱手相讓，跟隨誰的問題卻還得由人來決定。",
+    difference:"假猴王以為有通關文牒就能另組隊伍。伊拉治願意交出王位，兄長卻發現士兵仍會擁戴弟弟。",
+    sides:[
+      {keys:["china:six_ear_macaque","china:wujing_xiyou"], version:"《西遊記》・另一隊人馬",
+       text:"沙僧在花果山看見假猴王誦讀文牒，連師父和兩位師弟也有替身。文書是真的，拿著它的隊伍卻是臨時湊出來的。",
+       source:["《西遊記》第57回〈真假行者〉","https://zh.wikisource.org/zh-hant/西遊記/第057回"]},
+      {keys:["persia:iraj","persia:salm"], version:"《列王紀》・軍營",
+       text:"伊拉治願意向哥哥們讓位求和，營中士兵卻早已讚嘆他的風采。薩勒姆和圖爾聽見議論，越發容不下這個弟弟。",
+       source:["費爾多西《列王紀》齊默恩英譯第二篇〈費里頓〉","https://classics.mit.edu/Ferdowsi/kings.2.feridoun.html"]}
+    ]
+  },
+  {
+    kind:'echo', title:"知道誰在假扮，為什麼不當場說破？",
+    common:"真相已經有人知道，當場揭穿卻會招來一場打鬥，或讓整場競技白費。",
+    difference:"諦聽擔心當場揭穿會引來打鬥。隱形的齊格飛則要先離開競技場，再換回眾人認得的身分。",
+    sides:[
+      {keys:["china:diting_xiyou","china:rulai_xiyou"], version:"《西遊記》・靈山",
+       text:"諦聽有本事辨明真假，卻把爭執送往如來面前。能叫出六耳獼猴的名字，還得能在牠逃走前把牠扣住。",
+       source:["《西遊記》第58回〈二心攪亂大乾坤〉","https://zh.wikisource.org/zh-hant/西遊記/第058回"]},
+      {keys:["nibelungen:nb_siegfried","nibelungen:nb_tarnkappe"], version:"《尼伯龍根之歌》・斗篷",
+       text:"齊格飛替貢特爾贏得比賽後，悄悄返回船上收好斗篷，再回來問眾人比賽結果，繼續扮演缺席的人。",
+       source:["《尼伯龍根之歌》第六、七歌・伊森蘭求婚，Needler 英譯","https://www.gutenberg.org/cache/epub/7321/pg7321-images.html"]}
+    ]
+  },
+  {
+    kind:'echo', title:"火熄了，留下的寶物該歸誰？",
+    common:"人們終於不用再擔心大火，手邊卻多了一件昔日難以取得的寶物。戰士們面對最後一次抉擇，該把它帶走嗎？",
+    difference:"悟空守住借扇的承諾。貝奧武夫為了族人取回財寶，族人最後卻把它重新埋進土裡。",
+    sides:[
+      {keys:["china:true_banana_fan","china:bajie_xiyou"], version:"《西遊記》・山火熄滅後",
+       text:"八戒想留下芭蕉扇，悟空卻記得曾向主人說要借用。等到火根斷絕，他把真扇交還給了公主。",
+       source:["《西遊記》第61回〈三調芭蕉扇〉","https://zh.wikisource.org/zh-hant/西遊記/第061回"]},
+      {keys:["beowulf:bw_beowulf","beowulf:bw_hoard"], version:"《貝奧武夫》・海岬",
+       text:"老王臨終要求親眼看一看龍守著的寶物。等戰士們築起墓丘，金銀和國王一同歸土，不再供人使用。",
+       source:["《貝奧武夫》第三十一至四十三節・龍穴、遺命與葬禮","https://www.gutenberg.org/files/981/981-h/981-h.htm"]}
+    ]
+  },
+  {
+    kind:'echo', title:"來打聽消息的人，為何先問了一句看似無關的話？",
+    common:"有人藏起身分，隔著一層偽裝來到陌生人面前。對話只要再多一句，原本不見天日的囚牢就有機會打開。",
+    difference:"洛希聽出自己可能被鎖，主動開門放回日月。瑪妮傑確認商人是救兵，才敢點火引他來到坑前。",
+    sides:[
+      {keys:["kalevala:kv_louhi","kalevala:kv_sun_moon"], version:"《卡勒瓦拉》・鐵匠爐前",
+       text:"一隻黑鷹探問鐵匠手裡的東西有何用處。聽說鎖具要套住洛希，這隻由她變成的鷹立刻飛回藏日月的山頭。",
+       source:["克勞福德英譯《卡勒瓦拉》第四十七、四十九歌〈日月重現〉","https://www.gutenberg.org/cache/epub/5186/pg5186-images.html"]},
+      {keys:["rostam:rs_manizheh","rostam:rs_rakhsh"], version:"《列王紀》・坐騎的名字",
+       text:"瑪妮傑照著比詹的囑咐去問，商人是不是拉赫什的主人。等到英雄承認，她便知道該怎樣替夜裡的救援帶路。",
+       source:["費爾多西《列王紀》齊默恩英譯第十三篇〈比詹與瑪妮傑〉","https://classics.mit.edu/Ferdowsi/kings.13.byzunmanijeh.html"]}
+    ]
+  },
+  {
+    kind:'echo', title:"水明明帶來了，怎麼還救不了人？",
+    common:"眼前有火有傷，身邊的人第一個念頭都是去找水。到了要緊關頭，送水的究竟是誰竟和水本身一樣重要。",
+    difference:"紅孩兒的火得用淨瓶甘露來滅。迪爾姆德只需要山上的泉水，卻非得由一個與自己有舊怨的人捧來。",
+    sides:[
+      {keys:["china:five_fire_carts"], version:"《西遊記》・淨瓶",
+       text:"觀音告訴悟空，瓶裡的甘露和龍王的私雨不同。先前下過大雨仍然猛烈的三昧真火，至此才有了剋星。",
+       source:["《西遊記》第42回〈觀音慈縛紅孩兒〉","https://zh.wikisource.org/zh-hant/西遊記/第042回"]},
+      {keys:["fianna:fn_fionn","fianna:fn_water"], version:"芬恩傳・掌中之水",
+       text:"泉水就在附近，救人的力量卻在芬恩那雙手上。等他終於肯把水捧到傷者面前，救命的時刻已經過去。",
+       source:["格雷戈里夫人《眾神與戰士》第七卷第八章〈本布爾本的野豬〉","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm"]}
+    ]
+  },
+  {
+    kind:'echo', title:"面對會噴火的敵人，最後是誰把倒下的主將扶起來？",
+    common:"向來走在最前面的戰士被火和濃煙逼到絕境。平日跟在一旁的人得接手處理眼前的危險。",
+    difference:"豬八戒救醒悟空，還能再去求援。維格拉夫趕上最後一戰，卻只能聽完老王的遺言。",
+    sides:[
+      {keys:["china:sun_wukong","china:bajie_xiyou"], version:"《西遊記》・澗邊",
+       text:"悟空受煙燻後跳入冷水，一時氣絕。八戒救醒了他，接著動身請觀音，自己卻又中了假菩薩的圈套。",
+       source:["《西遊記》第41回〈心猿遭火敗〉","https://zh.wikisource.org/zh-hant/西遊記/第041回"]},
+      {keys:["beowulf:bw_wiglaf"], version:"《貝奧武夫》・龍穴",
+       text:"其他戰士往林裡逃，維格拉夫卻穿過火焰來助戰。兩人合力殺龍之後，他又取來水，照顧已中毒的國王。",
+       source:["《貝奧武夫》第三十一至四十三節・龍穴、遺命與葬禮","https://www.gutenberg.org/files/981/981-h/981-h.htm"]}
+    ]
   }
 ];
 </script>
 <script src="assets/portraits/illustrate.js"></script>
-<script src="assets/stories/catalog.js?v=103"></script>
+<script src="assets/stories/catalog.js?v=104"></script>
 <script>
 // 專屬 PNG 優先，其他節點由原始資料產生向量小像。
 const NODE_PORTRAITS = {
@@ -28807,7 +29353,7 @@ const atlas=document.getElementById('atlas'),atlasBody=document.getElementById('
 const atlasQuery=document.getElementById('atlasQuery'),atlasPage=document.getElementById('atlasPage'),atlasKind=document.getElementById('atlasKind');
 const atlasOpen=document.getElementById('atlasOpen');
 // 交匯按加入順序儲存；新一輪發布後，把起點設成前一版的交匯總數。
-const atlasRecentStart=493;
+const atlasRecentStart=535;
 const atlasRecent=document.getElementById('atlasRecent');
 let atlasMode='list', atlasFocus='';
 const atlasRows=CROSS_STORIES.map((story,i)=>({story,i,keys:story.sides.flatMap(s=>s.keys)}));
