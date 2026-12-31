@@ -135,6 +135,15 @@ export async function checkGuides({request,evaluate,pageErrors}){
   await request('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   await click('#explore a[href*=routes]');
   assert.equal(await evaluate("document.querySelector('#guide').getAnimations({subtree:true}).length"),0);
+  await open('stories.html#axeholes','.entry-links a[href*="comparison=1208"]');
+  await click('.entry-links a[href*="comparison=1208"]');
+  await wait('!!document.querySelector(\'#crossDialog[open] [data-reading="bridearrows"]\')');
+  await click('[data-reading="bridearrows"]');
+  await wait('location.hash==="#bridearrows"&&!!document.querySelector(\'.entry-links a[href*="comparison=1208"]\')');
+  await click('.entry-links a[href*="comparison=1208"]');
+  await wait('!!document.querySelector(\'#crossDialog[open] [data-reading="axeholes"]\')');
+  await click('[data-reading="axeholes"]');
+  await wait('location.hash==="#axeholes"&&!!document.querySelector(".cast a")');
   console.log('Guide switches (ms, synchronous handler only)',times.length,Math.round(times.sort((a,b)=>a-b)[12]),Math.round(times.at(-1)));
   assert.deepEqual(pageErrors,[]);
 }
@@ -148,6 +157,16 @@ function validate(){
   for(const [k,,,stops] of trails)for(const [id] of stops)check(ids.has(id),k+id);
   for(const [k,,pair,,rows] of variants)for(const row of rows)pair.forEach((id,i)=>check(STORY_CHAPTERS[id]?.zh[row[i+3]-1],k+id));
   check(itineraries[0].ids.length===68,'west count');
+  for(const [key,count,parts,prefix] of [['sea',36,24,'#chap'],['rhine',34,39,'#A']]){
+    const route=itineraries.find(r=>r.key===key);
+    check(route?.ids.length===count,key+' count');
+    const refs=new Set(route?.ids.flatMap(id=>STORY_CHAPTERS[id].sources.map(([,url])=>new URL(url).hash)));
+    for(let i=1;i<=parts;i++)check(refs.has(prefix+(key==='sea'?String(i).padStart(2,'0'):i)),key+' section '+i);
+  }
+  check(Object.keys(STORY_COMPARISONS).length>=46,'linked comparisons');
+  for(const [index,pair] of Object.entries(STORY_COMPARISONS)){
+    check(new Set(pair).size===2&&pair.every(id=>ids.has(id)),'comparison '+index);
+  }
   check(Object.keys(pages).every(p=>bookMarks[p]),'missing chapter motif');
   check(new Set(Object.values(bookMarks).map(x=>x[1])).size===Object.keys(pages).length,'motifs');
   check(trails.every(t=>t[3].every(([id])=>companionReadings[id])),'reading connections');

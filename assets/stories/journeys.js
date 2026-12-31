@@ -64,7 +64,18 @@ const itineraries=[
  ['pyle','派爾筆下的羅賓漢','回到十九世紀小說，從橋上的棍棒讀到最後一箭。',[
  ['相識與救援','bridge redpatch loanblade hornstock greenhart'],['林中人的宴席','friarford wedding debt royalblow lastshot']]],
  ['sea','奧德賽','循詩篇卷序。第九卷起，歸鄉者在宴席上追述自己的海上漂流。',[
- ['第五至六卷','saltveil'],['第九至十二卷','noman windbag pigcup shadehug waxears sixvoices suncattle'],['第十九、二十三卷','boarscar olivebed']]]
+ ['第一至四卷 · 尋父','bronzespear nightweft quietcrew goldenhorns hollowvoices sealcoats doorbolt'],
+ ['第五至八卷 · 漂流者入席','offeredyears saltveil heavydisc bardscloak'],
+ ['第九至十二卷 · 席間的海上往事','lotusshore noman windbag harbourmouth pigcup oargrave shadehug waxears sixvoices suncattle'],
+ ['第十三至十八卷 · 重返伊塔卡','stoneship mistisland borrowedmantle eagleomen silentdogs oldargos doorfight'],
+ ['第十九至二十四卷 · 認親與止戰','boarscar gatedream millvoice axeholes sparedsinger olivebed orchardcount lastthunder']]],
+ ['rhine','尼伯龍根之歌','循三十九歌選讀。從克桑滕到沃爾姆斯，過多瑙河後，再看舊日的誓言和贈禮落在誰手裡。',[
+ ['第 1–5 歌 · 鷹夢與初會','falcondream swordday hoardjudge rhinechallenge paintedshield maygreeting'],
+ ['第 6–10 歌 · 遠航與兩場婚禮','fourdresses cloak strangeporter armletnews weddingtears wallnail'],
+ ['第 11–19 歌 · 重訪萊茵與訣別','exchangednames vassalguest spring lastkiss emptysaddle'],
+ ['第 20–25 歌 · 王后東嫁與故人赴約','secondvow armbandsagain twominstrels ferryman'],
+ ['第 26–31 歌 · 夜行與迎賓','rearward sleepingguard wallshield guardedgreeting nightfiddle ironroses'],
+ ['第 32–39 歌 · 宴廳的最後一夜','bloodydoor hallstairs secondcharge hallfire giftshield retrievebody last']]]
 ].map(([key,name,lead,rows])=>{
  const groups=rows.map(([label,list])=>[label,list.split(' ')]);
  return {key,name,lead,groups,ids:groups.flatMap(g=>g[1])};

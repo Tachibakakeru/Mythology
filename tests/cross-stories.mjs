@@ -104,10 +104,10 @@ export async function checkCrossStories(){
   const ids=[...atlasBody.querySelectorAll('[data-story]')].map(b=>Number(b.dataset.story));
   check(latest.getAttribute('aria-pressed')==='true'&&ids.length===CROSS_STORIES.length-atlasRecentStart&&
     ids.every((v,i)=>v===atlasRecentStart+i)&&fits(),'latest stories');
-  input(atlasPage,'china');
+  input(atlasPage,'greek');
   input(atlasKind,'echo');
-  input(atlasQuery,'弼馬溫 牛舍');
-  check(one(atlasBody,'[data-to="china:bimawen_office"]')&&one(atlasBody,'[data-to="greek:herakles"]'),'latest combined filters');
+  input(atlasQuery,'阿周那 斧子');
+  check(one(atlasBody,'[data-to="india:arjuna"]')&&one(atlasBody,'[data-to="greek:telemachos"]'),'latest combined filters');
   one(atlas,'[data-mode=map]').click();
   check(one(atlasBody,'.atlas-branch')&&latest.getAttribute('aria-pressed')==='true','latest map');
   one(atlas,'[data-mode=list]').click();
@@ -213,6 +213,13 @@ export async function checkCrossStories(){
     const keys=story.sides.flatMap(s=>s.keys);
     check(!titles.has(title)&&story.kind in CROSS_KINDS,'title or kind '+title);
     titles.add(title);
+    if(STORY_COMPARISONS[index]){
+      const readings=STORY_COMPARISONS[index];
+      check(readings?.length===2&&story.sides.every((side,i)=>{
+        const s=STORY_CATALOG.find(item=>item.id===readings[i]);
+        return s&&side.keys.some(key=>storyHasNode(s,key));
+      }),'story nodes '+title);
+    }
     // Check both directions, including every member of a multi-node comparison.
     for(const left of story.sides[0].keys)for(const right of story.sides[1].keys){
       const pair=[left,right].sort().join('|');
@@ -297,6 +304,8 @@ export async function checkCrossStories(){
           check(crossDialog.open && columns.length===2 && crossDialog.scrollWidth<=crossDialog.clientWidth+1,'dialog '+key);
           check(mobile?rect(columns[0]).bottom<=rect(columns[1]).top:rect(columns[0]).top===rect(columns[1]).top,'layout '+key);
           check(one(crossDialog,'[data-to="'+target+'"]'),'destination '+target);
+          const readings=STORY_COMPARISONS[CROSS_STORIES.indexOf(story)];
+          if(readings)check(readings.every((id,i)=>one(columns[i],'a[data-reading="'+id+'"]')?.hash==='#'+id),'reading order '+key);
           for(const im of crossDialog.querySelectorAll('img')){
             await im.decode().catch(()=>failures.push('image '+key+' → '+target+' '+(im.currentSrc||im.src)));
           }
@@ -311,7 +320,7 @@ export async function checkCrossStories(){
       }
     }
   }
-  check(types.size===5&&titles.size>=1186&&endpoints.size>=1385&&endpoints.size===crossIndex.size,'story coverage');
+  check(types.size===5&&titles.size>=1232&&endpoints.size>=1393&&endpoints.size===crossIndex.size,'story coverage');
   // India’s blind king and Buddhism’s guardian share a local ID. Only the king has this comparison.
   for(const page of ['india','buddhism']){
     openPantheon(page);openPanel(nodes.dhritarashtra);

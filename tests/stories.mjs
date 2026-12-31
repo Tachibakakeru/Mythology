@@ -143,7 +143,7 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
   };
   const run=f=>evaluate('('+f.toString()+')()');
   const catalog=await evaluate('STORY_CATALOG');
-  assert.ok(catalog.length>=741);
+  assert.ok(catalog.length>=787);
   assert.ok(new Set(catalog.map(s=>s.page)).size>=36);
   assert.equal(new Set(catalog.map(s=>s.id)).size,catalog.length);
   assert.equal(new Set(catalog.map(s=>s.title)).size,catalog.length);
@@ -214,7 +214,8 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
         ['rootcook','投石索'],['sleepingstrings','兄弟相認'],['ninthname','熱田'],['shorefan','如意渡'],
         ['horsecoat','馬皮'],['marianvoice','瑪莉安'],['skullferry','流沙河'],
         ['driftplank','江流僧'],['oldrobe','金毛犼'],['rainlock','鳳仙郡'],['soulwrit','寇洪還魂'],
-        ['horsedance','白龍馬舞劍'],['blankbundle','無字真經'],['turtlepromise','曬經石']].every(([id,term])=>{
+        ['horsedance','白龍馬舞劍'],['blankbundle','無字真經'],['turtlepromise','曬經石'],
+        ['axeholes','十二斧'],['secondcharge','伊林克']].every(([id,term])=>{
         q.value=term;q.dispatchEvent(new Event('input'));
         return visible(id);
       });

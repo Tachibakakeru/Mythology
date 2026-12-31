@@ -31,7 +31,7 @@ const guides=(()=>{
     if(window.readingNetwork)return Promise.resolve(window.readingNetwork);
     return pending||=new Promise((resolve,reject)=>{
       const el=document.createElement('script');
-      el.src='assets/stories/network.js?v=115';
+      el.src='assets/stories/network.js?v=116';
       el.onload=()=>resolve(window.readingNetwork);
       el.onerror=()=>{pending=null;el.remove();reject(Error('network'));};
       document.head.append(el);
@@ -309,6 +309,10 @@ const guides=(()=>{
     }
     if(pair)links.push(anchor(link('versions',{pair:pair[0],side:pair[2].indexOf(id),row:Number(q.get('row'))||0}),'異本對讀 · '+pair[1]));
     if(q.has('a')&&q.has('b'))links.push(anchor(link('paths',{a:q.get('a'),b:q.get('b')}),'↩ 人物關係'));
+    for(const [index,stories] of Object.entries(STORY_COMPARISONS)){
+      const side=stories.indexOf(id);
+      if(side!==-1)links.push(anchor(atlas(index),'神話交匯 · '+by(stories[1-side]).title+' ↗'));
+    }
     if(ids){
       const i=ids.indexOf(id);
       const step=(x,dir)=>anchor(link('',{route:key},x),dir+' '+by(x).title);
