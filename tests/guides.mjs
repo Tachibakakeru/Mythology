@@ -64,6 +64,16 @@ export async function checkGuides({request,evaluate,pageErrors}){
       await wait('!!document.querySelector('+JSON.stringify(selector)+')');
       times.push(result);
       assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth'),view+' overflow at '+width);
+      if(view==='versions'||view==='themes'){
+        await click('.guide-menu summary');
+        const menu=await evaluate(`(()=>{
+          const nav=document.querySelector('.guide-menu details[open] nav');
+          return [nav.children.length,nav.querySelectorAll('[aria-current=true]').length,
+            nav.scrollWidth<=nav.clientWidth+1&&document.documentElement.scrollWidth<=innerWidth];
+        })()`);
+        assert.deepEqual(menu,[await evaluate(view==='themes'?'trails.length':'variants.length'),1,true],view+' menu '+width);
+        await click('.guide-menu summary');
+      }
       if(view==='versions'){
         assert.ok(await evaluate(`(()=>{
           const t=document.querySelectorAll('.take'),height=t[0].parentElement.offsetHeight;
@@ -135,7 +145,23 @@ export async function checkGuides({request,evaluate,pageErrors}){
   await request('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   await click('#explore a[href*=routes]');
   assert.equal(await evaluate("document.querySelector('#guide').getAnimations({subtree:true}).length"),0);
-  for(const [index,left,right] of [[1208,'axeholes','bridearrows'],[1250,'daylightwish','stillnoon']]){
+  await open('stories.html?view=versions&pair=pagodafather&side=1&row=2','.diptych details[open]');
+  await click('.diptych details[open] .take:last-child a');
+  await wait("location.hash==='#palmtower'&&!!document.querySelector('.entry-links a[href*=pagodafather]')");
+  await click('.entry-links a[href*=pagodafather]');
+  await wait("!!document.querySelector('.diptych[data-side=\"1\"] details:nth-of-type(3)[open]')");
+  await click('.guide-menu summary');
+  await click('.guide-menu nav a[href*=forestpayment]');
+  await wait("location.search.includes('pair=forestpayment')&&!!document.querySelector('.duet')");
+  await click('.guide-menu>a:last-child');
+  await wait("location.search.includes('pair=greensilver')");
+  await open('stories.html?view=themes&route=messages','.stations');
+  await click('.stations a:nth-child(3)');
+  await click('.question a.call');
+  await wait("location.hash==='#incensetablet'&&!!document.querySelector('.entry-links a[href*=stop]')");
+  await click('.entry-links a[href*=stop]');
+  await wait("location.search.includes('route=messages')&&location.search.includes('stop=incensetablet')");
+  for(const [index,left,right] of [[1315,'palmtower','runicguard'],[1208,'axeholes','bridearrows'],[1250,'daylightwish','stillnoon']]){
     const link=`.entry-links a[href*="comparison=${index}"]`;
     await open('stories.html#'+left,link);
     for(const target of [right,left]){
@@ -156,9 +182,18 @@ function validate(){
     check(new Set(r.ids).size===r.ids.length,r.key+' duplicates');
     for(const id of r.ids)check(ids.has(id),id);
   }
-  for(const [k,,,stops] of trails)for(const [id] of stops)check(ids.has(id),k+id);
+  check(trails.length>=22&&new Set(trails.map(t=>t[0])).size===trails.length,'theme keys');
+  check(variants.length>=26&&new Set(variants.map(v=>v[0])).size===variants.length,'pair keys');
+  check(variants.every(([,title,pair,labels,rows,name])=>title&&name&&new Set(pair).size===2&&labels.length===2&&rows.length),'pair labels');
+  for(const [k,,,stops] of trails){
+    check(stops.length===4&&new Set(stops.map(s=>s[0])).size===4,k+' stations');
+    for(const [id,prompt,answer] of stops)check(ids.has(id)&&prompt&&answer,k+id);
+  }
+  for(const [key,count] of [['argovoyage',8],['gest',8],['volsung',31]]){
+    check(itineraries.find(r=>r.key===key)?.ids.length===count,key+' count');
+  }
   for(const [k,,pair,,rows] of variants)for(const row of rows)pair.forEach((id,i)=>check(STORY_CHAPTERS[id]?.zh[row[i+3]-1],k+id));
-  check(itineraries[0].ids.length===68,'west count');
+  check(itineraries[0].ids.length===70,'west count');
   for(const [key,count,parts,prefix] of [['sea',36,24,'#chap'],['rhine',34,39,'#A']]){
     const route=itineraries.find(r=>r.key===key);
     check(route?.ids.length===count,key+' count');
@@ -176,7 +211,7 @@ function validate(){
     const sections=new Set(urls.map(url=>Number(url.match(/(?:#chap|iliad\.)(\d+)/)?.[1])));
     for(let i=1;i<=parts;i++)check(sections.has(i),key+' section '+i);
   }
-  check(Object.keys(STORY_COMPARISONS).length>=96,'linked comparisons');
+  check(Object.keys(STORY_COMPARISONS).length>=130,'linked comparisons');
   for(const [index,pair] of Object.entries(STORY_COMPARISONS)){
     check(new Set(pair).size===2&&pair.every(id=>ids.has(id)),'comparison '+index);
   }

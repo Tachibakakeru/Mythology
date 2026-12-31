@@ -86,10 +86,18 @@ html[lang="zh-Hant-TW"] :is(.stops small,article footer,.cast a,.entry-links a,.
 /* 左右舞臺，切換版本時保留每行高度 */
 #guide .duet{border-radius:70px 70px 0 0;text-align:center}
 .duet:before{background:linear-gradient(90deg,#28172cad,#0c1a31eb 45%,#06182b95),var(--scene) center/cover}
-.duet p{margin:auto}.duet nav{justify-content:center;margin-top:20px}
-.duet a{padding:7px 18px;border-radius:50px;color:#e4f1ff;background:#12253d}
-#guide .duet a:hover{color:var(--glow)}
-#guide .duet a[aria-current=true]{background:var(--glow);color:#181129}
+.duet p{margin:auto}
+.guide-menu{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:start;gap:8px;margin:0 auto 18px;max-width:890px}
+.guide-menu :is(summary,a){border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.guide-menu>a{display:grid;place-items:center;height:48px;font:30px/1 system-ui}
+#guide .guide-menu summary{padding:9px 14px;min-height:48px;text-align:center;color:var(--ink);transition:border-color .18s,background .18s}
+.guide-menu summary span{font-size:14px;color:var(--accent);margin-right:.6em}
+.guide-menu details[open] summary,.guide-menu summary:hover,#guide .guide-menu a:is(:hover,[aria-current=true]){background:color-mix(in srgb,var(--accent) 12%,var(--paper));border-color:var(--accent)}
+#guide .guide-menu nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:6px;margin:10px 0;max-height:min(400px,48dvh);overflow:auto;overscroll-behavior:contain;align-items:stretch}
+.guide-menu nav a{padding:9px 12px;color:var(--ink);line-height:1.45}
+.guide-menu small{display:block;font-size:12px}
+.guide-menu a:active{transform:scale(.96)}
+@media(max-width:560px){.guide-menu summary span{display:block;margin:0}.guide-menu{align-items:center}.guide-menu details[open]{grid-column:1/-1;grid-row:1}.guide-menu:has(details[open])>a{display:none}}
 .diptych{max-width:890px;margin:auto}
 .players,.diptych details>div,.sources{display:grid;grid-template-columns:1fr 1fr;gap:2px}
 .players{position:sticky;top:0;background:var(--bg);z-index:1;padding:12px 0}
@@ -130,8 +138,6 @@ html[lang="zh-Hant-TW"] :is(.stops small,article footer,.cast a,.entry-links a,.
 .joint div a{color:var(--muted);display:inline-block;margin-right:8px}
 .chain a{border:1px solid var(--line);padding:6px 13px;border-radius:25px;animation:unfold .28s both}
 /* 四站羅盤 */
-.themes-title{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:16px}
-.themes-title a{padding:7px 9px;position:relative}
 #guide .vista{border-radius:0 78px 0 0;min-height:235px;display:flex;flex-direction:column;justify-content:center}
 .vista:before{animation:land .7s ease both}
 .compass{position:absolute;right:7%;top:calc(50% - 63px);width:126px;line-height:126px;background:#071122bb;border-radius:50%;text-align:center;box-shadow:0 0 0 6px color-mix(in srgb,var(--glow) 22%,transparent)}
@@ -191,7 +197,6 @@ html[lang="zh-Hant-TW"] :is(.stops small,article footer,.cast a,.entry-links a,.
   .take,.sources>div{grid-area:1/1}
   .diptych[data-side="0"] :is(.take,.sources>div):last-child,.diptych[data-side="1"] :is(.take,.sources>div):first-child{visibility:hidden}
   .stations a{font-size:13px;gap:6px;padding:6px}
-  .themes-title nav{gap:4px}.themes-title a{padding:8px;font-size:14px}
   .finders{gap:6px;grid-template-columns:1fr 34px 1fr;margin-top:24px}
   .finder input{padding:5px 7px;font-size:16px}.swap{line-height:34px}
   .sky>svg{bottom:142px}.orbit{width:50px;height:50px}

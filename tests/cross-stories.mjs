@@ -1,5 +1,7 @@
 // This function runs inside the isolated test page, using the same controls as a reader.
 export async function checkCrossStories(){
+  // appReady 標記圖譜資料已就緒，回頂按鈕則由 defer 腳本綁定捲動事件。
+  if(document.readyState!=='complete')await new Promise(resolve=>window.addEventListener('load',resolve,{once:true}));
   const failures=[];
   const check=(value,msg)=>{if(!value) failures.push(msg);};
   const one=(root,sel)=>root.querySelector(sel);
@@ -106,8 +108,8 @@ export async function checkCrossStories(){
     ids.every((v,i)=>v===atlasRecentStart+i)&&fits(),'latest stories');
   input(atlasPage,'greek');
   input(atlasKind,'echo');
-  input(atlasQuery,'大埃阿斯 日光');
-  check(one(atlasBody,'[data-to="greek:aias"]')&&one(atlasBody,'[data-to="roland:rl_charlemagne"]'),'latest combined filters');
+  input(atlasQuery,'俄耳甫斯 香油');
+  check(one(atlasBody,'[data-to="greek:orpheus"]')&&one(atlasBody,'[data-to="mesopotamia:enkidu"]'),'latest combined filters');
   one(atlas,'[data-mode=map]').click();
   check(one(atlasBody,'.atlas-branch')&&latest.getAttribute('aria-pressed')==='true','latest map');
   one(atlas,'[data-mode=list]').click();
@@ -320,7 +322,7 @@ export async function checkCrossStories(){
       }
     }
   }
-  check(types.size===5&&titles.size>=1282&&endpoints.size>=1399&&endpoints.size===crossIndex.size,'story coverage');
+  check(types.size===5&&titles.size>=1316&&endpoints.size>=1404&&endpoints.size===crossIndex.size,'story coverage');
   // India’s blind king and Buddhism’s guardian share a local ID. Only the king has this comparison.
   for(const page of ['india','buddhism']){
     openPantheon(page);openPanel(nodes.dhritarashtra);

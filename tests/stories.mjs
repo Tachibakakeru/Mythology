@@ -143,7 +143,7 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
   };
   const run=f=>evaluate('('+f.toString()+')()');
   const catalog=await evaluate('STORY_CATALOG');
-  assert.ok(catalog.length>=837);
+  assert.ok(catalog.length>=871);
   assert.ok(new Set(catalog.map(s=>s.page)).size>=36);
   assert.equal(new Set(catalog.map(s=>s.id)).size,catalog.length);
   assert.equal(new Set(catalog.map(s=>s.title)).size,catalog.length);
@@ -216,7 +216,8 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
         ['driftplank','江流僧'],['oldrobe','金毛犼'],['rainlock','鳳仙郡'],['soulwrit','寇洪還魂'],
         ['horsedance','白龍馬舞劍'],['blankbundle','無字真經'],['turtlepromise','曬經石'],
         ['axeholes','十二斧'],['secondcharge','伊林克'],['ninesparrows','九隻麻雀'],
-        ['sisteratshore','安妮琪'],['runicguard','盧恩符文']].every(([id,term])=>{
+        ['sisteratshore','安妮琪'],['runicguard','盧恩符文'],
+        ['onegrain','石榴籽'],['ladysurety','聖母保人'],['goldenhart','金鹿'],['incensetablet','金鼻白毛老鼠精']].every(([id,term])=>{
         q.value=term;q.dispatchEvent(new Event('input'));
         return visible(id);
       });

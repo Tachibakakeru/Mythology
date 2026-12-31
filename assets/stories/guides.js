@@ -31,7 +31,7 @@ const guides=(()=>{
     if(window.readingNetwork)return Promise.resolve(window.readingNetwork);
     return pending||=new Promise((resolve,reject)=>{
       const el=document.createElement('script');
-      el.src='assets/stories/network.js?v=117';
+      el.src='assets/stories/network.js?v=118';
       el.onload=()=>resolve(window.readingNetwork);
       el.onerror=()=>{pending=null;el.remove();reject(Error('network'));};
       document.head.append(el);
@@ -54,12 +54,29 @@ const guides=(()=>{
         ${ids.map(x=>`<a href="${link('',{route:r.key},x)}" aria-current="${last?.[1]===x}"><i>${number(++index)}</i><span>${by(x).title}<small>${STORY_CHAPTERS[x].sources.map(s=>s[0]).join('、')}</small></span></a>`).join('')}
       </details>`).join('')}</div></div>`;
   }
+  // 選單只在需要時展開，網址保留所選題目，窄螢幕也能直接前後切換。
+  function guideMenu(view,items,selected){
+    const duet=view==='versions',field=duet?'pair':'route',unit=duet?'組':'條';
+    const name=duet?'異本':'主題',index=items.findIndex(t=>t[0]===selected);
+    const href=i=>link(view,{[field]:items[(i+items.length)%items.length][0]});
+    const label=item=>duet?item[5]:item[1];
+    const realm=item=>[...new Set(item[2].map(id=>pages[by(id).page]))].join(' × ');
+    return `<div class="guide-menu">
+      <a href="${href(index-1)}" aria-label="上一${unit}${name}">‹</a>
+      <details><summary><span>${name}目錄 · ${items.length} ${unit}</span> ${esc(label(items[index]))}</summary>
+        <nav aria-label="${name}目錄">${items.map((v,i)=>`<a href="${href(i)}" aria-current="${i===index}">
+          <small>${number(i+1)}　${duet?realm(v):'四站選讀'}</small>${esc(label(v))}</a>`).join('')}</nav>
+      </details>
+      <a href="${href(index+1)}" aria-label="下一${unit}${name}">›</a>
+    </div>`;
+  }
   function versions(q){
     const [pair,question,ids,labels,rows]=variants.find(v=>v[0]===q.get('pair'))||variants[0];
     const side=Number(q.get('side')==='1'),row=Number(q.get('row')||0);
-    root.innerHTML=`<div class="duet" style="--scene:url('${new URL(scene(by(ids[0])),document.baseURI).href}')">
-      ${titleBlock('異本對讀　／　源義經與弁慶',question,'選一個問題，逐段揭開兩個版本的差別。')}
-      <nav>${variants.map(([key],i)=>`<a aria-current="${key===pair}" href="${link('versions',{pair:key})}">${i?'初次交鋒':'盤查脫險'}</a>`).join('')}</nav></div>
+    const realm=[...new Set(ids.map(id=>pages[by(id).page]))].join(' × ');
+    root.innerHTML=`${guideMenu('versions',variants,pair)}<div class="duet" style="--scene:url('${new URL(scene(by(ids[0])),document.baseURI).href}')">
+      ${titleBlock('異本對讀　／　'+realm,question,'展開段落比較兩種講法，或選擇版本回到原文所在的章節。')}
+      </div>
       <div class="diptych" data-side="${side}"><div class="players">${ids.map((id,i)=>`<button aria-pressed="${side===i}" data-player="${i}">${thumb(id)}${labels[i]}</button>`).join('')}</div>
       ${rows.map(([field,a,b,m,n],j)=>`<details ${j===row?'open':''}><summary>${number(j+1)}　${field}</summary><div>${ids.map((id,i)=>`<div class="take"><b>${labels[i]}</b><p>${[a,b][i]}</p>${anchor(link('',{pair,side:i,row:j,chapter:[m,n][i]},id),'讀第 '+[m,n][i]+' 章 →')}</div>`).join('')}</div></details>`).join('')}
       <div class="sources">${ids.map(id=>`<div>${source(id)}</div>`).join('')}</div></div>`;
@@ -74,7 +91,7 @@ const guides=(()=>{
     const [route,name,prompt,stops]=tourFor(q.get('route'))||trails[0];
     const index=stops.findIndex(x=>x[0]===q.get('stop')),n=index<0?0:index;
     const [id,ask,difference]=stops[n],s=by(id);
-    root.innerHTML=`<div class="themes-title"><b>主題導讀</b><nav>${trails.map(([r,label])=>`<a href="${link('themes',{route:r})}" aria-current="${route===r}">${label}</a>`).join('')}</nav></div>
+    root.innerHTML=`${guideMenu('themes',trails,route)}
       <div class="vista" style="--scene:url('${new URL(scene(s),document.baseURI).href}')">
       <div class="compass" style="--bearing:${45+n*90}deg"><i>${number(n+1)}</i> / ${stops.length}</div>
       <h1>${name}</h1><p>${prompt}</p></div>
@@ -291,7 +308,7 @@ const guides=(()=>{
   function decorate(){
     const q=params(),id=story.id;
     const route=itineraries.find(r=>r.ids.includes(id)),trail=trails.find(t=>t[0]===q.get('route')&&t[3].some(x=>x[0]===id));
-    const pair=variants.find(x=>x[2].includes(id)),links=[bookmark('story:'+id,tr('故事','物語'))];
+    const pairs=variants.filter(x=>x[2].includes(id)),links=[bookmark('story:'+id,tr('故事','物語'))];
     const close=reader.querySelector('.closing');
     let ids,key,back;
     if(trail){
@@ -307,7 +324,10 @@ const guides=(()=>{
     if(!trail)for(const [route,name,,stops] of trails){
       if(stops.some(([x])=>x===id))links.push(anchor(link('themes',{route,stop:id}),'主題導讀 · '+name));
     }
-    if(pair)links.push(anchor(link('versions',{pair:pair[0],side:pair[2].indexOf(id),row:Number(q.get('row'))||0}),'異本對讀 · '+pair[1]));
+    for(const pair of pairs){
+      const row=pair[0]===q.get('pair')?Number(q.get('row'))||0:0;
+      links.push(anchor(link('versions',{pair:pair[0],side:pair[2].indexOf(id),row}),'異本對讀 · '+pair[1]));
+    }
     if(q.has('a')&&q.has('b'))links.push(anchor(link('paths',{a:q.get('a'),b:q.get('b')}),'↩ 人物關係'));
     for(const [index,stories] of Object.entries(STORY_COMPARISONS)){
       const side=stories.indexOf(id);
