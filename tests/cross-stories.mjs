@@ -79,6 +79,18 @@ export async function checkCrossStories(){
   };
   check(atlasBody.querySelectorAll('article').length===atlasBatch&&one(atlasBody,'.atlas-next'),'bounded first render');
   const first=one(atlasBody,'article');
+  const scroller=[atlasBody,atlas].find(area=>area.scrollHeight-area.clientHeight>260&&/auto|scroll/.test(getComputedStyle(area).overflowY));
+  check(scroller,'atlas scroll container');
+  if(scroller){
+    scroller.scrollTop=400;
+    scroller.dispatchEvent(new Event('scroll'));
+    const up=one(atlas,'.top-dock.is-up button');
+    check(up?.getAttribute('aria-label')==='回到頂端','atlas top button');
+    up?.click();
+    scroller.scrollTo({top:0,behavior:'instant'});
+    scroller.dispatchEvent(new Event('scroll'));
+    check(!one(atlas,'.top-dock.is-up'),'hide at top');
+  }
   loadAll();
   check(one(atlasBody,'article')===first&&[...atlasBody.querySelectorAll('[data-story]')].every((b,i)=>Number(b.dataset.story)===i),'stable append order');
   check(atlas.open&&atlasPage.length===Object.keys(PANTHEONS).length+2&&atlasBody.querySelectorAll('article').length===CROSS_STORIES.length&&fits(),'atlas list');
@@ -92,10 +104,10 @@ export async function checkCrossStories(){
   const ids=[...atlasBody.querySelectorAll('[data-story]')].map(b=>Number(b.dataset.story));
   check(latest.getAttribute('aria-pressed')==='true'&&ids.length===CROSS_STORIES.length-atlasRecentStart&&
     ids.every((v,i)=>v===atlasRecentStart+i)&&fits(),'latest stories');
-  input(atlasPage,'china');
+  input(atlasPage,'greek');
   input(atlasKind,'echo');
-  input(atlasQuery,'大水退去，怎麼知道');
-  check(one(atlasBody,'[data-to="china:reed_ash_lanming"]')&&one(atlasBody,'[data-to="mesopotamia:utnapishtim"]'),'latest combined filters');
+  input(atlasQuery,'把奪走的東西還回去');
+  check(one(atlasBody,'[data-to="greek:agamemnon"]')&&one(atlasBody,'[data-to="cid:cd_trial"]'),'latest combined filters');
   one(atlas,'[data-mode=map]').click();
   check(one(atlasBody,'.atlas-branch')&&latest.getAttribute('aria-pressed')==='true','latest map');
   one(atlas,'[data-mode=list]').click();
@@ -280,7 +292,7 @@ export async function checkCrossStories(){
       }
     }
   }
-  check(types.size===5&&titles.size>=827&&endpoints.size>=1292&&endpoints.size===crossIndex.size,'story coverage');
+  check(types.size===5&&titles.size>=885&&endpoints.size>=1306&&endpoints.size===crossIndex.size,'story coverage');
   // Non-matches, including identical IDs belonging to different people.
   for(const page of ['india','buddhism']){
     openPantheon(page);openPanel(nodes.dhritarashtra);

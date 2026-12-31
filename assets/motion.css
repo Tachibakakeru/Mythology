@@ -29,3 +29,35 @@
     scale:.96;transition-duration:35ms
   }
 }
+
+/* 只有圓鈕本身可接收點擊，底下的卡片、連結與手勢仍可用。 */
+.top-dock {
+  position:sticky; bottom:0; height:0; flex:none; z-index:3;
+  display:flex; align-items:flex-end; justify-content:flex-end; pointer-events:none;
+  --jump-gap:max(14px,env(safe-area-inset-bottom));
+}
+body>.top-dock {position:fixed; right:0; z-index:20}
+body .top-dock>button, #atlas .top-dock>button {
+  width:46px; height:46px; padding:0; box-sizing:border-box; display:grid; place-items:center;
+  margin:0 max(14px,env(safe-area-inset-right)) var(--jump-gap) 0;
+  border-radius:50%; border:1px solid #8adaff; color:#edfbff; cursor:pointer;
+  background:linear-gradient(155deg,#2166a5,#0c2a54 76%);
+  box-shadow:0 4px 15px #00142d55,inset 0 1px 3px #9adfff55;
+  opacity:0; visibility:hidden; translate:0 7px; touch-action:manipulation;
+}
+.top-dock svg {width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+body .top-dock.is-up>button, #atlas .top-dock.is-up>button {
+  pointer-events:auto; opacity:1; visibility:visible; translate:0;
+}
+.top-dock>button:focus-visible {outline:3px solid #6ccaff; outline-offset:3px}
+.top-dock>button:active {scale:.91}
+@media(hover:hover){.top-dock>button:hover {filter:brightness(1.22)}}
+@media(prefers-reduced-motion:no-preference){
+  body .top-dock>button, #atlas .top-dock>button {
+    transition:opacity .18s,translate .22s ease-out,visibility .18s,scale .12s,filter .18s;
+  }
+}
+body:has(>main>#shelf) main {padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+#atlas #atlasBody {padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+:is(#panel,#ypanel,#crossDialog)>.top-dock.is-up {margin-top:64px}
+:is(#panel,#ypanel)>.top-dock>button {margin-right:0}

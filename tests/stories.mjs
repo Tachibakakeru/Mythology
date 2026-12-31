@@ -63,10 +63,24 @@ async function checkRoutes(){
   const check=(ok,label)=>{if(!ok)errors.push(label);};
   const pulse=id=>el(id).getAnimations().some(a=>a.playState==='running');
   const shelf=location.pathname;
+  function checkTop(label){
+    scrollTo(0,600);
+    window.dispatchEvent(new Event('scroll'));
+    if(scrollY<=260)return; // 內容短於一個畫面時，不必顯示回頂按鈕
+    const up=document.querySelector('body>.top-dock.is-up button');
+    check(up?.getAttribute('aria-label')==='回到頂端',label+' top button');
+    up?.click();
+    if(!moving)check(scrollY===0,label+' reduced motion');
+    scrollTo({top:0,behavior:'instant'});
+    window.dispatchEvent(new Event('scroll'));
+    check(!document.querySelector('body>.top-dock.is-up'),label+' top hidden');
+  }
+  checkTop('shelf');
   scrollTo(0,367);
   first.click();
   check(!!el('reader').querySelector('article')&&pulse('reader')===moving,'article entry');
   const id=location.hash;
+  checkTop('article');
   document.querySelector('.closing a:last-child').click();
   check(location.hash!==id&&el('reader').getAnimations().length<=1,'next');
   el('library').click();
@@ -120,7 +134,7 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
   };
   const run=f=>evaluate('('+f.toString()+')()');
   const catalog=await evaluate('STORY_CATALOG');
-  assert.ok(catalog.length>=384);
+  assert.ok(catalog.length>=440);
   assert.ok(new Set(catalog.map(s=>s.page)).size>=36);
   assert.equal(new Set(catalog.map(s=>s.id)).size,catalog.length);
   const panels=await run(checkPanels);
@@ -164,7 +178,8 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
         ['goldensail','船葬'],['onehair','頭髮'],['lonetent','佯退'],['firepledge','攻堡'],
         ['firtrap','神磨'],['eatenbook','七雷'],['seventhvoice','兩位見證人'],
         ['skyash','女媧補天'],['fourblades','陷仙劍'],['ironcabinet','錦香亭'],['dippermirror','教誡羅睺羅經'],
-        ['milkblessings','摩莉甘'],['conchholes','鵪鶉'],['twinstalks','美西螈']].every(([id,term])=>{
+        ['milkblessings','摩莉甘'],['conchholes','鵪鶉'],['twinstalks','美西螈'],
+        ['quarrel','阿基里斯之怒'],['hydrafire','九頭蛇'],['wolftenth','狼皮'],['toeharp','萊茵河寶藏']].every(([id,term])=>{
         q.value=term;q.dispatchEvent(new Event('input'));
         return document.querySelector('.book[href$="#'+id+'"]');
       });

@@ -99,12 +99,19 @@ async function check(){
   try{
     const reading=frame.contentWindow.location.pathname.endsWith('/stories.html');
     const files=reading?['stories.html','assets/stories/reader.js','assets/stories/reader.css','assets/stories/chapters.js']:['index.html'];
-    files.push('assets/stories/catalog.js','assets/motion.css');
-    const next=await Promise.all(files.map(async file=>{
+    files.push('assets/stories/catalog.js','assets/motion.css','assets/return-top.js');
+    // 依次檢查，避免與預覽中的圖片、劇情頁導覽同時占滿本機連線。
+    const versions=[];
+    for(const file of files){
       const response=await fetch('../'+file,{method:'HEAD',cache:'no-store'});
       if(!response.ok)throw new Error('HTTP '+response.status);
-      return response.headers.get('last-modified')+'|'+response.headers.get('content-length');
-    })).then(values=>values.join(','));
+      versions.push(response.headers.get('last-modified')+'|'+response.headers.get('content-length'));
+    }
+    const next=versions.join(',');
+    if(status.dataset.offline){
+      delete status.dataset.offline;
+      status.textContent='已恢復連線（存檔後自動更新）';
+    }
     const key=reading?'story':'graph';
     if(revision[key]&&next!==revision[key]){
       if(reading||new URL(frame.contentWindow.location.href).searchParams.has('node')){
@@ -115,7 +122,7 @@ async function check(){
       }
     }
     revision[key]=next;
-  }catch{status.textContent='預覽伺服器暫時無法連線，稍後重試';}
+  }catch{status.dataset.offline='1';status.textContent='預覽伺服器暫時無法連線，稍後重試';}
   finally{checking=false;}
 }
 // 僅此開發入口輪詢；正式 index 不載入它，也不寫入使用者的編輯或偏好。
