@@ -1264,7 +1264,7 @@
   #japan #stage:not(.far) .node.scroll-side::after{left:auto;right:7px;}
   #japan #stage:not(.far) .node.scroll-side.has-cross:not(.blank)::before{left:auto;right:17px;}
 </style>
-<link rel="stylesheet" href="assets/motion.css?v=107">
+<link rel="stylesheet" href="assets/motion.css?v=108">
 </head>
 <body>
 
@@ -22419,11 +22419,211 @@ const CROSS_STORIES = [
   {"kind":"echo","title":"誰能騎上這匹馬，誰能拔出這把劍？","common":"少年和王室的淵源，透過一件旁人很難替他完成的事顯現出來。","difference":"舊鞍讓父親的馬願意載兒子離開險地。石中劍讓身分未明的少年成為眾人眼前的王位繼承者。","sides":[
     {"keys":["rostam:rs_behzah","rostam:rs_siyavash"],"version":"波斯・舊主人的鞍具","text":"貝赫扎看見西亞瓦什用過的鞍與豹皮，眼中落淚，隨後讓舊主人的兒子騎上背。","source":["菲爾多西《列王紀》・齊默恩重述〈凱・霍斯勞歸來〉","https://classics.mit.edu/Ferdowsi/kings.10.returnkaikhosrau.html"]},
     {"keys":["arthurian:sword_stone"],"version":"亞瑟傳說・替兄長找劍","text":"亞瑟急著替凱找一把劍，順手拔出了眾人無法撼動的寶劍。寄養家庭裡的小弟，從此得面對自己的出身。","source":["馬洛禮《亞瑟之死》第一卷，第 3–7 章","https://www.gutenberg.org/files/1251/1251-h/1251-h.htm"]}
+  ]},
+  {"kind":"echo","title":"一艘船送走舊時代，岸上留下誰？","common":"送行的人看著船漸行漸遠，另一個世代已準備接手。","difference":"斯基爾德死後由眾人送行，沒人知道接船者是誰。老歌者自己唱出銅船，還預告日後人們會再需要他。","sides":[
+    {"keys":["beowulf:bw_scyld"],"version":"古英語詩・海上船葬","text":"眾人把斯基爾德安放在桅杆旁，堆好兵器與珍寶，豎起金色旗幟，讓潮水接手。兒子留在城中治國。","source":["《貝奧武夫》Gummere 英譯・序歌與第I節","https://www.gutenberg.org/files/981/981-h/981-h.htm"]},
+    {"keys":["kalevala:kv_vainamoinen"],"version":"芬蘭・歌者遠行","text":"嬰兒反駁老人對他的判決，受洗成為王位繼承人。後來維納莫伊寧駕著銅船，一邊唱歌一邊向西而去。","source":["《卡勒瓦拉》第 50 歌・Crawford 英譯","https://www.gutenberg.org/files/5186/5186-h/5186-h.htm#chap50"]}
+  ]},
+  {"kind":"echo","title":"替上一代還債，兒子得走多遠？","common":"父輩欠下的人情，決定了兒子離家後要往哪裡去。","difference":"貝奧武夫主動渡海回報收留之恩，羅摩為保全父王的信用離開本可繼承的王城。","sides":[
+    {"keys":["beowulf:bw_ecgtheow"],"version":"丹麥王廷・平息血仇","text":"埃克瑟奧殺人後投奔赫羅斯加，國王替他送出賠償。多年後來替王廳守夜的勇士正是他的兒子。","source":["《貝奧武夫》Gummere 英譯・第III至VII節","https://www.gutenberg.org/files/981/981-h/981-h.htm"]},
+    {"keys":["india:rama"],"version":"印度史詩・兌現舊願","text":"羅摩聽繼母說明父親答應過的兩個願望，接受弟弟登位、自己去森林住十四年的安排。","source":["《羅摩衍那》阿踰陀篇第19章","https://www.valmikiramayan.net/utf8/ayodhya/sarga19/ayodhya_19_prose.htm"]}
+  ]},
+  {"kind":"echo","title":"歌者把屠龍的功勞給了誰？","common":"英雄還沒親自開口，旁人的故事已把他和龍的財寶連在一起。","difference":"古英語詩唱的是西格蒙德，德語詩裡哈根辨認的卻是齊格飛，兩段功業不能只按譯名合併。","sides":[
+    {"keys":["beowulf:bw_sigemund"],"version":"《貝奧武夫》・歸途的歌","text":"丹麥人騎馬返回時，歌者唱起西格蒙德獨自殺龍，劍刃貫穿龍身，直入後方石壁。","source":["《貝奧武夫》Gummere 英譯・第XIII至XIV節","https://www.gutenberg.org/files/981/981-h/981-h.htm"]},
+    {"keys":["nibelungen:nb_siegfried"],"version":"《尼伯龍根之歌》・王城來客","text":"哈根向勃艮第王廷介紹齊格飛，說他曾經殺龍浴血，還從爭產兄弟手裡取得寶藏。","source":["《尼伯龍根之歌》第3歌・Needler 英譯","https://www.gutenberg.org/cache/epub/7321/pg7321-images.html#A3"]}
+  ]},
+  {"kind":"echo","title":"一場休戰，能不能熬到明天？","common":"兩邊都已答應停手，戰士仍得和隨時能動用的刀劍待在一起。","difference":"弗里西亞的協議撐過嚴冬，積怨卻沒消。亞瑟的會談只因一人拔劍打蛇，當場便告瓦解。","sides":[
+    {"keys":["beowulf:bw_finn"],"version":"芬恩的廳堂・過冬","text":"兩軍議和，留下的丹麥人和殺死主君的一方同住。海路重開，復仇的話又在廳中響起。","source":["《貝奧武夫》Gummere 英譯・第XVI至XVII節","https://www.gutenberg.org/files/981/981-h/981-h.htm"]},
+    {"keys":["arthurian:camlann"],"version":"卡姆蘭・草裡的蝰蛇","text":"雙方都吩咐部下看見拔劍就進攻。談判席旁的騎士為了打蛇亮出劍刃，兩軍立刻衝了過來。","source":["馬洛里《亞瑟之死》下卷・蝰蛇與決戰","https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#chap256"]}
+  ]},
+  {"kind":"echo","title":"王后怎樣替兒子留下王位？","common":"丈夫一句親近旁人的話，足以改變王后眼裡的繼承順序。","difference":"韋爾赫瑟當眾請親族照拂孩子，凱凱伊則在加冕前要求國王履行曾經許下的願望。","sides":[
+    {"keys":["beowulf:bw_wealhtheow"],"version":"丹麥・酒杯傳到誰手上","text":"國王說要把外來勇士當作兒子，王后便在宴席上提醒丈夫顧念親族，又請勇士善待兩個王子。","source":["《貝奧武夫》Gummere 英譯・第XIV及XVII至XVIII節","https://www.gutenberg.org/files/981/981-h/981-h.htm"]},
+    {"keys":["india:kaikeyi"],"version":"阿踰陀・兩項舊約","text":"凱凱伊向十車王討回昔日的許諾，要婆羅多受封，並要原本即將加冕的羅摩長期離城。","source":["《羅摩衍那》阿踰陀篇第11章","https://www.valmikiramayan.net/utf8/ayodhya/sarga11/ayodhya_11_prose.htm"]}
+  ]},
+  {"kind":"echo","title":"仇人的腰上掛著誰的劍？","common":"本可安穩度過的宴會，因一件佩在身上的遺物重現了舊日的殺戮。","difference":"貝奧武夫預想老戰士如何煽動晚輩，哈根則當著死者遺孀的面，把名劍放在自己膝上。","sides":[
+    {"keys":["beowulf:bw_ingeld"],"version":"古英語詩・一場尚未發生的婚宴","text":"英格爾德娶了丹麥公主以後，若有人指出陪嫁侍從佩的是故父的武器，年輕戰士還守得住和約嗎？","source":["《貝奧武夫》Gummere 英譯・第XXVIII節","https://www.gutenberg.org/files/981/981-h/981-h.htm"]},
+    {"keys":["nibelungen:nb_hagen"],"version":"勃艮第・王后面前","text":"哈根坐在福爾克爾身旁，讓克里姆希爾德看清楚，從前屬於齊格飛的巴爾蒙克如今在誰手裡。","source":["《尼伯龍根之歌》第29歌・Needler 英譯","https://www.gutenberg.org/cache/epub/7321/pg7321-images.html#A29"]}
+  ]},
+  {"kind":"echo","title":"飛出去的箭和鐵餅，能向誰追究？","common":"一次失手就奪走了親近的人的性命，活下來的人卻找不到可以討回公道的對手。","difference":"赫雷瑟爾無法向另一個兒子索命，阿波羅親自把責任攬下，用花朵留住少年的名字。","sides":[
+    {"keys":["beowulf:bw_hrethel"],"version":"耶阿特王室・飛偏的箭","text":"幼子失手射死兄長。國王失去繼承人，也不能像面對外敵那樣再向自己的孩子討命。","source":["《貝奧武夫》Gummere 英譯・第XXXII至XXXIII節","https://www.gutenberg.org/files/981/981-h/981-h.htm"]},
+    {"keys":["greek:apollon"],"version":"希臘羅馬・彈起的鐵餅","text":"阿波羅擲出的鐵餅落地後彈起，擊中了跑來撿拾的許阿鏗托斯。神醫能敷藥，卻救不回他。","source":["奧維德《變形記》第 X 卷第 V 則起（Riley 英譯）","https://www.gutenberg.org/cache/epub/26073/pg26073-images.html#bookX_fableV"]}
+  ]},
+  {"kind":"echo","title":"王后相讓，為什麼還不肯登位？","common":"有能力接手王國的人，反而用自己的地位維護另一位繼承人。","difference":"貝奧武夫扶助年輕的國王，等他死後才即位。婆羅多則讓兄長的鞋代替本人受人尊奉。","sides":[
+    {"keys":["beowulf:bw_hygd"],"version":"耶阿特・幼主在世","text":"赫格德擔心兒子年輕，願意把王權交給歸來的勇士。勇士留下幫忙，卻沒把孩子擠下王位。","source":["《貝奧武夫》Gummere 英譯・第XXXI至XXXII節","https://www.gutenberg.org/files/981/981-h/981-h.htm"]},
+    {"keys":["india:bharata"],"version":"印度・代管王國","text":"婆羅多帶著兄長的鞋回去，自己住在城外，以羅摩的名義照管國事，等待他回來。","source":["《羅摩衍那》阿踰陀篇第115章","https://www.valmikiramayan.net/utf8/ayodhya/sarga115/ayodhya_115_prose.htm"]}
+  ]},
+  {"kind":"echo","title":"同伴快死了，還來得及取水嗎？","common":"一個人倒在地上，另一個人帶著僅存的希望走向水源。","difference":"圖爾平想搶救昏厥的友人，自己卻先倒下。芬恩帶回的水能療傷，耽擱的原因卻在他心裡。","sides":[
+    {"keys":["roland:rl_turpin"],"version":"隆塞斯瓦耶斯・空了的號角","text":"圖爾平取過羅蘭的象牙號，想用它到河裡舀水，傷重得連眼前那段草地也走不完。","source":["《羅蘭之歌》Moncrieff 英譯・第CLXI至CLXVII節","https://www.gutenberg.org/cache/epub/391/pg391-images.html"]},
+    {"keys":["fianna:fn_fionn"],"version":"愛爾蘭・捧不住的泉水","text":"芬恩想起迪爾姆德和葛蘭妮的往事，讓手裡的水流走。等他終於決心把水帶回去，已趕不上了。","source":["格雷戈里夫人《眾神與戰士》第七卷第八章〈本布爾本的野豬〉","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm"]}
+  ]},
+  {"kind":"echo","title":"刀劍遇上石頭，主人希望誰先碎？","common":"兩把刀劍都帶著前人留下的記憶，碰上石頭時卻剛好違背主人的心願。","difference":"羅蘭想毀劍以免落入敵手，怎麼砍都砍不斷。庫勒沃只想切開午餐，家人的遺物卻就此毀了。","sides":[
+    {"keys":["roland:rl_durendal"],"version":"法國・石上的劍刃","text":"羅蘭一再把杜蘭達爾砍向石頭，想起劍柄裡收藏的聖物。石面受損，劍依舊完整。","source":["《羅蘭之歌》Moncrieff 英譯・第CLXIX至CLXXV節","https://www.gutenberg.org/cache/epub/391/pg391-images.html"]},
+    {"keys":["kalevala:kv_kullervo"],"version":"芬蘭・麵包中的石塊","text":"庫勒沃手上的小刀碰到麵包裡的硬石，斷成了碎片。父親留給他的紀念就這樣沒了。","source":["克勞福德英譯《卡勒瓦拉》第三十二、三十三歌〈庫勒沃牧牛〉","https://www.gutenberg.org/cache/epub/5186/pg5186-images.html"]}
+  ]},
+  {"kind":"echo","title":"誰能改動太陽一天的行程？","common":"日輪一偏離日常的步調，大地上的人就要承受後果。","difference":"查理曼只求把追兵所需的白晝延長，法厄同親自接過韁繩，卻無法約束拉車的馬。","sides":[
+    {"keys":["roland:rl_sun"],"version":"法蘭克・黃昏前的祈求","text":"查理曼跪下祈求日光停留，追上退軍後再度跪地致謝。等他起身，天才黑下來。","source":["《羅蘭之歌》Moncrieff 英譯・第CLXXVII至CLXXXIII節","https://www.gutenberg.org/cache/epub/391/pg391-images.html"]},
+    {"keys":["greek:phaethon"],"version":"希臘羅馬・少年的一天","text":"法厄同求父親讓他駕駛太陽車一天，車子忽高忽低，最後連大地也受不了烈火。","source":["奧維德《變形記》第一卷末、第二卷初・Riley 英譯","https://www.gutenberg.org/cache/epub/21765/pg21765-images.html"]}
+  ]},
+  {"kind":"echo","title":"加百列在決戰和流亡的路上說了什麼？","common":"兩首史詩都讓加百列在主人公最難撐下去的時候現身。","difference":"法國皇帝在決鬥中聽見一句反問，卡斯提亞騎士在睡夢中聽見前途有望的預告。","sides":[
+    {"keys":["roland:rl_gabriel"],"version":"《羅蘭之歌》・頭盔破裂","text":"巴里岡劈傷查理曼，加百列出聲問皇帝在做什麼。老王站穩身子，再一次舉劍。","source":["《羅蘭之歌》Moncrieff 英譯・第CCLIX至CCLXIII節","https://www.gutenberg.org/cache/epub/391/pg391-images.html"]},
+    {"keys":["cid:cd_gabriel"],"version":"《熙德之歌》・邊境露宿","text":"熙德剛和妻女分別，夢中的加百列催他繼續騎馬向前，保證這趟出行會有好運。","source":["《熙德之歌》Rose、Bacon 英譯・第一歌・第十五至十九節・修院辭家與加百列之夢","https://www.gutenberg.org/files/6088/6088-h/6088-h.htm"]}
+  ]},
+  {"kind":"echo","title":"新的婚約能接替死去的愛人嗎？","common":"掌權者想替喪偶或失去婚約對象的女子安排新的王室婚姻。","difference":"奧德拒絕了皇帝的提議，克里姆希爾德則在使者答應替她討公道之後改變心意。","sides":[
+    {"keys":["roland:rl_aude"],"version":"亞琛・宮門口","text":"奧德等不到羅蘭，查理曼提出將兒子許給她。她無法想像羅蘭死後自己還能另嫁，隨即倒下。","source":["《羅蘭之歌》Moncrieff 英譯・第CCLXVIII至CCLXIX節","https://www.gutenberg.org/cache/epub/391/pg391-images.html"]},
+    {"keys":["nibelungen:nb_kriemhild"],"version":"萊茵河畔・使者的保證","text":"匈人王派呂迪格爾求婚，王后起初拒絕，聽到使者承諾日後替她雪恥，才看見改嫁的另一種可能。","source":["《尼伯龍根之歌》第20歌・Needler 英譯","https://www.gutenberg.org/cache/epub/7321/pg7321-images.html#A20"]}
+  ]},
+  {"kind":"echo","title":"擂臺上的人，真的是你看見的樣子嗎？","common":"決鬥的另一方知道一件能改變勝負的祕密，對手只能相信自己的眼睛。","difference":"布拉達曼特靠戒指假裝敗北，齊格飛披上斗篷替場上的人出力。","sides":[
+    {"keys":["roland:rl_magic_ring"],"version":"義大利・伏地等待","text":"戒指護住女騎士，她仍裝作被魔盾照倒。等魔法師放心走近，她才跳起來把人制伏。","source":["阿里奧斯托《瘋狂奧蘭多》第 4 歌・Rose 英譯","https://en.wikisource.org/wiki/Orlando_Furioso_(Rose)/Canto_4"]},
+    {"keys":["nibelungen:nb_tarnkappe"],"version":"德意志・看不見的幫手","text":"齊格飛藉斗篷隱身，暗中幫貢特爾完成競技。布倫希爾德眼前只有一個挑戰者。","source":["《尼伯龍根之歌》第六、七歌・伊森蘭求婚，Needler 英譯","https://www.gutenberg.org/cache/epub/7321/pg7321-images.html"]}
+  ]},
+  {"kind":"echo","title":"樹枝被拉痛了，裡面的人還能回答嗎？","common":"英雄在樹皮底下發現人的感覺，觸碰枝幹也可能使對方受苦。","difference":"阿斯托爾福還能親口講出受咒的經過，達佛涅化樹後只留下心跳與枝條的動靜。","sides":[
+    {"keys":["roland:rl_astolfo"],"version":"義大利・繫馬的桃金孃","text":"魯傑羅把鷹馬繫在樹上。枝幹被扯得疼痛，樹中傳來騎士的聲音，請他把馬移開。","source":["阿里奧斯托《瘋狂奧蘭多》第 6 歌・Rose 英譯","https://en.wikisource.org/wiki/Orlando_Furioso_(Rose)/Canto_6"]},
+    {"keys":["greek:daphne"],"version":"奧維德・月桂的樹皮","text":"達佛涅逃開追逐時長出枝葉，阿波羅把手貼上新生的樹幹，仍能感到胸口在跳。","source":["奧維德《變形記》第 I 卷第 XI 則起（Riley 英譯）","https://www.gutenberg.org/cache/epub/21765/pg21765-images.html#bookI_fableXI"]}
+  ]},
+  {"kind":"echo","title":"怎麼讓同伴也躲過救人的武器？","common":"同一件護具先交給誰用，直接決定了救援能不能成功。","difference":"安潔莉卡戴上戒指才不會被救她的盾照倒，奧德修斯則讓槳手封耳，自己交給繩索保護。","sides":[
+    {"keys":["roland:rl_hippogriff","roland:rl_magic_ring"],"version":"義大利・鷹馬背上的救援","text":"魯傑羅先把破咒戒指套在受困女子的手上，再掀開遮布，用魔盾的光制伏海獸。","source":["阿里奧斯托《瘋狂奧蘭多》第 10 歌・Rose 英譯","https://en.wikisource.org/wiki/Orlando_Furioso_(Rose)/Canto_10"]},
+    {"keys":["greek:odysseus"],"version":"希臘・海上歌聲","text":"奧德修斯用蠟封住同伴的耳朵，讓他們即使經過塞壬的歌聲，也能繼續划船、看守綁在桅杆上的船長。","source":["荷馬《奧德賽》第 12 卷（Butler 英譯）","https://www.gutenberg.org/cache/epub/1727/pg1727-images.html#chap12"]}
+  ]},
+  {"kind":"echo","title":"獵人自己鑽進了誰的網？","common":"把陷阱想得最明白的人，最後也得親自面對它。","difference":"巨人逃跑時踏中自己鋪下的網，洛基燒毀網具，追捕者卻從灰燼學會重織。","sides":[
+    {"keys":["roland:rl_caligorante"],"version":"義大利・沙下的獵網","text":"卡利戈蘭特在路上等獵物，聽到驚逃號角卻慌忙往回跑，自己先被網纏得動彈不得。","source":["阿里奧斯托《瘋狂奧蘭多》第 15 歌・Rose 英譯","https://en.wikisource.org/wiki/Orlando_Furioso_(Rose)/Canto_15"]},
+    {"keys":["norse:loki"],"version":"北歐・火邊的網紋","text":"洛基變成鮭魚逃走前焚毀漁網，眾神循著灰裡的形狀重做了一張，逼他跳出水面。","source":["斯諾里《散文埃達》・巴德爾之死與洛基受縛（Anderson 英譯）","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html#gylfe_XV"]}
+  ]},
+  {"kind":"echo","title":"一根頭髮和一根小枝，誰找得到致命的例外？","common":"對刀槍或尋常攻擊的抵抗力再強，仍有一樣小東西能左右生死。","difference":"奧里洛的性命繫在一根髮上，巴德爾的弱點則源自有一株植物沒立下誓言。","sides":[
+    {"keys":["roland:rl_orrilo"],"version":"義大利・不死之身","text":"奧里洛能接回砍下的頭。阿斯托爾福找不到保命的那根頭髮，索性把整頭頭髮都剃去。","source":["阿里奧斯托《瘋狂奧蘭多》第 15 歌・Rose 英譯","https://en.wikisource.org/wiki/Orlando_Furioso_(Rose)/Canto_15"]},
+    {"keys":["norse:frigg"],"version":"北歐・少問了一株","text":"弗麗嘉向萬物取誓，覺得槲寄生太幼小便略過了。洛基從她口中問到這處破綻。","source":["斯諾里《散文埃達》〈欺騙古魯菲〉第 49 章，Brodeur 英譯","https://en.wikisource.org/wiki/The_Prose_Edda_%281916_translation_by_Arthur_Gilchrist_Brodeur%29/Gylfaginning"]}
+  ]},
+  {"kind":"echo","title":"跨出這道門，八十年去了哪裡？","common":"同伴們滯留在奇異的大廳，門口的一個動作便能讓日常的時間重新開始。","difference":"阿斯托爾福有意破壞囚人的魔法。布蘭的同伴違背囑咐開門，失去的卻是暫時免於哀傷的日子。","sides":[
+    {"keys":["roland:rl_atlantes"],"version":"義大利・門檻下的精靈","text":"阿特蘭特讓騎士們追著幻影繞行。阿斯托爾福查過魔法書，移開門檻，整座宮殿跟著消失。","source":["阿里奧斯托《瘋狂奧蘭多》第 22 歌・Rose 英譯","https://en.wikisource.org/wiki/Orlando_Furioso_(Rose)/Canto_22"]},
+    {"keys":["mabinogion:mb_bran"],"version":"威爾斯・第三扇門","text":"倖存者帶著布蘭的頭在大廳宴飲八十年。朝向康瓦爾的門一開，眾人重新記起親友的死和未竟的旅程。","source":["格斯特《馬比諾吉昂》英譯〈布蘭溫〉","https://www.gutenberg.org/cache/epub/5160/pg5160-images.html#chap08"]}
+  ]},
+  {"kind":"echo","title":"兩位國王，為什麼都吃不到桌上的飯？","common":"宮廷端得出成桌佳餚，飢腸轆轆的主人卻只能看著它們變得難以下嚥。","difference":"塞納波要請客人驅走外來的劫食者。彌達斯得向神求情，撤回自己親口要來的本領。","sides":[
+    {"keys":["roland:rl_senapo"],"version":"義大利・吃不完的一餐","text":"盲王擺出食物，怪鳥就撲下來奪食、弄髒剩菜。阿斯托爾福請他再設一次席，好用號角驅鳥。","source":["阿里奧斯托《瘋狂奧蘭多》第 33 歌・Rose 英譯","https://en.wikisource.org/wiki/Orlando_Furioso_(Rose)/Canto_33"]},
+    {"keys":["greek:midas"],"version":"希臘羅馬・滿桌黃金","text":"彌達斯一碰食物，食物便硬化成金。連要入口的酒也變樣，國王這才知道金子無法充飢。","source":["奧維德《變形記》第 XI 卷第 II 則起（Riley 英譯）","https://www.gutenberg.org/cache/epub/26073/pg26073-images.html#bookXI_fableII"]}
+  ]},
+  {"kind":"echo","title":"用蠟堵住耳朵，保護的是誰？","common":"出發前或開席前的一個小動作，能讓同伴在危險的聲音裡安然無恙。","difference":"島邊的歌聲要引水手靠岸，廊下的號聲卻是救援者自己準備發出的武器。","sides":[
+    {"keys":["roland:rl_magic_horn"],"version":"《瘋狂奧蘭多》・先護住主人","text":"阿斯托爾福先讓盲王和旁人封耳，再把怪鳥引到第二桌酒菜前。號角一響，鳥群棄食逃走。","source":["阿里奧斯托《瘋狂奧蘭多》第 33 歌・Rose 英譯","https://en.wikisource.org/wiki/Orlando_Furioso_(Rose)/Canto_33"]},
+    {"keys":["greek:seirenes_note"],"version":"《奧德賽》・別停下槳","text":"船員用蠟封住耳朵，聽不見塞壬的歌。被縛在桅杆上的人愈急於靠岸，他們反而把繩索收得愈緊。","source":["荷馬《奧德賽》第 12 卷（Butler 英譯）","https://www.gutenberg.org/cache/epub/1727/pg1727-images.html#chap12"]}
+  ]},
+  {"kind":"echo","title":"修院會把騎士的哪些家當留下？","common":"一位無力當場付清所有開銷的騎士，必須把家人的未來交到院長手中。","difference":"桑丘願意替遠行的人照料妻女。理查的債主卻已等著還款期限一過就接收產業。","sides":[
+    {"keys":["cid:cd_sancho"],"version":"卡斯提亞・臨行託付","text":"修院長桑丘收下熙德預付的費用，也聽見他的約定，往後若要墊錢，等他回來會加倍償付。","source":["《熙德之歌》Rose、Bacon 英譯・第一歌・第十五至十九節・修院辭家與加百列之夢","https://www.gutenberg.org/files/6088/6088-h/6088-h.htm"]},
+    {"keys":["robinhood:rh_prior"],"version":"英格蘭・還款日","text":"修院的人早已盤算好抵押的土地。理查爵士帶著森林裡借來的錢出現在院長面前，保住家產。","source":["霍華德・派爾《羅賓漢奇遇記》・利亞的理查爵士及還債篇","https://www.gutenberg.org/cache/epub/10148/pg10148-images.html"]}
+  ]},
+  {"kind":"echo","title":"好意送來的錢，為什麼一定要退回去？","common":"一方出於情誼把財物讓給另一方，收下的人卻堅持另算。","difference":"米納亞要先靠自己的武藝贏得賞賜，理查則要保留自己如期還錢的信用。","sides":[
+    {"keys":["cid:cd_minaya"],"version":"西班牙・首領的份額","text":"熙德願意把戰利品的五分之一給米納亞。副手說，等自己當著統帥的面打下一場勝仗，再來談這份賞。","source":["《熙德之歌》Rose、Bacon 英譯・第一歌・第二十二至二十六節","https://www.gutenberg.org/files/6088/6088-h/6088-h.htm"]},
+    {"keys":["robinhood:rh_richard_lea"],"version":"英格蘭・林中的還款","text":"羅賓漢願意免去朋友欠的錢，理查爵士堅持還清。另外帶來的弓箭，才是他自己願送的禮物。","source":["霍華德・派爾《羅賓漢奇遇記》・利亞的理查爵士及還債篇","https://www.gutenberg.org/cache/epub/10148/pg10148-images.html"]}
+  ]},
+  {"kind":"echo","title":"一頂帳篷和一群牲口，誰在撿便宜？","common":"對方露出一副不懂得算帳的樣子，引得旁人主動走進圈套。","difference":"守城的人以為能趁敵軍斷糧追擊，郡長卻以為自己碰上了願意賤賣牛群的傻瓜。","sides":[
+    {"keys":["cid:cd_alcocer"],"version":"西班牙・撤走的圍城者","text":"騎隊走了，營地還有一頂帳篷。阿爾科塞爾的人生怕搶不到好處，追出去才發現回城的路已被截斷。","source":["《熙德之歌》Rose、Bacon 英譯・第一歌・第二十九至四十一節","https://www.gutenberg.org/files/6088/6088-h/6088-h.htm"]},
+    {"keys":["robinhood:rh_sheriff"],"version":"英格蘭・便宜肉販","text":"郡長看到肉販賤賣好肉，又聽說他有大批牲畜待售。等他跟著走進森林，等在那裡的竟是一群野鹿。","source":["派爾《羅賓漢奇遇記》・肉販羅賓漢","https://www.gutenberg.org/cache/epub/10148/pg10148-images.html#id_2H_4_6"]}
+  ]},
+  {"kind":"echo","title":"有人擅自帶頭衝鋒，全隊跟不跟？","common":"帶頭的人把自己放到險地，迫使同伴倉促決定要不要一同涉險。","difference":"佩羅帶著軍旗去迎敵，主帥非救不可。魯登茨急著救人，盟友跟上去是因為平日建立的情分。","sides":[
+    {"keys":["cid:cd_pero"],"version":"《熙德之歌》・旗手先行","text":"佩羅不聽勸阻，扛著軍旗直入敵陣。長槍從四面攻向旗手，熙德招呼全隊向旗子衝去。","source":["《熙德之歌》Rose、Bacon 英譯・第一歌・第二十九至四十一節","https://www.gutenberg.org/files/6088/6088-h/6088-h.htm"]},
+    {"keys":["tell:tl_rudenz"],"version":"席勒・著火的堡壘","text":"梁柱已在崩塌，魯登茨驟然聽說愛人還在裡面。鄉民看他是自己的盟友，願意和他一起冒險救人。","source":["席勒《威廉・泰爾》Martin 英譯・第五幕第一、三場","https://www.gutenberg.org/files/6788/6788-h/6788-h.htm"]}
+  ]},
+  {"kind":"echo","title":"俘虜怎樣用一頓飯換回自由？","common":"戰敗者的去留，竟由餐桌和農田上的小事決定。","difference":"伯爵肯吃飯就能多帶兩人走，布雷斯得把耕種收穫的時日交代清楚才能活命。","sides":[
+    {"keys":["cid:cd_count"],"version":"西班牙・拒絕開飯","text":"巴塞隆納伯爵以敗給流亡者為恥，絕食數日。熙德說只要吃飽便放走三人，伯爵馬上要水洗手。","source":["《熙德之歌》Rose、Bacon 英譯・第一歌・第五十六至六十三節","https://www.gutenberg.org/files/6088/6088-h/6088-h.htm"]},
+    {"keys":["celtic:bres"],"version":"愛爾蘭・農事問答","text":"布雷斯曾因吝於待客惹禍。淪為俘虜後，他回答魯格有關耕作的問題，這才得到釋放。","source":["《第二次莫伊圖拉戰役》・愛爾蘭科克大學 CELT","https://celt.ucc.ie/published/T300010.html"]}
+  ]},
+  {"kind":"echo","title":"城牆上看見的那個人，能改變戰局嗎？","common":"攻城者和守城者都得隔著高牆判斷對方的實力。","difference":"瓦倫西亞城頭是守軍家眷在看敵營，烏魯克城下卻是敵王反覆詢問誰站在城頭。","sides":[
+    {"keys":["cid:cd_jimena"],"version":"西班牙・兩次登塔","text":"希梅娜先看見果園和海，再登塔時海邊盡是軍帳。熙德拿敵軍的行裝開玩笑，想為妻女壯膽。","source":["《熙德之歌》Rose、Bacon 英譯・第二歌・第八十三至九十七節（家眷抵城與尤素夫來攻）","https://www.gutenberg.org/files/6088/6088-h/6088-h.htm"]},
+    {"keys":["mesopotamia:gilgamesh"],"version":"蘇美・城頭的王","text":"圍城的阿伽看見城牆上出現一名勇士，以為是吉爾伽美什。等真正的國王現身，眼前的局面也跟著變了。","source":["牛津大學 ETCSL〈吉爾伽美什與阿伽〉","https://etcsl.orinst.ox.ac.uk/section1/tr1811.htm"]}
+  ]},
+  {"kind":"echo","title":"有人護送母子，有人護送母女，路上最怕遇見誰？","common":"一場王室或家族的重聚，得靠熟悉沿路地勢的人帶著家眷越過邊境。","difference":"莫利納的領主公開迎接朋友的家人，蓋夫卻得想辦法把王子和母親悄悄帶出敵國。","sides":[
+    {"keys":["cid:cd_avengalvon"],"version":"《熙德之歌》・盟友相迎","text":"阿本加爾沃恩接待希梅娜和兩個女兒，親自加入護送的行列。丈夫在瓦倫西亞城外等著她們。","source":["《熙德之歌》Rose、Bacon 英譯・第二歌・第八十三至九十七節（家眷抵城與尤素夫來攻）","https://www.gutenberg.org/files/6088/6088-h/6088-h.htm"]},
+    {"keys":["rostam:rs_gew"],"version":"《列王紀》・過河的代價","text":"蓋夫找回王子和法蘭吉絲。渡船人索取高昂的報酬，三人最後靠馬匹渡過急流。","source":["菲爾多西《列王紀》・齊默恩重述〈凱・霍斯勞歸來〉","https://classics.mit.edu/Ferdowsi/kings.10.returnkaikhosrau.html"]}
+  ]},
+  {"kind":"echo","title":"戰場上那匹馬，能替誰證明戰功？","common":"旁人眼中最可信的物證，偏偏可能遮住真正做事的人。","difference":"佩羅主動幫同伴掩蓋逃跑，齊格飛隱身出力，讓旁人把競技的功勞都算給國王。","sides":[
+    {"keys":["cid:cd_fernando"],"version":"西班牙・送來的坐騎","text":"費爾南多臨陣退縮。佩羅擊敗對手，把戰馬交給他，還答應替他證明這匹馬是他自己贏來的。","source":["《熙德之歌》Rose、Bacon 英譯・第三歌・布卡爾之戰（含《二十王編年史》補文）與王廷追述","https://www.gutenberg.org/files/6088/6088-h/6088-h.htm"]},
+    {"keys":["nibelungen:nb_gunther"],"version":"德意志・場上的國王","text":"貢特爾在觀眾眼前做出競技的動作，斗篷下的齊格飛在旁幫他擋槍、擲石和跳躍。","source":["《尼伯龍根之歌》第六、七歌・伊森蘭求婚，Needler 英譯","https://www.gutenberg.org/cache/epub/7321/pg7321-images.html"]}
+  ]},
+  {"kind":"echo","title":"一把名劍，怎麼又帶回另一把？","common":"武器易主的次序，記下了誰曾在誰手下吃敗仗。","difference":"熙德在第二次勝利時同時擁有兩把劍，漢都亞和漢惹拔卻要在決鬥中爭奪同一把短劍。","sides":[
+    {"keys":["cid:cd_colada","cid:cd_tizona"],"version":"西班牙・海邊追擊","text":"熙德以從伯爵手中贏得的科拉達擊敗布卡爾，再從敗者身上拿到提索納。","source":["《熙德之歌》Rose、Bacon 英譯・第三歌・布卡爾之戰（含《二十王編年史》補文）與王廷追述","https://www.gutenberg.org/files/6088/6088-h/6088-h.htm"]},
+    {"keys":["hangtuah:ht_keris"],"version":"馬來傳奇・王宮裡的短劍","text":"塔明薩里先後跟著兩位朋友。眾人以為已死的漢都亞回來後，決鬥中短劍又換了主人。","source":["馬來西亞語文局・The Legend of Hang Tuah，傳本對讀","https://pdigital.dbp.gov.my/storage/uploads/6805ea447c2f7_buku.pdf#page=139"]}
+  ]},
+  {"kind":"echo","title":"想保住房子，為什麼得先走出家門？","common":"官府或債主盯上的一筆家產，讓主人不得不走出家門尋找援手。","difference":"格特魯德讓丈夫去找同樣受壓的鄰人，理查爵士的救星卻是攔下他的森林好漢。","sides":[
+    {"keys":["tell:tl_gertrude"],"version":"瑞士・門口的一句話","text":"總督嫌新屋太氣派。格特魯德聽出背後的威脅，請丈夫到湖對岸向可信賴的人打聽。","source":["席勒《威廉・泰爾》Martin 英譯・第一幕第二場","https://www.gutenberg.org/files/6788/6788-h/6788-h.htm"]},
+    {"keys":["robinhood:rh_robin"],"version":"英格蘭・森林裡的借貸","text":"理查即將失去家產。羅賓漢聽完他的遭遇，拿出借款，還派同伴陪他前往修院。","source":["霍華德・派爾《羅賓漢奇遇記》・利亞的理查爵士及還債篇","https://www.gutenberg.org/cache/epub/10148/pg10148-images.html"]}
+  ]},
+  {"kind":"echo","title":"兒子報仇，為什麼最後肯停手？","common":"父親所受的傷害引出一場追討，另一個人的請求讓復仇者在最後關頭改變決定。","difference":"失明的父親親口放過仇家。蛇祭中則是年少的阿斯提卡向為亡父復仇的國王討回一句承諾。","sides":[
+    {"keys":["tell:tl_melchthal"],"version":"席勒・山口前的劍","text":"梅爾希塔爾已追上弄瞎父親的總督，聽到父親求情，接受對方不再回來的誓言。","source":["席勒《威廉・泰爾》Martin 英譯・第五幕第一、三場","https://www.gutenberg.org/files/6788/6788-h/6788-h.htm"]},
+    {"keys":["india:astika"],"version":"印度・祭場上的請求","text":"國王答應賜福，阿斯提卡選的卻是讓蛇祭立刻停下來。再多的財寶也不能讓他改口。","source":["《摩訶婆羅多》初篇第 56 節・祭場上的請求","https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-lvi"]}
+  ]},
+  {"kind":"echo","title":"從獵場到教堂，如何阻止一樁被安排的婚事？","common":"權勢和金錢影響著親事，姑娘得想辦法讓自己的意願也被聽見。","difference":"貝爾塔說服追求者站回鄉人一邊，艾倫則在原本要嫁給別人的婚禮上得到森林好漢幫助。","sides":[
+    {"keys":["tell:tl_bertha"],"version":"瑞士・山谷裡的告白","text":"貝爾塔指出宮廷也想取得她的產業。家鄉若失去自由，連她自己也可能成為權貴賞人的禮物。","source":["席勒《威廉・泰爾》Martin 英譯・第三幕第二、三場","https://www.gutenberg.org/files/6788/6788-h/6788-h.htm"]},
+    {"keys":["robinhood:rh_ellen"],"version":"英格蘭・教堂裡的改變","text":"艾倫本來要嫁給家人安排的對象，羅賓漢一行闖進婚禮，讓她能和自己選的亞倫成婚。","source":["霍華德・派爾《羅賓漢》・亞倫與艾倫的婚禮","https://www.gutenberg.org/cache/epub/10148/pg10148-images.html"]}
+  ]},
+  {"kind":"echo","title":"手上有血的客人登門，主人會幫到哪一步？","common":"一個性命受威脅的逃亡者登門，主人得決定自己願意替他擔起多少責任。","difference":"泰爾只肯指路、供餐，不肯認同弒親的理由。赫羅斯加甚至送出自己的財物，替來客解決血仇。","sides":[
+    {"keys":["tell:tl_parricida"],"version":"瑞士・披著僧袍的公爵","text":"約翰以為泰爾也殺過權貴，便能理解自己的復仇。泰爾問起兩人的動機，最後指給他一條通往羅馬的路。","source":["席勒《威廉・泰爾》Martin 英譯・第五幕第二場","https://www.gutenberg.org/files/6788/6788-h/6788-h.htm"]},
+    {"keys":["beowulf:bw_hrothgar"],"version":"丹麥・替來客賠償","text":"赫羅斯加接待因殺人而出走的埃克瑟奧，把珍寶送往死者的族人那裡。客人則向國王宣誓。","source":["《貝奧武夫》Gummere 英譯・第III至VII節","https://www.gutenberg.org/files/981/981-h/981-h.htm"]}
+  ]},
+  {"kind":"echo","title":"大水之上，哪裡夠一隻鳥落腳？","common":"水鳥尋找棲身之處，讓人看出眼前的世界究竟有沒有陸地。","difference":"伊爾瑪塔爾抬起膝蓋讓鳥築巢，天地的形狀才逐漸出現。洪水中的船主放鳥出去，為了確認舊有的土地是否重現。","sides":[
+    {"keys":["kalevala:kv_ilmatar"],"version":"芬蘭・風之女的膝頭","text":"野鴨找不到築巢處，水中的母親為牠抬腿。巢裡的蛋跌碎，下半片蛋殼鋪成大地。","source":["《卡勒瓦拉》第 1 歌・Crawford 英譯","https://www.gutenberg.org/files/5186/5186-h/5186-h.htm#chap01"]},
+    {"keys":["mesopotamia:utnapishtim"],"version":"兩河流域・飛出去的三隻鳥","text":"鴿子和燕子相繼飛回船上，最後一隻烏鴉找到食物，沒有再回來。船主知道水退了。","source":["《吉爾伽美什史詩》第 11 泥版（Kovacs 英譯）","https://www.ancienttexts.org/library/mesopotamian/gilgamesh/tab11.htm"]}
+  ]},
+  {"kind":"echo","title":"砍倒大樹是救人，還是闖禍？","common":"一棵樹的生死關係著整片土地上的生靈，得從遠方請來有本事的幫手。","difference":"芬蘭歌者盼著大樹倒下，好讓日光照回大地。孫悟空卻得把自己推倒的樹救活，才能離開道觀。","sides":[
+    {"keys":["kalevala:kv_vainamoinen"],"version":"芬蘭・海裡來的伐木人","text":"維納莫伊寧見巨橡擋住日月，向母親求援。走出海面的小人轉眼長得高大，能揮斧伐樹。","source":["《卡勒瓦拉》第 2 歌・Crawford 英譯","https://www.gutenberg.org/files/5186/5186-h/5186-h.htm#chap02"]},
+    {"keys":["china:guanyin_xiyou"],"version":"中國・五莊觀","text":"人參果樹遭推倒，觀音帶著甘露來到觀裡，讓樹重新長出枝葉、結出果實。","source":["《西遊記》第26回〈甘泉活樹〉","https://zh.wikisource.org/zh-hant/西遊記/第026回"]}
+  ]},
+  {"kind":"echo","title":"水邊的姑娘不肯成婚，追求者還認得她嗎？","common":"女子拒絕強加的親事，後來與她相遇的人面對的已是另一種形體。","difference":"達佛涅的追求者親眼看著她成樹，艾諾卻得在跳回水裡後，自己向垂釣者報名。","sides":[
+    {"keys":["kalevala:kv_aino"],"version":"芬蘭・魚鉤上的相逢","text":"艾諾沉海後，歌者釣起一尾陌生的魚。等到魚從刀下溜走，才聽見牠說自己就是那位姑娘。","source":["《卡勒瓦拉》第 4 歌・Crawford 英譯","https://www.gutenberg.org/files/5186/5186-h/5186-h.htm#chap04"]},
+    {"keys":["greek:daphne"],"version":"希臘羅馬・河畔的變化","text":"達佛涅向父親求救，腳生了根，手臂抽出枝葉。阿波羅追到了跟前，擁抱的只剩樹幹。","source":["奧維德《變形記》第 I 卷第 XI 則起（Riley 英譯）","https://www.gutenberg.org/cache/epub/21765/pg21765-images.html#bookI_fableXI"]}
+  ]},
+  {"kind":"echo","title":"海上漂流的人，靠岸後先向誰開口？","common":"有力量把人送回家的主人還沒露面，旅人要先得到一位當地女子的幫助。","difference":"洛希自己開出回鄉的價錢，瑙西卡則提供衣食，教客人進宮後向母親請求。","sides":[
+    {"keys":["kalevala:kv_louhi"],"version":"芬蘭・北國的主人","text":"老鷹把歌者送到北國。洛希照料客人，又向他打聽能否鍛造桑波，歌者許諾送來鐵匠。","source":["《卡勒瓦拉》第 6 歌・Crawford 英譯","https://www.gutenberg.org/files/5186/5186-h/5186-h.htm#chap06"]},
+    {"keys":["greek:nausikaa"],"version":"希臘・洗衣的河灘","text":"瑙西卡聽完遇難者的請求，叫回逃散的侍女，安排梳洗與飲食，再告訴他怎麼去王宮。","source":["荷馬《奧德賽》第 6 卷（Butler 英譯）","https://www.gutenberg.org/cache/epub/1727/pg1727-images.html#chap06"]}
+  ]},
+  {"kind":"echo","title":"守著風箱的人，怎麼判斷爐裡的東西能不能用？","common":"兩場鍛造都要靠鼓風成器，出爐的寶物又都帶著工匠無法預料的毛病。","difference":"伊爾瑪里寧選擇一次次熔掉重做。矮人交出了有缺陷的成品，雷神的短柄錘仍贏得評比。","sides":[
+    {"keys":["kalevala:kv_sampo"],"version":"芬蘭・彩蓋之磨","text":"弓、船、牛和犁相繼出爐，各有會闖禍的性子。鐵匠請來四方的風，才打出能供應三份收穫的桑波。","source":["《卡勒瓦拉》第 10 歌・Crawford 英譯","https://www.gutenberg.org/files/5186/5186-h/5186-h.htm#chap10"]},
+    {"keys":["norse:mjolnir"],"version":"北歐・雷神的錘柄","text":"布羅克守著風箱，眼皮被蒼蠅咬出血，騰手趕蟲時耽擱了一下。神錘因此短了柄，威力仍在。","source":["斯諾里《散文埃達》・洛基與矮人的賭局（Anderson 英譯）","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html#poet_wager"]}
+  ]},
+  {"kind":"echo","title":"一場火和兩隻鷹，哪個夢是在預告離別？","common":"女子把夢中的災禍和心愛之人的安危連在一起，卻沒能靠預警留住對方。","difference":"基莉琪的夢來在丈夫準備遠行之際，克里姆希爾德夢見猛禽時，連未來的丈夫都還沒見過。","sides":[
+    {"keys":["kalevala:kv_kyllikki"],"version":"芬蘭・出門以前","text":"基莉琪夢見火焰竄起，勸丈夫別去北方。他把一把髮刷留在家裡，說刷毛流血才代表遇害。","source":["《卡勒瓦拉》第 12 歌・Crawford 英譯","https://www.gutenberg.org/files/5186/5186-h/5186-h.htm#chap12"]},
+    {"keys":["nibelungen:nb_ute"],"version":"德意志・王后的解夢","text":"烏特聽女兒說起親手養的獵鷹被兩隻大鷹撕裂，將那隻獵鷹解作女兒日後會愛上的勇士。","source":["《尼伯龍根之歌》第1歌・Needler 英譯","https://www.gutenberg.org/cache/epub/7321/pg7321-images.html#A1"]}
+  ]},
+  {"kind":"echo","title":"迎娶新娘，怎會先得追一頭怪獸？","common":"求婚者為了帶回女方家長指定的物件，不得不找來遠比自己擅長追獵的幫手。","difference":"北國姑娘直接教鐵匠造出捕魚的鷹。威爾斯的獵人則集結亞瑟的隊伍，追著魔豬一路入海。","sides":[
+    {"keys":["kalevala:kv_trials"],"version":"芬蘭・冥河上的巨鷹","text":"最後的考驗是捕捉大狗魚。巨鷹把魚捉上岸，又吃掉身體，留下一顆魚頭給鐵匠交差。","source":["《卡勒瓦拉》第 18 歌・Crawford 英譯","https://www.gutenberg.org/files/5186/5186-h/5186-h.htm#chap18"]},
+    {"keys":["mabinogion:mb_twrch"],"version":"威爾斯・魔豬鬃毛間的梳子","text":"梳子和剃鬚用具在魔豬身上。隊伍奮力取下它們，巨人才有辦法在女兒出嫁前刮鬍子。","source":["格斯特《馬比諾吉昂》英譯〈庫爾赫與奧爾溫〉","https://www.gutenberg.org/cache/epub/5160/pg5160-images.html#chap05"]}
+  ]},
+  {"kind":"echo","title":"好琴失落，琴師還能再彈一曲嗎？","common":"歌者為失去的琴追索到遠方，重得琴聲的辦法和樂器本身一樣特別。","difference":"海底撈不到舊琴，維納莫伊寧用別的材料重做。達格達則能直接呼喚掛在敵人牆上的舊琴。","sides":[
+    {"keys":["kalevala:kv_second_kantele"],"version":"芬蘭・新的琴弦","text":"樺木做成彎曲的琴身，杜鵑的歌聲送來金銀，林間姑娘再給出金髮作弦。第二把琴終於調好音。","source":["《卡勒瓦拉》第 44 歌・Crawford 英譯","https://www.gutenberg.org/files/5186/5186-h/5186-h.htm#chap44"]},
+    {"keys":["celtic:dagda"],"version":"愛爾蘭・舊琴歸來","text":"達格達追進敵營，呼喚懸在牆上的豎琴。琴衝過人群飛回手中，他又用曲調帶同伴脫身。","source":["《第二次莫伊圖拉戰役》・愛爾蘭科克大學 CELT","https://celt.ucc.ie/published/T300010.html"]}
+  ]},
+  {"kind":"echo","title":"還在襁褓的孩子，如何替母親解圍？","common":"母親的懷孕使她受到非難，孩子在旁人以為他還無力自保時已能作答。","difference":"瑪爾雅塔的孩子用一段反問推翻判決。蛇山上的新生兒直接帶著武器出戰。","sides":[
+    {"keys":["kalevala:kv_child"],"version":"芬蘭・兩週大的辯者","text":"老歌者判嬰兒應死，嬰兒卻舉出老人過去害艾諾喪生的事，質問同一把尺為何不曾用在他自己身上。","source":["《卡勒瓦拉》第 50 歌・Crawford 英譯","https://www.gutenberg.org/files/5186/5186-h/5186-h.htm#chap50"]},
+    {"keys":["aztec:az_huitzilopochtli"],"version":"墨西加・蛇山的武士","text":"兄姊上山要殺母親，維齊洛波奇特利降生時已全副武裝，舉起火蛇迎敵。","source":["第三葉正面・蛇山之戰","https://florentinecodex.getty.edu/en/book/3/folio/3r"]}
+  ]},
+  {"kind":"echo","title":"天上掉下來的東西，怎麼毀了水和收成？","common":"從天而降的異物進入人們賴以維生的環境，尋常飲食變成災禍的徵兆。","difference":"約翰在異象中說出星的名字與受害範圍。農場一家只能從怪味、牲畜和井邊的變化逐步猜測。","sides":[
+    {"keys":["angels:trumpet_3"],"version":"《啟示錄》・苦艾","text":"第三聲號角之後，大星落到河水和泉源上，水變苦，許多人因喝下它而喪命。","source":["《啟示錄》第 8 章・和合本（信望愛）","https://bible.fhl.net/new/read.php?chineses=%E5%95%9F&chap=8"]},
+    {"keys":["cthulhu:colour_out_of_space"],"version":"洛夫克拉夫特・農場水井","text":"隕石落下後，農作物結得又大又多，入口卻令人難受。怪色逐漸侵入生活，最後連井裡也出現異狀。","source":["洛夫克拉夫特〈星之彩〉原文","https://www.hplovecraft.com/writings/texts/fiction/cs.aspx"]}
+  ]},
+  {"kind":"echo","title":"被綁住的力量，何時才會獲釋？","common":"大災變來到前，早已受到束縛的危險力量終於能夠行動。","difference":"大河旁的天使依照指令在指定時辰獲釋。北歐的巨狼則在天地震動、鎖鏈崩裂時自行脫困。","sides":[
+    {"keys":["angels:trumpet_6"],"version":"《啟示錄》・第六號","text":"第六號角天使聽見從金壇發出的命令，解開幼發拉底河旁四位天使的束縛。","source":["《啟示錄》第 9 章・和合本（信望愛）","https://bible.fhl.net/new/read.php?chineses=%E5%95%9F&chap=9"]},
+    {"keys":["norse:fenrir"],"version":"北歐・芬里爾","text":"諸神黃昏到來，巨狼掙脫束縛，在決戰中吞下奧丁，隨後遭奧丁的兒子維達爾反擊。","source":["斯諾里《散文埃達》・諸神黃昏（Anderson 英譯）","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html#gylfe_XVI"]}
+  ]},
+  {"kind":"echo","title":"明明聽見了，為什麼不把那幾個字寫下來？","common":"故事讓讀者知道關鍵的話確實傳給了某人，卻刻意把那段話留在記錄之外。","difference":"約翰得到的是封住雷聲內容的命令。伊西斯得到真名，也得到只能再傳給特定對象的限制。","sides":[
+    {"keys":["angels:revelation_note"],"version":"《啟示錄》・停下的筆","text":"七雷發言後，約翰才要動筆就被叫停。接著他還得吃下天使手中另一卷敞開的書。","source":["《啟示錄》第 10 章・和合本（信望愛）","https://bible.fhl.net/new/read.php?chineses=%E5%95%9F&chap=10"]},
+    {"keys":["egypt:isis"],"version":"埃及・藏在體內的真名","text":"拉讓自己的祕名轉入伊西斯體內，准她再傳給荷魯斯。咒文交代了如何解毒，卻沒有唸出真名。","source":["倫敦大學學院 Digital Egypt・Isis and Ra（都靈紙草書等）","https://www.ucl.ac.uk/museums-static/digitalegypt/literature/isisandra.html"]}
+  ]},
+  {"kind":"echo","title":"圍觀的人都以為他們已死，怎麼又站起來了？","common":"敵人在眾目睽睽下處置兩名對手，原以為能放心慶祝，死者卻成雙回來。","difference":"兩位見證人當眾復生、乘雲上升。英雄雙子則隱去身分，等敵人親口邀請他們表演。","sides":[
+    {"keys":["angels:trumpet_7"],"version":"《啟示錄》・最後吹號之前","text":"兩具遺體在街頭躺了三天半，旁觀者互送禮物。生命氣息進入兩人，他們就在敵人眼前起身。","source":["《啟示錄》第 11 章・和合本（信望愛）","https://bible.fhl.net/new/read.php?chineses=%E5%95%9F&chap=11"]},
+    {"keys":["maya:my_twin_revival"],"version":"基切・冥府的賓客","text":"雙子死後被磨骨撒河，後來化作四處獻藝的舞者。冥府領主想看復生的把戲，竟自己把他們請回來。","source":["Christenson 英譯《波波爾・烏》〈雙子的死、復生與冥府的敗亡〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=163"]}
+  ]},
+  {"kind":"echo","title":"決定一起守住家鄉，得先去問誰？","common":"地方領袖面對外來統治者的壓力，必須找到肯親自出力的同伴。","difference":"三個森林州先由個別代表分頭聯絡，再在夜間集會。吉爾伽美什則把同一個問題接連交給兩批人商議。","sides":[
+    {"keys":["tell:tl_oath"],"version":"瑞士・湖畔夜會","text":"三名男子相約各自找來可靠的鄉親。眾人分路到呂特利草地，商議互助、攻堡和行動的時機。","source":["席勒《威廉・泰爾》Martin 英譯・第一幕第四場、第二幕第二場","https://www.gutenberg.org/files/6788/6788-h/6788-h.htm"]},
+    {"keys":["mesopotamia:gilgamesh"],"version":"蘇美・兩場商議","text":"烏魯克的長老希望順從基什。吉爾伽美什轉而徵詢能拿武器的人，這才得到迎戰的支持。","source":["牛津大學 ETCSL〈吉爾伽美什與阿伽〉","https://etcsl.orinst.ox.ac.uk/section1/tr1811.htm"]}
+  ]},
+  {"kind":"echo","title":"君王打到最後，還需要誰在身旁開口？","common":"對手久戰不倒，戰場旁的一句提醒讓主角終於能夠結束決鬥。","difference":"加百列用問話喚回老皇帝的勇氣。羅摩的御者則提醒他該換用哪一件武器。","sides":[
+    {"keys":["roland:rl_baligant"],"version":"法國・兩位君王","text":"巴里岡已用劍劈傷查理曼的頭。皇帝聽見加百列的聲音，才重新站穩，舉劍還擊。","source":["《羅蘭之歌》Moncrieff 英譯・第CCLIX至CCLXIII節","https://www.gutenberg.org/cache/epub/391/pg391-images.html"]},
+    {"keys":["india:brahmastra"],"version":"印度・梵天的武器","text":"車夫提醒羅摩使用梵天之箭。箭穿過羅波那的胸膛，完成使命又回到箭袋。","source":["《羅摩衍那》戰爭篇第108章","https://www.valmikiramayan.net/utf8/yuddha/sarga108/yuddha_108_prose.htm"]}
+  ]},
+  {"kind":"echo","title":"天空和地面，是把什麼拆開來做的？","common":"日常所見的大地與穹頂，原本竟同屬於一個完整的東西。","difference":"芬蘭歌裡是孵蛋時的一次意外，北歐敘事則由勝利的兄弟把巨人的身體逐一安排。","sides":[
+    {"keys":["kalevala:kv_creation"],"version":"芬蘭・破裂的蛋殼","text":"水鳥的蛋從膝上跌落。蛋殼上下分開，金黃和銀白的部分在天空成了照明的日月。","source":["《卡勒瓦拉》第 1 歌・Crawford 英譯","https://www.gutenberg.org/files/5186/5186-h/5186-h.htm#chap01"]},
+    {"keys":["norse:ymir"],"version":"北歐・尤彌爾的身軀","text":"奧丁兄弟殺死尤彌爾，以巨人的肉造地、血造海，又把頭骨高高架起作為天空。","source":["斯諾里《散文埃達》・冰火與世界的形成（Anderson 英譯）","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html#gylfe_IV"]}
   ]}
 ];
 </script>
 <script src="assets/portraits/illustrate.js"></script>
-<script src="assets/stories/catalog.js?v=107"></script>
+<script src="assets/stories/catalog.js?v=108"></script>
 <script>
 // 專屬 PNG 優先，其他節點由原始資料產生向量小像。
 const NODE_PORTRAITS = {
@@ -30361,7 +30561,7 @@ const atlas=document.getElementById('atlas'),atlasBody=document.getElementById('
 const atlasQuery=document.getElementById('atlasQuery'),atlasPage=document.getElementById('atlasPage'),atlasKind=document.getElementById('atlasKind');
 const atlasOpen=document.getElementById('atlasOpen');
 // 交匯按加入順序儲存；新一輪發布後，把起點設成前一版的交匯總數。
-const atlasRecentStart=673;
+const atlasRecentStart=721;
 const atlasRecent=document.getElementById('atlasRecent');
 let atlasMode='list', atlasFocus='';
 const atlasRows=CROSS_STORIES.map((story,i)=>({story,i,keys:story.sides.flatMap(s=>s.keys)}));

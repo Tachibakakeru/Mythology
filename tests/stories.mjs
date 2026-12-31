@@ -87,7 +87,7 @@ function checkArticle(){
   check(body.zh.length>=3&&body.zh.every(c=>c.length>1),'empty chapter');
   check(body.sources.length&&body.sources.every(([label,url])=>label&&/^https:\/\/\S+$/.test(url)),'source');
   check(document.documentElement.scrollWidth<=innerWidth,'overflow');
-  check([...document.images].every(i=>i.naturalWidth>0),'images');
+  for(const img of document.images)check(img.naturalWidth>0,'image '+(img.currentSrc||img.src));
   check(links.length===story.cast.length&&story.cast.every(([id],i)=>{
     const p=new URL(links[i].href).searchParams;
     return p.get('node')===storyKey(story,id)&&p.get('story')===story.id;
@@ -120,7 +120,7 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
   };
   const run=f=>evaluate('('+f.toString()+')()');
   const catalog=await evaluate('STORY_CATALOG');
-  assert.ok(catalog.length>=284);
+  assert.ok(catalog.length>=328);
   assert.ok(new Set(catalog.map(s=>s.page)).size>=36);
   assert.equal(new Set(catalog.map(s=>s.id)).size,catalog.length);
   const panels=await run(checkPanels);
@@ -160,7 +160,9 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
         ['footwear','鞋履代政'],['herbpeak','生還草'],['adderpeace','蝰蛇'],['redpatch','獨眼弓手'],
         ['kinspear','治療之井'],['doctornews','良醫喻'],
         ['falcondream','鷹夢'],['badgerbag','布袋'],['goldferry','金戒指'],['eightaches','肋骨'],
-        ['newday','Nowruz'],['horseprice','Rakhsh'],['lastsnow','暴雪']].every(([id,term])=>{
+        ['newday','Nowruz'],['horseprice','Rakhsh'],['lastsnow','暴雪'],
+        ['goldensail','船葬'],['onehair','頭髮'],['lonetent','佯退'],['firepledge','攻堡'],
+        ['firtrap','神磨'],['eatenbook','七雷'],['seventhvoice','兩位見證人']].every(([id,term])=>{
         q.value=term;q.dispatchEvent(new Event('input'));
         return document.querySelector('.book[href$="#'+id+'"]');
       });
