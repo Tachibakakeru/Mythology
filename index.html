@@ -26,8 +26,8 @@
 
   /* ---------- HOME ---------- */
   /* 星圖首頁。保留自轉輪的半徑計算，動畫只改變輪軸角度。 */
-  :root{--ink-gold:#f4d8a0;--ease:cubic-bezier(.22,.82,.22,1);--serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--ui:system-ui,"Microsoft JhengHei",sans-serif;}
-  :root[data-theme="light"]{--ink-gold:#955c17;}
+  :root{--starlight:#88ecde;--ease:cubic-bezier(.22,.82,.22,1);--serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--ui:system-ui,"Microsoft JhengHei",sans-serif;}
+  :root[data-theme="light"]{--starlight:#006d70;}
   #home{
     position:relative; isolation:isolate; min-height:100vh;min-height:100svh;
     display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:clip;
@@ -42,7 +42,7 @@
   .sky-marks{color:#bee9ff;filter:drop-shadow(0 0 5px #7cceff);}
   .skybar{display:flex;position:absolute;align-items:center;top:max(16px,env(safe-area-inset-top));left:max(4vw,env(safe-area-inset-left));right:max(4vw,env(safe-area-inset-right));gap:12px;z-index:40;}
   .atlas-logo{margin-right:auto;display:flex;align-items:center;gap:12px;font:600 15px Georgia,serif;letter-spacing:.2em;color:#c2deff;}
-  .atlas-logo svg{width:40px;color:var(--ink-gold);}
+  .atlas-logo svg{width:40px;color:var(--starlight);}
   .skybar button,.wheelArrow,#emptySky button{
     display:flex;align-items:center;justify-content:center;gap:8px;padding:0 17px;min-height:42px;cursor:pointer;
     color:#cfe8ff;background:linear-gradient(#31588151,#1c396055);border:1px solid #618bc357;
@@ -57,12 +57,12 @@
   #home h1{font:700 clamp(46px,min(8.1svh,9vw),86px)/1.23 var(--serif);
     letter-spacing:.115em;padding-left:.115em;margin:0;color:#f4f9ff;text-shadow:0 3px 16px #06162a,0 0 34px #86cfff45;display:flex;align-items:center;justify-content:center;}
   #home h1::before,#home h1::after{content:"";width:clamp(40px,8vw,112px);height:14px;margin-right:14px;background:
-    radial-gradient(closest-side,#ffe1a7 95%,transparent) right 3px center/6px 6px no-repeat,
-    radial-gradient(closest-side,#e9c18d 95%,transparent) right 19px center/3px 3px no-repeat,
-    linear-gradient(to left,#efcd9177,transparent) left center/calc(100% - 25px) 1px no-repeat;}
+    radial-gradient(closest-side,var(--starlight) 95%,transparent) right 3px center/6px 6px no-repeat,
+    radial-gradient(closest-side,var(--starlight) 95%,transparent) right 19px center/3px 3px no-repeat,
+    linear-gradient(to left,color-mix(in srgb,var(--starlight) 48%,transparent),transparent) left center/calc(100% - 25px) 1px no-repeat;}
   #home h1::after{transform:scaleX(-1);margin:0 0 0 8px;}
   .star-type{position:relative;display:inline-block;width:1.115em;color:transparent;text-shadow:none;}
-  .star-type svg{width:1em;height:1em;position:absolute;top:50%;left:0;transform:translateY(-48%);overflow:visible;color:var(--ink-gold);filter:drop-shadow(0 0 12px #ffc97448);}
+  .star-type svg{width:1em;height:1em;position:absolute;top:50%;left:0;transform:translateY(-48%);overflow:visible;color:var(--starlight);filter:drop-shadow(0 0 12px #70eed348);}
   .star-needle{transform-origin:50px 24px;transition:transform .64s var(--ease);}
   .masthead p{font:500 clamp(13px,1.67svh,17px)/1.6 var(--serif);color:#aec8e4;letter-spacing:.22em;margin:9px 0 0;padding-left:.22em;}
   #homeSearchWrap{position:relative;width:min(540px,87%);z-index:31;margin:clamp(14px,2.9svh,34px) 0 clamp(20px,4.5svh,55px);}
@@ -83,18 +83,18 @@
   #wheel:not([style]) .myth-icon:not(.front),.myth-icon.region-hidden,.myth-icon.later>*{display:none;}
   .myth-icon.disabled{cursor:default;pointer-events:none;}
   .myth-icon:not(.front){opacity:.63;scale:.89;}
-  .myth-icon.front{box-shadow:0 22px 34px -12px #000a,0 0 0 1.5px #f2d59a,0 0 30px #8bc7ff52;}
+  .myth-icon.front{box-shadow:0 22px 34px -12px #000a,0 0 0 1.5px var(--starlight),0 0 30px #8bc7ff52;}
   .myth-icon::before,.myth-icon::after,.myth-icon .glyph::before{content:"";position:absolute;inset:0;pointer-events:none;}
   .myth-icon::before{z-index:-2;background:var(--cover,none) center/cover no-repeat;transition:transform .65s var(--ease);}
   .myth-icon::after{inset:6px;border:1px solid #ccdeff59;border-radius:13px;transition:border-color .4s;}
-  .myth-icon.front::after{border-color:#ffe5b388;}
+  .myth-icon.front::after{border-color:#98f3eb88;}
   .myth-icon .glyph{font-size:3.25em;line-height:1;margin:auto;order:-1;}
   .myth-icon .glyph::before{z-index:-1;background:linear-gradient(0deg,#020919 0%,#041026ef 16%,#08193177 36%,transparent 60%);}
   .myth-icon[data-cover]:not([data-cover=pending]) .glyph{color:transparent;font-size:0;line-height:0;}
   .myth-icon[data-cover]:not([data-cover=pending]) .glyph svg{display:none;}
   .myth-icon .label{font:700 1.51em/1.34 var(--serif);letter-spacing:.05em;text-shadow:0 2px 7px #00102a;overflow-wrap:anywhere;text-wrap:balance;}
   .myth-icon .sub{font:400 .84em/1.55 var(--ui);margin-top:.5em;color:#d4e6fa;text-wrap:balance;text-shadow:0 1px 4px #000;}
-  .myth-icon .sub::after{content:"探索系譜　⟶";display:block;font-size:.93em;letter-spacing:.14em;margin-top:1em;color:#ffe2a9;opacity:0;transform:translateY(.5em);transition:transform .42s,opacity .34s;}
+  .myth-icon .sub::after{content:"探索系譜　⟶";display:block;font-size:.93em;letter-spacing:.14em;margin-top:1em;color:#99f7e4;opacity:0;transform:translateY(.5em);transition:transform .42s,opacity .34s;}
   .myth-icon.front .sub::after{transform:none;opacity:1;}
   .myth-icon:not(.front) :is(.label,.sub){translate:0 1em;}
   .myth-icon :is(.label,.sub){transition:translate .4s var(--ease);}
@@ -111,11 +111,11 @@
   #wheelPrev{right:calc(50% + var(--cw)/2 - 8px);}
   #wheelNext{left:calc(50% + var(--cw)/2 - 8px);}
   .orbit-progress{display:flex;align-items:center;justify-content:center;gap:16px;width:94%;font:500 13px/1.3 Georgia,serif;letter-spacing:.08em;color:#8ca8c8;margin-top:clamp(18px,4svh,46px);}
-  #wheelCurrent{color:var(--ink-gold);}
+  #wheelCurrent{color:var(--starlight);}
   #wheelDots{display:flex;justify-content:center;min-width:0;max-width:min(70vw,500px);}
   #wheelDots i{width:13px;height:26px;flex-shrink:1;display:grid;place-items:center;cursor:pointer;}
   #wheelDots i::before{content:"";width:4px;height:4px;border-radius:5px;background:#5276a3;transition:transform .25s,background .25s;}
-  #wheelDots i.on::before,#wheelDots i:hover::before{background:var(--ink-gold);transform:rotate(45deg) scale(1.9);border-radius:1px;box-shadow:0 0 5px #eeba6e55;}
+  #wheelDots i.on::before,#wheelDots i:hover::before{background:var(--starlight);transform:rotate(45deg) scale(1.9);border-radius:1px;box-shadow:0 0 5px #7dded555;}
   #wheelHint{font-size:.77rem;letter-spacing:.07em;color:var(--dim);margin-top:10px;}
   #wheelHint span:not(.hint-sep){display:inline-block;border:1px solid var(--line);padding:0 5px;margin-right:4px;border-radius:5px;}
   .hint-sep{margin:0 9px;}
@@ -875,11 +875,11 @@
   }
   /* 星圖介面。大圖的瓶頸是繪製節點，互動只作用在畫面控制列或正在操作的單一物件。 */
   :root{--bg:#060f20;--bg2:#0d203a;--card:#142b47;--line:#315378;--dim:#a2bcd7;--accent:#7cceff;
-    --sky-surface:linear-gradient(115deg,#133356,#0b1b32 75%);--sky-accent:#8cd4ff;--sky-button:#173557;--sky-edge:#4878a6;--sky-focus:#ffcf82;}
+    --sky-surface:linear-gradient(115deg,#133356,#0b1b32 75%);--sky-accent:#8cd4ff;--sky-button:#173557;--sky-edge:#4878a6;--sky-focus:var(--starlight);}
   .mode-icon{display:block;margin:auto;}
   .mode-icon .moon,:root[data-theme="light"] .mode-icon .sun{display:none;}
   :root[data-theme="light"] .mode-icon .moon{display:block;}
-  :root[data-theme="light"]{--sky-surface:linear-gradient(120deg,#fff,#e3f2ff);--sky-accent:#125997;--sky-button:#eff7ff;--sky-edge:#8fb7dd;--sky-focus:#965007;--accent:#1365aa;}
+  :root[data-theme="light"]{--sky-surface:linear-gradient(120deg,#fff,#e3f2ff);--sky-accent:#125997;--sky-button:#eff7ff;--sky-edge:#8fb7dd;--sky-focus:var(--starlight);--accent:#1365aa;}
   :root[data-theme="light"] #home{background:radial-gradient(ellipse at 50% 42%,#fff,#ddecff 59%,#b2cdec);}
   :root[data-theme="light"] .firmament{color:#2a679e;}
   :root[data-theme="light"] .sky-marks{color:#3670af;}
@@ -902,7 +902,7 @@
   @keyframes atlasReveal{from{opacity:0;}to{opacity:1;}}
   #atlas[open]{animation:atlasReveal .22s ease-out;}
   #home .wheelArrow{transform:translate(var(--drift-x,0),var(--drift-y,0));}
-  .myth-icon.front:active{box-shadow:0 0 0 2px #ffdf99,0 0 46px #68b6ff85;}
+  .myth-icon.front:active{box-shadow:0 0 0 2px #97f7e6,0 0 46px #68b6ff85;}
   .myth-icon.front:active::before{transform:scale(1.025);transition-duration:.14s;}
   #home .home-search-bar:focus-within{border-color:var(--sky-accent);box-shadow:0 0 0 4px #318fea27;}
   #japan #topbar,#yokai #ytopbar{background:var(--sky-surface);border-bottom:1px solid var(--sky-edge);box-shadow:0 4px 23px #03091530;}
@@ -979,7 +979,7 @@
   .atlas-person:hover img{transform:scale(1.08);}
   .cross-heading{align-self:stretch;background-image:linear-gradient(90deg,#041229eb,#03132291 65%,#0512281c),var(--scene);background-size:cover;background-position:center 39%;min-height:100px;}
   .cross-heading small{color:#b7dfff;}
-  .cross-heading .cross-avatar{border:1px solid #f2d29f;flex:none;}
+  .cross-heading .cross-avatar{border:1px solid var(--starlight);flex:none;}
   @media(hover:hover) and (pointer:fine){
     .atlas-item:hover,.atlas-branch:hover{border-color:var(--sky-edge);box-shadow:0 5px 16px #0014313b;}
     #atlas .atlas-item:hover{background-image:radial-gradient(ellipse 72% 56% at var(--hot-x) var(--hot-y),#64baff15,transparent);}
@@ -1264,8 +1264,8 @@
   #japan #stage:not(.far) .node.scroll-side::after{left:auto;right:7px;}
   #japan #stage:not(.far) .node.scroll-side.has-cross:not(.blank)::before{left:auto;right:17px;}
 </style>
-<link rel="stylesheet" href="assets/motion.css?v=114">
-<script defer src="assets/return-top.js?v=114"></script>
+<link rel="stylesheet" href="assets/motion.css?v=115">
+<script defer src="assets/return-top.js?v=115"></script>
 </head>
 <body>
 
@@ -24156,11 +24156,140 @@ const CROSS_STORIES = [
   {"kind":"echo","title":"說好的事忘了，等候的人怎麼辦？","common":"有人一直等著對方兌現承諾，另一個人卻已經把那句話忘了。","difference":"唐僧為取經忙忘了，西格爾德卻喝下了別人特地準備的酒。","sides":[
     {"keys":["china:tangsanzang_xiyou"],"version":"西遊記・回程","text":"唐僧沒替老黿打聽脫殼的日子，面對詢問久久無言，師徒和經書一起落水。","source":["《西遊記》第99回","https://zh.wikisource.org/zh-hant/西遊記/第099回"]},
     {"keys":["norse:sigurd"],"version":"北歐・忘卻之酒","text":"西格爾德喝了王后給的酒，記不起曾經許諾的布倫希爾德，另娶了古德露恩。","source":["《沃爾松格薩迦》第 26 章・Morris、Magnússon 英譯","https://www.gutenberg.org/cache/epub/1152/pg1152-images.html#link2HCH0026"]}
+  ]},
+  {"kind":"echo","title":"牲口照料好了，誰來算這筆工錢？","common":"兩個大有本事的人都進了牲畜圈舍，難題出在做完以後誰肯承認功勞。","difference":"一個問出官職的實際品級，一個面對國王賴帳和任務不獲採計。","sides":[
+    {"keys":["china:bimawen_office"],"version":"西遊記・御馬監","text":"孫悟空任弼馬溫時把馬養得膘肥，直到席間才知道養好只是分內事。","source":["《西遊記》第4回","https://zh.wikisource.org/zh-hant/西遊記/第004回"]},
+    {"keys":["greek:herakles"],"version":"希臘・奧革阿斯的牛舍","text":"赫拉克勒斯引河水清理牛舍，事前談妥的牛群份額卻沒有拿到。","source":["偽阿波羅多洛斯《書庫》2.5.5・Frazer 英譯","https://www.theoi.com/Text/Apollodorus2.html#5"]}
+  ]},
+  {"kind":"echo","title":"沿河漂來的嬰兒，身上留著什麼？","common":"母親把孩子託給水流，陌生人接下撫養的責任。","difference":"玄奘有母親刻意留下的血書，迦爾納與生俱來的裝備本身便是身世之謎。","sides":[
+    {"keys":["china:tangsanzang_xiyou"],"version":"西遊記・江流兒","text":"唐僧幼時被縛在木板上，法明長老保存血書，讓他長大後能循線尋親。","source":["《西遊記》第9回","https://zh.wikisource.org/zh-hant/西遊記/第009回"]},
+    {"keys":["india:karna"],"version":"印度・昆蒂的長子","text":"迦爾納帶著天生的金甲與耳環隨水漂走，在另一個家庭長大。","source":["《摩訶婆羅多》初篇第 111 節・Ganguli 英譯","https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cxi"]}
+  ]},
+  {"kind":"echo","title":"一場雨要怎麼量才算準？","common":"從天空落下的同一場雨，到了地面可以有不同的衡量方法。","difference":"龍王擅改精確的時刻和點數而受罰，經文借草木各自生長說明領受教法的差異。","sides":[
+    {"keys":["china:jade_emperor"],"version":"西遊記・涇河賭雨","text":"玉皇上帝的詔令與卦辭相同，龍王只好少下一點雨來贏賭。","source":["《西遊記》第10回","https://zh.wikisource.org/zh-hant/西遊記/第010回"]},
+    {"keys":["buddhism:lotus_sutra"],"version":"佛教・藥草喻","text":"《法華經》寫雲雨普遍潤澤土地，大小草木仍依各自根性吸收。","source":["《妙法蓮華經》藥草喻品第5","https://www.nichirenlibrary.org/en/lsoc/Content/5"]}
+  ]},
+  {"kind":"echo","title":"曆上與簿上，多出來的時間從哪裡來？","common":"規定已寫在前，幫忙的人另想辦法添出時間。","difference":"崔判官直接改掉一個數字，托特卻在原有年日之外添出新的日子。","sides":[
+    {"keys":["china:yanluo"],"version":"西遊記・陰司對簿","text":"閻羅王等看到簿上的三十三年，准許才在位十三年的太宗回陽。","source":["《西遊記》第11回","https://zh.wikisource.org/zh-hant/西遊記/第011回"]},
+    {"keys":["egypt:thoth"],"version":"埃及・歲外五日","text":"普魯塔克記述托特贏來月光，湊成五日，讓努特能在禁令之外生產。","source":["Budge《埃及諸神傳說》・普魯塔克《論伊西斯與歐西里斯》§12","https://www.gutenberg.org/cache/epub/9411/pg9411-images.html#id00635"]}
+  ]},
+  {"kind":"echo","title":"已經有了經和藥，為什麼還要等？","common":"聽眾得先意識到眼前還缺少什麼，救治才可能繼續。","difference":"長安的法會等待經本從遠方帶回，良醫的孩子卻必須願意服下早已留下的藥。","sides":[
+    {"keys":["china:guanyin_xiyou"],"version":"西遊記・水陸大會","text":"觀音菩薩中途發問，指出西方有三藏真經，玄奘於是請行。","source":["《西遊記》第12回","https://zh.wikisource.org/zh-hant/西遊記/第012回"]},
+    {"keys":["buddhism:siddhartha"],"version":"佛教・良醫喻","text":"釋迦牟尼佛說醫師託人報來死訊，讓失心的孩子終於肯服藥。","source":["《妙法蓮華經》如來壽量品第16","https://www.nichirenlibrary.org/en/lsoc/Content/16"]}
+  ]},
+  {"kind":"echo","title":"遇見殺人的強盜，該叫誰停手？","common":"在行人避之唯恐不及的路上，出家人都面對有人舉兵傷人的一刻。","difference":"佛陀使追殺者自己放下武器，唐僧卻因護衛他的徒弟殺人而與徒弟決裂。","sides":[
+    {"keys":["china:tangsanzang_xiyou"],"version":"西遊記・路旁新墳","text":"唐僧替強盜掩埋祝禱，又因悟空殺死借宿人家的兒子而逐徒。","source":["《西遊記》第56回","https://zh.wikisource.org/zh-hant/西遊記/第056回"]},
+    {"keys":["buddhism:angulimala"],"version":"佛教・央掘魔羅經","text":"央掘魔羅追不上安步行走的佛陀，聽完誰才沒有停下來的回答後棄械。","source":["《中部》86 經・央掘魔羅經","https://accesstoinsight.org/tipitaka/mn/mn.086.than.html"]}
+  ]},
+  {"kind":"echo","title":"失蹤多時，誰還能指出囚禁的地方？","common":"一樁舊案要向不在人間官府作證的生靈尋訪線索。","difference":"塔上的水怪是把風的同夥，河裡的鮭魚卻是自願載人前去的見證者。","sides":[
+    {"keys":["china:sun_wukong"],"version":"西遊記・祭賽國","text":"孫悟空掃到塔頂捉住兩個水怪，追出舍利藏在碧波潭的消息。","source":["《西遊記》第62回","https://zh.wikisource.org/zh-hant/西遊記/第062回"]},
+    {"keys":["mabinogion:mb_mabon"],"version":"威爾斯・尋找馬邦","text":"尋找馬邦的使者一路問到最古老的鮭魚，才循著水路找到監牢。","source":["格斯特《馬比諾吉昂》英譯〈庫爾赫與奧爾溫〉","https://www.gutenberg.org/cache/epub/5160/pg5160-images.html#chap05"]}
+  ]},
+  {"kind":"echo","title":"敵人認得這張臉，還認得裡面的人嗎？","common":"借來別人的外貌，能進到原來不會向自己開放的地方。","difference":"悟空要公主交還贓物，西格爾德卻替同伴締結了一樁留下禍根的婚約。","sides":[
+    {"keys":["china:sun_wukong"],"version":"西遊記・萬聖公主","text":"孫悟空變作負傷的九頭駙馬，讓公主主動拿出舍利和仙草。","source":["《西遊記》第63回","https://zh.wikisource.org/zh-hant/西遊記/第063回"]},
+    {"keys":["norse:sigurd"],"version":"北歐・火圈求婚","text":"西格爾德換成貢納爾的形貌，穿過火焰去見布倫希爾德。","source":["《沃爾松格薩迦》第 27 章・Morris、Magnússon 英譯","https://www.gutenberg.org/cache/epub/1152/pg1152-images.html#link2HCH0027"]}
+  ]},
+  {"kind":"echo","title":"在樹下作客，什麼時候變成了選親？","common":"路上的旅人被帶到陌生住處，主人想替他決定感情歸宿。","difference":"詩社眾人替杏仙作媒，四位王后卻要俘虜從她們當中選一位。","sides":[
+    {"keys":["china:tangsanzang_xiyou"],"version":"西遊記・木仙庵","text":"唐僧原本與幾位老人談禪唱和，聽到婚事才急著找徒弟。","source":["《西遊記》第64回","https://zh.wikisource.org/zh-hant/西遊記/第064回"]},
+    {"keys":["arthurian:morgan"],"version":"亞瑟王・蘋果樹下","text":"摩根・勒・菲與另外三位王后把熟睡的蘭斯洛特帶走，醒後逼他作選擇。","source":["馬洛里《亞瑟之死》第 6 卷・III","https://www.gutenberg.org/files/1251/1251-h/1251-h.htm#chap104"]}
+  ]},
+  {"kind":"echo","title":"一扇鐵門和兩片金鐃，出口如何出現？","common":"受困者本來無法單靠力氣出去，外援卻找到一條出路。","difference":"鐵門自己敞開，金鐃仍然緊閉，援手本身得變成載人的小船。","sides":[
+    {"keys":["china:ruyi_staff"],"version":"西遊記・合口無縫","text":"如意金箍棒伸長也撐不開金鐃，悟空躲進龍角尖的小孔才得脫身。","source":["《西遊記》第65回","https://zh.wikisource.org/zh-hant/西遊記/第065回"]},
+    {"keys":["angels:angels"],"version":"天使・使徒行傳","text":"天使領彼得穿過守衛，到城裡去的鐵門自行開啟。","source":["《使徒行傳》第 12 章 第 1–19 節（KJV）","https://www.biblegateway.com/passage/?search=Acts+12&version=KJV"]}
+  ]},
+  {"kind":"echo","title":"吞下去的人怎麼反客為主？","common":"被吞進腹中的人仍能行動，肚腹反成了談條件的場所。","difference":"一方要解救被擒的師徒，另一方要取得造船所缺的詞。","sides":[
+    {"keys":["china:tangsanzang_xiyou"],"version":"西遊記・黃眉的瓜田","text":"為救唐僧，悟空變成瓜讓黃眉吞下，從內部逼得妖王屈服。","source":["《西遊記》第66回","https://zh.wikisource.org/zh-hant/西遊記/第066回"]},
+    {"keys":["kalevala:kv_vainamoinen"],"version":"芬蘭・巨人的肚腹","text":"維納莫伊寧在維普寧腹中架起鐵匠鋪，逼巨人唱出深藏的知識。","source":["克勞福德英譯《卡勒瓦拉》第十六、十七歌〈尋找失落的詞〉","https://www.gutenberg.org/cache/epub/5186/pg5186-images.html"]}
+  ]},
+  {"kind":"echo","title":"一山爛果和一院牛糞，各該怎麼清？","common":"積年堆起的污物堵住去路，清理它需要改變平常做事的尺度。","difference":"八戒把自己的身體變成開路工具，希臘英雄調動的則是屋外的河流。","sides":[
+    {"keys":["china:bajie_xiyou"],"version":"西遊記・稀柿衕","text":"豬八戒吃飽後現出巨豬身形，靠長嘴把爛柿一段一段拱開。","source":["《西遊記》第67回","https://zh.wikisource.org/zh-hant/西遊記/第067回"]},
+    {"keys":["greek:herakles"],"version":"希臘・改道的河","text":"赫拉克勒斯在牛舍牆上鑿出缺口，讓兩條河替他沖走積糞。","source":["偽阿波羅多洛斯《書庫》2.5.5・Frazer 英譯","https://www.theoi.com/Text/Apollodorus2.html#5"]}
+  ]},
+  {"kind":"echo","title":"藥房裡沒有的那一味，該向哪種動物求？","common":"病人難以復原，治療者得先設法取得動物身上的液體。","difference":"一種用來調製藥丸，一種直接施在受傷的雙眼。","sides":[
+    {"keys":["china:bailongma_xiyou"],"version":"西遊記・烏金丹","text":"白龍馬被請來供出龍尿，好讓悟空把給國王的藥粉搓成丸。","source":["《西遊記》第69回","https://zh.wikisource.org/zh-hant/西遊記/第069回"]},
+    {"keys":["egypt:hathor"],"version":"埃及・治眼的女神","text":"哈托爾取瞪羚的奶，先後治好荷魯斯的兩眼。","source":["《切斯特・貝蒂紙草一號》〈荷魯斯與賽特之爭〉・Gardiner 英譯頁 21","https://chesterbeatty.ie/assets/uploads/2018/11/The-Library-of-A.-Chestera-Beatty-Description-of-a-Hieratic-Papyrus-with-a-Mythological-Story-Love-Songs-and-Other-Miscellaneous-Texts.pdf#page=28"]}
+  ]},
+  {"kind":"echo","title":"被擄的王后憑什麼相信來客？","common":"外人繞過守衛進來，先要拿出能證明自己來歷的小物件。","difference":"朱紫國的信物換來王后協助偷鈴，楞伽的戒指讓報信者獲得信任。","sides":[
+    {"keys":["china:sun_wukong"],"version":"西遊記・金聖宮","text":"孫悟空頂著小妖的相貌接近王后，靠國王的信物說明自己奉命前來。","source":["《西遊記》第70回","https://zh.wikisource.org/zh-hant/西遊記/第070回"]},
+    {"keys":["india:sita"],"version":"印度・楞伽園中","text":"悉多接過刻有羅摩名字的戒指，確認眼前的使者帶來丈夫的消息。","source":["蟻垤《羅摩衍那》美妙篇第三十六章・戒指","https://www.valmikiramayan.net/utf8/sundara/sarga36/sundara_36_prose.htm"]}
+  ]},
+  {"kind":"echo","title":"怪物最怕的聲音，從誰的手上傳來？","common":"勝負取決於一件能發聲的物件，以及對手慌亂時的反應。","difference":"真鈴放出煙火，假鈴什麼也放不出來。號角本身則使巨人轉身逃跑。","sides":[
+    {"keys":["china:sun_wukong"],"version":"西遊記・紫金鈴","text":"孫悟空調換鈴鐺，等賽太歲在上風揮動假物，才亮出真的一串。","source":["《西遊記》第71回","https://zh.wikisource.org/zh-hant/西遊記/第071回"]},
+    {"keys":["roland:rl_magic_horn"],"version":"查理曼傳說・沙地的網","text":"阿斯托爾福吹響驚逃號角，讓設伏的巨人倉皇跑回自家的陷阱。","source":["阿里奧斯托《瘋狂奧蘭多》第 15 歌・Rose 英譯","https://en.wikisource.org/wiki/Orlando_Furioso_(Rose)/Canto_15"]}
+  ]},
+  {"kind":"echo","title":"看不見的網，最後纏住了誰？","common":"想靠近目標的人慢了一步，等身子被束住才知道網在哪裡。","difference":"泉邊被困的是闖入者，沙地被困的卻是預埋網子的主人。","sides":[
+    {"keys":["china:bajie_xiyou"],"version":"西遊記・濯垢泉","text":"豬八戒下水攪擾蜘蛛精，對方上岸吐絲，把他罩在網裡。","source":["《西遊記》第72回","https://zh.wikisource.org/zh-hant/西遊記/第072回"]},
+    {"keys":["roland:rl_caligorante"],"version":"查理曼傳說・巨人陷阱","text":"卡利戈蘭特在沙裡藏網，遭號角驚嚇時卻自己踏了進去。","source":["阿里奧斯托《瘋狂奧蘭多》第 15 歌・Rose 英譯","https://en.wikisource.org/wiki/Orlando_Furioso_(Rose)/Canto_15"]}
+  ]},
+  {"kind":"echo","title":"主人端來的茶和水果，誰先察覺有毒？","common":"待客的食物裡藏著殺機，同席者看到的卻是不同線索。","difference":"悟空及時停口，圓桌席間的毒果卻先害了原本無辜的客人。","sides":[
+    {"keys":["china:sun_wukong"],"version":"西遊記・黃花觀","text":"孫悟空認出茶裡的異樣，回頭看時三個同伴都已倒下。","source":["《西遊記》第73回","https://zh.wikisource.org/zh-hant/西遊記/第073回"]},
+    {"keys":["arthurian:guinevere"],"version":"亞瑟王・宴會毒案","text":"桂妮薇兒王后設宴時有人在蘋果上下毒，賓客死亡後她自己成了嫌犯。","source":["馬洛里《亞瑟之死》下卷・宴會上的毒果","https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#chap195"]}
+  ]},
+  {"kind":"echo","title":"誰把吃人的那一餐攔了下來？","common":"地方為免受害準備交出人命，旅人卻決定在送交之前改變人選。","difference":"悟空先把全城孩子藏起，怖軍自己走上送餐的路。","sides":[
+    {"keys":["china:sun_wukong"],"version":"西遊記・比丘國","text":"孫悟空命眾神把鵝籠和孩子一起移走，讓國丈無法取心做藥。","source":["《西遊記》第78回","https://zh.wikisource.org/zh-hant/西遊記/第078回"]},
+    {"keys":["india:bhima"],"version":"印度・一輪城","text":"怖軍代替收留他們的一家去送飯，反把食人魔打倒。","source":["《摩訶婆羅多》初篇第 166 節・Ganguli 英譯","https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-clxvi"]}
+  ]},
+  {"kind":"echo","title":"刀已經拿起來，誰能讓祭品活著下來？","common":"有人聲稱非取人命不可，最後關頭卻換了對象。","difference":"假和尚以戲法揭穿害人的藥方，山上的父親則聽見使者制止的呼聲。","sides":[
+    {"keys":["china:tangsanzang_xiyou"],"version":"西遊記・殿前獻心","text":"悟空替唐僧當殿取出許多顆心，反問要不要取國丈的黑心。","source":["《西遊記》第79回","https://zh.wikisource.org/zh-hant/西遊記/第079回"]},
+    {"keys":["angels:angel_yhwh"],"version":"天使・創世記","text":"耶和華的使者呼叫亞伯拉罕住手，公羊代替以撒獻上。","source":["《創世記》第 22 章 第 1–19 節（KJV）","https://www.biblegateway.com/passage/?search=Genesis+22&version=KJV"]}
+  ]},
+  {"kind":"echo","title":"為什麼留下來等候的人先遇險？","common":"守護者一個個被引開，原本要保護的人反而落單。","difference":"鎮海寺眾人追查夜裡的命案，林中的兄弟則先後被金鹿和呼救聲引走。","sides":[
+    {"keys":["china:tangsanzang_xiyou"],"version":"西遊記・鎮海寺","text":"徒弟忙著辨認夜裡吃人的女子，回房才發現唐僧已被擄走。","source":["《西遊記》第81回","https://zh.wikisource.org/zh-hant/西遊記/第081回"]},
+    {"keys":["india:sita"],"version":"印度・林間訪客","text":"悉多等候羅摩兄弟歸來，喬裝訪客的羅波那趁機接近她。","source":["《羅摩衍那》格里菲斯英譯・陌生的訪客","https://www.gutenberg.org/cache/epub/24869/pg24869-images.html#toc489"]}
+  ]},
+  {"kind":"echo","title":"捉住一隻老鼠，怎麼牽出一門親戚？","common":"鼠形背後的人倫關係，成了結束困局的重要線索。","difference":"洞裡的牌位追溯一段認親舊事，田間的俘虜則讓丈夫親自上門談判。","sides":[
+    {"keys":["china:nezha"],"version":"西遊記・洞底的牌位","text":"哪吒提醒李天王，當年饒過的白鼠曾認他們作父親與兄長。","source":["《西遊記》第83回","https://zh.wikisource.org/zh-hant/西遊記/第083回"]},
+    {"keys":["mabinogion:mb_mouse"],"version":"威爾斯・田間的小賊","text":"被捉住的母鼠是施法者的妻子，丈夫為救她只得接受解咒條件。","source":["格斯特英譯《馬比諾吉昂》第三支〈李爾之子馬納維丹〉","https://www.gutenberg.org/cache/epub/5160/pg5160-images.html"]}
+  ]},
+  {"kind":"echo","title":"想找出一根特別的頭髮，乾脆全剃掉？","common":"一次大規模的剃髮使追查特徵這件事失去意義。","difference":"一夜剃光許多人是消除身分差別，剃光一個人的頭髮則為了除掉唯一的弱點。","sides":[
+    {"keys":["china:sun_wukong"],"version":"西遊記・滅法國","text":"孫悟空讓文武百官一早都成光頭，國王再也不能憑禿頭捉和尚。","source":["《西遊記》第84回","https://zh.wikisource.org/zh-hant/西遊記/第084回"]},
+    {"keys":["roland:rl_astolfo"],"version":"查理曼傳說・奧里洛","text":"阿斯托爾福不知道哪一根頭髮維持對手性命，索性一劍剃光。","source":["阿里奧斯托《瘋狂奧蘭多》第 15 歌・Rose 英譯","https://en.wikisource.org/wiki/Orlando_Furioso_(Rose)/Canto_15"]}
+  ]},
+  {"kind":"echo","title":"看見頭髮就能斷定人死了嗎？","common":"受騙的人拿到看似可靠的身體殘片，便當作對方已經死去。","difference":"徒弟看到的是別人的真頭顱，少年看到的則是對手故意讓螞蟻搬出的頭髮。","sides":[
+    {"keys":["china:sun_wukong"],"version":"西遊記・隱霧山","text":"孫悟空識破柳根削的頭，卻被另一顆真頭顱騙過，入洞才聽到師父哭聲。","source":["《西遊記》第86回","https://zh.wikisource.org/zh-hant/西遊記/第086回"]},
+    {"keys":["maya:my_zipacna"],"version":"基切・地底的藏身處","text":"西帕克納讓螞蟻把頭髮等物搬上地面，少年們信以為真，開始慶祝。","source":["Christenson 英譯《波波爾・烏》〈四百少年與西帕克納之死〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=88"]}
+  ]},
+  {"kind":"echo","title":"明明有雨神，雨為什麼到不了地面？","common":"一場久候的雨是否能落下，取決於天地之間還有哪道阻隔。","difference":"鳳仙郡的阻隔是天庭定下的條件，森林上方卻是一層實際攔住雨水的箭幕。","sides":[
+    {"keys":["china:jade_emperor"],"version":"西遊記・披香殿","text":"玉皇上帝以米山、麵山和金鎖為降雨條件，直到郡侯悔改才解除。","source":["《西遊記》第87回","https://zh.wikisource.org/zh-hant/西遊記/第087回"]},
+    {"keys":["india:arjuna"],"version":"印度・焚燒森林","text":"阿周那以密集的箭攔住因陀羅救火的雨，讓火神繼續吞食森林。","source":["《摩訶婆羅多》初篇第 229 節・Ganguli 英譯","https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-ccxxix"]}
+  ]},
+  {"kind":"echo","title":"一件本可和平交接的寶物，怎麼招來混戰？","common":"物主原來願意借出或送出寶物，第三方插手卻使交接變成戰事。","difference":"黃獅精暗中偷兵器，亞馬遜戰士聽到的卻是女王被劫的假消息。","sides":[
+    {"keys":["china:bajie_xiyou"],"version":"西遊記・釘耙會","text":"豬八戒讓王子借兵器做樣，失竊後才聽說對方要拿釘耙辦宴。","source":["《西遊記》第88回","https://zh.wikisource.org/zh-hant/西遊記/第088回"]},
+    {"keys":["greek:hippolyte"],"version":"希臘・女王的腰帶","text":"希波呂忒答應交出腰帶，岸邊卻因赫拉散播消息而起了衝突。","source":["偽阿波羅多洛斯《書庫》2.5.9・Frazer 英譯","https://www.theoi.com/Text/Apollodorus2.html#5"]}
+  ]},
+  {"kind":"echo","title":"群雄制服不了的獅子，見了誰就低頭？","common":"可怕的獅子在一個人面前卻忽然安靜下來，眾人因此看出誰有權威。","difference":"九頭獅子認出自己的主人，熙德面前的獅子則襯出兩位女婿的驚慌。","sides":[
+    {"keys":["china:sun_wukong"],"version":"西遊記・竹節山","text":"孫悟空親自逃出牢籠求援，太乙救苦天尊來到洞前一聲便喚回坐騎。","source":["《西遊記》第89回","https://zh.wikisource.org/zh-hant/西遊記/第089回"]},
+    {"keys":["cid:cd_cid"],"version":"西班牙・瓦倫西亞","text":"羅德里戈・熙德醒來走向脫籠的獅子，從容把牠帶回去。","source":["《熙德之歌》三歌：Rose／Bacon 1919公版英譯","https://www.gutenberg.org/files/6088/6088-h/6088-h.htm"]}
+  ]},
+  {"kind":"echo","title":"面對野獸，虔誠的人看見了什麼？","common":"一個人與野獸近在咫尺，眾人得等到事後才弄清神聖形象與獸口的關係。","difference":"犀牛冒充受供的佛像，獅子坑裡卻有使者守住野獸的口。","sides":[
+    {"keys":["china:tangsanzang_xiyou"],"version":"西遊記・金平府","text":"唐僧迎著燈前的金身禮拜，反被化裝取油的犀牛精帶往山中。","source":["《西遊記》第91回","https://zh.wikisource.org/zh-hant/西遊記/第091回"]},
+    {"keys":["angels:angels"],"version":"聖經・但以理書","text":"但以理告訴王，天使封住獅子的口，讓他一夜沒有受傷。","source":["《但以理書》第 6 章 第 1–28 節（KJV）","https://www.biblegateway.com/passage/?search=Daniel+6&version=KJV"]}
+  ]},
+  {"kind":"echo","title":"城裡選中的女婿，自己也想成親嗎？","common":"公開選婿引來人群，婚姻能否成立還要看當事人願不願意。","difference":"和尚被繡球選中後急於脫身，另一位求婚者卻親自上場接受猛獸考驗。","sides":[
+    {"keys":["china:tangsanzang_xiyou"],"version":"西遊記・天竺綵樓","text":"唐僧走到樓下被繡球擊中，公主的來歷卻還有待查明。","source":["《西遊記》第93回","https://zh.wikisource.org/zh-hant/西遊記/第093回"]},
+    {"keys":["dede:dk_seljan"],"version":"烏古斯・塞爾詹的婚事","text":"塞爾詹・哈屯在場觀看，坎圖拉勒為求親和公牛等猛獸搏鬥。","source":["《科爾庫特之書》第6篇・土耳其文轉寫","https://tr.wikisource.org/wiki/Kitâb-ı_Dedem_Korkut_Alâ_Lisan-ı_Tâife-i_Oğuzân/Kañlı_oglı_kanturalı_boyını_beyân_eder"]}
+  ]},
+  {"kind":"echo","title":"宮中少了一個孩子，誰能證明失蹤的真相？","common":"孩子被帶離王家，另一個家庭或寺院保護了無法自行返家的孩子。","difference":"天竺宮裡有冒名者填上空位，威爾斯的母親卻因空搖籃遭到誣告。","sides":[
+    {"keys":["china:jade_rabbit"],"version":"西遊記・布金寺","text":"玉兔把公主送離宮殿，自己頂替她生活，直到月宮來人才揭穿原委。","source":["《西遊記》第95回","https://zh.wikisource.org/zh-hant/西遊記/第095回"]},
+    {"keys":["mabinogion:mb_rhiannon"],"version":"威爾斯・失蹤的王子","text":"瑞安儂為孩子失蹤受罰，養家後來把長大的男孩帶回王庭。","source":["夏洛特・格斯特英譯《馬比諾吉昂》第一支〈戴維德之王普伊爾〉","https://www.gutenberg.org/cache/epub/5160/pg5160-images.html"]}
+  ]},
+  {"kind":"echo","title":"眼前這批財物真屬於帶路的人嗎？","common":"官員親眼看見人與財物在一起，便以為物主已經確定。","difference":"取經人打算歸還贓物卻被捕，林中人故意引買主去看根本不屬於他的獸群。","sides":[
+    {"keys":["china:tangsanzang_xiyou"],"version":"西遊記・寇家失竊","text":"唐僧一行送回從強盜手裡追回的財物，卻因此被認成劫犯。","source":["《西遊記》第96回","https://zh.wikisource.org/zh-hant/西遊記/第096回"]},
+    {"keys":["robinhood:rh_sheriff"],"version":"英格蘭・舍伍德買賣","text":"諾丁漢郡長跟肉販進林買牲畜，看見的卻是一群不屬於賣主的鹿。","source":["派爾《羅賓漢奇遇記》・肉販羅賓漢","https://www.gutenberg.org/cache/epub/10148/pg10148-images.html#id_2H_4_6"]}
+  ]},
+  {"kind":"echo","title":"當死者又站在眼前，誰的說法還算數？","common":"眾目睽睽之下，死去的人重新說話行動，打亂了原有的裁決。","difference":"員外回來替僧人洗冤，雙子的復活演出則誘使冥府領主自求一試。","sides":[
+    {"keys":["china:tangsanzang_xiyou"],"version":"西遊記・寇員外還魂","text":"唐僧被控殺害施主，等施主回魂，當夜強盜行兇的說法終有本人證實。","source":["《西遊記》第97回","https://zh.wikisource.org/zh-hant/西遊記/第097回"]},
+    {"keys":["maya:my_hunahpu"],"version":"基切・冥府的表演","text":"胡納普與兄弟演出死而復生的本領，等冥府領主要求照辦時卻不再復活他們。","source":["Christenson 英譯《波波爾・烏》〈雙子的死、復生與冥府的敗亡〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=163"]}
   ]}
 ];
 </script>
 <script src="assets/portraits/illustrate.js"></script>
-<script src="assets/stories/catalog.js?v=114"></script>
+<script src="assets/stories/catalog.js?v=115"></script>
+<script src="assets/stories/library.js?v=115"></script>
+<style>
+.room-tools{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.room-tools .cross-btn{width:auto;min-height:38px;padding:6px 10px;text-decoration:none}.room-tools button[aria-pressed=true]{border-color:currentColor;color:#ff9486}
+:root[data-theme=light] .room-tools button[aria-pressed=true]{color:#ad3128}
+</style>
 <script>
 // 專屬 PNG 優先，其他節點由原始資料產生向量小像。
 const NODE_PORTRAITS = {
@@ -31857,9 +31986,39 @@ function crossTag(story,ja){
 function storyAddress(story,from){
   return 'stories.html'+(from?'?from='+encodeURIComponent(from):'')+'#'+story.id;
 }
+function readingTools(holder,key,ja,comparison=false){
+  if(typeof readingRoom==='undefined')return;
+  const q=new URLSearchParams(location.search),vars=new URLSearchParams();
+  let view='study';
+  if(q.has('a')&&q.has('b'))view='paths';
+  if(q.has('stop'))view='themes';
+  for(const k of ['a','b','route','stop'])if(q.has(k))vars.set(k,q.get(k));
+  const back=view==='study'?'':`<a class="cross-btn" href="stories.html?view=${view}&amp;${esc(vars.toString())}">↩ ${view==='paths'?(ja?'人物相関':'人物關係'):(ja?'テーマ別':'主題導讀')}</a>`;
+  let tools=holder.querySelector('.room-tools');
+  if(!tools){
+    tools=document.createElement('div');
+    tools.className='room-tools';
+    if(comparison)holder.querySelector('#crossTitle').after(tools);
+    else holder.querySelector('.reading-links,.cross-entry').before(tools);
+  }
+  tools.innerHTML=`<button class="cross-btn" data-ja="${ja}" data-keep="${comparison?'echo':'node'}:${esc(key)}"></button>
+    ${!comparison&&view!=='paths'?`<a class="cross-btn" href="stories.html?view=paths&amp;a=${encodeURIComponent(key)}">${ja?'関係を調べる':'查人物關係'}</a>`:''}
+    ${back}<a class="cross-btn" href="stories.html?view=study">${ja?'書斎':'個人書房'}</a>`;
+  readingRoom.sync();
+}
 function openStoryTarget(){
   const query=new URLSearchParams(location.search), key=query.get('node');
+  const comparison=query.get('comparison');
+  if(comparison&&/^\d+$/.test(comparison)&&CROSS_STORIES[comparison]){
+    showAtlas();compareCross('',CROSS_STORIES[comparison]);return true;
+  }
   if(!key||typeof STORY_CATALOG==='undefined')return false;
+  if(query.has('savedNode')){
+    const [page,id,extra]=key.split(':');
+    if(!id||extra!=null||!(page==='yokai'?Object.hasOwn(yokais,id):Object.hasOwn(PANTHEONS,page)&&PANTHEONS[page].defs.some(d=>d[0]===id)))return false;
+    document.getElementById('home').style.display='none';
+    visitCross(key);return true;
+  }
   const story=STORY_CATALOG.find(s=>s.id===query.get('story')&&storyHasNode(s,key));
   if(!story)return false;
   const from=query.get('from');
@@ -31892,6 +32051,7 @@ function fillCross(sheet,key){
   const stories=crossIndex.get(key), previous=crossTrail.at(-1);
   const ja=crossJapanese(key);
   fillStoryLinks(sheet,key,ja,previous);
+  readingTools(sheet,key,ja);
   back.hidden=!previous;
   if(previous?.read){
     back.textContent=ja?'↩ 物語に戻る・'+previous.read.ja:'↩ 回到故事・'+previous.read.title;
@@ -31963,6 +32123,7 @@ function compareCross(from,story){
     <div class="cross-columns">${story.sides.map(sideHTML).join('')}</div>
     <p><b class="cross-label">${ja?'読み比べると':'對讀差異'}</b>${t(story.difference)}</p>
     ${story.reference?`<div class="cross-sources">${crossSource(story.reference,ja)}</div>`:''}</div>`;
+  readingTools(crossDialog,CROSS_STORIES.indexOf(story),ja,true);
   crossDialog.showModal();
   crossDialog.scrollTop=0;
 }
@@ -32024,7 +32185,9 @@ function goCross(target){
 function returnCross(){
   const saved=crossTrail.pop();
   if(saved?.read){
-    location.assign(storyAddress(saved.read,saved.from));
+    const url=new URL(storyAddress(saved.read,saved.from),location.href),query=new URLSearchParams(location.search);
+    for(const k of ['route','pair','side','row','chapter','a','b'])if(query.has(k))url.searchParams.set(k,query.get(k));
+    location.assign(url);
     return;
   }
   if(saved?.atlas){
@@ -32101,7 +32264,7 @@ const atlas=document.getElementById('atlas'),atlasBody=document.getElementById('
 const atlasQuery=document.getElementById('atlasQuery'),atlasPage=document.getElementById('atlasPage'),atlasKind=document.getElementById('atlasKind');
 const atlasOpen=document.getElementById('atlasOpen');
 // 交匯按加入順序儲存；新一輪發布後，把起點設成前一版的交匯總數。
-const atlasRecentStart=1085;
+const atlasRecentStart=1155;
 const atlasRecent=document.getElementById('atlasRecent');
 let atlasMode='list', atlasFocus='';
 const atlasRows=CROSS_STORIES.map((story,i)=>({story,i,keys:story.sides.flatMap(s=>s.keys)}));

@@ -43,36 +43,68 @@ function arrive(el,distance=10){
 motion.addEventListener('change',()=>{
   if(motion.matches)for(const el of [reader,$('books'),document.querySelector('.mast'),$('cast')])el?._arrival?.cancel();
 });
+// 搜尋使用完整資料，畫面僅在接近書架底部時加入下一批封面。
+const batchSize=18,moreBooks=$('moreBooks');
+function makeCard(s){
+  if(!bookCards.has(s.id)){
+    const card=document.createElement('a');
+    card.className='book';
+    card.href=bookUrl(s);
+    card.innerHTML=`<div class="scenery"><img loading="lazy" decoding="async" class="scene" alt="" src="${scene(s)}">
+    <img loading="lazy" decoding="async" alt="" class="coin" src="${portrait(s,s.cover)}">
+    <span>${pages[s.page]}</span></div>
+  <div class="intro"><h2>${s.title}</h2><p>${s.lead}</p>
+    <small>${STORY_CHAPTERS[s.id].zh.length} 章${s.ja?'　繁中 / 日本語':''}<span>閱讀　→</span></small>
+  </div>`;
+    bookCards.set(s.id,card);
+  }
+  return bookCards.get(s.id);
+}
+function appendBooks(size=batchSize){
+  const el=$('books'),n=el.childElementCount;
+  el.append(...shownBooks.slice(n,n+size).map(makeCard));
+  const left=shownBooks.length-el.childElementCount;
+  moreBooks.hidden=left<=0;
+  moreBooks.textContent='再顯示 '+Math.min(batchSize,left)+' 篇　／　還有 '+left+' 篇';
+}
+moreBooks.onclick=()=>{
+  const n=$('books').childElementCount;
+  appendBooks();
+  $('books').children[n]?.focus({preventScroll:true});
+};
+if('IntersectionObserver' in window){
+  new IntersectionObserver(entries=>{
+    if(!shelf.hidden&&!moreBooks.hidden&&entries.some(e=>e.isIntersecting))appendBooks();
+  },{rootMargin:'1000px 0px'}).observe(moreBooks);
+}
 function displayBooks(books){
   if(shownBooks.length===books.length&&books.every((s,i)=>shownBooks[i]===s))return;
+  const restoring=!shownBooks.length&&Number(get('shelf'))>0;
   shownBooks=books;
-  // 篩選與返回沿用原卡片，清單只保留命中項。
-  $('books').replaceChildren(...books.map(s=>{
-    if(!bookCards.has(s.id)){
-      const card=document.createElement('a');
-      card.className='book';
-      card.href=bookUrl(s);
-      card.innerHTML=`<div class="scenery"><img loading="lazy" decoding="async" class="scene" alt="" src="${scene(s)}">
-      <img loading="lazy" decoding="async" alt="" class="coin" src="${portrait(s,s.cover)}">
-      <span>${pages[s.page]}</span></div>
-    <div class="intro"><h2>${s.title}</h2><p>${s.lead}</p>
-      <small>${STORY_CHAPTERS[s.id].zh.length} 章${s.ja?'　繁中 / 日本語':''}<span>閱讀　→</span></small>
-    </div>`;
-      bookCards.set(s.id,card);
+  $('books').replaceChildren();
+  appendBooks(restoring?Math.max(batchSize,Number(get('visible'))||0):batchSize);
+}
+function indexBook(s){
+    if(!searchText.has(s.id)){
+      const entry=STORY_CHAPTERS[s.id];
+      searchText.set(s.id,normalize([s.title,s.ja,s.lead,s.leadJa,pages[s.page],
+        ...s.cast.flat(),...s.cast.map(([id])=>pages[storyKey(s,id).split(':')[0]]),...(entry.aliases||[]),...entry.zh.flat(),...(entry.ja||[]).flat()].join('|')));
     }
-    return bookCards.get(s.id);
-  }));
+}
+// 在閒置時間預建搜尋文字，輸入時仍能搜尋所有尚未索引的項目。
+let indexed=0;
+function warmCatalog(){
+  if(shelf.hidden)return;
+  const until=performance.now()+4;
+  while(indexed<STORY_CATALOG.length&&performance.now()<until)indexBook(STORY_CATALOG[indexed++]);
+  if(indexed<STORY_CATALOG.length)setTimeout(warmCatalog,32);
 }
 function renderBooks(){
   const words=normalize(query.value);
   const books=STORY_CATALOG.filter(s=>{
     if(filter&&filter!==s.page&&!s.cast.some(([id])=>id.startsWith(filter+':')))return false;
     if(!words)return true;
-    if(!searchText.has(s.id)){
-      const entry=STORY_CHAPTERS[s.id];
-      searchText.set(s.id,normalize([s.title,s.ja,s.lead,s.leadJa,pages[s.page],
-        ...s.cast.flat(),...s.cast.map(([id])=>pages[storyKey(s,id).split(':')[0]]),...(entry.aliases||[]),...entry.zh.flat(),...(entry.ja||[]).flat()].join('|')));
-    }
+    indexBook(s);
     return searchText.get(s.id).includes(words);
   });
   $('filters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.value===filter));
@@ -160,6 +192,7 @@ function showShelf(){
     `<button type="button" value="${key}">${name}</button>`).join('');
   query.value=get('query');
   query.oninput=renderBooks;
+  if(indexed<STORY_CATALOG.length)setTimeout(warmCatalog,180);
   renderBooks();
 }
 function nodeUrl(id,back=true){
@@ -167,6 +200,8 @@ function nodeUrl(id,back=true){
   url.searchParams.set('story',story.id);
   if(!back)url.searchParams.set('return','1');
   url.searchParams.set('node',storyKey(story,id));
+  const q=new URLSearchParams(location.search);
+  for(const k of ['route','pair','side','row','chapter','a','b'])if(back&&q.has(k))url.searchParams.set(k,q.get(k));
   if(back&&storyHasNode(story,from))url.searchParams.set('from',from);
   return url.href;
 }
@@ -251,12 +286,14 @@ function showStory(){
 }
 function render(){
   try{ja=!!story?.ja&&localStorage.japanLocale==='ja';}catch{ja=false;}
+  const saved=get(scrollKey());
+  const y=Number(saved);
+  if(guides.show(y))return;
   if(story)showStory();else showShelf();
-  const y=Number(get(story?.id||'shelf'));
   // 圖像高寬已預留，不必等圖片解碼或延後一幀再捲動。
-  scrollTo(0,y);
-  if(story)arrive(reader);
+  if(story){guides.position(y,saved==='');arrive(reader);}
   else{
+    scrollTo(0,y);
     arrive(document.querySelector('.mast'),-7);
     arrive($('books'),8);
   }
@@ -264,10 +301,21 @@ function render(){
 $('locale').onclick=()=>{
   ja=!ja;
   try{localStorage.japanLocale=ja?'ja':'zh-TW';}catch{}
+  const pos=scrollY;
+  guides.show(pos);
   showStory();
+  guides.position(pos,false);
   arrive(reader,6);
 };
-function remember(){save(story?.id||'shelf',scrollY);}
+function scrollKey(){
+  const url=new URL(currentURL);
+  url.searchParams.delete('preview');
+  return url.searchParams.has('view')||url.searchParams.has('route')||url.searchParams.has('chapter')||url.searchParams.has('pair')||url.searchParams.has('a')?url.search+url.hash:story?.id||'shelf';
+}
+function remember(){
+  if(!shelf.hidden)save('visible',$('books').childElementCount);
+  save(scrollKey(),scrollY);
+}
 // 目錄、內文、下一篇共用同一份資料。保留新分頁、外部連結與瀏覽器上一頁行為。
 let currentURL=location.href;
 function followLocation(){
@@ -284,6 +332,9 @@ document.addEventListener('click',e=>{
   if(link.origin!==location.origin||link.pathname!==location.pathname)return;
   e.preventDefault();
   if(link.href===location.href)return;
+  if(new URL(link.href).searchParams.has('chapter')){
+    const dest=new URL(link.href);save(dest.search+dest.hash,'');
+  }
   history.pushState(null,'',link.href);
   followLocation();
 });

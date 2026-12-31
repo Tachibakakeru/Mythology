@@ -1,0 +1,172 @@
+import assert from 'node:assert/strict';
+
+// Run from the project's isolated browser profile with --guides.
+export async function checkGuides({request,evaluate,pageErrors}){
+  const base=await evaluate('location.origin');
+  const wait=async predicate=>{
+    for(let i=0;i<160;i++){
+      if(await evaluate(predicate).catch(()=>false))return;
+      await new Promise(r=>setTimeout(r,60));
+    }
+    throw Error(predicate+' '+await evaluate('location.href')+' '+pageErrors.join(' '));
+  };
+  const open=async(path,selector)=>{
+    await request('Page.navigate',{url:base+'/'+path});
+    await wait('location.href==='+JSON.stringify(base+'/'+path)+'&&!!document.querySelector('+JSON.stringify(selector)+')');
+  };
+  const click=async selector=>evaluate('document.querySelector('+JSON.stringify(selector)+').click()');
+  await open('stories.html?view=routes','.map-head');
+  assert.deepEqual(await evaluate('('+validate.toString()+')()'),[]);
+  // Test actual pointer hit areas, including the already selected route.
+  await request('Emulation.setDeviceMetricsOverride',{width:1280,height:840,deviceScaleFactor:1,mobile:false});
+  const move=(x,y)=>request('Input.dispatchMouseEvent',{type:'mouseMoved',x,y});
+  for(const theme of ['light','dark']){
+    await move(0,0);
+    await evaluate(`document.documentElement.dataset.theme='${theme}'`);
+    await wait("!document.querySelector('#explore').getAnimations({subtree:true}).length");
+    const tabs=await evaluate(`Array.from(document.querySelectorAll('#explore a'),a=>{
+      const r=a.getBoundingClientRect();
+      return [r.x+r.width/2,r.y+r.height/2,getComputedStyle(a).color];
+    })`);
+    const colors=new Set();
+    for(const [x,y,baseColor] of tabs){
+      await move(x,y);
+      await wait("document.querySelector('#explore a:hover') && getComputedStyle(document.querySelector('#explore a:hover'),'::before').opacity==='1' && !document.querySelector('#explore a:hover').getAnimations({subtree:true}).length");
+      const [text,stroke]=await evaluate(`[getComputedStyle(document.querySelector('#explore a:hover')).color,
+        getComputedStyle(document.querySelector('#explore a:hover svg')).stroke]`);
+      assert.notEqual(text,baseColor,theme+' hover feedback');
+      assert.equal(stroke,text,theme+' icon follows title');
+      colors.add(text);
+    }
+    assert.equal(colors.size,5,theme+' distinct navigation colors');
+  }
+  await move(0,0);
+  await evaluate('delete document.documentElement.dataset.theme');
+  await request('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await request('Emulation.setTouchEmulationEnabled',{enabled:true});
+  const studyTab="document.querySelector('#explore a[data-view=study]')";
+  const point=await evaluate(`(()=>{const r=${studyTab}.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
+  await request('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
+  await wait(`getComputedStyle(${studyTab}).color===getComputedStyle(${studyTab}).outlineColor`);
+  await request('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});
+  await wait(`getComputedStyle(${studyTab},'::before').opacity==='0'`);
+  assert.equal(await evaluate('document.body.dataset.page'),'routes','cancelled touch keeps route');
+  await request('Emulation.setTouchEmulationEnabled',{enabled:false});
+  const times=[];
+  for(const [width,height] of [[320,568],[390,844],[667,375],[768,1024],[1280,840]]){
+    await request('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<700});
+    for(const [view,selector] of [['paths','.chain'],['study','.desk'],['themes','.vista'],['versions','.take'],['routes','.map-head']]){
+      const result=await evaluate(`(()=>{
+        const now=performance.now();
+        document.querySelector('#explore a[href*="${view}"]').click();
+        return performance.now()-now;
+      })()`);
+      await wait('!!document.querySelector('+JSON.stringify(selector)+')');
+      times.push(result);
+      assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth'),view+' overflow at '+width);
+      if(view==='versions'){
+        assert.ok(await evaluate(`(()=>{
+          const t=document.querySelectorAll('.take'),height=t[0].parentElement.offsetHeight;
+          document.querySelector('[data-player="1"]').click();
+          return t[0].parentElement.offsetHeight===height&&getComputedStyle(t[1]).visibility==='visible';
+        })()`),'switch without jump');
+      }
+    }
+  }
+  await evaluate("document.querySelector('.stops a[href$=\"#boneletter\"]').closest('details').open=true");
+  await click('.stops a[href$="#boneletter"]');
+  await click('.chapter-menu summary');
+  assert.equal(await evaluate("document.querySelectorAll('.chapter-menu button').length"),3);
+  await click('.chapter-menu summary');
+  await click('.closing a:last-child');
+  assert.equal(await evaluate('location.hash'),'#horsedance');
+  await click('.closing a:last-child');
+  assert.equal(await evaluate('location.hash'),'#skyflask');
+  await click('.closing a:first-child');
+  await click('[data-keep="story:horsedance"]');
+  await click('[data-keep="chapter:horsedance:2"]');
+  await evaluate("document.querySelectorAll('article section')[1].scrollIntoView()");
+  await wait("readingRoom.data.progress.some(([r,id,n])=>r==='west'&&id==='horsedance'&&n===2)");
+  const scroll=await evaluate('scrollY');
+  await click('.cast a');
+  await wait("location.search.includes('node=')&&document.querySelector('#panel.open .room-tools button')");
+  await click('#panel .room-tools button');
+  await click('#panel .cross-return');
+  await wait("location.hash==='#horsedance'&&location.search.includes('route=west')&&Math.abs(scrollY-"+scroll+")<3");
+  await click('#explore a[href*=study]');
+  await wait("document.querySelectorAll('.volume').length===3");
+  await click('.volume a[href*="chapter"]');
+  await wait("Math.abs(document.querySelectorAll('article section')[1].getBoundingClientRect().top)<3");
+  await click('#explore a[href*=versions]');
+  await click('.take a');
+  await click('.entry-links a[href*=pair]');
+  assert.ok(await evaluate("!!document.querySelector('.diptych details[open]')"));
+  await click('#explore a[href*=themes]');
+  await click('.stations a:nth-child(2)');
+  await click('.question a.call');
+  await click('.entry-links a[href*=stop]');
+  assert.equal(await evaluate("new URL(location).searchParams.get('stop')"),'templeduel');
+  await click('#explore a[href*=paths]');
+  await wait("document.querySelector('.joint a[href$=\"#horsedance\"]')");
+  await evaluate("const field=document.querySelector('.finder input');field.focus();field.value='小白龍';field.dispatchEvent(new Event('input'))");
+  await wait("document.querySelector('.hits a').textContent.includes('白龍馬')");
+  await click('#relation h2 a');
+  await wait("location.search.includes('savedNode')&&document.querySelector('#panel.open .room-tools a[href*=\"view=paths&\"]')");
+  await click('#panel .room-tools a[href*="view=paths&"]');
+  await wait("!!document.querySelector('.chain')");
+  await open('index.html?comparison=1155','#crossTitle');
+  await click('.room-tools button[data-keep="echo:1155"]');
+  await click('.room-tools a[href*=study]');
+  await wait("document.querySelectorAll('.volume').length===4");
+  assert.deepEqual(await evaluate('('+importCases.toString()+')()'),[]);
+  assert.ok(await evaluate(`Object.values(companionReadings).every(([i,t])=>readingNetwork.echoes[i]?.[0]===t)&&
+    readingNetwork.echoes.every(([,a,b])=>[...a,...b].every(i=>readingNetwork.nodes[i]))`),'guide citations & cross links');
+  await click('#track');
+  const before=await evaluate('JSON.stringify(readingRoom.data.progress)');
+  await click('#explore a[href*=routes]');
+  await click('.stops a');
+  assert.equal(await evaluate('JSON.stringify(readingRoom.data.progress)'),before,'pause history');
+  await evaluate("window.confirm=()=>true");
+  await click('#explore a[href*=study]');
+  await wait("!!document.querySelector('#eraseRoom')");
+  await click('#eraseRoom');
+  assert.equal(await evaluate("readingRoom.data.items.length+readingRoom.data.progress.length"),0);
+  await click('#track');
+  await request('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+  await click('#explore a[href*=routes]');
+  assert.equal(await evaluate("document.querySelector('#guide').getAnimations({subtree:true}).length"),0);
+  console.log('Guide switches (ms, synchronous handler only)',times.length,Math.round(times.sort((a,b)=>a-b)[12]),Math.round(times.at(-1)));
+  assert.deepEqual(pageErrors,[]);
+}
+function validate(){
+  const issues=[],check=(ok,k)=>{if(!ok)issues.push(k);};
+  const ids=new Set(STORY_CATALOG.map(s=>s.id));
+  for(const r of itineraries){
+    check(new Set(r.ids).size===r.ids.length,r.key+' duplicates');
+    for(const id of r.ids)check(ids.has(id),id);
+  }
+  for(const [k,,,stops] of trails)for(const [id] of stops)check(ids.has(id),k+id);
+  for(const [k,,pair,,rows] of variants)for(const row of rows)pair.forEach((id,i)=>check(STORY_CHAPTERS[id]?.zh[row[i+3]-1],k+id));
+  check(itineraries[0].ids.length===68,'west count');
+  check(Object.keys(pages).every(p=>bookMarks[p]),'missing chapter motif');
+  check(new Set(Object.values(bookMarks).map(x=>x[1])).size===Object.keys(pages).length,'motifs');
+  check(trails.every(t=>t[3].every(([id])=>companionReadings[id])),'reading connections');
+  return issues;
+}
+async function importCases(){
+  const issues=[];
+  async function upload(payload){
+    const f=new DataTransfer();
+    f.items.add(new File([JSON.stringify(payload)],'test.json'));
+    const input=document.getElementById('upload');input.files=f.files;
+    await input.onchange({target:input});
+  }
+  const count=readingRoom.data.items.length;
+  await upload({version:1,items:['<script>'],progress:[]});
+  if(document.querySelector('#notice button'))issues.push('unsafe');
+  await upload({version:1,items:['story:horsedance','story:unknown','story:boneletter'],progress:[]});
+  if(readingRoom.data.items.length!==count||!document.querySelector('#notice').innerText.includes('失效 1'))issues.push('preview');
+  document.querySelector('#notice button').click();
+  if(readingRoom.data.items.length!==count+1)issues.push('merge');
+  return issues;
+}

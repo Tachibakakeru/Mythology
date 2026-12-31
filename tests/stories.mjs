@@ -88,7 +88,7 @@ async function checkRoutes(){
   check(pulse('books')===moving,'shelf entry');
   for(let i=0;i<3;i++){first.click();el('library').click();}
   check(first===document.querySelector('.book')&&!el('shelf').hidden&&el('reader').hidden,'rapid navigation');
-  check(document.querySelectorAll('.book img[loading=lazy]').length===2*STORY_CATALOG.length,'lazy covers');
+  check(document.querySelectorAll('.book img[loading=lazy]').length===2*el('books').childElementCount,'lazy covers');
   scrollTo(0,0);
   return errors;
 }
@@ -143,7 +143,7 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
   };
   const run=f=>evaluate('('+f.toString()+')()');
   const catalog=await evaluate('STORY_CATALOG');
-  assert.ok(catalog.length>=710);
+  assert.ok(catalog.length>=741);
   assert.ok(new Set(catalog.map(s=>s.page)).size>=36);
   assert.equal(new Set(catalog.map(s=>s.id)).size,catalog.length);
   assert.equal(new Set(catalog.map(s=>s.title)).size,catalog.length);
@@ -158,7 +158,14 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
   for(const [width,height] of [[390,844],[1280,840]]){
     await request('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<700});
     await navigate('stories.html?width='+width);
-    assert.equal(await evaluate("document.querySelectorAll('.book').length"),catalog.length);
+    assert.equal(await evaluate("shownBooks.length"),catalog.length);
+    assert.equal(await evaluate("document.querySelectorAll('.book').length"),18);
+    assert.ok(await run(()=>{
+      const el=document.getElementById('books'),more=document.getElementById('moreBooks');
+      for(let i=0;!more.hidden&&i<100;i++)more.click();
+      return more.hidden&&el.childElementCount===STORY_CATALOG.length&&
+        [...el.children].every((a,i)=>a.hash==='#'+STORY_CATALOG[i].id);
+    }),'all catalog cards in order');
     const titles=await evaluate(`(()=>{
       const q=document.getElementById('query');
       q.value='天照大神';q.dispatchEvent(new Event('input'));
@@ -168,15 +175,21 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
     })()`);
     assert.ok(titles.includes('天岩戶')&&titles.includes('八岐大蛇與草薙劍'));
     const checks=await run(()=>{
+      const visible=id=>{
+        const find=()=>document.querySelector('.book[href$="#'+id+'"]');
+        const more=document.getElementById('moreBooks');
+        for(let i=0;!find()&&!more.hidden&&i<100;i++)more.click();
+        return !!find();
+      };
       const shared=['angels','demons',''].every(key=>{
         document.getElementById('toggleFilters').click();
         document.querySelector('#filters button[value="'+key+'"]').click();
-        return ['traveler','dragon'].every(id=>document.querySelector('.book[href$="#'+id+'"]'));
+        return ['traveler','dragon'].every(visible);
       });
       const q=document.getElementById('query');
       const alias=['阿斯托福','理智瓶','Astolpho',''].every(term=>{
         q.value=term;q.dispatchEvent(new Event('input'));
-        return document.querySelector('.book[href$="#moon"]');
+        return visible('moon');
       });
       const additions=[['armour','黃金甲'],['foal','馬背石'],['pearl','獻珠'],['seat','危險席'],
         ['cornsight','玉米造人'],['handwater','芬恩的手'],['pitmeal','比讓'],['twoapes','真假美猴王'],
@@ -200,9 +213,10 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
         ['firsttears','Khepera'],['goldenhawk','公主石碑'],['sparedays','歲外五日'],['houndschild','棄嬰'],
         ['rootcook','投石索'],['sleepingstrings','兄弟相認'],['ninthname','熱田'],['shorefan','如意渡'],
         ['horsecoat','馬皮'],['marianvoice','瑪莉安'],['skullferry','流沙河'],
+        ['driftplank','江流僧'],['oldrobe','金毛犼'],['rainlock','鳳仙郡'],['soulwrit','寇洪還魂'],
         ['horsedance','白龍馬舞劍'],['blankbundle','無字真經'],['turtlepromise','曬經石']].every(([id,term])=>{
         q.value=term;q.dispatchEvent(new Event('input'));
-        return document.querySelector('.book[href$="#'+id+'"]');
+        return visible(id);
       });
       q.value='';q.dispatchEvent(new Event('input'));
       return {shared,alias,additions};

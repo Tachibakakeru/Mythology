@@ -104,10 +104,10 @@ export async function checkCrossStories(){
   const ids=[...atlasBody.querySelectorAll('[data-story]')].map(b=>Number(b.dataset.story));
   check(latest.getAttribute('aria-pressed')==='true'&&ids.length===CROSS_STORIES.length-atlasRecentStart&&
     ids.every((v,i)=>v===atlasRecentStart+i)&&fits(),'latest stories');
-  input(atlasPage,'dede');
+  input(atlasPage,'china');
   input(atlasKind,'echo');
-  input(atlasQuery,'卡拉朱克 山頂');
-  check(one(atlasBody,'[data-to="dede:dk_karajuk"]')&&one(atlasBody,'[data-to="india:hanuman"]'),'latest combined filters');
+  input(atlasQuery,'弼馬溫 牛舍');
+  check(one(atlasBody,'[data-to="china:bimawen_office"]')&&one(atlasBody,'[data-to="greek:herakles"]'),'latest combined filters');
   one(atlas,'[data-mode=map]').click();
   check(one(atlasBody,'.atlas-branch')&&latest.getAttribute('aria-pressed')==='true','latest map');
   one(atlas,'[data-mode=list]').click();
@@ -311,7 +311,7 @@ export async function checkCrossStories(){
       }
     }
   }
-  check(types.size===5&&titles.size>=1155&&endpoints.size>=1385&&endpoints.size===crossIndex.size,'story coverage');
+  check(types.size===5&&titles.size>=1186&&endpoints.size>=1385&&endpoints.size===crossIndex.size,'story coverage');
   // India’s blind king and Buddhism’s guardian share a local ID. Only the king has this comparison.
   for(const page of ['india','buddhism']){
     openPantheon(page);openPanel(nodes.dhritarashtra);

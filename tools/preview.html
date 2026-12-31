@@ -99,7 +99,8 @@ async function check(){
   try{
     const reading=frame.contentWindow.location.pathname.endsWith('/stories.html');
     const files=reading?['stories.html','assets/stories/reader.js','assets/stories/reader.css','assets/stories/chapters.js']:['index.html'];
-    files.push('assets/stories/catalog.js','assets/motion.css','assets/return-top.js');
+    if(reading)files.push('assets/stories/guides.js','assets/stories/journeys.js','assets/stories/guides.css','assets/stories/network.js');
+    files.push('assets/stories/library.js','assets/stories/catalog.js','assets/motion.css','assets/return-top.js');
     // 依次檢查，避免與預覽中的圖片、劇情頁導覽同時占滿本機連線。
     const versions=[];
     for(const file of files){

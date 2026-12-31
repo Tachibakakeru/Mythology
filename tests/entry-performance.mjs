@@ -49,6 +49,16 @@ diagnostic: try {
   for (let i = 0; i < 100 && !await evaluate(appReady); i++) await new Promise(resolve => setTimeout(resolve, 100));
   if (!await evaluate(appReady)) throw new Error('Mythology page did not initialize');
   if(pageErrors.length)throw new Error(pageErrors.join('\n'));
+  if(process.argv.includes('--reading-index')){
+    const {buildReadingIndex}=await import('../tools/reading-index.mjs');
+    await buildReadingIndex(evaluate);
+    break diagnostic;
+  }
+  if(process.argv.includes('--guides')){
+    const {checkGuides}=await import('./guides.mjs');
+    await checkGuides({request,evaluate,pageErrors});
+    break diagnostic;
+  }
   if(process.argv.includes('--stories')){
     const {checkStories}=await import('./stories.mjs');
     await checkStories({request,evaluate,appReady,pageErrors});

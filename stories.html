@@ -4,12 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>神話故事｜神話星圖</title>
-  <link rel="stylesheet" href="assets/stories/reader.css?v=114">
-  <link rel="stylesheet" href="assets/motion.css?v=114">
-  <script defer src="assets/return-top.js?v=114"></script>
-  <script defer src="assets/stories/catalog.js?v=114"></script>
-  <script defer src="assets/stories/chapters.js?v=114"></script>
-  <script defer src="assets/stories/reader.js?v=114"></script>
+  <link rel="stylesheet" href="assets/stories/reader.css?v=115.1">
+  <link rel="stylesheet" href="assets/motion.css?v=115">
+  <link rel="stylesheet" href="assets/stories/guides.css?v=115.1">
+  <script defer src="assets/return-top.js?v=115"></script>
+  <script defer src="assets/stories/catalog.js?v=115"></script>
+  <script defer src="assets/stories/chapters.js?v=115"></script>
+  <script defer src="assets/stories/library.js?v=115"></script>
+  <script defer src="assets/stories/journeys.js?v=115.1"></script>
+  <script defer src="assets/stories/guides.js?v=115.1"></script>
+  <script defer src="assets/stories/reader.js?v=115"></script>
 </head>
 <body>
   <header>
@@ -20,6 +24,8 @@
     </nav>
   </header>
   <main>
+    <nav id="explore" aria-label="探索"></nav>
+    <section id="guide" hidden></section>
     <section id="shelf">
       <div class="mast">
         <b>MYTH ATLAS</b>
@@ -53,6 +59,7 @@
         </div>
       </dialog>
       <div id="books"></div>
+      <button id="moreBooks" type="button" hidden></button>
       <p role="status" id="empty" hidden>找不到符合的故事。試試其他名稱或切換體系。</p>
     </section>
     <section id="reader" hidden></section>
