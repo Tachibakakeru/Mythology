@@ -291,7 +291,11 @@ function render(){
   if(guides.show(y))return;
   if(story)showStory();else showShelf();
   // 圖像高寬已預留，不必等圖片解碼或延後一幀再捲動。
-  if(story){guides.position(y,saved==='');arrive(reader);}
+  if(story){
+    guides.position(y,saved==='');
+    // 已定位的段落只淡入，避免瀏覽器在進場位移時跟著微調閱讀位置。
+    arrive(reader,scrollY>0?0:10);
+  }
   else{
     scrollTo(0,y);
     arrive(document.querySelector('.mast'),-7);

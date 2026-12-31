@@ -75,7 +75,27 @@ const itineraries=[
  ['第 11–19 歌 · 重訪萊茵與訣別','exchangednames vassalguest spring lastkiss emptysaddle'],
  ['第 20–25 歌 · 王后東嫁與故人赴約','secondvow armbandsagain twominstrels ferryman'],
  ['第 26–31 歌 · 夜行與迎賓','rearward sleepingguard wallshield guardedgreeting nightfiddle ironroses'],
- ['第 32–39 歌 · 宴廳的最後一夜','bloodydoor hallstairs secondcharge hallfire giftshield retrievebody last']]]
+ ['第 32–39 歌 · 宴廳的最後一夜','bloodydoor hallstairs secondcharge hallfire giftshield retrievebody last']]],
+ ['troy','伊里亞德','從阿基里斯退出戰場，到特洛伊人為赫克托耳送葬。依二十四卷次序讀，留意同一件盔甲怎麼換了三位主人。',[
+ ['第 1–4 卷 · 爭執、集會與休戰','quarrel thundernod liardream ninesparrows twomissing emptyhelmet brokenoath'],
+ ['第 5–8 卷 · 城門內外','divinewounds goldbronze foldedrobe horseplume nightgifts wallwithoutgifts horsebolt plainfires'],
+ ['第 9–12 卷 · 求援與破門','tworoads lastplea wolfhide bleedingarm fourhandles bitterleaf reddropsnake hingestone'],
+ ['第 13–16 卷 · 逼近海船','divinefootsteps borrowedbelt seaanswer sandbridge bloodrain borrowedbronze'],
+ ['第 17–20 卷 · 盔甲與歸來的人','fatalfit weepingsteeds daylightwish unarmedcry shieldworld promisedfeast speakinghorse sparedbranch'],
+ ['第 21–24 卷 · 追逐、賽會與送葬','riverfire runningdecoy emptybrother hotwater sharedurn narrowrace cutthecord oldkingshands threevoices']]],
+ ['northland','卡勒瓦拉','依五十歌選讀。沿著歌者與鐵匠來回北地的路，聽見播種、送嫁、尋子和奪取桑波的歌。',[
+ ['第 1–10 歌 · 天地與第一趟北行','ducknest copperaxe sevenbarley bogsong ainoagain birchdebt spindership ironpromise firtrap'],
+ ['第 11–19 歌 · 誓言與求婚','twovows sparedshepherd moosepen hailbridle bee ferrydaughter bellyforge sisteratshore pikehead'],
+ ['第 20–25 歌 · 兩家的婚宴','weddingbrew smallestbard weightofleaving coldlatch fordknows weddingauger'],
+ ['第 26–36 歌 · 追兵與失散的家人','unaskedguest heathertrail frostsaddle willowbasket stonebread berryroad slednames coldstove'],
+ ['第 37–44 歌 · 出海找桑波','goldwife gullbride kittenhilt weepingship harp sampo shipfeathers birchmusic'],
+ ['第 45–50 歌 · 火種與新生','nineillnesses honeyguest firefish fishfire falsemoon berryjudge']]],
+ ['heorot','貝奧武夫','從海上來的君王，到留給水手辨認的墓丘。依詩中講述的次序選讀，讓廳裡的往事穿插在出征、贈禮與告別之間。',[
+ ['序歌至第 XII 節 · 渡海與鹿廳','goldensail fatherfee swim hall'],
+ ['第 XIII–XVIII 節 · 戰後的宴席','rockblade missingbench winterpact queenscup'],
+ ['第 XIX–XXVII 節 · 深水、老王與離別','deerbank mere runicguard sleepingwarden courteousblade coastfarewell'],
+ ['第 XXVIII–XXXIII 節 · 歸鄉與舊仇','heirloomgrudge monsterpouch returninggifts lastpolisher refusedthrone emptygallows'],
+ ['第 XXXIV–XLI 節 · 最後一戰','firstcampaign lastfire tenlate ravenswood']]]
 ].map(([key,name,lead,rows])=>{
  const groups=rows.map(([label,list])=>[label,list.split(' ')]);
  return {key,name,lead,groups,ids:groups.flatMap(g=>g[1])};

@@ -31,7 +31,7 @@ const guides=(()=>{
     if(window.readingNetwork)return Promise.resolve(window.readingNetwork);
     return pending||=new Promise((resolve,reject)=>{
       const el=document.createElement('script');
-      el.src='assets/stories/network.js?v=116';
+      el.src='assets/stories/network.js?v=117';
       el.onload=()=>resolve(window.readingNetwork);
       el.onerror=()=>{pending=null;el.remove();reject(Error('network'));};
       document.head.append(el);

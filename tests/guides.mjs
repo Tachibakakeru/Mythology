@@ -135,15 +135,17 @@ export async function checkGuides({request,evaluate,pageErrors}){
   await request('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   await click('#explore a[href*=routes]');
   assert.equal(await evaluate("document.querySelector('#guide').getAnimations({subtree:true}).length"),0);
-  await open('stories.html#axeholes','.entry-links a[href*="comparison=1208"]');
-  await click('.entry-links a[href*="comparison=1208"]');
-  await wait('!!document.querySelector(\'#crossDialog[open] [data-reading="bridearrows"]\')');
-  await click('[data-reading="bridearrows"]');
-  await wait('location.hash==="#bridearrows"&&!!document.querySelector(\'.entry-links a[href*="comparison=1208"]\')');
-  await click('.entry-links a[href*="comparison=1208"]');
-  await wait('!!document.querySelector(\'#crossDialog[open] [data-reading="axeholes"]\')');
-  await click('[data-reading="axeholes"]');
-  await wait('location.hash==="#axeholes"&&!!document.querySelector(".cast a")');
+  for(const [index,left,right] of [[1208,'axeholes','bridearrows'],[1250,'daylightwish','stillnoon']]){
+    const link=`.entry-links a[href*="comparison=${index}"]`;
+    await open('stories.html#'+left,link);
+    for(const target of [right,left]){
+      await click(link);
+      const reading=`#crossDialog[open] [data-reading="${target}"]`;
+      await wait(`!!document.querySelector('${reading}')`);
+      await click(reading);
+      await wait(`location.hash==="#${target}"&&!!document.querySelector('${link}')&&!!document.querySelector(".cast a")`);
+    }
+  }
   console.log('Guide switches (ms, synchronous handler only)',times.length,Math.round(times.sort((a,b)=>a-b)[12]),Math.round(times.at(-1)));
   assert.deepEqual(pageErrors,[]);
 }
@@ -163,7 +165,18 @@ function validate(){
     const refs=new Set(route?.ids.flatMap(id=>STORY_CHAPTERS[id].sources.map(([,url])=>new URL(url).hash)));
     for(let i=1;i<=parts;i++)check(refs.has(prefix+(key==='sea'?String(i).padStart(2,'0'):i)),key+' section '+i);
   }
-  check(Object.keys(STORY_COMPARISONS).length>=46,'linked comparisons');
+  for(const [key,count,parts] of [['troy',46,24],['northland',46,50],['heorot',24,0]]){
+    const route=itineraries.find(r=>r.key===key);
+    check(route?.ids.length===count,key+' count');
+    const urls=route?.ids.flatMap(id=>STORY_CHAPTERS[id].sources.map(([,url])=>url))||[];
+    if(key==='heorot'){
+      check(urls.length>=33&&urls.every(url=>/\/981\/pg981-images\.html#linkcitation\d+[a-z]$/.test(url)),'Beowulf passages');
+      continue;
+    }
+    const sections=new Set(urls.map(url=>Number(url.match(/(?:#chap|iliad\.)(\d+)/)?.[1])));
+    for(let i=1;i<=parts;i++)check(sections.has(i),key+' section '+i);
+  }
+  check(Object.keys(STORY_COMPARISONS).length>=96,'linked comparisons');
   for(const [index,pair] of Object.entries(STORY_COMPARISONS)){
     check(new Set(pair).size===2&&pair.every(id=>ids.has(id)),'comparison '+index);
   }

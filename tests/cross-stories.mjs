@@ -106,8 +106,8 @@ export async function checkCrossStories(){
     ids.every((v,i)=>v===atlasRecentStart+i)&&fits(),'latest stories');
   input(atlasPage,'greek');
   input(atlasKind,'echo');
-  input(atlasQuery,'阿周那 斧子');
-  check(one(atlasBody,'[data-to="india:arjuna"]')&&one(atlasBody,'[data-to="greek:telemachos"]'),'latest combined filters');
+  input(atlasQuery,'大埃阿斯 日光');
+  check(one(atlasBody,'[data-to="greek:aias"]')&&one(atlasBody,'[data-to="roland:rl_charlemagne"]'),'latest combined filters');
   one(atlas,'[data-mode=map]').click();
   check(one(atlasBody,'.atlas-branch')&&latest.getAttribute('aria-pressed')==='true','latest map');
   one(atlas,'[data-mode=list]').click();
@@ -320,7 +320,7 @@ export async function checkCrossStories(){
       }
     }
   }
-  check(types.size===5&&titles.size>=1232&&endpoints.size>=1393&&endpoints.size===crossIndex.size,'story coverage');
+  check(types.size===5&&titles.size>=1282&&endpoints.size>=1399&&endpoints.size===crossIndex.size,'story coverage');
   // India’s blind king and Buddhism’s guardian share a local ID. Only the king has this comparison.
   for(const page of ['india','buddhism']){
     openPantheon(page);openPanel(nodes.dhritarashtra);
