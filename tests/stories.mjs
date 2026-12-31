@@ -118,6 +118,12 @@ function checkArticle(){
     document.getElementById('locale').click();
     check(body.ja.length===body.zh.length&&document.documentElement.lang==='ja'&&
       document.querySelector('.hero h1').textContent===story.ja,'Japanese');
+    check(story.cast.every(([,zh,ja])=>ja),'Japanese cast names');
+    if(body.ja){
+      const jpLinks=[...document.querySelectorAll('.cast a')];
+      check(story.cast.every(([id,,name],i)=>jpLinks[i]?.textContent.includes(name)&&
+        new URL(jpLinks[i].href).searchParams.get('node')===storyKey(story,id)),'Japanese cast');
+    }
     document.getElementById('locale').click();
   }
   return errors;
@@ -137,7 +143,7 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
   };
   const run=f=>evaluate('('+f.toString()+')()');
   const catalog=await evaluate('STORY_CATALOG');
-  assert.ok(catalog.length>=570);
+  assert.ok(catalog.length>=640);
   assert.ok(new Set(catalog.map(s=>s.page)).size>=36);
   assert.equal(new Set(catalog.map(s=>s.id)).size,catalog.length);
   assert.equal(new Set(catalog.map(s=>s.title)).size,catalog.length);
@@ -187,7 +193,11 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
         ['deevletters','書寫'],['clayarcher','Ekalavya'],['treebundles','毗羅吒'],['dogatgate','隨行之犬'],
         ['splitfamilyname','木易'],['peachmanual','紅壘山'],['redlamps','通明殿救援'],
         ['ironpromise','胡蜂'],['metalvolume','金屬書匣'],['gugstairs','The Dream-Quest of Unknown Kadath'],
-        ['wrongshield','巴蘭'],['stonetrough','石槽']].every(([id,term])=>{
+        ['wrongshield','巴蘭'],['stonetrough','石槽'],
+        ['sealedbirth','火中誕生'],['mousearrow','鳴り鏑'],['silentcucumber','海鼠'],
+        ['donkeywall','巴蘭'],['wheelrim','輪中套輪'],['knockagain','羅大'],
+        ['cartparts','五蘊'],['oxdog','犬行'],['sevenhood','Mucalinda'],
+        ['firsttears','Khepera'],['goldenhawk','公主石碑'],['sparedays','歲外五日'],['houndschild','棄嬰']].every(([id,term])=>{
         q.value=term;q.dispatchEvent(new Event('input'));
         return document.querySelector('.book[href$="#'+id+'"]');
       });

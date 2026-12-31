@@ -104,10 +104,10 @@ export async function checkCrossStories(){
   const ids=[...atlasBody.querySelectorAll('[data-story]')].map(b=>Number(b.dataset.story));
   check(latest.getAttribute('aria-pressed')==='true'&&ids.length===CROSS_STORIES.length-atlasRecentStart&&
     ids.every((v,i)=>v===atlasRecentStart+i)&&fits(),'latest stories');
-  input(atlasPage,'kalevala');
+  input(atlasPage,'japan');
   input(atlasKind,'echo');
-  input(atlasQuery,'河上的嬰兒');
-  check(one(atlasBody,'[data-to="kalevala:kv_kullervo"]')&&one(atlasBody,'[data-to="india:karna"]'),'latest combined filters');
+  input(atlasQuery,'響箭 地下');
+  check(one(atlasBody,'[data-to="japan:okuninushi"]')&&one(atlasBody,'[data-to="india:pandava_note"]'),'latest combined filters');
   one(atlas,'[data-mode=map]').click();
   check(one(atlasBody,'.atlas-branch')&&latest.getAttribute('aria-pressed')==='true','latest map');
   one(atlas,'[data-mode=list]').click();
@@ -144,6 +144,12 @@ export async function checkCrossStories(){
   check(one(atlasBody,'[data-to="arthurian:sword_stone"]')&&one(atlasBody,'[data-to="norse:gram"]'),'swords on anvil');
   // A query may draw one term from each side. Both destinations must be on the same card.
   for(const [query,left,right] of [
+    ['金鷹 獵鷹','egypt:khonsu','nibelungen:nb_kriemhild'],
+    ['太陽船 黑曜石鷹','egypt:solar_barque','aztec:az_movement_sun'],
+    ['二十一天 闍多尤','angels:michael','india:jatayu'],
+    ['狗行者 狼皮','buddhism:karma','norse:sigmund'],
+    ['琴聲 塔拉','japan:susanoo','fianna:fn_fionn'],
+    ['河上的嬰兒','kalevala:kv_kullervo','india:karna'],
     ['墓園 厄科','cthulhu:randolph_carter','greek:echo'],
     ['雙劍 索赫拉布','arthurian:dolorous_stroke','rostam:rs_sohrab'],
     ['石槽 婚床','fianna:fn_oisin','greek:penelope'],
@@ -301,7 +307,7 @@ export async function checkCrossStories(){
       }
     }
   }
-  check(types.size===5&&titles.size>=1015&&endpoints.size>=1347&&endpoints.size===crossIndex.size,'story coverage');
+  check(types.size===5&&titles.size>=1085&&endpoints.size>=1368&&endpoints.size===crossIndex.size,'story coverage');
   // India’s blind king and Buddhism’s guardian share a local ID. Only the king has this comparison.
   for(const page of ['india','buddhism']){
     openPantheon(page);openPanel(nodes.dhritarashtra);
