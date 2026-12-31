@@ -64,6 +64,11 @@ export async function checkGuides({request,evaluate,pageErrors}){
       await wait('!!document.querySelector('+JSON.stringify(selector)+')');
       times.push(result);
       assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth'),view+' overflow at '+width);
+      const controls={versions:'.guide-menu summary,.players button',themes:'.guide-menu summary,.stations a',paths:'.finder input'}[view];
+      if(controls)assert.ok(await evaluate(`(()=>{
+        const items=document.querySelectorAll('${controls}');
+        return items.length>1&&[...items].every(el=>parseFloat(getComputedStyle(el).borderTopLeftRadius)>=12);
+      })()`),view+' rounded controls at '+width);
       if(view==='versions'||view==='themes'){
         await click('.guide-menu summary');
         const menu=await evaluate(`(()=>{
@@ -91,7 +96,11 @@ export async function checkGuides({request,evaluate,pageErrors}){
   await click('.closing a:last-child');
   assert.equal(await evaluate('location.hash'),'#horsedance');
   await click('.closing a:last-child');
+  assert.equal(await evaluate('location.hash'),'#bruisedhorse');
+  await click('.closing a:last-child');
   assert.equal(await evaluate('location.hash'),'#skyflask');
+  await click('.closing a:first-child');
+  assert.equal(await evaluate('location.hash'),'#bruisedhorse');
   await click('.closing a:first-child');
   await click('[data-keep="story:horsedance"]');
   await click('[data-keep="chapter:horsedance:2"]');
@@ -182,18 +191,18 @@ function validate(){
     check(new Set(r.ids).size===r.ids.length,r.key+' duplicates');
     for(const id of r.ids)check(ids.has(id),id);
   }
-  check(trails.length>=22&&new Set(trails.map(t=>t[0])).size===trails.length,'theme keys');
-  check(variants.length>=26&&new Set(variants.map(v=>v[0])).size===variants.length,'pair keys');
+  check(trails.length>=42&&new Set(trails.map(t=>t[0])).size===trails.length,'theme keys');
+  check(variants.length>=47&&new Set(variants.map(v=>v[0])).size===variants.length,'pair keys');
   check(variants.every(([,title,pair,labels,rows,name])=>title&&name&&new Set(pair).size===2&&labels.length===2&&rows.length),'pair labels');
   for(const [k,,,stops] of trails){
     check(stops.length===4&&new Set(stops.map(s=>s[0])).size===4,k+' stations');
     for(const [id,prompt,answer] of stops)check(ids.has(id)&&prompt&&answer,k+id);
   }
-  for(const [key,count] of [['argovoyage',8],['gest',8],['volsung',31]]){
+  for(const [key,count] of [['argovoyage',8],['gest',8],['volsung',31],['returns',12],['foresttale',10],['gylfi',9]]){
     check(itineraries.find(r=>r.key===key)?.ids.length===count,key+' count');
   }
   for(const [k,,pair,,rows] of variants)for(const row of rows)pair.forEach((id,i)=>check(STORY_CHAPTERS[id]?.zh[row[i+3]-1],k+id));
-  check(itineraries[0].ids.length===70,'west count');
+  check(itineraries[0].ids.length===80,'west count');
   for(const [key,count,parts,prefix] of [['sea',36,24,'#chap'],['rhine',34,39,'#A']]){
     const route=itineraries.find(r=>r.key===key);
     check(route?.ids.length===count,key+' count');
@@ -211,7 +220,7 @@ function validate(){
     const sections=new Set(urls.map(url=>Number(url.match(/(?:#chap|iliad\.)(\d+)/)?.[1])));
     for(let i=1;i<=parts;i++)check(sections.has(i),key+' section '+i);
   }
-  check(Object.keys(STORY_COMPARISONS).length>=130,'linked comparisons');
+  check(Object.keys(STORY_COMPARISONS).length>=170,'linked comparisons');
   for(const [index,pair] of Object.entries(STORY_COMPARISONS)){
     check(new Set(pair).size===2&&pair.every(id=>ids.has(id)),'comparison '+index);
   }

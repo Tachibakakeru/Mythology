@@ -73,6 +73,9 @@ export async function checkCrossStories(){
       check(scene.naturalWidth>=1000&&scene.naturalHeight>=125,'scene dimensions '+page);
     }
   }
+  for(const sel of ['.home-search-bar','#regionFilterBtn','#searchInput','#ysearchInput','#pe-desc','#ye-name']){
+    check(parseFloat(getComputedStyle(document.querySelector(sel)).borderTopLeftRadius)>=16,'rounded field '+sel);
+  }
   atlasOpen.click();
   // 首屏使用真實清單，手動觸發後續批次，確認沒有漏列或重複且排序相同。
   const loadAll=()=>{
@@ -108,8 +111,8 @@ export async function checkCrossStories(){
     ids.every((v,i)=>v===atlasRecentStart+i)&&fits(),'latest stories');
   input(atlasPage,'greek');
   input(atlasKind,'echo');
-  input(atlasQuery,'俄耳甫斯 香油');
-  check(one(atlasBody,'[data-to="greek:orpheus"]')&&one(atlasBody,'[data-to="mesopotamia:enkidu"]'),'latest combined filters');
+  input(atlasQuery,'奧德修斯 子母河');
+  check(one(atlasBody,'[data-to="greek:odysseus"]')&&one(atlasBody,'[data-to="china:mother_child_river"]'),'latest combined filters');
   one(atlas,'[data-mode=map]').click();
   check(one(atlasBody,'.atlas-branch')&&latest.getAttribute('aria-pressed')==='true','latest map');
   one(atlas,'[data-mode=list]').click();
@@ -120,6 +123,8 @@ export async function checkCrossStories(){
     const trigger=one(atlas,'#'+select.id+'Choice');
     trigger.click();
     const list=one(atlas,'#atlasOptions'),bounds=rect(list);
+    check([atlasQuery,trigger,list,list.firstElementChild,one(atlas,'nav')].every(el=>
+      el&&parseFloat(getComputedStyle(el).borderTopLeftRadius)>=16),'rounded controls '+select.id);
     check(select.hidden&&!list.hidden&&list.children.length===select.length&&
       getComputedStyle(list).scrollbarWidth==='none'&&bounds.right<=innerWidth&&bounds.left>=0&&
       bounds.top>=0&&bounds.bottom<=innerHeight&&bounds.height>30,'choice '+select.id);
@@ -322,7 +327,7 @@ export async function checkCrossStories(){
       }
     }
   }
-  check(types.size===5&&titles.size>=1316&&endpoints.size>=1404&&endpoints.size===crossIndex.size,'story coverage');
+  check(types.size===5&&titles.size>=1356&&endpoints.size>=1411&&endpoints.size===crossIndex.size,'story coverage');
   // India’s blind king and Buddhism’s guardian share a local ID. Only the king has this comparison.
   for(const page of ['india','buddhism']){
     openPantheon(page);openPanel(nodes.dhritarashtra);

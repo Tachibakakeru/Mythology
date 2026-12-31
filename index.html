@@ -224,7 +224,7 @@
   }
   .rf-row:hover, .rf-row.rf-focused{background:#2a306033;}
   .rf-check{
-    width:16px; height:16px; border-radius:4px; border:1px solid var(--line); flex:none;
+    width:18px; height:18px; border-radius:7px; border:1px solid var(--line); flex:none;
     display:flex; align-items:center; justify-content:center; font-size:.75em; color:var(--bg);
   }
   .rf-row.rf-checked .rf-check{background:var(--accent); border-color:var(--accent);}
@@ -736,8 +736,8 @@
   #atlas .atlas-choice::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);margin-right:4px;flex:none;}
   #atlas .atlas-choice[aria-expanded=true]{border-color:var(--accent);color:var(--accent);}
   #atlas .atlas-choice[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg);}
-  #atlasOptions{position:fixed;z-index:4;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box;background:var(--bg2);border:1px solid var(--line);box-shadow:0 12px 28px #01061460;border-radius:12px;padding:4px;font-size:.93rem;}
-  #atlasOptions [role=option]{display:flex;align-items:center;gap:6px;min-height:42px;padding:8px 10px;cursor:pointer;border-radius:8px;overflow-wrap:anywhere;}
+  #atlasOptions{position:fixed;z-index:4;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box;background:var(--bg2);border:1px solid var(--line);box-shadow:0 12px 28px #01061460;border-radius:21px;padding:4px;font-size:.93rem;}
+  #atlasOptions [role=option]{display:flex;align-items:center;gap:6px;min-height:42px;padding:8px 10px;cursor:pointer;border-radius:16px;overflow-wrap:anywhere;}
   #atlasOptions [aria-selected=true]{color:var(--accent);}
   #atlasOptions [aria-selected=true]::after{content:"✓";margin-left:auto;}
   #atlasOptions .active,#atlasOptions [role=option]:hover{background:color-mix(in srgb,var(--accent) 15%,var(--bg2));}
@@ -908,13 +908,19 @@
   #japan #topbar,#yokai #ytopbar{background:var(--sky-surface);border-bottom:1px solid var(--sky-edge);box-shadow:0 4px 23px #03091530;}
   #japan #topbar h2,#yokai #ytopbar h2{color:var(--text);letter-spacing:.06em;font-family:var(--serif);}
   :is(#japan #topbar,#yokai #ytopbar) :is(button:not(#searchClear,#ysearchClear),.groupPickerBtn){
-    background:var(--sky-button);border:1px solid var(--sky-edge);border-radius:11px;color:var(--text);box-shadow:inset 0 1px 0 #d3f0ff19;}
+    background:var(--sky-button);border:1px solid var(--sky-edge);border-radius:18px;color:var(--text);box-shadow:inset 0 1px 0 #d3f0ff19;}
   :is(#japan #topbar,#yokai #ytopbar) :is(button:not(#searchClear,#ysearchClear):hover,button.active,.groupPickerBtn.active){
     background:color-mix(in srgb,var(--sky-button),var(--sky-accent) 14%);border-color:var(--sky-accent);color:var(--sky-accent);}
-  #japan #searchInput,#yokai #ysearchInput,#atlas #atlasQuery{background-color:var(--bg);border:1px solid var(--line);transition:border-color .2s,box-shadow .22s;}
+  #japan #searchInput,#yokai #ysearchInput,#atlas #atlasQuery{border-radius:999px;background-color:var(--bg);border:1px solid var(--line);transition:border-color .2s,box-shadow .22s;}
   #japan #searchInput:focus,#yokai #ysearchInput:focus,#atlas #atlasQuery:focus{
     border-color:var(--sky-accent);box-shadow:0 0 0 3px #489dff29;outline:none;}
-  #searchResults,#yresults,.groupPickerList,#regionFilterList,#homeSearchResults{background:var(--bg2);box-shadow:0 18px 34px #020a1c45;border-radius:14px;}
+  #searchResults,#yresults,.groupPickerList,#regionFilterList,#homeSearchResults{background:var(--bg2);box-shadow:0 18px 34px #020a1c45;border-radius:21px;}
+  #searchResults>div,#yresults>div,.groupPickerList>div,#regionFilterList .rf-row,.home-search-result{border-radius:15px;}
+  #regionFilterBtn{border-radius:999px;}
+  #regionFilterList .rf-row{margin-inline:4px;}
+  :is(#panel,#ypanel) :is(.pe-btns button,#p-edit-btn,#yp-edit-btn,#p-counterpart,.yp-fav-btn,.cross-btn,.cross-return){border-radius:18px;}
+  #atlas :is(.atlas-choice,#atlasReset,#atlasRecent){border-radius:20px;}
+  @media(max-width:700px){#atlas .atlas-tools .atlas-choice{padding-inline:10px;}}
   #japan #canvasWrap,#yokai #ycanvasWrap{background-image:radial-gradient(ellipse at 46% 25%,#479aff19,transparent 68%),
     radial-gradient(circle,#75b1e929 .85px,transparent 1px);background-size:auto,25px 25px;}
   #japan .node{background:linear-gradient(125deg,color-mix(in srgb,var(--card),var(--sky-accent) 5%),var(--card) 77%);}
@@ -932,11 +938,11 @@
   :is(#panel,#ypanel) .p-desc{font-size:.94rem;line-height:1.94;letter-spacing:.022em;}
   :is(#panel,#ypanel) .p-close,#crossDialog .cross-close{background:var(--bg2);border:1px solid var(--line);border-radius:50%;color:var(--text);}
   #atlas header,#crossDialog header{background:var(--sky-surface);}
-  #atlas nav{position:relative;isolation:isolate;border-radius:14px;padding:3px;background:var(--bg);border:1px solid var(--line);display:grid;grid-template-columns:repeat(2,1fr);gap:0;}
-  #atlas nav::before{content:"";position:absolute;inset:3px auto 3px 3px;width:calc(50% - 3px);border-radius:10px;
+  #atlas nav{position:relative;isolation:isolate;border-radius:999px;padding:3px;background:var(--bg);border:1px solid var(--line);display:grid;grid-template-columns:repeat(2,1fr);gap:0;}
+  #atlas nav::before{content:"";position:absolute;inset:3px auto 3px 3px;width:calc(50% - 3px);border-radius:999px;
     background:linear-gradient(110deg,#1d62ad,#247bb9);box-shadow:inset 0 1px 0 #c5e7ff59,0 2px 7px #00173436;transition:transform .32s var(--ease);z-index:-1;}
   #atlas nav:has([data-mode=map][aria-pressed=true])::before{transform:translateX(100%);}
-  #atlas nav button{padding:7px 15px;background:transparent;border:0;color:var(--dim);}
+  #atlas nav button{padding:7px 15px;background:transparent;border:0;border-radius:999px;color:var(--dim);}
   #atlas nav button[aria-pressed=true],#atlas nav button:hover{background:transparent;color:var(--text);}
   #atlas nav button[aria-pressed=true]{color:#fff;font-weight:600;}
   #atlas, #crossDialog{box-shadow:0 22px 90px #01071393;border-color:var(--sky-edge);}
@@ -953,7 +959,7 @@
   #zoomCtrl,#yzoomCtrl{background:var(--bg2);box-shadow:0 6px 18px #00193645;border:1px solid var(--line);border-radius:19px;}
   #zoomCtrl button,#yzoomCtrl button{border-radius:50%;background:var(--sky-button);color:var(--sky-accent);transition:scale .18s,background-color .2s,transform .2s;}
   #zoomCtrl button:active,#yzoomCtrl button:active{scale:.89;background:var(--sky-surface);}
-  :is(#panel,#ypanel) .pe-inp{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;}
+  :is(#panel,#ypanel) .pe-inp{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:16px;padding-inline:12px;}
   :is(#panel,#ypanel) .pe-inp:focus{border-color:var(--sky-accent);box-shadow:0 0 0 3px #3586e72e;}
   :is(#panel,#ypanel) .pe-btns .pe-save{color:white;background:#1d65a5;border-color:#3186ce;}
   :is(#panel,#ypanel) .cross-entry{border-color:var(--sky-edge);}
@@ -1050,7 +1056,7 @@
   :is(#japan #topbar,#yokai #ytopbar) .realm-jumps button[data-id]:active{transform:scale(.96);}
   :is(#japan #topbar,#yokai #ytopbar) > button:not(#backBtn,#yBackBtn),:is(#topbar,#ytopbar) .groupPickerWrap{flex:none;}
   :is(#japan #topbar,#yokai #ytopbar) :is(#searchBox,#ysearchBox){order:-1;flex:1 1 auto;min-width:228px;max-width:440px;}
-  :is(#japan #topbar,#yokai #ytopbar) :is(#searchInput,#ysearchInput){height:38px;border-color:var(--glint);border-radius:20px;}
+  :is(#japan #topbar,#yokai #ytopbar) :is(#searchInput,#ysearchInput){height:38px;border-color:var(--glint);}
   :is(#japan #topbar,#yokai #ytopbar) > button:is([onclick="exportHTML()"]){margin-left:auto;}
   :is(#japan #topbar,#yokai #ytopbar) .groupPickerWrap{order:-1;}
   :is(#japan #topbar,#yokai #ytopbar) .groupPickerBtn{width:auto;min-width:36px;padding:4px 10px;}
@@ -24800,11 +24806,171 @@ const CROSS_STORIES = [
   {"kind":"echo","title":"面對晚輩，長輩要把什麼拿在手裡？","common":"兵刃相向之際或激戰過後，一件握在手裡的物品把談話帶回上一場更久遠的衝突。","difference":"金塔讓李靖重新有把握以父親身分問話。古劍的護手卻提醒國王，強大的族類也曾徹底覆亡。","sides":[
     {"keys":["china:lijing_fengshen"],"version":"西遊記・雲樓宮的金塔","text":"金塔讓李靖想起如來曾如何調停父子舊仇。他把塔托好，才敢問哪吒為什麼攔下這一刀。","source":["《西遊記》第 83 回","https://zh.wikisource.org/zh-hant/西遊記/第083回"]},
     {"keys":["beowulf:bw_giant_sword"],"version":"貝奧武夫・鹿廳的古劍","text":"貝奧武夫把巨人古劍僅存的劍柄交給老王。赫羅斯加從金柄讀到洪水滅族的故事，開口談力量和名聲。","source":["《貝奧武夫》第 XXIII–XXIV 節（Gummere 英譯）","https://www.gutenberg.org/cache/epub/981/pg981-images.html#linkcitation23c"]}
+  ]},
+  {"kind":"echo","title":"到了陌生地方，誰該先嘗第一口？","common":"一行人口渴或需要探路，當地人再熟悉不過的食物，卻讓旅客無法照原訂計畫趕路。","difference":"海邊的人忘了要走，得由同伴把他們帶走。河邊的人一心趕路，身體卻得等另一處泉水來解圍。","sides":[
+    {"keys":["greek:odysseus"],"version":"書庫・食蓮人的海岸","text":"探路的人嚐了蓮果，連自己為何上岸都忘了。奧德修斯得先阻止別人試吃，才有足夠的手把他們拉上船。","source":["偽阿波羅多洛斯《書庫》摘要 7.2–3（Frazer 英譯）","https://www.theoi.com/Text/ApollodorusE.html#7"]},
+    {"keys":["china:mother_child_river"],"version":"中國・子母河","text":"唐僧和八戒喝了子母河水，腹中作痛。當地人靠這條河生育，兩位過路的男子卻得等悟空去取落胎泉水。","source":["《西遊記》第53回","https://zh.wikisource.org/zh-hant/西遊記/第053回"]}
+  ]},
+  {"kind":"echo","title":"手杖和腰布，哪一樣讓人長了尾巴？","common":"一群人受到邀請，有人化作野獸，另有人站在變化發生的地方看著。","difference":"留在屋外的人趕去求救，樹下的弟弟卻親口教哥哥完成最後一步。","sides":[
+    {"keys":["greek:kirke"],"version":"書庫・喀耳刻的客人","text":"歐律洛科斯在外頭等。進屋的人喝下喀耳刻調的飲料，杖尖一碰，有的變豬，有的成了獅子或驢。","source":["偽阿波羅多洛斯《書庫》摘要 7.14–16（Frazer 英譯）","https://www.theoi.com/Text/ApollodorusE.html#7"]},
+    {"keys":["maya:my_hun_batz"],"version":"波波爾・烏・兩位猴兄","text":"兩個哥哥被困在高樹上，照弟弟教的把腰布往後繫。布尾成了猴尾，祖母再見到他們時一笑，兩人便躲回樹林。","source":["Christenson 英譯《波波爾・烏》〈一巴茨與一喬文變猴〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=126"]}
+  ]},
+  {"kind":"echo","title":"說出名字以前，誰還占上風？","common":"洞裡的囚徒和中毒的太陽神都被問到姓名，答話得留一手。","difference":"奧德修斯用假名讓鄰居散去，拉列出的事蹟再多，也沒能說服懂得解毒的人。","sides":[
+    {"keys":["greek:odysseus"],"version":"書庫・洞裡的假名","text":"奧德修斯給自己取名「沒有人」。受傷的獨眼巨人向外喊出凶手的名字，聽來恰好像在說無人加害。","source":["偽阿波羅多洛斯《書庫》摘要 7.4–9（Frazer 英譯）","https://www.theoi.com/Text/ApollodorusE.html#7"]},
+    {"keys":["egypt:isis"],"version":"埃及・拉的祕名","text":"拉說出種種身分，蛇毒依舊發作。伊西斯等的是藏在神身上的祕名，取得它才開口驅毒。","source":["倫敦大學學院 Digital Egypt・Isis and Ra（都靈紙草書等）","https://www.ucl.ac.uk/museums-static/digitalegypt/literature/isisandra.html"]}
+  ]},
+  {"kind":"echo","title":"明明聽見親人在叫，為何有人按住同伴的嘴？","common":"假扮熟人最有效的一步，是叫出裡頭那個人的名字。","difference":"林中有個守衛終於離開崗位，木馬裡想答話的人卻被同伴攔下。","sides":[
+    {"keys":["india:lakshmana"],"version":"摩訶婆羅多・森林篇・金鹿的呼救","text":"摩利遮中箭後學羅摩的嗓音喊出兩個名字。拉克什曼那相信兄長能自保，還是禁不起悉多一再催他去找人。","source":["《摩訶婆羅多》森林篇第 276 節・羅摩插話（Ganguli 英譯）","https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-cclxxvi"]},
+    {"keys":["greek:menelaos"],"version":"希臘・木馬外的海倫","text":"海倫繞著木馬走，模仿各人的妻子逐一呼喚。墨涅拉俄斯也想回應，奧德修斯把眾人壓住，還捂住一人的嘴。","source":["荷馬《奧德賽》第 4 卷（Butler 英譯）","https://www.gutenberg.org/cache/epub/1727/pg1727-images.html#chap04"]}
+  ]},
+  {"kind":"echo","title":"袋口一鬆，誰還能控制去向？","common":"兩只隨身的袋子都裝得下遠比袋身龐大的力量，害得整隊人馬進退失據。","difference":"水手低估了袋裡的風，黃眉則太相信自己的袋子，連一顆瓜也放心吞下。","sides":[
+    {"keys":["greek:aiolos_wind"],"version":"書庫・風神的贈物","text":"風神把風收進牛皮袋。海面上已經望得見城裡炊煙，同伴卻以為袋裡是黃金，解開繩結把船吹了回去。","source":["偽阿波羅多洛斯《書庫》摘要 7.10–11（Frazer 英譯）","https://www.theoi.com/Text/ApollodorusE.html#7"]},
+    {"keys":["china:tangsanzang_xiyou"],"version":"中國・黃眉的人種袋","text":"黃眉用人種袋收走唐僧一行和援兵。彌勒在瓜田設局，讓悟空變成一顆熟瓜，鑽過這道防線。","source":["《西遊記》第66回","https://zh.wikisource.org/zh-hant/西遊記/第066回"]}
+  ]},
+  {"kind":"echo","title":"字該留在石上，還是傳到人手裡？","common":"文字要從一處搬到另一處，途中有人不得不捨棄珍貴的東西。","difference":"揭紙的人想保住每一行字，戰敗的魔物卻靠交出寫字的方法保住性命。","sides":[
+    {"keys":["china:tangsanzang_xiyou"],"version":"西遊記・曬經石","text":"三藏一行在石上曬經，收拾時《佛本行經》末尾黏在石上。紙揭下來，字卻留在河邊。","source":["《西遊記》第 99 回","https://zh.wikisource.org/zh-hant/西遊記/第099回"]},
+    {"keys":["persia:tahmuras"],"version":"列王紀・魔物授字","text":"塔赫穆拉斯打敗魔物，俘虜提出傳授書寫的條件。國王饒了他們，從敵人手裡學會書寫。","source":["菲爾多西《列王紀》・齊默恩重述〈古代諸王〉","https://classics.mit.edu/Ferdowsi/kings.1.shahsold.html"]}
+  ]},
+  {"kind":"echo","title":"遇見食人一家的女子，該跟著她走嗎？","common":"先與旅人接觸的女子，家中都有一個把人當食物的親人。","difference":"港邊的公主把探子帶往險境，林中的妹妹卻向原本該帶回去的獵物說出危險。","sides":[
+    {"keys":["greek:odysseus"],"version":"書庫・巨人港口","text":"奧德修斯派人探路，遇見前來取水的王女。到了王家，一名同伴當場被吃，船隊接著在港內遭到圍攻。","source":["偽阿波羅多洛斯《書庫》摘要 7.12–13（Frazer 英譯）","https://www.theoi.com/Text/ApollodorusE.html#7"]},
+    {"keys":["india:bhima"],"version":"印度史詩・希丁比的選擇","text":"希丁比奉兄長之命去取人肉，見到守夜的怖軍卻動了心。她說出哥哥的打算，提議背著整家人逃走。","source":["《摩訶婆羅多》初篇第 154 節・Ganguli 英譯","https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cliv"]}
+  ]},
+  {"kind":"echo","title":"村子交人的那一天，誰去頂替？","common":"各家輪流承受一次交人的恐懼，恰好有外來的客人住進輪值的家裡。","difference":"八戒和悟空得先扮成孩子，怖軍直接坐在食人魔面前把飯吃光。","sides":[
+    {"keys":["china:bajie_xiyou"],"version":"西遊記・陳家莊代祭","text":"悟空和八戒商量代陳家的孩子上供桌。八戒先變好一張臉，肚子卻還是原來那麼大，得請師兄幫忙。","source":["《西遊記》第 47 回","https://zh.wikisource.org/zh-hant/西遊記/第047回"]},
+    {"keys":["india:bhima"],"version":"印度史詩・怖軍送飯","text":"昆蒂讓兒子替這家人去送車上的飯。怖軍邊吃邊叫食人魔來，連挨了打都不肯先把手中的飯放下。","source":["《摩訶婆羅多》初篇第 165 節・Ganguli 英譯","https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-clxv"]}
+  ]},
+  {"kind":"echo","title":"樂聲一響，誰能撐到最後一個音？","common":"眾人早就知道音樂會奪去行動能力，兩位領頭的人卻都要親耳聽。","difference":"船長交出掙脫的自由，芬恩反倒要讓自己成為唯一能出手的人。","sides":[
+    {"keys":["greek:seirenes_note"],"version":"書庫・塞壬的最後一曲","text":"塞壬唱起歌來，奧德修斯急著要求鬆綁。耳朵塞了蠟的同伴遵守先前約定，把繩子纏得更緊。","source":["偽阿波羅多洛斯《書庫》摘要 7.17–19（Frazer 英譯）","https://www.theoi.com/Text/ApollodorusE.html#7"]},
+    {"keys":["fianna:fn_fionn"],"version":"芬恩傳奇・芬恩守夜","text":"琴聲又一次讓塔拉的守衛睡倒。芬恩把藏在包布裡的槍尖靠近額頭，獨自保持清醒，等候縱火者。","source":["格雷戈里夫人《眾神與戰士》〈芬恩的到來〉","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm#L28"]}
+  ]},
+  {"kind":"echo","title":"一卷經和三口酒，怎麼把詩帶走？","common":"從高處的禪師到山裡的守酒人，訪客想取得能由口傳下去的東西。","difference":"三藏記得經文卻沒聽出詩中暗示，奧丁喝得一滴不留，還得想辦法飛回去。","sides":[
+    {"keys":["china:tangsanzang_xiyou"],"version":"西遊記・烏巢禪師指路","text":"烏巢禪師傳完《心經》，用詩回答前路。三藏只聽見山水，悟空卻聽出野豬和石猴就是自己隊伍裡的人。","source":["《西遊記》第 19 回","https://zh.wikisource.org/zh-hant/西遊記/第019回"]},
+    {"keys":["norse:odin"],"version":"北歐・詩蜜酒","text":"奧丁一口喝盡一器，化成鷹飛走。追兵緊跟在後，城裡還得有人備好容器接住詩蜜酒。","source":["斯諾里《散文埃達》・詩歌的起源（Anderson 英譯）","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html#brage_IV"]}
+  ]},
+  {"kind":"echo","title":"怪物帶走第一批人時，守衛在哪裡？","common":"甲板和大廳都聚著許多人，怪物卻能當場擄走其中一群。","difference":"船長明知危險，披掛守候也沒能阻止襲擊。鹿廳第一次遭難，連戰士都已經入睡。","sides":[
+    {"keys":["greek:skylla"],"version":"書庫・守船尾的船長","text":"奧德修斯拿起武器等著斯庫拉。怪物一現身便擄走六個人，船還得接著往前。","source":["偽阿波羅多洛斯《書庫》摘要 7.20–21（Frazer 英譯）","https://www.theoi.com/Text/ApollodorusE.html#7"]},
+    {"keys":["beowulf:bw_grendel"],"version":"貝奧武夫・鹿廳夜襲","text":"格倫德爾在荒野裡聽見鹿廳歡宴。等人群睡熟，牠闖進去帶走三十人，倖存的人從此得另找地方過夜。","source":["《貝奧武夫》第 I–II 節・鹿廳的歌聲與夜襲（Gummere 英譯）","https://www.gutenberg.org/cache/epub/981/pg981-images.html#linkcitation1a"]}
+  ]},
+  {"kind":"echo","title":"救援沒能救回人，還留下什麼？","common":"年老的戰士倒下，趕到身邊的後輩得接手尚未辦完的事。","difference":"羅摩從朋友最後一個動作找到追兵的方向，維格拉夫把老王救不回來，卻能替他傳下遺命。","sides":[
+    {"keys":["india:jatayu"],"version":"摩訶婆羅多・森林篇・老鷲指路","text":"闍多尤攔截劫走悉多的羅波那，負傷墜地。羅摩趕來追問，老鷲臨死前動了動頭，讓他知道該往南去。","source":["《摩訶婆羅多》森林篇第 277 節・羅摩插話（Ganguli 英譯）","https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-cclxxvii"]},
+    {"keys":["beowulf:bw_wiglaf"],"version":"貝奧武夫・盾下的兩個人","text":"別人都躲進樹林，維格拉夫衝進龍火和貝奧武夫並肩作戰。龍倒下了，老王卻已經受了致命傷。","source":["《貝奧武夫》第 XXXIV–XXXV 節・兩人合力殺龍（Gummere 英譯）","https://www.gutenberg.org/cache/epub/981/pg981-images.html#linkcitation34c"]}
+  ]},
+  {"kind":"echo","title":"一條船碎開，哪一塊木頭還有用？","common":"風暴過後，原本托著一船人的木頭，成了一個人勉強可以抱住的浮具。","difference":"孤身的船長得自己等準漩渦吐水的一刻。押送保羅的百夫長能把上岸的先後交代清楚。","sides":[
+    {"keys":["greek:charybdis"],"version":"書庫・漩渦上的樹枝","text":"卡律布狄斯吞下桅杆，奧德修斯攀住樹枝，等海水再把那根木頭吐出來才跳下去。","source":["偽阿波羅多洛斯《書庫》摘要 7.22–23（Frazer 英譯）","https://www.theoi.com/Text/ApollodorusE.html#7"]},
+    {"keys":["angels:angels"],"version":"聖經・保羅遇險","text":"船頭擱淺，船尾碎裂。百夫長先讓會游泳的人跳海，餘下的人靠木板和船身碎片抵岸，全船二百七十六人都得救。","source":["《使徒行傳》第 27 章 第 13–44 節（KJV）","https://www.biblegateway.com/passage/?search=Acts+27&version=KJV"]}
+  ]},
+  {"kind":"echo","title":"人到岸邊，水裡還留著什麼？","common":"渡水的人都曾懷疑眼前的救命辦法，最後看著一路貼身的東西隨水離開。","difference":"三藏看見的是自己一路帶來的肉身。奧德修斯扔回水裡的是借來保命的面紗。","sides":[
+    {"keys":["china:tangsanzang_xiyou"],"version":"西遊記・凌雲渡","text":"三藏先落水，才上了無底船。水面漂來一具屍身，徒弟們認出那正是師父，反而向他道賀。","source":["《西遊記》第 98 回","https://zh.wikisource.org/zh-hant/西遊記/第098回"]},
+    {"keys":["greek:ino"],"version":"希臘・伊諾的面紗","text":"海中女神伊諾借給奧德修斯一條面紗。他纏著它游到河口，腳一踏上岸便遵守約定，把它拋回水中。","source":["荷馬《奧德賽》第 5 卷（Butler 英譯）","https://www.gutenberg.org/cache/epub/1727/pg1727-images.html#chap05"]}
+  ]},
+  {"kind":"echo","title":"一座城的出路，誰用山來開關？","common":"左右人的去路，有時只要改變一座山的位置。","difference":"送客的船招來封城的山，挖土的一家人卻讓天上的神下令移走山。","sides":[
+    {"keys":["greek:poseidon"],"version":"書庫・海神圍城","text":"費埃克斯人送奧德修斯回去。波塞冬把船變成石頭，在《書庫》裡還用一座山圍住了他們的城。","source":["偽阿波羅多洛斯《書庫》摘要 7.24–25（Frazer 英譯）","https://www.theoi.com/Text/ApollodorusE.html#7"]},
+    {"keys":["china:yugong_liezi"],"version":"中國・愚公移山","text":"家人商量把土石運到渤海之尾，挖山的日子要算到子孫輩。天帝聽聞此事，派人負走太行、王屋兩山。","source":["《列子》〈湯問篇〉","https://zh.wikisource.org/zh-hant/列子/湯問篇"]}
+  ]},
+  {"kind":"echo","title":"擋下三錘和救回傷兵，需要多大一座山？","common":"有個難題只能在山上解決，有人乾脆把山帶到問題跟前。","difference":"巨人把山藏在自己和錘子之間。哈奴曼怕找錯藥，讓整個峰頂一起上路。","sides":[
+    {"keys":["norse:thor"],"version":"散文埃達・巨人的盾牌","text":"索爾連敲三錘，對方只當有小東西掉在頭上。告別時巨人才說他拿山擋了三下，山上留下三道深谷。","source":["斯諾里《散文埃達》〈欺騙古魯菲〉第 XLV、XLVII 節（Brodeur 英譯）","https://sacred-texts.com/book/the-prose-edda/gylfaginning"]},
+    {"keys":["india:hanuman"],"version":"印度史詩・帶回藥山","text":"哈奴曼在山上尋不到指定的藥草，乾脆拔走峰頂。藥香隨山來到戰場，救起負傷的人。","source":["《羅摩衍那》戰爭篇第74章","https://www.valmikiramayan.net/utf8/yuddha/sarga74/yuddha_74_prose.htm"]}
+  ]},
+  {"kind":"echo","title":"衣服最寒酸的選手贏了，旁人認得他嗎？","common":"兩個歸鄉的人都以不起眼的模樣登場，競賽結束，王家的婚姻和權力也跟著改變。","difference":"乞丐原本就是王后的丈夫。窮孩子贏了賽馬，才當上國王、迎娶新娘。","sides":[
+    {"keys":["greek:penelope"],"version":"書庫・宮中的弓","text":"潘妮洛普設下拉弓的考驗。被求婚者奚落的乞丐卻是奧德修斯本人，他拿回自己的弓，和兒子一起動手。","source":["偽阿波羅多洛斯《書庫》摘要 7.26–33（Frazer 英譯）","https://www.theoi.com/Text/ApollodorusE.html#7"]},
+    {"keys":["gesar:gs_joru"],"version":"格薩爾王傳・嶺國賽馬","text":"流放在外的覺如以窮孩子的樣貌參賽，抵達終點的贏家顯露身分，成為嶺王格薩爾，迎娶珠牡。","source":["Yeshe學術期刊：Amalia Rubin譯〈賽馬稱王〉首章與導讀","https://yeshe.org/the-opening-arias-of-the-victorious-horse-race/"]}
+  ]},
+  {"kind":"echo","title":"王位已經送到手上，誰願意等？","common":"宮裡有位母親希望把王位交給眼前這個人，受託者卻另有打算。","difference":"婆羅多替流放的兄長理政，貝奧武夫扶持尚且年輕的王子，自己再等一代。","sides":[
+    {"keys":["india:bharata"],"version":"摩訶婆羅多・森林篇・林中託付","text":"婆羅多趕到森林，沒能勸羅摩回國。他把兄長的木鞋供在面前，留在南地村處理國事。","source":["《摩訶婆羅多》森林篇第 275 節・羅摩插話（Ganguli 英譯）","https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-cclxxv"]},
+    {"keys":["beowulf:bw_beowulf"],"version":"貝奧武夫・讓位的戰士","text":"赫格德擔心兒子守不住王國。貝奧武夫仍支持年輕的繼承人，在他身邊相助，直到後來才自己為王。","source":["《貝奧武夫》第 XXXI–XXXII 節・歸來與讓位（Gummere 英譯）","https://www.gutenberg.org/cache/epub/981/pg981-images.html#linkcitation31b"]}
+  ]},
+  {"kind":"echo","title":"父子第一次交手，誰還來得及問姓名？","common":"年輕人離開母親去尋父，親人卻隔著武器相見，答案都在致命一擊之後才揭開。","difference":"伊薩卡倒下的是父親，波斯戰場上辨認出信物的父親卻得抱著兒子。","sides":[
+    {"keys":["greek:telegonos"],"version":"書庫・忒勒戈諾斯尋父","text":"忒勒戈諾斯聽母親說出父親的名字，動身去找奧德修斯。上岸交鋒傷了對手，等他認出父親已來不及了。","source":["偽阿波羅多洛斯《書庫》摘要 7.34–37（Frazer 英譯）","https://www.theoi.com/Text/ApollodorusE.html#7"]},
+    {"keys":["rostam:rs_rostam"],"version":"列王紀・臂上的信物","text":"索赫拉布負了重傷，說起父親留下的信物。魯斯塔姆看見它，這才知道剛才親手刺中了兒子。","source":["菲爾多西《列王紀》・齊默恩重述〈魯斯塔姆與索赫拉布〉","https://classics.mit.edu/Ferdowsi/kings.8.rustemsohrab.html"]}
+  ]},
+  {"kind":"echo","title":"一朵花和一面盾，哪樣能讓人認出兄弟？","common":"兄弟交手時，外人加在身上的一件東西足以改變勝負。","difference":"花環讓盟友有了辨認的把握，換來的盾卻讓本來快要認出哥哥的人打消念頭。","sides":[
+    {"keys":["india:sugriva"],"version":"摩訶婆羅多・森林篇・猴王的花環","text":"蘇格利婆向伐利挑戰。這一版由哈奴曼替蘇格利婆戴上花環，好讓羅摩知道誰是自己的盟友。","source":["《摩訶婆羅多》森林篇第 278 節・羅摩插話（Ganguli 英譯）","https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-cclxxviii"]},
+    {"keys":["arthurian:dolorous_stroke"],"version":"亞瑟王傳奇・巴林的新盾","text":"巴蘭一眼就看出對手的雙劍很像哥哥巴林的武器。可是巴林剛換過盾，弟弟寧願相信那面陌生的盾牌。","source":["馬洛里《亞瑟之死》第 2 卷・XVII","https://www.gutenberg.org/files/1251/1251-h/1251-h.htm#chap44"]}
+  ]},
+  {"kind":"echo","title":"死者的親人來到庭前，最後由誰定罪？","common":"戰場和宮殿都已安靜下來，死者身後的爭議才進入裁判者手中。","difference":"涅俄普托勒摩斯盯上被告的領地，亞琛的貴族則把判決交給兩名騎士的決鬥。","sides":[
+    {"keys":["greek:neoptolemos"],"version":"書庫・島王斷案","text":"求婚者的親屬控告奧德修斯。涅俄普托勒摩斯想取得凱法利尼亞，便判對他有妨礙的人離鄉。","source":["偽阿波羅多洛斯《書庫》摘要 7.38–40（Frazer 英譯）","https://www.theoi.com/Text/ApollodorusE.html#7"]},
+    {"keys":["roland:rl_thierry"],"version":"羅蘭之歌・亞琛的手套","text":"狄耶里指出羅蘭當時奉皇帝之命服役，出賣他也就背叛了君主。皮納貝爾挑戰狄耶里，兩人交出手套。","source":["《羅蘭之歌》末段・亞琛審判、決鬥與加百列再臨","https://www.gutenberg.org/cache/epub/391/pg391-images.html"]}
+  ]},
+  {"kind":"echo","title":"在眾人面前挨了指控，誰先打破沉默？","common":"有權作主的人已經表明態度，接下來的證言卻從最意外的地方傳來。","difference":"悉多召請每次呼吸都在場的風，瑪爾雅塔的孩子則親口反問審判者當年的行為。","sides":[
+    {"keys":["india:sita"],"version":"摩訶婆羅多・森林篇・悉多的證人","text":"悉多請運行在眾生體內的風作證。風神先回應，火神和水神接著說話，羅摩終於重新接納妻子。","source":["《摩訶婆羅多》森林篇第 289 節・羅摩插話（Ganguli 英譯）","https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-cclxxxix"]},
+    {"keys":["kalevala:kv_child"],"version":"卡勒瓦拉・嬰兒反詰","text":"兩週大的孩子忽然開口，提起艾諾的死，反問老人怎能這樣判自己。受審的孩子後來獲准繼承王位。","source":["《卡勒瓦拉》第 50 歌・Crawford 英譯","https://www.gutenberg.org/files/5186/5186-h/5186-h.htm#chap50"]}
+  ]},
+  {"kind":"echo","title":"寶石和戒指之外，為何再捎一件小事？","common":"兩位女子都要把消息交給遠方親人，貴重物件旁各添了一個容易被忽略的細節。","difference":"悉多託付兩人共有的記憶，古德露恩留下狼毛，防備傳話的人動手腳。","sides":[
+    {"keys":["india:sita"],"version":"摩訶婆羅多・森林篇・悉多託信","text":"悉多除了交出寶石，還請哈奴曼說起山裡的烏鴉。當時羅摩把一根草變成了武器，這段記憶也能隨信使遠行。","source":["《摩訶婆羅多》森林篇第 280 節・羅摩插話（Ganguli 英譯）","https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-cclxxx"]},
+    {"keys":["norse:gudrun"],"version":"北歐・狼毛與符文","text":"古德露恩另繫狼毛提醒娘家小心。使者改刻了信上的符文，夜裡重讀的人卻發現底下還留著舊刻痕。","source":["《沃爾松格薩迦》第 34–36 章・Morris、Magnússon 英譯","https://www.gutenberg.org/cache/epub/1152/pg1152-images.html#link2HCH0034"]}
+  ]},
+  {"kind":"echo","title":"神的戰車送到面前，敢不敢接？","common":"坐上天神的車，牽涉到神的承諾，也牽涉到駕車的本領。","difference":"羅摩等知情人作保，連同原來的御者一起接受。法厄同執意自己駕車，父親勸不住他。","sides":[
+    {"keys":["india:rama"],"version":"摩訶婆羅多・森林篇・天帝的御者","text":"因陀羅派御者迎接羅摩，王子擔心是羅剎的幻術。毘毗沙那認出車駕，他才放心登車。","source":["《摩訶婆羅多》森林篇第 288 節・羅摩插話（Ganguli 英譯）","https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-cclxxxviii"]},
+    {"keys":["greek:phaethon"],"version":"希臘・借來的太陽車","text":"太陽神答應給兒子一件禮物。法厄同堅持要駕車，父親從晨間陡坡講到黃昏急降，仍然沒能讓他改變心意。","source":["奧維德《變形記》第一卷末、第二卷初・Riley 英譯","https://www.gutenberg.org/cache/epub/21765/pg21765-images.html"]}
+  ]},
+  {"kind":"echo","title":"船不夠用的時候，大軍如何渡海？","common":"岸上等著渡海的人太多，拿船來解決問題，還得先算算隊伍裡有誰上不了船。","difference":"羅摩放棄徵船，改讓眾人合力造橋。布蘭溫的哥哥高大得裝不進船，自己涉海而來。","sides":[
+    {"keys":["india:rama"],"version":"摩訶婆羅多・森林篇・猴軍築橋","text":"羅摩不願徵船妨礙商旅，也怕分批過海會被各個擊破。海神指點他找來那羅，猴軍合力搬運石木築橋。","source":["《摩訶婆羅多》森林篇第 281 節・羅摩插話（Ganguli 英譯）","https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-cclxxxi"]},
+    {"keys":["mabinogion:mb_branwen"],"version":"馬比諾吉昂・布蘭溫望海","text":"椋鳥把信送去，布蘭溫等來兄長的援軍。所謂樹林是船隊的桅杆，那座會動的山是涉水的祝福者布蘭。","source":["《馬比諾吉昂》第二支〈布蘭溫〉・Guest 英譯","https://www.gutenberg.org/cache/epub/5160/pg5160-images.html"]}
+  ]},
+  {"kind":"echo","title":"河底有路，能開到什麼時候？","common":"隊伍不必登船，水退後的地面暫時成了通路。","difference":"河神截住上游，向奪回水府的師徒道謝。出埃及的隊伍還有追兵，水回來的時刻和分開的時刻同樣要緊。","sides":[
+    {"keys":["china:wujing_xiyou"],"version":"西遊記・黑水河退水","text":"小鼉要請舅父來吃師父。龍宮出兵擒住小鼉後，重掌水府的河神截住上游，露出河床讓師徒過去。","source":["《西遊記》第 43 回","https://zh.wikisource.org/zh-hant/西遊記/第043回"]},
+    {"keys":["angels:angels"],"version":"聖經・雲柱與海路","text":"使者和雲柱移到兩軍之間。隊伍踏乾地過海，天亮時摩西再伸出手，海水回流，追兵再也過不來。","source":["《出埃及記》第 14 章 第 5–31 節（KJV）","https://www.biblegateway.com/passage/?search=Exodus+14&version=KJV"]}
+  ]},
+  {"kind":"echo","title":"多砍一刀，會不會多一個對手？","common":"刀刃砍下去，本該少掉的頭或手臂卻成倍增加。","difference":"拉克什曼那最後祭起梵天武器，赫拉克勒斯得靠同伴趁創口未長好時用火封住它。","sides":[
+    {"keys":["india:kumbhakarna"],"version":"摩訶婆羅多・森林篇・巨人的手臂","text":"貢巴卡爾納斷了兩臂，卻改用四臂投石。拉克什曼那再次斬擊，眼前竟長出更多頭和四肢。","source":["《摩訶婆羅多》森林篇第 285 節・羅摩插話（Ganguli 英譯）","https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-cclxxxv"]},
+    {"keys":["greek:hydra"],"version":"希臘・九頭蛇的斷頸","text":"赫拉克勒斯砍下水蛇的頭，伊俄拉俄斯用火灼燒斷處。剩下那顆不死的頭，還得另外埋入土中壓上大石。","source":["偽阿波羅多洛斯《書庫》2.5.2・Frazer 英譯","https://www.theoi.com/Text/Apollodorus2.html#5"]}
+  ]},
+  {"kind":"echo","title":"把液體抹上眼睛，醒來會看見誰？","common":"戰士遇襲後，有人專程帶來液體，分別處理雙眼。","difference":"猴軍原本就有視力，洗眼後多看見了隱身的敵人。荷魯斯雙眼被奪，治療讓他重見光明。","sides":[
+    {"keys":["india:vibhishana"],"version":"摩訶婆羅多・森林篇・財神的水","text":"俱毗羅送來的水讓羅摩兄弟看穿隱身之術。毘毗沙那還引導拉克什曼那把握對手儀式未完的時機。","source":["《摩訶婆羅多》森林篇第 287 節・羅摩插話（Ganguli 英譯）","https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-cclxxxvii"]},
+    {"keys":["egypt:hathor"],"version":"埃及・瞪羚的乳汁","text":"哈托爾找到失去雙眼的荷魯斯，捉住母瞪羚取乳。她一邊一邊地滴入眼窩，直到兩眼都能看見。","source":["《切斯特・貝蒂紙草一號》〈荷魯斯與賽特之爭〉・Gardiner 英譯頁 21","https://chesterbeatty.ie/assets/uploads/2018/11/The-Library-of-A.-Chestera-Beatty-Description-of-a-Hieratic-Papyrus-with-a-Mythological-Story-Love-Songs-and-Other-Miscellaneous-Texts.pdf#page=28"]}
+  ]},
+  {"kind":"echo","title":"從海邊和田裡來的第一批同伴，會做什麼？","common":"建立一個人間聚落之前，先得讓原本沒有生命的材料變成能彼此往來的人。","difference":"海邊的木頭依次獲得感覺與言語，底比斯的建城者卻要等土裡長出的戰士放下武器。","sides":[
+    {"keys":["norse:askr_embla_note"],"version":"散文埃達・海灘上的木頭","text":"兄弟三人把生命、感覺、語言和耳目分次給了木頭。阿斯克與恩布拉穿上衣服，有了名字和後代。","source":["斯諾里《散文埃達》〈欺騙古魯菲〉第 IX 節（Brodeur 英譯）","https://sacred-texts.com/book/the-prose-edda/gylfaginning"]},
+    {"keys":["greek:kadmos"],"version":"希臘・底比斯的龍牙","text":"龍牙入土長成戰士，一出土就向彼此揮劍。卡德摩斯等到最後五人和解，才有了能一起築城的夥伴。","source":["奧維德《變形記》第 III 卷第 I 則起（Riley 英譯）","https://www.gutenberg.org/cache/epub/21765/pg21765-images.html#bookIII_fableI"]}
+  ]},
+  {"kind":"echo","title":"兩棵神樹喝的水，有何不同？","common":"有水可取還不夠，得有人知道取哪一處的水，又該灑在哪裡。","difference":"諾恩每天照料受啃咬的世界樹，觀音趕來救的是一棵已被推倒的果樹。","sides":[
+    {"keys":["norse:yggdrasil"],"version":"散文埃達・泉旁的諾恩","text":"鹿在啃葉，根下有蛇。諾恩從烏爾德泉取水和白泥，日日澆灑世界樹，讓枝幹免於腐朽。","source":["斯諾里《散文埃達》〈欺騙古魯菲〉第 XV–XVI 節（Brodeur 英譯）","https://sacred-texts.com/book/the-prose-edda/gylfaginning"]},
+    {"keys":["china:ginseng_fruit_tree"],"version":"中國・五莊觀活樹","text":"悟空推倒人參果樹，請來觀音救治。甘露讓倒下的樹重新生發，枝上又能數出一顆顆果子。","source":["《西遊記》第26回〈甘泉活樹〉","https://zh.wikisource.org/zh-hant/西遊記/第026回"]}
+  ]},
+  {"kind":"echo","title":"清晨的草葉和最早的人，都來自一滴水？","common":"故事把身上流出的一點水分，寫成往後遍布大地的東西。","difference":"夜馬每天為人留下露珠，創世神的一次落淚卻帶來世上最初的人。","sides":[
+    {"keys":["norse:nott"],"version":"散文埃達・夜馬與晝馬","text":"諾特先走，馬口銜旁的泡沫灑成露水。達古隨後駛來，拉車的馬以發亮的鬃毛照亮大地。","source":["斯諾里《散文埃達》〈欺騙古魯菲〉第 X 節（Brodeur 英譯）","https://sacred-texts.com/book/the-prose-edda/gylfaginning"]},
+    {"keys":["egypt:khepri"],"version":"埃及・創世文的淚水","text":"舒和泰芙努特帶回造物者的眼睛。凱布利說起自己的淚珠如何落下，世上的男女便有了生命。","source":["Budge《埃及諸神傳說》・創世文甲本","https://www.gutenberg.org/cache/epub/9411/pg9411-images.html#id00201"]}
+  ]},
+  {"kind":"echo","title":"太陽跑過天空，後面跟著狼還是箭？","common":"地上的人抬起頭來，看見發光的天體也會成為獵物。","difference":"北歐的狼還在追逐，講述者預告日月的結局。《淮南子》把射日寫進羿已經做過的事情裡。","sides":[
+    {"keys":["norse:sol"],"version":"散文埃達・日月身後的狼","text":"蘇爾與曼尼被帶到天上，分掌日月。斯庫爾追著太陽，哈提追趕月亮，終有一天會追上。","source":["斯諾里《散文埃達》〈欺騙古魯菲〉第 XI–XII 節（Brodeur 英譯）","https://sacred-texts.com/book/the-prose-edda/gylfaginning"]},
+    {"keys":["china:ten_suns"],"version":"中國・羿的獵場","text":"《淮南子》接連列出羿的戰績。他仰射十日，又俯殺猰貐，這段文字沒有逐一清點落下幾顆太陽。","source":["《淮南子》〈本經訓〉","https://zh.wikisource.org/zh-hant/淮南子/本經訓"]}
+  ]},
+  {"kind":"echo","title":"兩邊各住一半，真能留住一家人嗎？","common":"兩個地方都想留人，於是有人拿出日曆，要把相聚的時間平均分配。","difference":"斯卡蒂和丈夫親自試住，連清晨的鳥聲都難忍。冥后兩地輪住的日子則由宙斯裁定。","sides":[
+    {"keys":["norse:skadi"],"version":"散文埃達・山海之間的九夜","text":"尼奧爾德嫌山裡盡是狼嚎，斯卡蒂卻被海鷗吵醒。兩人唱出各自的苦處，擅長狩獵的她回到山中。","source":["斯諾里《散文埃達》〈欺騙古魯菲〉第 XXIII 節（Brodeur 英譯）","https://sacred-texts.com/book/the-prose-edda/gylfaginning"]},
+    {"keys":["greek:persephone"],"version":"希臘・分給兩家的半年","text":"在奧維德的版本，吃下種子的珀耳塞福涅被人告發。宙斯把一年平分，她輪流陪伴母親和丈夫。","source":["奧維德《變形記》第 V 卷第 IV 則起（Riley 英譯）","https://www.gutenberg.org/cache/epub/21765/pg21765-images.html#bookV_fableIV"]}
+  ]},
+  {"kind":"echo","title":"老屋終於等到主人，誰還在門外？","common":"多年以後，回家這件事落在一隻上了年紀的動物身上。","difference":"老黿是重獲家園的主人，主動載人渡河。老狗守在家門口，只等到主人的最後一眼。","sides":[
+    {"keys":["china:bailongma_xiyou"],"version":"西遊記・老黿重返故居","text":"老黿一家被趕出水府九年，悟空請來觀音收妖，牠才得以回家。牠請三藏一行站上背甲，親自送過河去。","source":["《西遊記》第 49 回","https://zh.wikisource.org/zh-hant/西遊記/第049回"]},
+    {"keys":["greek:odysseus"],"version":"希臘・伊薩卡的門口","text":"阿爾戈斯伏在門外，認出離家二十年的奧德修斯。主人得藏住眼淚，老狗卻在這次重逢後死去。","source":["荷馬《奧德賽》第 17 卷（Butler 英譯）","https://www.gutenberg.org/cache/epub/1727/pg1727-images.html#chap17"]}
+  ]},
+  {"kind":"echo","title":"人再多也不怕吃光，祕密在哪裡？","common":"維持一大群人的生計，有時只靠廚房裡一樣能不斷供應食物的寶物。","difference":"英靈殿的野豬每天復原，北地的磨卻被鎖在山腹，為了能否共享而引來爭奪。","sides":[
+    {"keys":["norse:einherjar_note"],"version":"散文埃達・英靈殿的晚餐","text":"英靈戰士每天吃同一頭沙赫利姆尼爾，傍晚野豬又完整如初。殿頂還有一頭山羊替整座大廳供應蜜酒。","source":["斯諾里《散文埃達》〈欺騙古魯菲〉第 XXXVIII–XLI 節（Brodeur 英譯）","https://sacred-texts.com/book/the-prose-edda/gylfaginning"]},
+    {"keys":["kalevala:kv_sampo"],"version":"卡勒瓦拉・北地的磨","text":"洛希把桑波鎖進石山，不肯和來客平分。歌者讓北地睡去，一行人用牛和犁把扎了根的磨搬上船。","source":["《卡勒瓦拉》第 42 歌（Crawford 英譯）","https://www.gutenberg.org/cache/epub/5186/pg5186-images.html#chap42"]}
+  ]},
+  {"kind":"echo","title":"肉已下肚，誰聽見牛叫，誰看見羊跛腳？","common":"宴席結束後，牲畜的身體以奇特的方式留下用餐者犯錯的證據。","difference":"羊是雷神自己請客，錯在有人敲壞腿骨。太陽神的牛從一開始便不許宰殺。","sides":[
+    {"keys":["norse:tanngrisnir_note"],"version":"散文埃達・雷神的羊皮","text":"索爾吩咐把吃剩的骨頭放回羊皮，有人敲骨取髓。清早兩隻羊重新站起，其中一隻卻跛了後腿。","source":["斯諾里《散文埃達》〈欺騙古魯菲〉第 XLIV 節（Brodeur 英譯）","https://sacred-texts.com/book/the-prose-edda/gylfaginning"]},
+    {"keys":["greek:helios"],"version":"希臘・太陽神的牛皮","text":"同伴趁船長睡著偷宰赫利俄斯的牛。地上的牛皮自己爬行，火上的肉串還會叫，離島的船終遭雷擊。","source":["荷馬《奧德賽》第 12 卷（Butler 英譯）","https://www.gutenberg.org/cache/epub/1727/pg1727-images.html#chap12"]}
+  ]},
+  {"kind":"echo","title":"老人走了以後，才知道他為何懂馬？","common":"旅人身邊突然出現一位熟悉馬匹的長者，幫完忙便不見蹤影。","difference":"唐僧已經有馬，缺的是合身的鞍轡。西格爾德還得從馬群裡挑出適合的一匹。","sides":[
+    {"keys":["china:bailongma_xiyou"],"version":"西遊記・白龍馬的新鞍","text":"老人備好鞍轡，臨別還從袖裡取出馬鞭。祠堂跟著消失，三藏才知道是山神土地奉觀音之命送來馬具。","source":["《西遊記》第 15 回","https://zh.wikisource.org/zh-hant/西遊記/第015回"]},
+    {"keys":["norse:sigurd"],"version":"北歐・格拉尼入水","text":"長鬚老人陪西格爾德趕馬入水，只有灰馬沒有折返。少年選了牠，等老人離去，故事才點明他就是奧丁。","source":["《沃爾松格薩迦》第 13 章・Morris、Magnússon 英譯","https://www.gutenberg.org/cache/epub/1152/pg1152-images.html#link2HCH0013"]}
+  ]},
+  {"kind":"echo","title":"坐騎忽然出聲，人還會照原路走嗎？","common":"同伴遇難，人的指責和沮喪引出馬的一番話，接著得有人重新上路。","difference":"白龍馬勸回想散夥的八戒。克珊托斯說出將來的死訊，仍然攔不住阿基里斯。","sides":[
+    {"keys":["china:bailongma_xiyou"],"version":"西遊記・寶象國求援","text":"白龍馬負傷回來，咬住八戒的衣角，流淚央他去請悟空。八戒想起白虎嶺的舊事，只好硬著頭皮上花果山。","source":["《西遊記》第 30 回","https://zh.wikisource.org/zh-hant/西遊記/第030回"]},
+    {"keys":["greek:achilleus"],"version":"希臘・克珊托斯的回答","text":"克珊托斯告訴阿基里斯，同伴的死與馬跑得快慢無關。牠還說出主人的死期將近，阿基里斯依舊催馬向前。","source":["荷馬《伊里亞德》第 19 卷・Butler 英譯","https://classics.mit.edu/Homer/iliad.19.xix.html"]}
+  ]},
+  {"kind":"echo","title":"門前被人盤問，誰能當場改變待遇？","common":"兩名來客都不能憑現有的身分獲得想要的待遇，同行者想出了立刻見效的辦法。","difference":"悟空一棒打碎石獅，讓僧官改口相迎。難敵乾脆讓被追問家世的朋友多了一頂王冠。","sides":[
+    {"keys":["china:sun_wukong"],"version":"西遊記・寶林寺借宿","text":"三藏借宿受阻，悟空怕傷人被師父責備，改打方丈門外的石獅子。寺裡轉眼鐘鼓齊鳴，迎接師徒。","source":["《西遊記》第 36 回","https://zh.wikisource.org/zh-hant/西遊記/第036回"]},
+    {"keys":["india:karna"],"version":"印度史詩・比武場的王冠","text":"比武的老師問起家世，迦爾納低下頭。難敵當場立他為鴦伽王，讓朋友也有和王族較量的資格。","source":["《摩訶婆羅多》初篇第 139 節・Ganguli 英譯","https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cxxxix"]}
+  ]},
+  {"kind":"echo","title":"到了旅程終點，動物也能領一份功勞嗎？","common":"一群人快走完最後一段路，敘事特地停下來交代一路跟著他們的動物。","difference":"白龍馬馱人又馱經，由如來親自敘功。堅戰眼前的狗卻是來考驗他的人。","sides":[
+    {"keys":["china:bailongma_xiyou"],"version":"西遊記・靈山敘功","text":"如來數過白龍馬往返的功勞，封牠為八部天龍馬。牠在化龍池褪去馬皮，重現頭角和金鱗。","source":["《西遊記》第 100 回","https://zh.wikisource.org/zh-hant/西遊記/第100回"]},
+    {"keys":["india:yudhishthira"],"version":"印度史詩・最後的同行者","text":"堅戰不願為自己的福樂遺棄一直依靠他的狗。法神這才現身，說明考驗，讓他登上天車。","source":["《摩訶婆羅多》遠行篇第 3 節・Ganguli 英譯","https://sacred-texts.com/book/the-mahabharata-book-17-mahaprasthanika-parva/section-3"]}
   ]}
 ];
 </script>
 <script src="assets/portraits/illustrate.js"></script>
-<script src="assets/stories/catalog.js?v=118"></script>
+<script src="assets/stories/catalog.js?v=119"></script>
 <script src="assets/stories/library.js?v=115"></script>
 <style>
 .room-tools{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.room-tools .cross-btn{width:auto;min-height:38px;padding:6px 10px;text-decoration:none}.room-tools button[aria-pressed=true]{border-color:currentColor;color:#ff9486}
@@ -32788,7 +32954,7 @@ const atlas=document.getElementById('atlas'),atlasBody=document.getElementById('
 const atlasQuery=document.getElementById('atlasQuery'),atlasPage=document.getElementById('atlasPage'),atlasKind=document.getElementById('atlasKind');
 const atlasOpen=document.getElementById('atlasOpen');
 // 交匯按加入順序儲存；新一輪發布後，把起點設成前一版的交匯總數。
-const atlasRecentStart=1282;
+const atlasRecentStart=1316;
 const atlasRecent=document.getElementById('atlasRecent');
 let atlasMode='list', atlasFocus='';
 const atlasRows=CROSS_STORIES.map((story,i)=>({story,i,keys:story.sides.flatMap(s=>s.keys)}));
