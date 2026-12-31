@@ -104,10 +104,10 @@ export async function checkCrossStories(){
   const ids=[...atlasBody.querySelectorAll('[data-story]')].map(b=>Number(b.dataset.story));
   check(latest.getAttribute('aria-pressed')==='true'&&ids.length===CROSS_STORIES.length-atlasRecentStart&&
     ids.every((v,i)=>v===atlasRecentStart+i)&&fits(),'latest stories');
-  input(atlasPage,'japan');
+  input(atlasPage,'dede');
   input(atlasKind,'echo');
-  input(atlasQuery,'響箭 地下');
-  check(one(atlasBody,'[data-to="japan:okuninushi"]')&&one(atlasBody,'[data-to="india:pandava_note"]'),'latest combined filters');
+  input(atlasQuery,'卡拉朱克 山頂');
+  check(one(atlasBody,'[data-to="dede:dk_karajuk"]')&&one(atlasBody,'[data-to="india:hanuman"]'),'latest combined filters');
   one(atlas,'[data-mode=map]').click();
   check(one(atlasBody,'.atlas-branch')&&latest.getAttribute('aria-pressed')==='true','latest map');
   one(atlas,'[data-mode=list]').click();
@@ -144,6 +144,10 @@ export async function checkCrossStories(){
   check(one(atlasBody,'[data-to="arthurian:sword_stone"]')&&one(atlasBody,'[data-to="norse:gram"]'),'swords on anvil');
   // A query may draw one term from each side. Both destinations must be on the same card.
   for(const [query,left,right] of [
+    ['流沙河 死亡之水','china:wujing_xiyou','mesopotamia:urshanabi'],
+    ['清水寺 大埃阿斯','yoshitsune:ys_benkei','greek:aias'],
+    ['新手漁夫 塞壬','robinhood:rh_robin','greek:odysseus'],
+    ['去鏃 羅摩','dede:dk_seljan','india:rama'],
     ['金鷹 獵鷹','egypt:khonsu','nibelungen:nb_kriemhild'],
     ['太陽船 黑曜石鷹','egypt:solar_barque','aztec:az_movement_sun'],
     ['二十一天 闍多尤','angels:michael','india:jatayu'],
@@ -307,7 +311,7 @@ export async function checkCrossStories(){
       }
     }
   }
-  check(types.size===5&&titles.size>=1085&&endpoints.size>=1368&&endpoints.size===crossIndex.size,'story coverage');
+  check(types.size===5&&titles.size>=1155&&endpoints.size>=1385&&endpoints.size===crossIndex.size,'story coverage');
   // India’s blind king and Buddhism’s guardian share a local ID. Only the king has this comparison.
   for(const page of ['india','buddhism']){
     openPantheon(page);openPanel(nodes.dhritarashtra);

@@ -1264,8 +1264,8 @@
   #japan #stage:not(.far) .node.scroll-side::after{left:auto;right:7px;}
   #japan #stage:not(.far) .node.scroll-side.has-cross:not(.blank)::before{left:auto;right:17px;}
 </style>
-<link rel="stylesheet" href="assets/motion.css?v=113">
-<script defer src="assets/return-top.js?v=113"></script>
+<link rel="stylesheet" href="assets/motion.css?v=114">
+<script defer src="assets/return-top.js?v=114"></script>
 </head>
 <body>
 
@@ -23876,11 +23876,291 @@ const CROSS_STORIES = [
   {"kind":"echo","title":"贏了仗，誰有權放俘虜走？","common":"交戰的勝負已經分明，真正令人意外的是贏家這邊有人解除了拘禁。","difference":"伊西斯放人惹怒了打勝仗的兒子。熙德自己許諾放人，用承諾換來俘虜肯吃的一頓飯。","sides":[
     {"keys":["egypt:isis"],"version":"埃及・普魯塔克的記述","text":"荷魯斯把賽特交給母親看管。伊西斯解開鎖鏈，兒子一怒之下扯掉了她的王冠。","source":["Budge《埃及諸神傳說》・普魯塔克《論伊西斯與歐西里斯》§19","https://www.gutenberg.org/cache/epub/9411/pg9411-images.html#id00658"]},
     {"keys":["cid:cd_cid"],"version":"西班牙・熙德之歌","text":"伯爵遭擒，羞於進食。熙德答應讓他和兩名隨從自由離去，三人吃完飯果然得到坐騎。","source":["《熙德之歌》Rose、Bacon 英譯・第一歌・第五十六至六十三節","https://www.gutenberg.org/files/6088/6088-h/6088-h.htm"]}
+  ]},
+  {"kind":"echo","title":"帶不走需要的東西，乾脆整座搬走？","common":"救援趕時間，有人索性把障礙也一併搬走。","difference":"牧人想追上綁住自己的主人，哈奴曼想帶回藏在山裡的草藥。","sides":[
+    {"keys":["dede:dk_karajuk"],"version":"烏古斯・救援卡贊","text":"卡拉朱克牧人背著連根拔起的樹追來，說打完仗正好有柴火燒飯。","source":["《科爾庫特之書》第2篇・土耳其文轉寫","https://tr.wikisource.org/wiki/Kitâb-ı_Dedem_Korkut_Alâ_Lisan-ı_Tâife-i_Oğuzân/Salur_Kazanuñ_evi_yagmalandugı_boyı_beyan_eder"]},
+    {"keys":["india:hanuman"],"version":"印度・戰爭篇","text":"四味藥躲起來，哈奴曼托著整片山頂飛回傷兵身邊。","source":["《羅摩衍那》戰爭篇第74章","https://www.valmikiramayan.net/utf8/yuddha/sarga74/yuddha_74_prose.htm"]}
+  ]},
+  {"kind":"echo","title":"要叫父親認出女兒，還是替母親隱藏身分？","common":"家人明明近在眼前，卻得另想辦法，才能決定誰知道他們的關係。","difference":"一人用眾多答聲藏住自己，一人用無聲的字認回父親。","sides":[
+    {"keys":["dede:dk_burla"],"version":"烏古斯・被俘的家眷","text":"布爾拉・哈屯教眾人同聲答話，敵人只好另想方法辨認烏魯茲的母親。","source":["《科爾庫特之書》第2篇・土耳其文轉寫","https://tr.wikisource.org/wiki/Kitâb-ı_Dedem_Korkut_Alâ_Lisan-ı_Tâife-i_Oğuzân/Salur_Kazanuñ_evi_yagmalandugı_boyı_beyan_eder"]},
+    {"keys":["greek:io"],"version":"希臘・變形記","text":"伊俄化作母牛，無法說話，用蹄子在地上劃出名字，老父才認出女兒。","source":["奧維德《變形記》第 I 卷第 XIII 則起（Riley 英譯）","https://www.gutenberg.org/cache/epub/21765/pg21765-images.html#bookI_fableXIII"]}
+  ]},
+  {"kind":"echo","title":"當事人換個身分來發問，答案還算數嗎？","common":"一個藏住真名的女子，讓對方親自給出了她要的答覆。","difference":"未婚妻要看求婚者的本領，母親要爭位的對手說出繼承的道理。","sides":[
+    {"keys":["dede:dk_banu"],"version":"烏古斯・比武","text":"巴努・奇切克自稱替小姐出面，跟未婚夫賽馬、射箭、摔角，最後才報上姓名。","source":["《科爾庫特之書》第3篇・土耳其文轉寫","https://tr.wikisource.org/wiki/Kitâb-ı_Dedem_Korkut_Alâ_Lisan-ı_Tâife-i_Oğuzân/Bay_bora_beg_oglı_bamsı_beyrek_boyını_beyân_eder"]},
+    {"keys":["egypt:isis"],"version":"埃及・小島上的寡婦","text":"伊西斯編了一場搶奪牛群的糾紛，賽特替寡婦的兒子說話，卻也說出了對自己不利的判詞。","source":["《切斯特・貝蒂紙草一號》〈荷魯斯與賽特之爭〉・Gardiner 英譯頁 18","https://chesterbeatty.ie/assets/uploads/2018/11/The-Library-of-A.-Chestera-Beatty-Description-of-a-Hieratic-Papyrus-with-a-Mythological-Story-Love-Songs-and-Other-Miscellaneous-Texts.pdf#page=25"]}
+  ]},
+  {"kind":"echo","title":"替人提親，媒人得親口保證什麼？","common":"使者要帶回婚事的答覆，卻得先承擔自己的風險。","difference":"老人能把聘禮交清，騎士的誓言卻沒有到期日。","sides":[
+    {"keys":["dede:dk_korkut"],"version":"烏古斯・跳蚤聘禮","text":"德德・科爾庫特接下千隻跳蚤的難題，還讓開條件的哥哥親自去挑。","source":["《科爾庫特之書》第3篇・土耳其文轉寫","https://tr.wikisource.org/wiki/Kitâb-ı_Dedem_Korkut_Alâ_Lisan-ı_Tâife-i_Oğuzân/Bay_bora_beg_oglı_bamsı_beyrek_boyını_beyân_eder"]},
+    {"keys":["nibelungen:nb_rudiger"],"version":"德意志・寡后的婚事","text":"呂迪格爾替匈王提親，答應日後為克里姆希爾德討回公道，眾人一同立誓。","source":["《尼伯龍根之歌》第20歌・Needler 英譯","https://www.gutenberg.org/cache/epub/7321/pg7321-images.html#A20"]}
+  ]},
+  {"kind":"echo","title":"久別重逢，哪件東西能讓兩人相認？","common":"滿屋的人都在看，只有兩個人知道物件的來歷。","difference":"一枚戒指跟著新娘走，一張婚床卻哪裡也搬不去。","sides":[
+    {"keys":["dede:dk_banu"],"version":"烏古斯・婚宴","text":"巴努・奇切克向陌生樂人露出手上的金戒指，送她戒指的人其實就在面前。","source":["《科爾庫特之書》第3篇・土耳其文轉寫","https://tr.wikisource.org/wiki/Kitâb-ı_Dedem_Korkut_Alâ_Lisan-ı_Tâife-i_Oğuzân/Bay_bora_beg_oglı_bamsı_beyrek_boyını_beyân_eder"]},
+    {"keys":["greek:penelope"],"version":"希臘・奧德賽","text":"潘妮洛普故意吩咐搬床，丈夫立刻說出床腳連著橄欖樹的祕密。","source":["荷馬《奧德賽》第 23 卷（Butler 英譯）","https://www.gutenberg.org/cache/epub/1727/pg1727-images.html#chap23"]}
+  ]},
+  {"kind":"echo","title":"不准孩子上陣，能把他留在安全的地方嗎？","common":"長輩安排少年留在後方，少年卻自己闖進了戰局。","difference":"一個急著照著父親的樣子衝鋒，一個帶回父親來不及學的兵法。","sides":[
+    {"keys":["dede:dk_uruz"],"version":"烏古斯・山頭觀戰","text":"烏魯茲領伙伴下山參戰，兵敗被俘，父親回到山上才發現他失蹤。","source":["《科爾庫特之書》第4篇・土耳其文轉寫","https://tr.wikisource.org/wiki/Kitâb-ı_Dedem_Korkut_Alâ_Lisan-ı_Tâife-i_Oğuzân/Kazan_Beg_oğlı_Uruz_Begüñ_tutsak_oldugı_beyân_eder"]},
+    {"keys":["yang:yj_zongbao"],"version":"華夏・楊家府演義","text":"楊宗保追著祖母出門，得遇擎天聖母，回來能指出天門陣的缺口。","source":["《楊家府世代忠勇通俗演義》第 26 回","https://zh.wikisource.org/wiki/楊家府世代忠勇通俗演義/26"]}
+  ]},
+  {"kind":"echo","title":"求婚的第三關，肯不肯聽新娘的主意？","common":"姑娘看著意中人接連受考驗，設法幫他完成難題。","difference":"一人害怕日後被取笑，另一人依計打造工具。","sides":[
+    {"keys":["dede:dk_kanturali"],"version":"烏古斯・公駝","text":"坎圖拉勒偏不肯照塞爾詹的主意去抓駝鼻，另用兩腳踢倒公駝。","source":["《科爾庫特之書》第6篇・土耳其文轉寫","https://tr.wikisource.org/wiki/Kitâb-ı_Dedem_Korkut_Alâ_Lisan-ı_Tâife-i_Oğuzân/Kañlı_oglı_kanturalı_boyını_beyân_eder"]},
+    {"keys":["kalevala:kv_ilmarinen"],"version":"芬蘭・冥河大魚","text":"伊爾瑪里寧接受姑娘指點，打造巨鷹捕魚，最後只能交出一顆魚頭。","source":["《卡勒瓦拉》第 19 歌・Crawford 英譯","https://www.gutenberg.org/files/5186/5186-h/5186-h.htm#chap19"]}
+  ]},
+  {"kind":"echo","title":"弓已拉開，有什麼理由不讓箭傷人？","common":"射手有本領命中，卻在放箭前顧慮起眼前那個人。","difference":"姑娘清楚對手是誰才拆箭頭，羅摩正因分不清兩人而不敢發箭。","sides":[
+    {"keys":["dede:dk_seljan"],"version":"烏古斯・去鏃","text":"塞爾詹・哈屯和未婚夫約定比箭，暗地裡先取下兩枚鐵鏃。","source":["《科爾庫特之書》第6篇・土耳其文轉寫","https://tr.wikisource.org/wiki/Kitâb-ı_Dedem_Korkut_Alâ_Lisan-ı_Tâife-i_Oğuzân/Kañlı_oglı_kanturalı_boyını_beyân_eder"]},
+    {"keys":["india:rama"],"version":"印度・猴王兄弟","text":"羅摩看見兩兄弟交手，兩人相貌太像，頭一回只好任由盟友敗退。","source":["《羅摩衍那》格里菲斯英譯・第一次決鬥","https://www.gutenberg.org/cache/epub/24869/pg24869-images.html#toc573"]}
+  ]},
+  {"kind":"echo","title":"兒子跨過關口，是為了救父還是追父？","common":"兒子得闖進陌生人的領地，過了守衛這一關，才能帶父親回家。","difference":"耶格涅克從小誤認父親已死，姆溫多追到地下找的卻是迫害自己的父親。","sides":[
+    {"keys":["dede:dk_yigenek"],"version":"烏古斯・救父","text":"耶格涅克趕在守將逃進城門時出劍，終於見到被囚的父親。","source":["《科爾庫特之書》第7篇・土耳其文轉寫","https://tr.wikisource.org/wiki/Kitâb-ı_Dedem_Korkut_Alâ_Lisan-ı_Tâife-i_Oğuzân/Kadılık_koca_oglı_yegenek_boyını_beyân_eder"]},
+    {"keys":["mwindo:mw_mwindo"],"version":"尼揚加・地下的追逐","text":"姆溫多闖入穆伊薩的領域，通過試煉，才把逃走的父親帶回地面。","source":["Arcana・尼揚加史詩的地下追逐與分治","https://arcana.asbn.jp/en/dr-congo/mwindo"]}
+  ]},
+  {"kind":"echo","title":"輪到下一戶交人，怎樣才能讓名單到此為止？","common":"為了讓其餘人活下去，共同體只得定期把年輕人送給怪物。","difference":"一群人跟巨人談妥每日的數量，另一座城得把人送過海去。","sides":[
+    {"keys":["dede:dk_tepegoz"],"version":"烏古斯・獨眼巨人","text":"特佩格茲每日索取兩人和五百隻羊。一位母親再度被點到，去向巴薩特求救。","source":["《科爾庫特之書》第8篇・土耳其文轉寫","https://tr.wikisource.org/wiki/Kitâb-ı_Dedem_Korkut_Alâ_Lisan-ı_Tâife-i_Oğuzân/Basat_depe_gözi_öldürdiği_toyı_beyân_eder"]},
+    {"keys":["greek:theseus"],"version":"希臘・克里特迷宮","text":"忒修斯加入雅典送往克里特的隊伍，進入迷宮，殺死彌諾陶洛斯。","source":["偽阿波羅多洛斯《書庫》摘要第一章","https://www.theoi.com/Text/ApollodorusE.html"]}
+  ]},
+  {"kind":"echo","title":"巨人的陷阱怎麼反過來制住了自己？","common":"危險的兵器還留在原地，闖進來的人卻改變了誰要承受它。","difference":"巴薩特先試劍再取劍，阿斯托爾福讓設網的人自己跑進網裡。","sides":[
+    {"keys":["dede:dk_basat"],"version":"烏古斯・洞中的劍","text":"巴薩特射斷鎖鏈，等利劍落地才握住劍柄，巨人死在自己的兵器下。","source":["《科爾庫特之書》第8篇・土耳其文轉寫","https://tr.wikisource.org/wiki/Kitâb-ı_Dedem_Korkut_Alâ_Lisan-ı_Tâife-i_Oğuzân/Basat_depe_gözi_öldürdiği_toyı_beyân_eder"]},
+    {"keys":["roland:rl_caligorante"],"version":"義大利・瘋狂奧蘭多","text":"卡利戈蘭特聽見號角，倉皇逃跑，捲進自己埋在沙裡的巨網。","source":["阿里奧斯托《瘋狂奧蘭多》第 15 歌・Rose 英譯","https://en.wikisource.org/wiki/Orlando_Furioso_(Rose)/Canto_15"]}
+  ]},
+  {"kind":"echo","title":"看見熟悉的盔甲，誰會以為老對手回來了？","common":"真正的主人留在後方，另一個人披著他的裝備出戰。","difference":"守將的兒子被識破後仍守住營地，借甲的朋友卻沒能活著回來。","sides":[
+    {"keys":["dede:dk_emren"],"version":"烏古斯・邊關","text":"埃姆倫騎父親的紅馬迎敵，近看才讓人發現守將換了人。","source":["《科爾庫特之書》第9篇・土耳其文轉寫","https://tr.wikisource.org/wiki/Kitâb-ı_Dedem_Korkut_Alâ_Lisan-ı_Tâife-i_Oğuzân/Begik_oglı_emrenüñ_boyını_beyân_eder"]},
+    {"keys":["greek:patroklos"],"version":"希臘・伊里亞德","text":"帕特羅克洛斯穿阿基里斯的鎧甲救船，敵軍一度以為那位英雄已重新參戰。","source":["荷馬《伊里亞德》第 16 卷・Butler 英譯","https://classics.mit.edu/Homer/iliad.16.xvi.html"]}
+  ]},
+  {"kind":"echo","title":"敵人就在面前，誰拿得到那把琴？","common":"一件樂器出現在即將交手的人之間，改變了武器的用處。","difference":"兄弟輪流彈唱而相認，另一把琴自己飛回主人手裡，還替他打開退路。","sides":[
+    {"keys":["dede:dk_kopuz"],"version":"烏古斯・兄弟相逢","text":"哥哥取琴喚醒弟弟，弟弟看在科普茲琴與歌者的情分上收劍，改用歌聲問來歷。","source":["《科爾庫特之書》第10篇・土耳其文轉寫","https://tr.wikisource.org/wiki/Kitâb-ı_Dedem_Korkut_Alâ_Lisan-ı_Tâife-i_Oğuzân/Öşün_koca_oglı_şegrek_boyını_beyân_eder"]},
+    {"keys":["celtic:dagda"],"version":"愛爾蘭・奪回豎琴","text":"達格達叫掛在敵廳牆上的琴飛過來，最後奏起睡曲，讓同伴平安脫身。","source":["《第二次莫伊圖拉戰役》・愛爾蘭科克大學 CELT","https://celt.ucc.ie/published/T300010.html"]}
+  ]},
+  {"kind":"echo","title":"人在敵人的地盤，開口先讓誰害怕？","common":"一方想拿對手取樂，問答幾句之間，局勢已經翻轉。","difference":"井下囚犯讓探訪者怕亡女受苦，雙胞胎卻先查清每個對手的名字。","sides":[
+    {"keys":["dede:dk_kazan"],"version":"烏古斯・井底的俘虜","text":"薩盧爾・卡贊自稱把亡人當坐騎，城主夫人急著把他從井底弄走。","source":["《科爾庫特之書》第11篇・土耳其文轉寫","https://tr.wikisource.org/wiki/Kitâb-ı_Dedem_Korkut_Alâ_Lisan-ı_Tâife-i_Oğuzân/Salur_kazan_tutsak_olup_oglı_uruz_çıkardugı_boyı_beyân_eder"]},
+    {"keys":["maya:my_hunahpu"],"version":"基切・冥府迎賓","text":"胡納普與兄弟派蚊子探聽名號，當面逐一問候，沒讓冥府領主看成笑話。","source":["Christenson 英譯《波波爾・烏》〈蚊子辨認冥府領主〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=146"]}
+  ]},
+  {"kind":"echo","title":"認出兒子的那一刻，第二劍還來得及攔嗎？","common":"父子在敵對陣營相遇，血已經流了，身分才說出口。","difference":"烏魯茲聽見父親呼喊，還能收劍。魯斯塔姆看清兒子的信物時，傷勢已無可挽回。","sides":[
+    {"keys":["dede:dk_uruz"],"version":"烏古斯・出城迎敵","text":"烏魯茲砍傷父親肩膀，聽到卡贊喊他兒子，立刻下馬親吻父親的手。","source":["《科爾庫特之書》第11篇・土耳其文轉寫","https://tr.wikisource.org/wiki/Kitâb-ı_Dedem_Korkut_Alâ_Lisan-ı_Tâife-i_Oğuzân/Salur_kazan_tutsak_olup_oglı_uruz_çıkardugı_boyı_beyân_eder"]},
+    {"keys":["rostam:rs_sohrab"],"version":"波斯・列王紀","text":"索赫拉布身負重傷，魯斯塔姆見到兒子臂上的信物，才明白自己刺中了誰。","source":["菲爾多西《列王紀》・齊默恩重述〈魯斯塔姆與索赫拉布〉","https://classics.mit.edu/Ferdowsi/kings.8.rustemsohrab.html"]}
+  ]},
+  {"kind":"echo","title":"說是來講和的，邀請裡藏了什麼？","common":"親屬之間送來好意十足的邀請，赴約的人卻走進了敵營。","difference":"一封口信把調停者變成被逼表態的人，另一封邀請還有人暗中送來警告。","sides":[
+    {"keys":["dede:dk_aruz"],"version":"烏古斯・內外決裂","text":"阿魯茲以講和為由叫來貝伊雷克，逼他背棄卡贊。客人拒絕，當場挨了一劍。","source":["《科爾庫特之書》第12篇・土耳其文轉寫","https://tr.wikisource.org/wiki/Kitâb-ı_Dedem_Korkut_Alâ_Lisan-ı_Tâife-i_Oğuzân/İç_oguza_taş_oguz_asî_olup_beyrek_öldügi_boyını_beyân_eder"]},
+    {"keys":["norse:gudrun"],"version":"北歐・沃爾松格薩迦","text":"古德露恩送出帶有警告的戒指和符文，兄弟還是接受了阿特利的邀請。","source":["《沃爾松格薩迦》第 34–36 章・Morris、Magnússon 英譯","https://www.gutenberg.org/cache/epub/1152/pg1152-images.html#link2HCH0034"]}
+  ]},
+  {"kind":"echo","title":"家人被扣在勝者手裡，誰去要人？","common":"兩名女子都得親自走到掌握家人生死的人面前。","difference":"常盤冒險把孩子帶回京，特洛伊公主則用身上的面紗贖出弟弟。","sides":[
+    {"keys":["yoshitsune:ys_tokiwa"],"version":"義經記・常盤返京","text":"常盤御前聽說母親受審，帶三名兒子回去。清盛把饒孩子性命繫在她順從自己的條件上。","source":["《義經記》卷一・常盤都落の事","https://ja.wikisource.org/wiki/義経記#常盤都落の事"]},
+    {"keys":["greek:hesione"],"version":"希臘・特洛伊陷落","text":"赫西俄涅選中弟弟，依赫拉克勒斯的條件解下面紗，完成贖買。","source":["偽阿波羅多洛斯《書庫》2.5.9、2.6.4・Frazer 英譯","https://www.theoi.com/Text/Apollodorus2.html#5"]}
+  ]},
+  {"kind":"echo","title":"沒有老師在場，少年對著誰練武？","common":"沒有人站在一旁指點，少年把想像中的人安放在林間。","difference":"樹木代表將來的敵手，泥像代表不收自己的老師。","sides":[
+    {"keys":["yoshitsune:ys_yoshitsune"],"version":"義經記・貴船","text":"年少的源義經替大樹安上仇人的名字，在夜裡拔刀劈砍。","source":["《義經記》卷一・牛若貴船詣の事","https://ja.wikisource.org/wiki/義経記#牛若貴船詣の事"]},
+    {"keys":["india:drona"],"version":"印度・林中學箭","text":"遭德羅納拒絕的少年塑出老師的泥像，在像前自行練箭。","source":["《摩訶婆羅多》初篇第 134 節・Ganguli 英譯","https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cxxxiv"]}
+  ]},
+  {"kind":"echo","title":"託人送信以前，先問一趟路有多遠","common":"偶遇的旅人知道一條常人難走的路，能把消息帶給遠方的親友。","difference":"一封信改成親自走一回，另一封信卻只有信使能送進去。","sides":[
+    {"keys":["yoshitsune:ys_kichiji"],"version":"義經記・離開鞍馬","text":"金賣吉次聽說少年想去信奧州，直接邀他同行，還願意沿途守夜。","source":["《義經記》卷一・遮那王殿鞍馬出の事","https://ja.wikisource.org/wiki/義経記#遮那王殿鞍馬出の事"]},
+    {"keys":["china:liuyi_scholar"],"version":"唐傳奇・柳毅傳","text":"柳毅照著牧羊女子的指示敲樹，進入洞庭水府，親手把信交給龍君。","source":["李朝威《柳毅傳》","https://zh.wikisource.org/zh-hant/柳毅傳"]}
+  ]},
+  {"kind":"echo","title":"打到一半，對手才發現自己看走了眼","common":"交鋒時一件衣物誤導了敵人的目光。","difference":"鏡宿的強盜以為眼前是女眷，波斯城外的騎士則沒料到盔下是位女子。","sides":[
+    {"keys":["yoshitsune:ys_yoshitsune"],"version":"義經記・鏡之宿","text":"源義經披著小袖，盜賊經過他身邊都沒在意。他回身拔刀時，眾人急忙散開。","source":["《義經記》卷二・鏡の宿吉次が宿に強盗の入る事","https://ja.wikisource.org/wiki/義経記#鏡の宿吉次が宿に強盗の入る事"]},
+    {"keys":["rostam:rs_gordafarid"],"version":"波斯・白堡","text":"戈爾達法里德把長髮塞進頭盔出戰。索赫拉布扯落頭盔，才看清對手。","source":["菲爾多西《列王紀》・齊默恩重述〈魯斯塔姆與索赫拉布〉","https://classics.mit.edu/Ferdowsi/kings.8.rustemsohrab.html"]}
+  ]},
+  {"kind":"echo","title":"長大了，名字該由誰來取？","common":"少年的身分要得到承認，得先有一個合適的名字。","difference":"義經自行改了排行，勒伊卻得讓誓言不予命名的母親親口說出來。","sides":[
+    {"keys":["yoshitsune:ys_yoshitsune"],"version":"義經記・熱田","text":"源義經不想和叔父同稱八郎，元服時越過一位，選了九郎。","source":["《義經記》卷二・遮那王殿元服の事","https://ja.wikisource.org/wiki/義経記#遮那王殿元服の事"]},
+    {"keys":["mabinogion:mb_lleu"],"version":"威爾斯・馬比諾吉昂","text":"母親看見少年一擊命中小鳥，脫口稱讚他的巧手，勒伊由此得名。","source":["格斯特《馬比諾吉昂》英譯〈馬斯〉","https://www.gutenberg.org/cache/epub/5160/pg5160-images.html#chap10"]}
+  ]},
+  {"kind":"echo","title":"陌生人一報家門，武器還用得上嗎？","common":"知道父祖輩的交往後，眼前佩刀帶弓的人有了新的身分。","difference":"上野的屋主認了主人，特洛伊城外的敵人則認出祖傳的賓客之誼。","sides":[
+    {"keys":["yoshitsune:ys_saburo"],"version":"義經記・借宿","text":"伊勢三郎帶著武器回家，聽清房客是義朝之子，拉住對方衣袖落淚。","source":["《義經記》卷二・伊勢三郎義経の臣下にはじめて成る事","https://ja.wikisource.org/wiki/義経記#伊勢三郎義経の臣下にはじめて成る事"]},
+    {"keys":["greek:diomedes"],"version":"希臘・陣前換甲","text":"狄俄墨得斯問出對方家世，兩人當場約定避開彼此，交換鎧甲。","source":["荷馬《伊里亞德》第 6 卷・Butler 英譯","https://classics.mit.edu/Homer/iliad.6.vi.html"]}
+  ]},
+  {"kind":"echo","title":"白天聽不見的本領，深夜怎麼學到？","common":"老師沒有在眾人面前傳授，求學的人另有進入祕密的門路。","difference":"義經靠法眼家人私下相助，悟空卻是看懂了老師給的暗示。","sides":[
+    {"keys":["yoshitsune:ys_yoshitsune"],"version":"義經記・兵書","text":"源義經得到法眼之女與幸壽前從庫中取出的書，日夜熟讀，趕在追兵到來前記下兵法。","source":["《義經記》卷二・義経鬼一法眼が所へ御出の事","https://ja.wikisource.org/wiki/義経記#義経鬼一法眼が所へ御出の事"]},
+    {"keys":["china:sun_wukong"],"version":"西遊記・後門","text":"孫悟空從戒尺敲下的三下聽出三更，半夜從後門進去見祖師。","source":["《西遊記》第2回〈悟徹菩提真妙理〉","https://zh.wikisource.org/zh-hant/西遊記/第002回"]}
+  ]},
+  {"kind":"echo","title":"父親不肯留下的孩子，姑母怎麼接住他？","common":"父親把男嬰視為威脅，願意留下他的親人是父親的姊妹。","difference":"一位當面說服兄長，另一位從河水送來的鼓裡救出孩子。","sides":[
+    {"keys":["yoshitsune:ys_benkei"],"version":"義經記・鬼若","text":"武藏坊弁慶生來就有牙齒，姑母引異國傳說求情，把他抱去京都。","source":["《義經記》卷三・弁慶生まるる事","https://ja.wikisource.org/wiki/義経記#弁慶生まるる事"]},
+    {"keys":["mwindo:mw_mwindo"],"version":"尼揚加・河上的鼓","text":"姆溫多被父親封進鼓裡，伊揚古拉聽見姪兒的聲音，終於替他打開了鼓。","source":["Biebuyck・姆溫多與尼揚加人的英雄敘事","https://danielbiebuyck.com/wp-content/uploads/2018/07/mwindo.pdf#page=11"]}
+  ]},
+  {"kind":"echo","title":"本想讓一個人出醜，為什麼整片屋舍都燒了？","common":"圍觀者把別人的身體當作羞辱的工具，受辱者卻把火引向周遭。","difference":"弁慶事後自己點火，哈奴曼直接利用敵人替他點著的尾巴。","sides":[
+    {"keys":["yoshitsune:ys_benkei"],"version":"義經記・書寫山","text":"武藏坊弁慶在水面看見臉上的墨字，衝突擴大，最後帶著火把沿山放火。","source":["《義經記》卷三・書写山炎上の事","https://ja.wikisource.org/wiki/義経記#書写山炎上の事"]},
+    {"keys":["india:hanuman"],"version":"印度・楞伽城","text":"哈奴曼跳上屋頂，讓燃燒的尾巴把火帶到城中各處。","source":["《羅摩衍那》美妙篇第54章","https://www.valmikiramayan.net/utf8/sundara/sarga54/sundara_54_prose.htm"]}
+  ]},
+  {"kind":"echo","title":"兩個人交手過後，還是敵人嗎？","common":"誰先動手，誰就得親眼見識對手的本領。交手結束時，兩人的關係也跟著改變。","difference":"弁慶認輸後奉對方為主。兩位史詩英雄交換禮物，回去仍各自為營。","sides":[
+    {"keys":["yoshitsune:ys_benkei"],"version":"義經記・清水寺","text":"武藏坊弁慶想贏走少年佩刀，被按在地上，答應往後跟隨對手。","source":["《義經記》卷三・弁慶義経に君臣の契約申す事","https://ja.wikisource.org/wiki/義経記#弁慶義経に君臣の契約申す事"]},
+    {"keys":["greek:aias"],"text":"天黑了，大埃阿斯和赫克托耳約定停戰，各自帶著對手送的禮物回營。","version":"希臘・陣前決鬥","source":["荷馬《伊里亞德》第 7 卷・Butler 英譯","https://classics.mit.edu/Homer/iliad.7.vii.html"]}
+  ]},
+  {"kind":"echo","title":"隔著一段距離，怎麼知道來人是兄弟？","common":"武裝的人不敢貿然靠近，先問姓名，最後卻相擁或落淚。","difference":"軍陣前有使者往返，城外的兩兄弟得自己輪流彈唱。","sides":[
+    {"keys":["yoshitsune:ys_yoritomo"],"version":"義經記・浮島原","text":"源賴朝看不出打白旗的騎隊從何而來，聽到回報，迎進帳中的卻是幼年離散的弟弟。","source":["《義經記》卷四・頼朝義経対面の事","https://ja.wikisource.org/wiki/義経記#頼朝義経対面の事"]},
+    {"keys":["dede:dk_segrek"],"version":"烏古斯・兄弟相認","text":"塞格雷克在城外醒來，和手持樂器的人對唱，認出自己要救的哥哥。","source":["《科爾庫特之書》第10篇・土耳其文轉寫","https://tr.wikisource.org/wiki/Kitâb-ı_Dedem_Korkut_Alâ_Lisan-ı_Tâife-i_Oğuzân/Öşün_koca_oglı_şegrek_boyını_beyân_eder"]}
+  ]},
+  {"kind":"echo","title":"當面說不成，誰能把申訴送到該聽的人耳邊？","common":"相隔兩地的人靠書信介入一場遲遲解決不了的爭議。","difference":"義經想要一次當面解釋的機會，眾神則得請冥界的國王表態。","sides":[
+    {"keys":["yoshitsune:ys_koshigoe"],"version":"義經記・申狀","text":"腰越狀請因幡守居中傳話，連寫數份誓書的義經依然進不了鎌倉。","source":["《義經記》卷四・腰越の申状の事","https://ja.wikisource.org/wiki/義経記#腰越の申状の事"]},
+    {"keys":["egypt:osiris"],"version":"埃及・荷魯斯與賽特之爭","text":"王位案久拖不決，眾神寫信給歐西里斯，死去的國王終於能為兒子答辯。","source":["《切斯特・貝蒂紙草一號》〈荷魯斯與賽特之爭〉・Gardiner 英譯頁 24","https://chesterbeatty.ie/assets/uploads/2018/11/The-Library-of-A.-Chestera-Beatty-Description-of-a-Hieratic-Papyrus-with-a-Mythological-Story-Love-Songs-and-Other-Miscellaneous-Texts.pdf#page=31"]}
+  ]},
+  {"kind":"echo","title":"誓言寫下或說出口，守衛能不能撤？","common":"宣誓使旁人以為暫時安全，一次襲擊卻很快道破承諾有多脆弱。","difference":"武僧自己違誓，特洛伊弓手則受女神慫恿破壞兩軍休戰。","sides":[
+    {"keys":["yoshitsune:ys_shozon"],"version":"義經記・夜襲","text":"土佐坊正尊親筆寫下起請文，當晚仍來行刺，被捕後再次見到自己的誓書。","source":["《義經記》卷四・土佐坊義経の討手に上る事","https://ja.wikisource.org/wiki/義経記#土佐坊義経の討手に上る事"]},
+    {"keys":["greek:athena"],"version":"希臘・伊里亞德","text":"雅典娜假扮戰士勸弓手放箭，原本約好休戰的兩軍再度開打。","source":["荷馬《伊里亞德》第 4 卷・Butler 英譯","https://classics.mit.edu/Homer/iliad.4.iv.html"]}
+  ]},
+  {"kind":"echo","title":"樹林深處傳來聲音，該循聲過去嗎？","common":"有人聽到呼喊，相信遠處正有人等著自己。","difference":"靜追著山谷送回的自己的聲音，林中另一聲呼救卻是刻意仿冒。","sides":[
+    {"keys":["yoshitsune:ys_shizuka"],"version":"義經記・吉野山","text":"靜御前聽見谷底有回音，幾度往返，只在雪地看見自己的腳印。","source":["《義經記》卷五・静吉野山に棄てらるる事","https://ja.wikisource.org/wiki/義経記#静吉野山に棄てらるる事"]},
+    {"keys":["india:rama"],"version":"印度・金鹿","text":"化成鹿的魔物臨死仿照羅摩的聲音呼救，把危險引向仍在林中等候的人。","source":["《羅摩衍那》森林篇第44章","https://www.valmikiramayan.net/utf8/aranya/sarga44/aranya_44_prose.htm"]}
+  ]},
+  {"kind":"echo","title":"主將不在，誰能穿上他的甲？","common":"讓敵軍以為主將仍在場，就能替同伴爭取時間。","difference":"忠信為了讓主公走得更遠，帕特羅克洛斯卻為了把敵軍從友軍船邊趕走。","sides":[
+    {"keys":["yoshitsune:ys_tadanobu"],"version":"義經記・吉野斷後","text":"佐藤忠信決意留下，把兄長的舊甲換成義經交給他的盔甲。","source":["《義經記》卷五・忠信吉野に留まる事","https://ja.wikisource.org/wiki/義経記#忠信吉野に留まる事"]},
+    {"keys":["greek:patroklos"],"version":"希臘・船邊救援","text":"帕特羅克洛斯借穿阿基里斯的甲上陣，暫時扭轉船邊戰況。","source":["荷馬《伊里亞德》第 16 卷・Butler 英譯","https://classics.mit.edu/Homer/iliad.16.xvi.html"]}
+  ]},
+  {"kind":"echo","title":"唱歌的人能在對手面前改變什麼？","common":"歌聲在敵意最深的時候響起，聽者再難照原本的意思行事。","difference":"靜讓追捕者聽見她依然思念誰，北方歌者卻真的改變了腳下的地面。","sides":[
+    {"keys":["yoshitsune:ys_shizuka"],"version":"義經記・八幡宮","text":"靜御前當著賴朝唱起吉野的白雪，讓一場應命的舞成了懷念義經的歌。","source":["《義經記》卷六・静若宮八幡宮へ参詣の事","https://ja.wikisource.org/wiki/義経記#静若宮八幡宮へ参詣の事"]},
+    {"keys":["kalevala:kv_vainamoinen"],"version":"芬蘭・鬥歌","text":"維納莫伊寧用歌聲改變挑戰者的裝備，又把他唱進沼澤裡。","source":["克勞福德英譯《卡勒瓦拉》第三歌〈鬥歌〉","https://www.gutenberg.org/cache/epub/5186/pg5186-images.html"]}
+  ]},
+  {"kind":"echo","title":"脫下衣物交出去，換回的是什麼？","common":"一件隨身的衣物在眾人面前充當了代價。","difference":"渡口的衣裳轉了一圈回到旅伴手裡，面紗卻換回失去自由的親人。","sides":[
+    {"keys":["yoshitsune:ys_benkei"],"version":"義經記・如意渡","text":"武藏坊弁慶用主母的衣服付船錢，船夫又把它送給剛挨打的義經。","source":["《義經記》卷七・如意の渡にて義経を弁慶打ち奉る事","https://ja.wikisource.org/wiki/義経記#如意の渡にて義経を弁慶打ち奉る事"]},
+    {"keys":["greek:hesione"],"version":"希臘・贖回弟弟","text":"赫西俄涅解下面紗贖回弟弟，少年後來以普里阿摩斯之名為人所知。","source":["偽阿波羅多洛斯《書庫》2.5.9、2.6.4・Frazer 英譯","https://www.theoi.com/Text/Apollodorus2.html#5"]}
+  ]},
+  {"kind":"echo","title":"中箭的老將為何遲遲沒有倒在地上？","common":"遍體的箭與異常的姿態，讓敵我雙方都要重新打量戰場上的人。","difference":"弁慶已死仍然站著，毗濕摩倒在箭上，還有意識吩咐人換枕頭。","sides":[
+    {"keys":["yoshitsune:ys_benkei"],"version":"義經記・衣川","text":"武藏坊弁慶以薙刀支地。馬匹碰倒他時，手裡的刀往前一揮，敵人竟又後退。","source":["《義經記》卷八・衣河合戦の事","https://ja.wikisource.org/wiki/義経記#衣河合戦の事"]},
+    {"keys":["india:bhishma"],"version":"印度・箭床","text":"毗濕摩身下是密集的箭，頭卻懸著。他請阿周那用三支箭托住自己的頭。","source":["《摩訶婆羅多》毗濕摩篇第 121 節・Ganguli 英譯","https://sacred-texts.com/book/the-mahabharata-book-6-bhishma-parva/section-cxxi"]}
+  ]},
+  {"kind":"echo","title":"山谷裡的號角，誰聽對了？","common":"吹號的人遠在視線之外，聽者必須憑聲音決定下一步。","difference":"郡長信的是號角原來的主人，查理曼得判斷羅蘭是否正陷於危難。","sides":[
+    {"keys":["robinhood:rh_guy"],"version":"英格蘭・馬皮武士","text":"吉斯伯恩的蓋伊已死，號角在羅賓漢手裡。郡長卻把那一聲聽成獵手報捷。","source":["柴爾德編《英格蘭與蘇格蘭通俗歌謠》第 118 首","https://www.gutenberg.org/cache/epub/62474/pg62474-images.html#c118"]},
+    {"keys":["roland:rl_roland"],"version":"法國・隆塞斯瓦耶斯","text":"羅蘭費盡氣力吹響象牙號角，遠方的國王聽見了，加尼隆卻一再勸他別回頭。","source":["《羅蘭之歌》牛津本，第 83–87、128–176 節，Scott Moncrieff 英譯","https://www.gutenberg.org/cache/epub/391/pg391-images.html"]}
+  ]},
+  {"kind":"echo","title":"門裡的人認出了他，接著呢？","common":"一個熟人就在門的另一邊。有人急著傳遞消息，忘不了的反倒是那扇門。","difference":"修士急著封住出路，報喜的使女卻高興得忘了讓人進來。","sides":[
+    {"keys":["robinhood:rh_monk"],"version":"英格蘭・教堂","text":"告發者修士在教堂裡認出羅賓漢，趕出去叫人封城，請郡長來抓他。","source":["柴爾德編《英格蘭與蘇格蘭通俗歌謠》第 119 首","https://www.gutenberg.org/cache/epub/62474/pg62474-images.html#c119"]},
+    {"keys":["angels:angels"],"version":"使徒行傳・彼得出獄","text":"天使帶彼得走出牢房。使女聽出他的聲音，跑去通知眾人，彼得還在門外敲門。","source":["《使徒行傳》第 12 章 第 1–19 節（KJV）","https://www.biblegateway.com/passage/?search=Acts+12&version=KJV"]}
+  ]},
+  {"kind":"echo","title":"看守的人只認王印，怎麼過關？","common":"一處城門、一處渡口，守在那裡的人都必須查驗王權的憑據。","difference":"小約翰帶著貨真價實的王印行騙，費里頓乾脆讓整支隊伍下水。","sides":[
+    {"keys":["robinhood:rh_john"],"version":"英格蘭・送信人","text":"小約翰拿國王給的印信去見郡長，本該押送囚犯的人反倒親手放走囚犯。","source":["柴爾德編《英格蘭與蘇格蘭通俗歌謠》第 119 首","https://www.gutenberg.org/cache/epub/62474/pg62474-images.html#c119"]},
+    {"keys":["persia:fereydun"],"version":"波斯・渡河","text":"費里頓借不到船，渡口的人只肯聽王命。他縱馬入河，軍隊跟著泅渡。","source":["菲爾多西《列王紀》・齊默恩重述〈古代諸王〉","https://classics.mit.edu/Ferdowsi/kings.1.shahsold.html"]}
+  ]},
+  {"kind":"echo","title":"要見仇人，先過他身邊那一關","common":"換了衣裳，再送一件東西給能帶路的人，原先進不去的地方就有了入口。","difference":"夫人回請陶匠吃飯，渡船人私收戒指，違背了眾神的禁令。","sides":[
+    {"keys":["robinhood:rh_sheriff"],"version":"英格蘭・五只陶罐","text":"諾丁漢郡長在飯桌上遇見的善射陶匠，正是他抓不到的羅賓漢。夫人剛收下客人的陶罐。","source":["柴爾德編《英格蘭與蘇格蘭通俗歌謠》第 121 首","https://www.gutenberg.org/cache/epub/62474/pg62474-images.html#c121"]},
+    {"keys":["egypt:isis"],"version":"埃及・河心島","text":"伊西斯化裝成老婦，拿金戒指打動船夫，登上審理王位爭議的島。","source":["《切斯特・貝蒂紙草一號》〈荷魯斯與賽特之爭〉・Gardiner 英譯頁 17","https://chesterbeatty.ie/assets/uploads/2018/11/The-Library-of-A.-Chestera-Beatty-Description-of-a-Hieratic-Papyrus-with-a-Mythological-Story-Love-Songs-and-Other-Miscellaneous-Texts.pdf#page=24"]}
+  ]},
+  {"kind":"echo","title":"牛羊和田地，該由誰守到最後？","common":"能守住一塊地方，是讓好漢承擔責任，也讓地方主人願意信任他的本領。","difference":"守田人先履行舊約才能離開，少年則主動接下一份新差事。","sides":[
+    {"keys":["robinhood:rh_robin"],"version":"英格蘭・韋克菲爾德","text":"羅賓漢想延攬守田人，對方卻要先等米迦勒節，做滿受雇的日子。","source":["柴爾德編《英格蘭與蘇格蘭通俗歌謠》第 124 首","https://www.gutenberg.org/cache/epub/62474/pg62474-images.html#c124"]},
+    {"keys":["ulster:ul_culann"],"version":"愛爾蘭・庫林的獵犬","text":"庫林失去了看守家園的猛犬，少年答應親自看守他的住處與牛群，直到新犬長大。","source":["Hull1910《阿爾斯特之犬》公版故事重述（非單一中世紀抄本）","https://www.gutenberg.org/cache/epub/52963/pg52963-images.html"]}
+  ]},
+  {"kind":"echo","title":"攔路的對手，怎麼和自己人有親？","common":"林中起了衝突，聽見對方的姓名，爭強鬥勝便有了另一種結局。","difference":"小約翰還沒動手就認親，怖軍則是使盡力氣後才得知對方身分。","sides":[
+    {"keys":["robinhood:rh_tanner"],"version":"英格蘭・橡木棍","text":"坦納・亞瑟打得羅賓漢認輸。小約翰本想再比一場，聽到名字便丟下棍子抱住親人。","source":["柴爾德編《英格蘭與蘇格蘭通俗歌謠》第 126 首","https://www.gutenberg.org/cache/epub/62474/pg62474-images.html#c126"]},
+    {"keys":["india:bhima"],"version":"印度・老猴的尾巴","text":"怖軍連路上老猴的尾巴都搬不動，才知道遇上同為風神之子的哈奴曼。","source":["《摩訶婆羅多》森林篇第 146 節・Ganguli 英譯","https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-cxlvi"]}
+  ]},
+  {"kind":"echo","title":"被派去捉他，怎麼先把工具交給他了？","common":"奉命出門的人把任務告訴陌生人，偏偏這位熱心的同行者就是追捕目標。","difference":"一個得等對方睡著才動手，一個請天上幫忙，讓對方甘心交換。","sides":[
+    {"keys":["robinhood:rh_robin"],"version":"英格蘭・補鍋匠","text":"羅賓漢陪補鍋匠進店喝酒。對方一覺醒來，拘票、錢和朋友全不見了。","source":["柴爾德編《英格蘭與蘇格蘭通俗歌謠》第 127 首","https://www.gutenberg.org/cache/epub/62474/pg62474-images.html#c127"]},
+    {"keys":["china:sun_wukong"],"version":"西遊記・平頂山","text":"孫悟空變成老道，表演把天空裝入葫蘆的本領，騙走小妖帶來收他的寶物。","source":["《西遊記》第33回","https://zh.wikisource.org/zh-hant/西遊記/第033回"]}
+  ]},
+  {"kind":"echo","title":"來找親人，為何先跟親人動起手來？","common":"長途跋涉找到的人已在眼前，雙方卻不知道該把武器收起來。","difference":"甘威爾先說母親和舅舅的關係，烏古斯兄弟則在琴聲和問答之間相認。","sides":[
+    {"keys":["robinhood:rh_scarlet"],"version":"英格蘭・林間相認","text":"威爾・斯卡雷特還自稱甘威爾時，跟舅舅交手見了血，才說起自己要找羅賓漢。","source":["柴爾德編《英格蘭與蘇格蘭通俗歌謠》第 128 首","https://www.gutenberg.org/cache/epub/62474/pg62474-images.html#c128"]},
+    {"keys":["dede:dk_segrek"],"version":"烏古斯・兄弟相認","text":"塞格雷克出發營救哥哥，到了敵營外，卻險些和被派來迎戰的哥哥自相殘殺。","source":["《科爾庫特之書》第10篇・土耳其文轉寫","https://tr.wikisource.org/wiki/Kitâb-ı_Dedem_Korkut_Alâ_Lisan-ı_Tâife-i_Oğuzân/Öşün_koca_oglı_şegrek_boyını_beyân_eder"]}
+  ]},
+  {"kind":"echo","title":"搶著分的綢緞，甘願換的金甲","common":"對手原本準備分個勝負，問清家世以後，財物怎麼分也跟著改變。","difference":"小販保住整包貨，兩名戰士則用價值懸殊的盔甲作為信物。","sides":[
+    {"keys":["robinhood:rh_john"],"version":"英格蘭・綠綢","text":"小約翰看上小販的貨，打不過又請主人出手。等姨表兄弟相認，大家一起去吃飯。","source":["柴爾德編《英格蘭與蘇格蘭通俗歌謠》第 132 首","https://www.gutenberg.org/cache/epub/62474/pg62474-images.html#c132"]},
+    {"keys":["greek:diomedes"],"version":"希臘・贈甲","text":"狄俄墨得斯聽出對手祖上與自家有賓主之誼，雙方約定避戰，互換盔甲。","source":["荷馬《伊里亞德》第 6 卷・Butler 英譯","https://classics.mit.edu/Homer/iliad.6.vi.html"]}
+  ]},
+  {"kind":"echo","title":"誰敢小看一個拿牧具的人？","common":"牧人不肯交出手裡的東西，武裝來客才知道他能一個人守住多少。","difference":"一場爭的是袋子和瓶子，另一場守的是主人整群的羊。","sides":[
+    {"keys":["robinhood:rh_robin"],"version":"英格蘭・牧羊鉤","text":"羅賓漢打輸後吹號求援，眼看小約翰也擋不住牧羊鉤，親口宣布牧人贏了賭注。","source":["柴爾德編《英格蘭與蘇格蘭通俗歌謠》第 135 首","https://www.gutenberg.org/cache/epub/62474/pg62474-images.html#c135"]},
+    {"keys":["dede:dk_karajuk"],"version":"烏古斯・投石索","text":"卡拉朱克牧人迎戰劫羊的敵兵，石頭用光，連羊也成了投石索裡的武器。","source":["《科爾庫特之書》第2篇・土耳其文轉寫","https://tr.wikisource.org/wiki/Kitâb-ı_Dedem_Korkut_Alâ_Lisan-ı_Tâife-i_Oğuzân/Salur_Kazanuñ_evi_yagmalandugı_boyı_beyan_eder"]}
+  ]},
+  {"kind":"echo","title":"箭已射中鹿，獵人的麻煩才剛開始","common":"獵物一倒，弓手原本以為理所當然的事便被推翻了。","difference":"少年遇到毀約的守林人，般度面對的是被射中者親口說出的詛咒。","sides":[
+    {"keys":["robinhood:rh_robin"],"version":"英格蘭・少年獵鹿","text":"十五歲的羅賓漢射倒公鹿，討不到約好的二十馬克，竟把箭轉向與他打賭的人。","source":["柴爾德編《英格蘭與蘇格蘭通俗歌謠》第 139 首","https://www.gutenberg.org/cache/epub/62474/pg62474-images.html#c139"]},
+    {"keys":["india:pandu"],"version":"印度・般度的狩獵","text":"般度射中化鹿的修行者。臨死的獵物開口，國王從此必須避開夫妻之愛。","source":["《摩訶婆羅多》初篇第 118 節・Ganguli 英譯","https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cxviii"]}
+  ]},
+  {"kind":"echo","title":"要救人，為什麼先去碰絞架？","common":"眾人盯著一場行刑，救人的關鍵卻掌握在能決定何時動手的那個人手裡。","difference":"英格蘭的救兵藏在山坡上，威爾斯的救援靠的是一再加碼的交換條件。","sides":[
+    {"keys":["robinhood:rh_robin"],"version":"英格蘭・老乞丐","text":"羅賓漢假扮劊子手，從斗篷掏出號角，召來弟兄救下獵鹿的三個兒子。","source":["柴爾德編《英格蘭與蘇格蘭通俗歌謠》第 140 首","https://www.gutenberg.org/cache/epub/62474/pg62474-images.html#c140"]},
+    {"keys":["mabinogion:mb_manawydan"],"version":"威爾斯・麥田裡的母鼠","text":"馬納維丹架起絞架，直到失蹤的親人平安回到面前，才肯放開手上的母鼠。","source":["格斯特英譯《馬比諾吉昂》第三支〈李爾之子馬納維丹〉","https://www.gutenberg.org/cache/epub/5160/pg5160-images.html"]}
+  ]},
+  {"kind":"echo","title":"金子藏在衣服裡，還是得排滿整張皮？","common":"錢和一層外衣連在一起，算到最後才知道原來漏了多少。","difference":"牆上響聲洩漏財物，水獺皮上一根露出的毛卻使眾神得再付一筆。","sides":[
+    {"keys":["robinhood:rh_john"],"version":"英格蘭・斗篷與袋子","text":"小約翰聽見金子撞牆，翻出斗篷裡的錢，再從袋裡找到第二筆。","source":["柴爾德編《英格蘭與蘇格蘭通俗歌謠》第 142 首","https://www.gutenberg.org/cache/epub/62474/pg62474-images.html#c142"]},
+    {"keys":["norse:loki"],"version":"北歐・水獺贖金","text":"洛基取來黃金填滿水獺皮，又得拿戒指遮住最後一根露出的鬍鬚。","source":["《沃爾松格薩迦》第 14 章・Morris、Magnússon 英譯","https://www.gutenberg.org/cache/epub/1152/pg1152-images.html#link2HCH0014"]}
+  ]},
+  {"kind":"echo","title":"把那件衣裳穿上，追兵會追誰？","common":"有人接過逃亡者身上的衣甲，讓追兵把時間花在錯的人身上。","difference":"老婦跟隨主教騎馬進林，武士卻得留在山裡迎戰。","sides":[
+    {"keys":["robinhood:rh_robin"],"version":"英格蘭・綠斗篷","text":"羅賓漢拿老婦的紡錘脫身。主教把穿綠斗篷的老婦扶上白馬，還以為抓到了逃犯。","source":["柴爾德編《英格蘭與蘇格蘭通俗歌謠》第 143 首","https://www.gutenberg.org/cache/epub/62474/pg62474-images.html#c143"]},
+    {"keys":["yoshitsune:ys_tadanobu"],"version":"義經記・吉野","text":"佐藤忠信換上義經的甲，留在吉野斷後，讓主公一行先行脫險。","source":["《義經記》卷五・忠信吉野に留まる事","https://ja.wikisource.org/wiki/義経記#忠信吉野に留まる事"]}
+  ]},
+  {"kind":"echo","title":"你剛才下的判決，輪到自己還算數嗎？","common":"有權做決定的人先對陌生人說出一套道理，才發現自己也被算了進去。","difference":"主教親耳聽見自己的話被還了回來，賽特則在一樁假想的家產案裡替對手說了話。","sides":[
+    {"keys":["robinhood:rh_bishop"],"version":"英格蘭・林間午宴","text":"赫里福德主教不肯寬恕偷獵者，等七十名弓手現身，換他求饒，得到的正是同一句答覆。","source":["柴爾德編《英格蘭與蘇格蘭通俗歌謠》第 144 首","https://www.gutenberg.org/cache/epub/62474/pg62474-images.html#c144"]},
+    {"keys":["egypt:set"],"version":"埃及・牧人的遺產","text":"賽特替寡婦的兒子力爭家產，伊西斯隨即點破這番話也適用於荷魯斯的繼承案。","source":["《切斯特・貝蒂紙草一號》〈荷魯斯與賽特之爭〉・Gardiner 英譯頁 18","https://chesterbeatty.ie/assets/uploads/2018/11/The-Library-of-A.-Chestera-Beatty-Description-of-a-Hieratic-Papyrus-with-a-Mythological-Story-Love-Songs-and-Other-Miscellaneous-Texts.pdf#page=25"]}
+  ]},
+  {"kind":"echo","title":"射中目標的人，怎麼可能還活著？","common":"場上站著據說早已死去的弓手，場邊的人從比試裡看出了端倪。","difference":"王后選好時機報出姓名，另一場比試的觀眾靠身手猜出來人。","sides":[
+    {"keys":["robinhood:rh_robin"],"version":"英格蘭・王后選手","text":"羅賓漢替王后贏下比試。國王答應眾人可以自由來去，才知道射手正是據說已死的好漢。","source":["柴爾德編《英格蘭與蘇格蘭通俗歌謠》第 145 首","https://www.gutenberg.org/cache/epub/62474/pg62474-images.html#c145"]},
+    {"keys":["india:arjuna"],"version":"印度・公主選婿","text":"阿周那混在婆羅門中出場，一舉射中標的。接著兄弟二人合力迎戰，黑天由此認出他們。","source":["《摩訶婆羅多》初篇第 191 節・Ganguli 英譯","https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-clxli"]}
+  ]},
+  {"kind":"echo","title":"追了那麼久，到底是誰該停步？","common":"追趕的人以為只要腳程夠快就能解決問題，停下來談話才聽見意外的答覆。","difference":"國王錯過上門求見的逃犯，追趕佛陀的人卻在路上改變了一生。","sides":[
+    {"keys":["robinhood:rh_robin"],"version":"英格蘭・追逐歌","text":"羅賓漢回王宮找國王，國王偏到森林找他，兩人繞了三星期仍見不到面。","source":["柴爾德編《英格蘭與蘇格蘭通俗歌謠》第 146 首","https://www.gutenberg.org/cache/epub/62474/pg62474-images.html#c146"]},
+    {"keys":["buddhism:angulimala"],"version":"佛教・林間相遇","text":"央掘魔羅追不上緩步的佛陀。佛陀說自己已不再傷害生命，仍未停步的是追趕他的人。","source":["《中部》86 經・央掘魔羅經","https://accesstoinsight.org/tipitaka/mn/mn.086.than.html"]}
+  ]},
+  {"kind":"echo","title":"上天真給了這麼多金子，能解決什麼？","common":"一筆看似能憑空得到的財富，讓人看見說話者對金錢的盤算。","difference":"修士藉禱告揭穿藏錢的謊話，佛陀則連讓山變成金子的提議也拒絕了。","sides":[
+    {"keys":["robinhood:rh_robin"],"version":"英格蘭・草地上的教士","text":"羅賓漢要兩名自稱身無分文的教士跪下求錢，禱告後搜身，草地上排出了五百枚金幣。","source":["柴爾德編《英格蘭與蘇格蘭通俗歌謠》第 147 首","https://www.gutenberg.org/cache/epub/62474/pg62474-images.html#c147"]},
+    {"keys":["buddhism:mara"],"version":"佛教・金山","text":"魔羅勸佛陀把雪山變成黃金。即使再添一座，仍填不滿一個人的欲望。","source":["巴利《相應部》SN 4.20・王權（Access to Insight）","https://www.accesstoinsight.org/tipitaka/sn/sn04/sn04.020.than.html"]}
+  ]},
+  {"kind":"echo","title":"船上最清醒的人，為什麼要人把他綁起來？","common":"海上將有危險，兩名好手主動請同船的人把自己牢牢綁在桅杆上。","difference":"弓手要穩住身體才能射準，船長預先防備的是自己聽見歌聲後下的命令。","sides":[
+    {"keys":["robinhood:rh_robin"],"version":"英格蘭・新手漁夫","text":"羅賓漢不懂怎麼掛餌，遇到海盜卻知道該怎麼在搖晃的船上站穩放箭。","source":["柴爾德編《英格蘭與蘇格蘭通俗歌謠》第 148 首","https://www.gutenberg.org/cache/epub/62474/pg62474-images.html#c148"]},
+    {"keys":["greek:odysseus"],"version":"希臘・塞壬","text":"奧德修斯吩咐船員把他綁好。聽見他喊著要鬆綁時，船員反而再加一層繩索。","source":["荷馬《奧德賽》第 12 卷（Butler 英譯）","https://www.gutenberg.org/cache/epub/1727/pg1727-images.html#chap12"]}
+  ]},
+  {"kind":"echo","title":"隔了這麼久，戀人要憑什麼相認？","common":"心愛的人近在眼前，熟悉的外表卻靠不住，一句話反而能讓兩人確信彼此的身分。","difference":"瑪麗安聽見熟悉的聲音便相信了，潘妮洛普要聽的是只有兩人熟知的祕密。","sides":[
+    {"keys":["robinhood:rh_marian"],"version":"英格蘭・林中交鋒","text":"瑪麗安穿著侍童的衣服與人對劍，聽到邀自己加入綠林的嗓音，才認出對方。","source":["柴爾德編《英格蘭與蘇格蘭通俗歌謠》第 150 首","https://www.gutenberg.org/cache/epub/62474/pg62474-images.html#c150"]},
+    {"keys":["greek:penelope"],"version":"希臘・婚床","text":"潘妮洛普吩咐搬動婚床。來人急著說明床柱就長在地上，她才肯擁抱丈夫。","source":["荷馬《奧德賽》第 23 卷（Butler 英譯）","https://www.gutenberg.org/cache/epub/1727/pg1727-images.html#chap23"]}
+  ]},
+  {"kind":"echo","title":"人還沒到，誰先替他看過這條路？","common":"出發以前就有人領受任務，沿路遇上的阻礙，成為日後能走下去的線索。","difference":"觀音從終點走向起點，摩西則得領著別人回到今天站立的山。","sides":[
+    {"keys":["china:guanyin_xiyou"],"version":"西遊記・東行","text":"觀音菩薩受命貼近山水察看路程，西行隊伍還沒成形，便先約好了沿途的幫手。","source":["《西遊記》第8回","https://zh.wikisource.org/zh-hant/西遊記/第008回"]},
+    {"keys":["angels:angel_yhwh"],"version":"出埃及記・荊棘中的火","text":"耶和華的使者從火中顯現。摩西領受帶人出埃及的使命，日後還要回到這座山。","source":["《出埃及記》第 3 章 第 1–22 節（KJV）","https://www.biblegateway.com/passage/?search=Exodus+3&version=KJV"]}
+  ]},
+  {"kind":"echo","title":"走到自己熟悉的地界盡頭，怎麼替旅人指路？","common":"這一段路上能幫忙的人，都知道自己無法一路把旅人送到終點。","difference":"獵人停在兩國交界，酒館女主人知道能渡海的船夫在哪裡。","sides":[
+    {"keys":["china:tangsanzang_xiyou"],"version":"西遊記・山界","text":"唐僧還想請劉伯欽往前送。獵戶解釋前面已是另一國，這時山下傳來了喊師父的聲音。","source":["《西遊記》第13回","https://zh.wikisource.org/zh-hant/西遊記/第013回"]},
+    {"keys":["mesopotamia:siduri"],"version":"兩河・海邊","text":"西杜莉聽完吉爾伽美什的遭遇，勸他去找能幫忙渡過死亡之水的船夫。","source":["《吉爾伽美什史詩》第 10 泥版（Kovacs 英譯）","https://www.ancienttexts.org/library/mesopotamian/gilgamesh/tab10.htm"]}
+  ]},
+  {"kind":"echo","title":"神力再大，頭上這件東西也拿不掉？","common":"一場危難過去，英雄頭上多了一件讓他疼痛、自己又沒辦法移除的東西。","difference":"一個是師父能主動收緊的箍，一個是決鬥時意外留下的碎片。","sides":[
+    {"keys":["china:sun_wukong"],"version":"西遊記・花帽","text":"孫悟空扯破帽子，還有一道金箍緊緊貼在頭上，拿鐵棒撬也無用。","source":["《西遊記》第14回","https://zh.wikisource.org/zh-hant/西遊記/第014回"]},
+    {"keys":["norse:hrungnir"],"version":"北歐・磨石","text":"赫朗格尼爾拋出的磨石碎裂，一片嵌進索爾頭中。治傷的人忘記咒詞，石片便留在那裡。","source":["斯諾里《散文埃達》・雷神與赫朗格尼爾（Anderson 英譯）","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html#poet_hrungner"]}
+  ]},
+  {"kind":"echo","title":"吃掉一匹馬，打死一條犬，之後誰來接班？","common":"動物原本承擔的工作忽然無人可做，最適合補位的竟是讓牠消失的那一位。","difference":"龍早有護送之約，少年卻是闖了禍以後才主動開出補償條件。","sides":[
+    {"keys":["china:bailongma_xiyou"],"version":"西遊記・鷹愁澗","text":"小龍吞掉取經人的坐騎，經觀音點化成了白龍馬，親自把長老馱向西天。","source":["《西遊記》第15回","https://zh.wikisource.org/zh-hant/西遊記/第015回"]},
+    {"keys":["ulster:ul_cu"],"version":"愛爾蘭・守門犬","text":"庫丘林打死猛犬，願意在幼犬長大以前親自守護鐵匠的家園。","source":["Hull1910《阿爾斯特之犬》公版故事重述（非單一中世紀抄本）","https://www.gutenberg.org/cache/epub/52963/pg52963-images.html"]}
+  ]},
+  {"kind":"echo","title":"把火送回敵人家，自己要保護的東西呢？","common":"對手想用火害人，反被對方借火燒了住處。大火一過，放火的人才想起還有別的責任。","difference":"行者護住了師父，卻丟了袈裟。哈奴曼擔心身在城裡的悉多也會遭殃。","sides":[
+    {"keys":["china:sun_wukong"],"version":"西遊記・禪院","text":"孫悟空借辟火罩遮住客房，再鼓風讓火勢反撲。鄰山熊怪趁亂取走寶衣。","source":["《西遊記》第16回","https://zh.wikisource.org/zh-hant/西遊記/第016回"]},
+    {"keys":["india:hanuman"],"version":"印度・楞伽城","text":"哈奴曼用燃燒的尾巴點燃城中屋舍，火勢蔓延後，才驚覺自己還沒確定悉多是否平安。","source":["《羅摩衍那》美妙篇第55章","https://www.valmikiramayan.net/utf8/sundara/sarga55/sundara_55_prose.htm"]}
+  ]},
+  {"kind":"echo","title":"賊已經抓到了，怎麼又替他找了份差事？","common":"主人追回失物之後，還看中了偷東西的對手身上的本領。","difference":"黑熊被帶往南海守山，偷走宴席的人則親口許諾補償效忠。","sides":[
+    {"keys":["china:guanyin_xiyou"],"version":"西遊記・黑風山","text":"觀音菩薩收回袈裟，攔住悟空的棒子，留下熊怪做守山大神。","source":["《西遊記》第17回","https://zh.wikisource.org/zh-hant/西遊記/第017回"]},
+    {"keys":["mabinogion:mb_lludd"],"version":"威爾斯・宮宴","text":"盧德守到偷走食物的巨人現身，親手制伏對方，又接受了他的效忠。","source":["格斯特英譯《馬比諾吉昂》〈盧德與勒維利斯〉","https://www.gutenberg.org/cache/epub/5160/pg5160-images.html"]}
+  ]},
+  {"kind":"echo","title":"新房裡，今晚誰在等誰？","common":"一樁婚事讓一家人日夜擔憂。有人事先想好辦法，專等不速之客走進房門。","difference":"高家的妖怪本身就是女婿，多俾亞面對的卻是專害新郎的魔物。","sides":[
+    {"keys":["china:bajie_xiyou"],"version":"西遊記・高老莊","text":"豬八戒回到後宅，以為見到翠蘭，聽他說出住處和底細的卻是悟空。","source":["《西遊記》第18回","https://zh.wikisource.org/zh-hant/西遊記/第018回"]},
+    {"keys":["demons:asmodeus"],"version":"多俾亞傳・新婚夜","text":"阿斯摩太遇到魚肝和魚心燒出的煙氣逃往埃及，拉斐爾趕上去把他綁住。","source":["《多俾亞傳》第八章","https://bible.usccb.org/bible/tobit/8"]}
+  ]},
+  {"kind":"echo","title":"誰知道怎麼讓逆風停下來？","common":"旅途上只要一陣強風，已在眼前的目的地就能變得不可企及。","difference":"悟空偷聽到了制風的辦法，船員卻親手放跑了收在袋裡的風。","sides":[
+    {"keys":["china:sun_wukong"],"version":"西遊記・黃風嶺","text":"孫悟空躲在梁上，從妖王自誇的話裡聽出一個能制服狂風的名字。","source":["《西遊記》第21回","https://zh.wikisource.org/zh-hant/西遊記/第021回"]},
+    {"keys":["greek:aiolos_wind"],"version":"希臘・浮島","text":"埃俄羅斯把妨礙歸航的風收好交給船長，船員以為袋中藏了財寶，打開一看，船又被吹回原處。","source":["荷馬《奧德賽》第 10 卷（Butler 英譯）","https://www.gutenberg.org/cache/epub/1727/pg1727-images.html#chap10"]}
+  ]},
+  {"kind":"echo","title":"過這條河，船上的東西為什麼只能用一次？","common":"面對凡人難渡的水域，渡水者得另備一批用過便不能再用的東西。","difference":"流沙河的渡具一靠岸便自行散去，死亡之水上的船夫則是一根接一根地失去長篙。","sides":[
+    {"keys":["china:wujing_xiyou"],"version":"西遊記・法船","text":"沙悟淨把九顆骷髏排在葫蘆四周。過了流沙河，骷髏化為陰風。","source":["《西遊記》第22回","https://zh.wikisource.org/zh-hant/西遊記/第022回"]},
+    {"keys":["mesopotamia:urshanabi"],"version":"兩河・死亡之水","text":"烏爾莎納比教吉爾伽美什輪流換篙，免得手碰著死亡之水。最後一根也有用完的時候。","source":["《吉爾伽美什史詩》第 10 泥版（Kovacs 英譯）","https://www.ancienttexts.org/library/mesopotamian/gilgamesh/tab10.htm"]}
+  ]},
+  {"kind":"echo","title":"婚事靠一場比試決定，誰看得見目標？","common":"求婚者得按女方家裡定的規矩，當眾完成一件非常難辦的事。","difference":"蒙眼抓人是試探出家人的決心，彎弓射靶的勝者卻真的能帶走公主。","sides":[
+    {"keys":["china:bajie_xiyou"],"version":"西遊記・撞天婚","text":"豬八戒蒙頭去捉三名女子，只聽見環珮聲，伸手卻撞上了門和牆。","source":["《西遊記》第23回","https://zh.wikisource.org/zh-hant/西遊記/第023回"]},
+    {"keys":["india:draupadi"],"version":"印度・選婿會","text":"德羅帕蒂的求婚者得為強弓上弦，隔著機關的小孔射中高處的目標。","source":["《摩訶婆羅多》初篇第 187 節・Ganguli 英譯","https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-clxxxvii"]}
+  ]},
+  {"kind":"echo","title":"宮廷裡會跳舞的那一位，原來也能作戰？","common":"敵人來到宮廷或國境時，平日藏起本領的人換了身分，終於有機會出手。","difference":"小龍借獻舞接近對手，阿周那則得離開舞蹈老師的身分，接過戰車上的弓。","sides":[
+    {"keys":["china:bailongma_xiyou"],"version":"西遊記・寶象國","text":"白龍馬變成宮娥，藉著舞劍的機會近身突襲黃袍怪，失手後帶傷回驛站。","source":["《西遊記》第30回","https://zh.wikisource.org/zh-hant/西遊記/第030回"]},
+    {"keys":["india:arjuna"],"version":"印度・毗羅吒國","text":"舞蹈老師追上臨陣怯戰的王子，要他改為駕車。準備親自迎敵的正是阿周那。","source":["《摩訶婆羅多》毗羅吒篇第 38 節・Ganguli 英譯","https://sacred-texts.com/book/the-mahabharata-book-4-virata-parva/section-xxxviii"]}
+  ]},
+  {"kind":"echo","title":"兩個人長得一樣，出什麼題才能驗明身分？","common":"眼睛可能受騙，真正相處過的人才知道該用哪一件往事來試探。","difference":"一邊得讓同伴挨痛，另一邊得故意下達一個不可能照辦的命令。","sides":[
+    {"keys":["china:bajie_xiyou"],"version":"西遊記・烏雞國","text":"豬八戒叫兩個師父各念一遍緊箍咒。悟空頭痛的時候，不會念咒的那一位就露了餡。","source":["《西遊記》第39回","https://zh.wikisource.org/zh-hant/西遊記/第039回"]},
+    {"keys":["greek:penelope"],"version":"希臘・臥室","text":"潘妮洛普吩咐人搬床，等丈夫說出那根無法移動的床柱，才確信眼前人的身分。","source":["荷馬《奧德賽》第 23 卷（Butler 英譯）","https://www.gutenberg.org/cache/epub/1727/pg1727-images.html#chap23"]}
+  ]},
+  {"kind":"echo","title":"水怪索取祭品，誰把孩子帶了回來？","common":"一方百姓受制於水裡的怪物，危險最後集中到被選出來犧牲的年輕人身上。","difference":"陳家孩子由兩個徒弟代坐供桌，特洛伊公主則要等路過的英雄同國王談定報酬。","sides":[
+    {"keys":["china:guanyin_xiyou"],"version":"西遊記・通天河","text":"觀音菩薩趕到河邊收走金魚。從前要年年獻童男童女的莊民，終於能留下自己的孩子。","source":["《西遊記》第49回","https://zh.wikisource.org/zh-hant/西遊記/第049回"]},
+    {"keys":["greek:hesione"],"version":"希臘・特洛伊","text":"赫西俄涅被交給海怪，赫拉克勒斯要求以神馬為酬，答應出手相救。","source":["偽阿波羅多洛斯《書庫》2.5.9、2.6.4・Frazer 英譯","https://www.theoi.com/Text/Apollodorus2.html#5"]}
+  ]},
+  {"kind":"echo","title":"越往裡走，手裡能倚靠的東西越少","common":"手上的寶物平日代表力量，遇上另一套規矩，卻只得一件件失去。","difference":"青牛可以從陣前奪兵器，冥界的守門人則奉命讓來訪者逐件卸下服飾。","sides":[
+    {"keys":["china:ruyi_staff"],"version":"西遊記・金兜洞","text":"如意金箍棒先被白圈套走，來支援的天兵也接連失去武器。","source":["《西遊記》第50回","https://zh.wikisource.org/zh-hant/西遊記/第050回"]},
+    {"keys":["mesopotamia:inanna"],"version":"兩河・冥界七門","text":"伊南娜走過七道門，先失去頭冠，接著連手裡的量杖與繩索也保不住，最後被褪去王袍。","source":["北卡羅來納大學威明頓分校藏教學文本《伊南娜下冥界》頁 3–5","https://people.uncw.edu/deagona/myth/Descent%20Of%20Inanna.pdf#page=3"]}
+  ]},
+  {"kind":"echo","title":"誰肯打開那個看來很有分量的包裹？","common":"重量和封裝都像真的，拿到手的人還得打開來看，才知道裡頭究竟值多少。","difference":"悟空一行被迫提早拆經，熙德的債主卻約好一年之內不能開箱。","sides":[
+    {"keys":["china:tangsanzang_xiyou"],"version":"西遊記・傳經","text":"唐僧的經包被捲上天，落下來的經卷攤開竟是白紙，師徒只好折回靈山。","source":["《西遊記》第98回","https://zh.wikisource.org/zh-hant/西遊記/第098回"]},
+    {"keys":["cid:cd_chests"],"version":"西班牙・布爾戈斯","text":"裝沙的抵押箱重得兩人幾乎抬不動，貸款人相信裡面裝的是逃亡者的財寶。","source":["《熙德之歌》第一歌・Rose 與 Bacon 英譯","https://www.gutenberg.org/cache/epub/6088/pg6088-images.html"]}
+  ]},
+  {"kind":"echo","title":"說好的事忘了，等候的人怎麼辦？","common":"有人一直等著對方兌現承諾，另一個人卻已經把那句話忘了。","difference":"唐僧為取經忙忘了，西格爾德卻喝下了別人特地準備的酒。","sides":[
+    {"keys":["china:tangsanzang_xiyou"],"version":"西遊記・回程","text":"唐僧沒替老黿打聽脫殼的日子，面對詢問久久無言，師徒和經書一起落水。","source":["《西遊記》第99回","https://zh.wikisource.org/zh-hant/西遊記/第099回"]},
+    {"keys":["norse:sigurd"],"version":"北歐・忘卻之酒","text":"西格爾德喝了王后給的酒，記不起曾經許諾的布倫希爾德，另娶了古德露恩。","source":["《沃爾松格薩迦》第 26 章・Morris、Magnússon 英譯","https://www.gutenberg.org/cache/epub/1152/pg1152-images.html#link2HCH0026"]}
   ]}
 ];
 </script>
 <script src="assets/portraits/illustrate.js"></script>
-<script src="assets/stories/catalog.js?v=113"></script>
+<script src="assets/stories/catalog.js?v=114"></script>
 <script>
 // 專屬 PNG 優先，其他節點由原始資料產生向量小像。
 const NODE_PORTRAITS = {
@@ -31821,7 +32101,7 @@ const atlas=document.getElementById('atlas'),atlasBody=document.getElementById('
 const atlasQuery=document.getElementById('atlasQuery'),atlasPage=document.getElementById('atlasPage'),atlasKind=document.getElementById('atlasKind');
 const atlasOpen=document.getElementById('atlasOpen');
 // 交匯按加入順序儲存；新一輪發布後，把起點設成前一版的交匯總數。
-const atlasRecentStart=1015;
+const atlasRecentStart=1085;
 const atlasRecent=document.getElementById('atlasRecent');
 let atlasMode='list', atlasFocus='';
 const atlasRows=CROSS_STORIES.map((story,i)=>({story,i,keys:story.sides.flatMap(s=>s.keys)}));

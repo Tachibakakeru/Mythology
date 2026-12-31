@@ -143,7 +143,7 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
   };
   const run=f=>evaluate('('+f.toString()+')()');
   const catalog=await evaluate('STORY_CATALOG');
-  assert.ok(catalog.length>=640);
+  assert.ok(catalog.length>=710);
   assert.ok(new Set(catalog.map(s=>s.page)).size>=36);
   assert.equal(new Set(catalog.map(s=>s.id)).size,catalog.length);
   assert.equal(new Set(catalog.map(s=>s.title)).size,catalog.length);
@@ -197,7 +197,10 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
         ['sealedbirth','火中誕生'],['mousearrow','鳴り鏑'],['silentcucumber','海鼠'],
         ['donkeywall','巴蘭'],['wheelrim','輪中套輪'],['knockagain','羅大'],
         ['cartparts','五蘊'],['oxdog','犬行'],['sevenhood','Mucalinda'],
-        ['firsttears','Khepera'],['goldenhawk','公主石碑'],['sparedays','歲外五日'],['houndschild','棄嬰']].every(([id,term])=>{
+        ['firsttears','Khepera'],['goldenhawk','公主石碑'],['sparedays','歲外五日'],['houndschild','棄嬰'],
+        ['rootcook','投石索'],['sleepingstrings','兄弟相認'],['ninthname','熱田'],['shorefan','如意渡'],
+        ['horsecoat','馬皮'],['marianvoice','瑪莉安'],['skullferry','流沙河'],
+        ['horsedance','白龍馬舞劍'],['blankbundle','無字真經'],['turtlepromise','曬經石']].every(([id,term])=>{
         q.value=term;q.dispatchEvent(new Event('input'));
         return document.querySelector('.book[href$="#'+id+'"]');
       });
