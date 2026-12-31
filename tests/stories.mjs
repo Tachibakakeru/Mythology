@@ -137,7 +137,7 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
   };
   const run=f=>evaluate('('+f.toString()+')()');
   const catalog=await evaluate('STORY_CATALOG');
-  assert.ok(catalog.length>=500);
+  assert.ok(catalog.length>=570);
   assert.ok(new Set(catalog.map(s=>s.page)).size>=36);
   assert.equal(new Set(catalog.map(s=>s.id)).size,catalog.length);
   assert.equal(new Set(catalog.map(s=>s.title)).size,catalog.length);
@@ -185,7 +185,9 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
         ['milkblessings','摩莉甘'],['conchholes','鵪鶉'],['twinstalks','美西螈'],
         ['quarrel','阿基里斯之怒'],['hydrafire','九頭蛇'],['wolftenth','狼皮'],['toeharp','萊茵河寶藏'],
         ['deevletters','書寫'],['clayarcher','Ekalavya'],['treebundles','毗羅吒'],['dogatgate','隨行之犬'],
-        ['splitfamilyname','木易'],['peachmanual','紅壘山'],['redlamps','通明殿救援']].every(([id,term])=>{
+        ['splitfamilyname','木易'],['peachmanual','紅壘山'],['redlamps','通明殿救援'],
+        ['ironpromise','胡蜂'],['metalvolume','金屬書匣'],['gugstairs','The Dream-Quest of Unknown Kadath'],
+        ['wrongshield','巴蘭'],['stonetrough','石槽']].every(([id,term])=>{
         q.value=term;q.dispatchEvent(new Event('input'));
         return document.querySelector('.book[href$="#'+id+'"]');
       });

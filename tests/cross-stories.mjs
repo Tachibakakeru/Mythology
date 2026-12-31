@@ -104,10 +104,10 @@ export async function checkCrossStories(){
   const ids=[...atlasBody.querySelectorAll('[data-story]')].map(b=>Number(b.dataset.story));
   check(latest.getAttribute('aria-pressed')==='true'&&ids.length===CROSS_STORIES.length-atlasRecentStart&&
     ids.every((v,i)=>v===atlasRecentStart+i)&&fits(),'latest stories');
-  input(atlasPage,'persia');
+  input(atlasPage,'kalevala');
   input(atlasKind,'echo');
-  input(atlasQuery,'連走獸也在哀悼');
-  check(one(atlasBody,'[data-to="persia:keyumars"]')&&one(atlasBody,'[data-to="greek:patroklos"]'),'latest combined filters');
+  input(atlasQuery,'河上的嬰兒');
+  check(one(atlasBody,'[data-to="kalevala:kv_kullervo"]')&&one(atlasBody,'[data-to="india:karna"]'),'latest combined filters');
   one(atlas,'[data-mode=map]').click();
   check(one(atlasBody,'.atlas-branch')&&latest.getAttribute('aria-pressed')==='true','latest map');
   one(atlas,'[data-mode=list]').click();
@@ -144,6 +144,9 @@ export async function checkCrossStories(){
   check(one(atlasBody,'[data-to="arthurian:sword_stone"]')&&one(atlasBody,'[data-to="norse:gram"]'),'swords on anvil');
   // A query may draw one term from each side. Both destinations must be on the same card.
   for(const [query,left,right] of [
+    ['墓園 厄科','cthulhu:randolph_carter','greek:echo'],
+    ['雙劍 索赫拉布','arthurian:dolorous_stroke','rostam:rs_sohrab'],
+    ['石槽 婚床','fianna:fn_oisin','greek:penelope'],
     ['舉杖 十字','yoshitsune:ys_beating','nibelungen:nb_cross'],
     ['木閣寨 五條橋','yang:yj_guiying','yoshitsune:ys_benkei'],
     ['戒指 堅果','gesar:gs_fox','norse:idunn'],
@@ -298,7 +301,7 @@ export async function checkCrossStories(){
       }
     }
   }
-  check(types.size===5&&titles.size>=945&&endpoints.size>=1321&&endpoints.size===crossIndex.size,'story coverage');
+  check(types.size===5&&titles.size>=1015&&endpoints.size>=1347&&endpoints.size===crossIndex.size,'story coverage');
   // India’s blind king and Buddhism’s guardian share a local ID. Only the king has this comparison.
   for(const page of ['india','buddhism']){
     openPantheon(page);openPanel(nodes.dhritarashtra);
