@@ -98,6 +98,9 @@ function checkArticle(){
   const links=[...document.querySelectorAll('.cast a')];
   const check=(ok,message)=>{if(!ok)errors.push(story.id+' '+message);};
   const body=STORY_CHAPTERS[story.id];
+  const refs=document.querySelectorAll('article footer a');
+  check(refs.length===body.sources.length&&body.sources.every(([,url],i)=>
+    refs[i].getAttribute('href')===url),'rendered sources');
   check(body.zh.length>=3&&body.zh.every(c=>c.length>1),'empty chapter');
   check(body.sources.length&&body.sources.every(([label,url])=>label&&/^https:\/\/\S+$/.test(url)),'source');
   check(document.documentElement.scrollWidth<=innerWidth,'overflow');
@@ -134,9 +137,10 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
   };
   const run=f=>evaluate('('+f.toString()+')()');
   const catalog=await evaluate('STORY_CATALOG');
-  assert.ok(catalog.length>=440);
+  assert.ok(catalog.length>=500);
   assert.ok(new Set(catalog.map(s=>s.page)).size>=36);
   assert.equal(new Set(catalog.map(s=>s.id)).size,catalog.length);
+  assert.equal(new Set(catalog.map(s=>s.title)).size,catalog.length);
   const panels=await run(checkPanels);
   console.log(panels);
   assert.deepEqual(panels.missing,[]);
@@ -179,7 +183,9 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
         ['firtrap','神磨'],['eatenbook','七雷'],['seventhvoice','兩位見證人'],
         ['skyash','女媧補天'],['fourblades','陷仙劍'],['ironcabinet','錦香亭'],['dippermirror','教誡羅睺羅經'],
         ['milkblessings','摩莉甘'],['conchholes','鵪鶉'],['twinstalks','美西螈'],
-        ['quarrel','阿基里斯之怒'],['hydrafire','九頭蛇'],['wolftenth','狼皮'],['toeharp','萊茵河寶藏']].every(([id,term])=>{
+        ['quarrel','阿基里斯之怒'],['hydrafire','九頭蛇'],['wolftenth','狼皮'],['toeharp','萊茵河寶藏'],
+        ['deevletters','書寫'],['clayarcher','Ekalavya'],['treebundles','毗羅吒'],['dogatgate','隨行之犬'],
+        ['splitfamilyname','木易'],['peachmanual','紅壘山'],['redlamps','通明殿救援']].every(([id,term])=>{
         q.value=term;q.dispatchEvent(new Event('input'));
         return document.querySelector('.book[href$="#'+id+'"]');
       });

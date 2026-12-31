@@ -104,10 +104,10 @@ export async function checkCrossStories(){
   const ids=[...atlasBody.querySelectorAll('[data-story]')].map(b=>Number(b.dataset.story));
   check(latest.getAttribute('aria-pressed')==='true'&&ids.length===CROSS_STORIES.length-atlasRecentStart&&
     ids.every((v,i)=>v===atlasRecentStart+i)&&fits(),'latest stories');
-  input(atlasPage,'greek');
+  input(atlasPage,'persia');
   input(atlasKind,'echo');
-  input(atlasQuery,'把奪走的東西還回去');
-  check(one(atlasBody,'[data-to="greek:agamemnon"]')&&one(atlasBody,'[data-to="cid:cd_trial"]'),'latest combined filters');
+  input(atlasQuery,'連走獸也在哀悼');
+  check(one(atlasBody,'[data-to="persia:keyumars"]')&&one(atlasBody,'[data-to="greek:patroklos"]'),'latest combined filters');
   one(atlas,'[data-mode=map]').click();
   check(one(atlasBody,'.atlas-branch')&&latest.getAttribute('aria-pressed')==='true','latest map');
   one(atlas,'[data-mode=list]').click();
@@ -194,12 +194,18 @@ export async function checkCrossStories(){
     check(items.some(item=>item&&one(item,'[data-to="'+right+'"]')),'cross-page query '+query);
   }
   one(atlas,'#atlasReset').click();
-  const titles=new Set();
-  for(const story of CROSS_STORIES){
+  const titles=new Set(),pairs=new Set();
+  for(const [index,story] of CROSS_STORIES.entries()){
     const title=crossText(story.title,false);
     const keys=story.sides.flatMap(s=>s.keys);
     check(!titles.has(title)&&story.kind in CROSS_KINDS,'title or kind '+title);
     titles.add(title);
+    // Check both directions, including every member of a multi-node comparison.
+    for(const left of story.sides[0].keys)for(const right of story.sides[1].keys){
+      const pair=[left,right].sort().join('|');
+      if(index>=atlasRecentStart&&story.kind==='echo')check(!pairs.has(pair),'repeated pair '+pair);
+      pairs.add(pair);
+    }
     check(story.sides.length===2&&new Set(keys).size===keys.length&&
       new Set(keys.map(k=>k.split(':')[0])).size===2,'ends '+title);
     const bilingual=keys.some(k=>/^(japan|yokai):/.test(k));
@@ -292,11 +298,11 @@ export async function checkCrossStories(){
       }
     }
   }
-  check(types.size===5&&titles.size>=885&&endpoints.size>=1306&&endpoints.size===crossIndex.size,'story coverage');
-  // Non-matches, including identical IDs belonging to different people.
+  check(types.size===5&&titles.size>=945&&endpoints.size>=1321&&endpoints.size===crossIndex.size,'story coverage');
+  // India’s blind king and Buddhism’s guardian share a local ID. Only the king has this comparison.
   for(const page of ['india','buddhism']){
     openPantheon(page);openPanel(nodes.dhritarashtra);
-    check(one(panel,'.cross-entry').hidden,'false match '+page);
+    check(one(panel,'.cross-entry').hidden===(page==='buddhism'),'dhritarashtra scope '+page);
   }
   openPantheon('angels');openPanel(nodes.azazel);
   check(!one(panel,'#p-counterpart').style.display&&one(panel,'.cross-entry').hidden,'existing counterpart');
