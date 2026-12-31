@@ -120,7 +120,7 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
   };
   const run=f=>evaluate('('+f.toString()+')()');
   const catalog=await evaluate('STORY_CATALOG');
-  assert.ok(catalog.length>=242);
+  assert.ok(catalog.length>=284);
   assert.ok(new Set(catalog.map(s=>s.page)).size>=36);
   assert.equal(new Set(catalog.map(s=>s.id)).size,catalog.length);
   const panels=await run(checkPanels);
@@ -158,7 +158,9 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
         ['cornsight','玉米造人'],['handwater','芬恩的手'],['pitmeal','比讓'],['twoapes','真假美猴王'],
         ['laurel','達芙妮'],['hoofletters','伊歐'],['olivebed','橄欖樹床'],['shortshaft','辛德里'],['thirdbird','烏鴉'],
         ['footwear','鞋履代政'],['herbpeak','生還草'],['adderpeace','蝰蛇'],['redpatch','獨眼弓手'],
-        ['kinspear','治療之井'],['doctornews','良醫喻']].every(([id,term])=>{
+        ['kinspear','治療之井'],['doctornews','良醫喻'],
+        ['falcondream','鷹夢'],['badgerbag','布袋'],['goldferry','金戒指'],['eightaches','肋骨'],
+        ['newday','Nowruz'],['horseprice','Rakhsh'],['lastsnow','暴雪']].every(([id,term])=>{
         q.value=term;q.dispatchEvent(new Event('input'));
         return document.querySelector('.book[href$="#'+id+'"]');
       });
