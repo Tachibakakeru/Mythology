@@ -120,7 +120,7 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
   };
   const run=f=>evaluate('('+f.toString()+')()');
   const catalog=await evaluate('STORY_CATALOG');
-  assert.ok(catalog.length>=328);
+  assert.ok(catalog.length>=384);
   assert.ok(new Set(catalog.map(s=>s.page)).size>=36);
   assert.equal(new Set(catalog.map(s=>s.id)).size,catalog.length);
   const panels=await run(checkPanels);
@@ -162,7 +162,9 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
         ['falcondream','鷹夢'],['badgerbag','布袋'],['goldferry','金戒指'],['eightaches','肋骨'],
         ['newday','Nowruz'],['horseprice','Rakhsh'],['lastsnow','暴雪'],
         ['goldensail','船葬'],['onehair','頭髮'],['lonetent','佯退'],['firepledge','攻堡'],
-        ['firtrap','神磨'],['eatenbook','七雷'],['seventhvoice','兩位見證人']].every(([id,term])=>{
+        ['firtrap','神磨'],['eatenbook','七雷'],['seventhvoice','兩位見證人'],
+        ['skyash','女媧補天'],['fourblades','陷仙劍'],['ironcabinet','錦香亭'],['dippermirror','教誡羅睺羅經'],
+        ['milkblessings','摩莉甘'],['conchholes','鵪鶉'],['twinstalks','美西螈']].every(([id,term])=>{
         q.value=term;q.dispatchEvent(new Event('input'));
         return document.querySelector('.book[href$="#'+id+'"]');
       });

@@ -1264,7 +1264,7 @@
   #japan #stage:not(.far) .node.scroll-side::after{left:auto;right:7px;}
   #japan #stage:not(.far) .node.scroll-side.has-cross:not(.blank)::before{left:auto;right:17px;}
 </style>
-<link rel="stylesheet" href="assets/motion.css?v=108">
+<link rel="stylesheet" href="assets/motion.css?v=109">
 </head>
 <body>
 
@@ -22619,11 +22619,235 @@ const CROSS_STORIES = [
   {"kind":"echo","title":"天空和地面，是把什麼拆開來做的？","common":"日常所見的大地與穹頂，原本竟同屬於一個完整的東西。","difference":"芬蘭歌裡是孵蛋時的一次意外，北歐敘事則由勝利的兄弟把巨人的身體逐一安排。","sides":[
     {"keys":["kalevala:kv_creation"],"version":"芬蘭・破裂的蛋殼","text":"水鳥的蛋從膝上跌落。蛋殼上下分開，金黃和銀白的部分在天空成了照明的日月。","source":["《卡勒瓦拉》第 1 歌・Crawford 英譯","https://www.gutenberg.org/files/5186/5186-h/5186-h.htm#chap01"]},
     {"keys":["norse:ymir"],"version":"北歐・尤彌爾的身軀","text":"奧丁兄弟殺死尤彌爾，以巨人的肉造地、血造海，又把頭骨高高架起作為天空。","source":["斯諾里《散文埃達》・冰火與世界的形成（Anderson 英譯）","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html#gylfe_IV"]}
+  ]},
+  {"kind":"echo","title":"大水退去，怎麼知道土地又能住人？","common":"大地能不能重新容納生命，得看水勢之外的細節。","difference":"女媧主動堵水安頓生靈，船上的倖存者則要靠鳥探查露出的陸地。","sides":[
+    {"keys":["china:reed_ash_lanming"],"version":"中國・女媧補天","text":"女媧聚起蘆灰攔水，水患平息，鳥獸與百姓才重新有了安身之地。","source":["《淮南子》〈覽冥訓〉","https://zh.wikisource.org/zh-hant/淮南子/覽冥訓"]},
+    {"keys":["mesopotamia:utnapishtim"],"version":"美索不達米亞・洪水倖存者","text":"烏特納皮什提姆放出不同的鳥，最後一隻烏鴉找到食物，不再返回船上。","source":["《吉爾伽美什史詩》第 11 泥版（Kovacs 英譯）","https://www.ancienttexts.org/library/mesopotamian/gilgamesh/tab11.htm"]}
+  ]},
+  {"kind":"echo","title":"天空太亮或太暗，地裡都長不出糧食","common":"日光多寡超出常態，地上的人便無法照常耕作或生活。","difference":"羿要對付同時出現的烈日，芬蘭的鐵匠卻忙著補造消失的日月。","sides":[
+    {"keys":["china:ten_suns"],"version":"中國・十日並出","text":"十個太陽同照，田間作物枯焦，帝堯派羿向天空射箭。","source":["《淮南子》〈本經訓〉","https://zh.wikisource.org/zh-hant/淮南子/本經訓"]},
+    {"keys":["kalevala:kv_ilmarinen"],"version":"芬蘭・鐵匠打造日月","text":"日月被藏起，伊爾瑪里寧造出金銀替身，掛到樹上卻照不亮大地。","source":["克勞福德英譯《卡勒瓦拉》第四十七、四十九歌〈日月重現〉","https://www.gutenberg.org/cache/epub/5186/pg5186-images.html"]}
+  ]},
+  {"kind":"echo","title":"身體倒下，山野留下了什麼？","common":"死者與草木的關係讓一處自然景觀成了辨認故事的線索。","difference":"一篇交代遺杖變林，另一篇讓不同藥草沿人體的位置生長。","sides":[
+    {"keys":["china:kuafu"],"version":"中國・夸父逐日","text":"追日者未抵大澤便渴死，丟下的手杖化為鄧林。","source":["《山海經》〈海外北經〉","https://zh.wikisource.org/zh-hant/山海經/海外北經"]},
+    {"keys":["celtic:miach"],"version":"愛爾蘭・米亞赫","text":"醫者米亞赫死後，墳上長出對應他身體各部位的藥草。","source":["科克大學 CELT《第二次莫伊圖拉戰役》原典英譯・努阿達療傷段","https://celt.ucc.ie/published/T300010.html"]}
+  ]},
+  {"kind":"echo","title":"失去孩子以後，水還在流","common":"悲傷被寫成一件能在自然界反覆看見、沒有結束時刻的事。","difference":"溺水的孩子化鳥去對付大海，失去兒女的母親化石後仍在流淚。","sides":[
+    {"keys":["china:jingwei"],"version":"中國・精衛","text":"炎帝之女溺死在東海，化作精衛，反覆從西山銜來木石。","source":["《山海經》〈北山經〉","https://zh.wikisource.org/zh-hant/山海經/北山經"]},
+    {"keys":["greek:niobe"],"version":"希臘羅馬・尼俄柏","text":"孩子接連死去，母親逐漸僵成石頭，山岩上仍不斷滲出淚水。","source":["奧維德《變形記》第 VI 卷第 II 則起（Riley 英譯）","https://www.gutenberg.org/cache/epub/21765/pg21765-images.html#bookVI_fableII"]}
+  ]},
+  {"kind":"echo","title":"治水之前，誰有權動用手上的東西？","common":"活命的需要迫在眉睫，眼前可以取用的東西卻屬於神明。","difference":"鯀自行拿土去堵洪水，海上船員則因飢餓宰殺神牛。","sides":[
+    {"keys":["china:xirang"],"version":"中國・息壤","text":"鯀未等帝命便取用息壤，治水救人的行動因此招來殺身之禍。","source":["《山海經》〈海內經〉","https://zh.wikisource.org/zh-hant/山海經/海內經"]},
+    {"keys":["greek:helios"],"version":"希臘・太陽神的牛群","text":"船員困在島上，違禁宰牛充飢。太陽神向眾神追討這筆損失。","source":["荷馬《奧德賽》第 12 卷（Butler 英譯）","https://www.gutenberg.org/cache/epub/1727/pg1727-images.html#chap12"]}
+  ]},
+  {"kind":"echo","title":"怪物消失，土地為何還不能住人？","common":"異物留下的痕跡改變了水土，危險比它本身存在得更久。","difference":"大禹另闢池地處理毒血，農場周圍則留下持續擴張的荒地。","sides":[
+    {"keys":["china:xiangliu"],"version":"中國・相柳","text":"相柳死後流出的血使土地無法種植，大禹屢次填補又下陷。","source":["《山海經》〈大荒北經〉","https://zh.wikisource.org/zh-hant/山海經/大荒北經"]},
+    {"keys":["cthulhu:colour_out_of_space"],"version":"洛夫克拉夫特・星之彩","text":"井底的異色離開農場後，荒蕪的灰地仍在，人也不敢飲用那裡的水。","source":["洛夫克拉夫特〈星之彩〉原文","https://www.hplovecraft.com/writings/texts/fiction/cs.aspx"]}
+  ]},
+  {"kind":"echo","title":"釣線下方牽動了多大的世界？","common":"海上看來平常的垂釣，鉤住的卻是與大地安危相連的巨物。","difference":"巨鼇被釣走使仙山失去支撐，巨蛇則因船上同伴割線回到海裡。","sides":[
+    {"keys":["china:ao_fifteen_liezi"],"version":"中國・海上五山","text":"龍伯巨人一竿帶走六隻負山巨鼇，兩座山漂遠沉沒。","source":["《列子》〈湯問篇〉","https://zh.wikisource.org/zh-hant/列子/湯問篇"]},
+    {"keys":["norse:jormungandr"],"version":"北歐・索爾出海","text":"雷神以牛頭為餌釣起環繞大地的巨蛇，希米爾驚恐之下切斷釣線。","source":["斯諾里《散文埃達》・索爾出海垂釣（Anderson 英譯）","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html#gylfe_XIV"]}
+  ]},
+  {"kind":"echo","title":"要搬走整座山，得花幾代人的力氣？","common":"面對一時無法排除的阻礙，兩個故事都把解法推到直接搬山。","difference":"愚公準備讓子孫接力，哈奴曼卻得在傷者等不起的當晚完成。","sides":[
+    {"keys":["china:yugong_liezi"],"version":"中國・愚公移山","text":"愚公盤算子孫可世代挖掘，最終天帝派來有力者移走兩山。","source":["《列子》〈湯問篇〉","https://zh.wikisource.org/zh-hant/列子/湯問篇"]},
+    {"keys":["india:hanuman"],"version":"印度・求取藥草","text":"哈奴曼找不出救人的藥草，索性把長著藥草的整座峰頂帶回。","source":["《羅摩衍那》戰爭篇第74章","https://www.valmikiramayan.net/utf8/yuddha/sarga74/yuddha_74_prose.htm"]}
+  ]},
+  {"kind":"echo","title":"織完最後一匹布，身分也就揭曉了","common":"精湛的手藝讓旁觀者終於看清，眼前的織者與神界有何關係。","difference":"織女奉命代人還債，阿剌克涅則堅持要以人身挑戰女神。","sides":[
+    {"keys":["china:dongyong_heavenly_weaver"],"version":"中國・董永","text":"女子十日織成百匹縑，離開主人家才說明天帝派她下凡的緣由。","source":["《搜神記》卷一・董永","https://zh.wikisource.org/zh-hant/搜神記/第01卷"]},
+    {"keys":["greek:arachne"],"version":"希臘羅馬・織布競賽","text":"阿剌克涅堅稱手藝出自自己，迫使化身老婦的雅典娜現身比試。","source":["奧維德《變形記》第六卷・織藝之爭，Riley 英譯","https://www.gutenberg.org/cache/epub/21765/pg21765-images.html"]}
+  ]},
+  {"kind":"echo","title":"王家許下婚賞，來領的人出乎意料","common":"一場危機中許下的回報，把王女的婚事和解除威脅的人綁在一起。","difference":"高辛氏事後才發現立功者是狗，珀耳修斯則在出手之前談好婚約。","sides":[
+    {"keys":["china:gaoxin_panhu"],"version":"中國・盤瓠","text":"高辛氏以女兒婚事懸賞，帶回敵將首級的盤瓠讓君王一時為難。","source":["《搜神記》卷十四・盤瓠","https://zh.wikisource.org/zh-hant/搜神記/第14卷"]},
+    {"keys":["greek:perseus"],"version":"希臘羅馬・海怪來襲","text":"珀耳修斯在岸前與王女的父母談妥，救下安德洛墨達便可娶她。","source":["奧維德《變形記》第 IV 卷第 X 則起（Riley 英譯）","https://www.gutenberg.org/cache/epub/21765/pg21765-images.html#bookIV_fableX"]}
+  ]},
+  {"kind":"echo","title":"隔著一大片水，怎麼讓家人相信口信？","common":"受困的女子把一件能證明身分的東西交給遠道而來的傳信人。","difference":"柳毅收到的是寫給娘家的信，哈奴曼帶回的是妻子交給丈夫的信物。","sides":[
+    {"keys":["china:dragon_letter_liuyi"],"version":"中國・柳毅傳書","text":"牧羊女子在路邊交出尺書，柳毅設法進入洞庭水府，讓龍君得知女兒受苦。","source":["李朝威《柳毅傳》","https://zh.wikisource.org/zh-hant/柳毅傳"]},
+    {"keys":["india:sita"],"version":"印度・悉多的髮珠","text":"悉多交出髮珠，又託哈奴曼說起夫妻間的舊事，讓羅摩認出消息的來源。","source":["蟻垤《羅摩衍那》美妙篇第三十八章・烏鴉與髮珠","https://www.valmikiramayan.net/utf8/sundara/sarga38/sundara_38_prose.htm"]}
+  ]},
+  {"kind":"echo","title":"宴席上當眾談婚事，恩情就能換成婚約嗎？","common":"完成一件大事的人被推上談婚事的位置，先前的恩情成了談判理由。","difference":"柳毅拒絕帶有威嚇的說媒，築城者則要求諸神兌現早先談妥的工錢。","sides":[
+    {"keys":["china:liuyi_scholar"],"version":"中國・柳毅拒婚","text":"錢塘君席間提親，柳毅不願讓救人的好意變成仗勢取得婚姻的手段。","source":["李朝威《柳毅傳》","https://zh.wikisource.org/zh-hant/柳毅傳"]},
+    {"keys":["norse:freyja"],"version":"北歐・神城工約","text":"工匠索取的報酬包括弗蕾亞。城牆快要完工，眾神才急著設法阻止。","source":["斯諾里《散文埃達》・奧丁的馬與城牆（Anderson 英譯）","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html#gylfe_XIII"]}
+  ]},
+  {"kind":"echo","title":"人不在眼前，一雙鞋能替誰作證？","common":"鞋履離開主人的腳，卻把一個不在場的人帶到了王權中心。","difference":"金履要找的是尚不知姓名的女子，木屐代表的是人人都認得的繼承人。","sides":[
+    {"keys":["china:yexian_gold_shoe"],"version":"中國・葉限","text":"遺失的金鞋輾轉送到國王手裡，能穿上它的葉限也因此被找出來。","source":["段成式《酉陽雜俎》續集卷一〈支諾皋上〉葉限","https://zh.wikisource.org/zh-hant/酉陽雜爼_(四庫全書本)/全覽"]},
+    {"keys":["india:bharata"],"version":"印度・攝政的婆羅多","text":"婆羅多奉羅摩的鞋履居尊位，以此表明真正的國王仍在森林。","source":["《羅摩衍那》阿踰陀篇第115章","https://www.valmikiramayan.net/utf8/ayodhya/sarga115/ayodhya_115_prose.htm"]}
+  ]},
+  {"kind":"echo","title":"封在地底的異類，誰把最後一層關上？","common":"一個人被限制在狹小空間內，沉重的建築或石頭把出路永久封住。","difference":"法海藉許宣之手降伏精怪，尼繆則使熟悉魔法的老師受困。","sides":[
+    {"keys":["china:bowl_white_snake"],"version":"中國・雷峰塔","text":"許宣把缽扣在白娘子身上，法海收伏她與青青，隨後在缽上砌塔。","source":["《警世通言》卷二十八〈白娘子永鎮雷峰塔〉","https://zh.wikisource.org/zh-hant/警世通言/第28卷"]},
+    {"keys":["arthurian:nimue"],"version":"亞瑟王傳說・尼繆","text":"尼繆誘梅林進入石下空間，再用學來的法術把他困在其中。","source":["馬洛里《亞瑟之死》上卷・梅林困於岩下","https://www.gutenberg.org/files/1251/1251-h/1251-h.htm#chap62"]}
+  ]},
+  {"kind":"echo","title":"佩劍的人走後，門口還剩下什麼保護？","common":"劍旁看來只為收納而設的物件，反而能在危急時刻保住性命。","difference":"劍囊能吞噬登門的妖物，劍鞘則護住佩戴者，使傷口不流血。","sides":[
+    {"keys":["china:xiaoqian_sword_bag"],"version":"中國・聶小倩","text":"燕赤霞留下的皮囊掛在門口，妖物伸手來撕，反被袋口吞下。","source":["蒲松齡《聊齋志異》〈聶小倩〉","https://zh.wikisource.org/zh-hant/聊齋志異/第02卷#聶小倩"]},
+    {"keys":["arthurian:scabbard"],"version":"亞瑟王傳說・湖中贈劍","text":"梅林問亞瑟劍與鞘何者更貴重，指出劍鞘才有保住鮮血的能力。","source":["馬洛里《亞瑟之死》上卷・湖中贈劍","https://www.gutenberg.org/files/1251/1251-h/1251-h.htm#chap25"]}
+  ]},
+  {"kind":"echo","title":"少了一顆心，還能不能讓人活過來？","common":"殘缺的身體需要補回關鍵的一部分，旁人得設法讓它重新跳動或生長。","difference":"陳氏意外吐出一顆心，米亞赫則讓原來的手臂重新與身體接合。","sides":[
+    {"keys":["china:chenwife_painted"],"version":"中國・陳氏救夫","text":"陳氏受盡折辱回到丈夫身邊，從口中吐出的心恰落進胸腔，王生恢復呼吸。","source":["蒲松齡《聊齋志異》〈畫皮〉","https://zh.wikisource.org/zh-hant/聊齋志異/第01卷#畫皮"]},
+    {"keys":["celtic:nuada"],"version":"愛爾蘭・努阿達","text":"銀製義手已能活動，米亞赫仍設法接回努阿達的肉手，使肌骨重新長合。","source":["科克大學 CELT《第二次莫伊圖拉戰役》原典英譯・努阿達療傷段","https://celt.ucc.ie/published/T300010.html"]}
+  ]},
+  {"kind":"echo","title":"一家招來海上大禍，誰要拿命去抵？","common":"海裡的勢力沿岸追索一家人的債，年輕一代被推到浪尖。","difference":"哪吒主動承擔自己闖的禍，安德洛墨達卻因母親誇口而被獻出去。","sides":[
+    {"keys":["china:nezha_self_sacrifice"],"version":"中國・哪吒還親","text":"四海龍王拿住李靖夫婦，哪吒要求釋放雙親，由自己一人償命。","source":["《封神演義》第13回","https://zh.wikisource.org/zh-hant/封神演義/卷013"]},
+    {"keys":["greek:andromeda"],"version":"希臘羅馬・海崖上的祭品","text":"母親與海中女神比美招來災禍，女兒被鎖在海崖等待海怪。","source":["奧維德《變形記》第 IV 卷第 X 則起（Riley 英譯）","https://www.gutenberg.org/cache/epub/21765/pg21765-images.html#bookIV_fableX"]}
+  ]},
+  {"kind":"echo","title":"做出一副人形，還缺什麼才能活？","common":"匠人或師父把材料一一組合成身體，再面對能否讓它活動的最後難關。","difference":"蓮身有哪吒的魂魄可以安放，黃金新娘卻一直無法回應造她的人。","sides":[
+    {"keys":["china:nezha_lotus_body"],"version":"中國・蓮花化身","text":"太乙真人用荷梗分作骨節，安置金丹，把哪吒的魂魄推進新身體。","source":["《封神演義》第14回","https://zh.wikisource.org/zh-hant/封神演義/卷014"]},
+    {"keys":["kalevala:kv_gold_bride"],"version":"芬蘭・黃金新娘","text":"伊爾瑪里寧打造出眼耳口鼻俱全的金像，身旁的伴侶始終沒有體溫。","source":["克勞福德英譯《卡勒瓦拉》第三十七歌〈黃金新娘〉","https://www.gutenberg.org/cache/epub/5186/pg5186-images.html"]}
+  ]},
+  {"kind":"echo","title":"假病要用活人的心，真病卻要報一場假喪","common":"兩方都用精心編造的病情或死訊，促使親近的人做出決定。","difference":"妲己藉此害死仇人，良醫卻盼不肯吃藥的孩子活下來。","sides":[
+    {"keys":["china:daji_fengshen"],"version":"中國・妲己索心","text":"妲己裝病，胡喜媚向紂王指明治病所需的七竅玲瓏心。","source":["《封神演義》第26回","https://zh.wikisource.org/zh-hant/封神演義/卷026"]},
+    {"keys":["buddhism:lotus_sutra"],"version":"佛教・良醫喻","text":"父親派人傳來自己的死訊，孩子們悲痛之餘恢復清醒，終於服下解藥。","source":["《妙法蓮華經》如來壽量品第16","https://www.nichirenlibrary.org/en/lsoc/Content/16"]}
+  ]},
+  {"kind":"echo","title":"再靈的護身物也有保不住的地方","common":"危險來臨前，得先弄清手裡那件寶物究竟能擋下什麼。","difference":"金錢降不住普通兵器，劍鞘防止失血的本領卻比劍本身更受梅林看重。","sides":[
+    {"keys":["china:falling_treasure_coin"],"version":"中國・武夷山鬥法","text":"落寶金錢連收兩件法寶，遇上當作兵器的鞭，卻沒能救下蕭升。","source":["《封神演義》第47回","https://zh.wikisource.org/zh-hant/封神演義/卷047"]},
+    {"keys":["arthurian:scabbard"],"version":"亞瑟王傳說・劍與鞘","text":"亞瑟選了劍，梅林提醒他佩著劍鞘就不會流血，得好好看守。","source":["馬洛里《亞瑟之死》上卷・湖中贈劍","https://www.gutenberg.org/files/1251/1251-h/1251-h.htm#chap25"]}
+  ]},
+  {"kind":"echo","title":"人在遠方，性命卻繫在眼前一件東西上","common":"不必碰到對方，只要毀壞與他相連的物件，就能傷及性命。","difference":"草人是對手為施術臨時製作，木柴卻從孩子出生起便由母親收藏。","sides":[
+    {"keys":["china:seven_arrows_book"],"version":"中國・釘頭七箭","text":"姜子牙向草人雙眼和心口放箭，另一座軍營裡的趙公明同時受害。","source":["《封神演義》第49回","https://zh.wikisource.org/zh-hant/封神演義/卷049"]},
+    {"keys":["greek:meleagros"],"version":"希臘羅馬・爐中木柴","text":"母親把曾從爐裡救出的木柴重新投進火中，墨勒阿革洛斯也隨之喪命。","source":["奧維德《變形記》第 VIII 卷第 IV 則起（Riley 英譯）","https://www.gutenberg.org/cache/epub/26073/pg26073-images.html#bookVIII_fableIV"]}
+  ]},
+  {"kind":"echo","title":"戰場上倒下的人，能靠什麼再站起來？","common":"援手趕到時，地上的人已經無法回應呼喚，救命的藥得另想辦法送到。","difference":"燃燈把丹藥化水灌服，哈奴曼帶回的藥草則讓眾多戰士聞香復甦。","sides":[
+    {"keys":["china:jifa_fengshen"],"version":"中國・紅沙陣","text":"武王在陣裡熬過百日，出了沙穴還得靠燃燈的丹藥才醒來。","source":["《封神演義》第51回","https://zh.wikisource.org/zh-hant/封神演義/卷051"]},
+    {"keys":["india:sanjivani"],"version":"印度・復甦的軍隊","text":"哈奴曼把山峰搬回戰場，藥草的氣味讓倒下的戰士重新起身。","source":["《羅摩衍那》戰爭篇第74章","https://www.valmikiramayan.net/utf8/yuddha/sarga74/yuddha_74_prose.htm"]}
+  ]},
+  {"kind":"echo","title":"落入敵陣之後，身上的本領一層層消失","common":"跨入對手掌管的地界，來者熟悉的力量就不再可靠。","difference":"黃河陣削去修行成果，冥界守門人則逐門收走女神佩戴的權力標誌。","sides":[
+    {"keys":["china:nine_turns_yellow_river"],"version":"中國・九曲黃河陣","text":"混元金斗收走迎戰的仙人，陣裡的十二仙失去多年修來的本領。","source":["《封神演義》第50回","https://zh.wikisource.org/zh-hant/封神演義/卷050"]},
+    {"keys":["mesopotamia:neti"],"version":"美索不達米亞・冥界七門","text":"涅提奉命逐門放行，每過一門便取走伊南娜身上的一件飾物或衣物。","source":["牛津大學 ETCSL 1.4.1・Inana’s descent to the nether world","https://etcsl.orinst.ox.ac.uk/section1/tr141.htm"]}
+  ]},
+  {"kind":"echo","title":"強敵還在，先讓他的武器離開原位","common":"要扭轉勝負，出手的人先得改變一件寶物握在誰手上。","difference":"誅仙陣要多人分門摘劍，婚宴上的雷神只等敵人把錘送進自己懷裡。","sides":[
+    {"keys":["china:zhuxian_four_swords"],"version":"中國・摘取四劍","text":"四位教主牽制通天，四名弟子同時入陣，各自從門上摘下一劍。","source":["《封神演義》第78回","https://zh.wikisource.org/zh-hant/封神演義/卷078"]},
+    {"keys":["norse:mjolnir"],"version":"北歐・婚宴上的雷錘","text":"巨人把失竊的錘放到新娘膝上祝婚，扮作新娘的索爾立刻奪回武器。","source":["《詩體埃達》〈索列姆之歌〉第 1–32 節，Bellows 英譯","https://en.wikisource.org/wiki/The_Poetic_Edda_%28tr._Bellows%29/Thrymskvitha"]}
+  ]},
+  {"kind":"echo","title":"拿一件天亮就露餡的東西換真寶貝","common":"交易達成的關鍵，在於讓對方當場看見一幅很有說服力的假象。","difference":"悟空借天庭遮光，格威迪恩則讓一群靠法術變出的牲畜暫時成真。","sides":[
+    {"keys":["china:nezha"],"version":"中國・假葫蘆裝天","text":"哪吒用皂旗遮天，兩個小妖相信葫蘆裝走了天空，交出真寶物。","source":["《西遊記》第33回","https://zh.wikisource.org/zh-hant/西遊記/第033回"]},
+    {"keys":["mabinogion:mb_gwydion"],"version":"威爾斯・交易來的豬","text":"格威迪恩用幻化的馬匹和獵犬換走豬群，必須趕在法術消失以前離開。","source":["格斯特《馬比諾吉昂》英譯〈馬斯〉","https://www.gutenberg.org/cache/epub/5160/pg5160-images.html#chap10"]}
+  ]},
+  {"kind":"echo","title":"真名和假名，哪一個能讓人受制？","common":"叫出一個名字，便能使平常無法捉住的對手落入掌握。","difference":"葫蘆只要對方答應，伊西斯要的卻是拉平日絕不肯透露的祕名。","sides":[
+    {"keys":["china:purple_gourd_xiyou"],"version":"中國・倒過來的姓名","text":"悟空改名者行孫，以為答應假名不要緊，照樣被收入紫金紅葫蘆。","source":["《西遊記》第34回","https://zh.wikisource.org/zh-hant/西遊記/第034回"]},
+    {"keys":["egypt:isis"],"version":"埃及・伊西斯與拉","text":"伊西斯讓中毒的拉說出藏在身體裡的真名，並未被他列出的眾多稱號打發。","source":["倫敦大學學院 Digital Egypt・Isis and Ra（都靈紙草書等）","https://www.ucl.ac.uk/museums-static/digitalegypt/literature/isisandra.html"]}
+  ]},
+  {"kind":"echo","title":"被人盯著做苦工，還能保住什麼？","common":"強者拿勞動和生計威脅平民，迫使旁觀者決定要不要插手。","difference":"車遲國的援手當場解放僧人，瑞士山民失去耕牛後還得相約結盟。","sides":[
+    {"keys":["china:enslaved_monks_chechi"],"version":"中國・車遲國役僧","text":"看守逼五百僧人拉車，悟空又分給他們毫毛，讓逃亡的人有辦法自保。","source":["《西遊記》第44回","https://zh.wikisource.org/zh-hant/西遊記/第044回"]},
+    {"keys":["tell:tl_melchthal"],"version":"瑞士・梅爾希塔爾","text":"官差要牽走一家賴以耕作的牛，兒子反抗離鄉，父親遭到報復。","source":["席勒《威廉・泰爾》Martin 英譯・第一幕第四場、第二幕第二場","https://www.gutenberg.org/files/6788/6788-h/6788-h.htm"]}
+  ]},
+  {"kind":"echo","title":"大雨已經落下，還要誰來作證？","common":"眾人親眼看見異象，仍有疑問要由現身的神明親口或親身回答。","difference":"龍王釐清降雨的功勞歸誰，火神則為遭到懷疑的悉多作證。","sides":[
+    {"keys":["china:dragon_kings"],"version":"中國・龍王現身","text":"國師爭說雨是自己求來的，悟空請四海龍王現身給國王看。","source":["《西遊記》第45回","https://zh.wikisource.org/zh-hant/西遊記/第045回"]},
+    {"keys":["india:agni"],"version":"印度・火中見證","text":"阿耆尼把安然無傷的悉多帶回來，當眾向羅摩證明她的清白。","source":["《羅摩衍那》戰爭篇第118章","https://www.valmikiramayan.net/utf8/yuddha/sarga118/yuddha_118_prose.htm"]}
+  ]},
+  {"kind":"echo","title":"頭被砍下來，為什麼還分不出勝負？","common":"對手有辦法讓斷頭重新接回去，戰鬥便轉向如何讓這本領失效。","difference":"悟空使黃狗叼走斷頭，阿斯托爾福得找出藏在頭髮裡的關鍵。","sides":[
+    {"keys":["china:tiger_power_chechi"],"version":"中國・虎力大仙","text":"虎力大仙呼喚頭顱時，黃狗已經把它銜走，身體再也接不回原來的頭。","source":["《西遊記》第46回","https://zh.wikisource.org/zh-hant/西遊記/第046回"]},
+    {"keys":["roland:rl_orrilo"],"version":"義大利・奧里洛","text":"奧里洛能接回斷肢和頭顱，騎士索性剃去頭髮，除掉那根維繫生命的毛髮。","source":["阿里奧斯托《瘋狂奧蘭多》第 15 歌・Rose 英譯","https://en.wikisource.org/wiki/Orlando_Furioso_(Rose)/Canto_15"]}
+  ]},
+  {"kind":"echo","title":"同伴喝下了什麼，怎麼連身體都變了？","common":"隊伍停下來歇腳喝水，接著便得有人去替變了樣的同伴尋找解方。","difference":"子母河自有使人懷孕的特性，喀耳刻則有意在飲食裡放藥。","sides":[
+    {"keys":["china:mother_child_river"],"version":"中國・渡河取水","text":"唐僧和八戒一同喝水有了身孕，悟空和沙僧得上山另取泉水。","source":["《西遊記》第53回","https://zh.wikisource.org/zh-hant/西遊記/第053回"]},
+    {"keys":["greek:kirke"],"version":"希臘・喀耳刻的招待","text":"同伴喝過調製的飲品便被變成豬，奧德修斯靠赫耳墨斯相助前去營救。","source":["荷馬《奧德賽》第 10 卷（Butler 英譯）","https://www.gutenberg.org/cache/epub/1727/pg1727-images.html#chap10"]}
+  ]},
+  {"kind":"echo","title":"婚事談妥了，為什麼還要等到最後一刻？","common":"表面答應婚事的人，暗地裡正等能讓局面翻轉的機會。","difference":"女國的計畫是趁送行脫身，威爾斯的婚宴則要使冒領婚約的人撤回要求。","sides":[
+    {"keys":["china:queen_women_kingdom"],"version":"中國・女王送行","text":"女王以為只要送走三個徒弟，唐僧便能留下，自己也陪著來到城外。","source":["《西遊記》第54回","https://zh.wikisource.org/zh-hant/西遊記/第054回"]},
+    {"keys":["mabinogion:mb_rhiannon"],"version":"威爾斯・瑞安儂的口袋","text":"瑞安儂讓求婚者等到約定的宴會，再與普伊爾合力設下口袋圈套。","source":["格斯特《馬比諾吉昂》英譯〈戴維德之主普伊爾〉","https://www.gutenberg.org/cache/epub/5160/pg5160-images.html#chap07"]}
+  ]},
+  {"kind":"echo","title":"對付滿天飛的怪物，何必先拔劍？","common":"真正能讓對手失去戰力的，是一個穿過整片場地的聲音。","difference":"公雞啼叫讓毒蠍現形喪命，騎士的號角則把搶食者一路趕離餐桌。","sides":[
+    {"keys":["china:mao_sun_official"],"version":"中國・昴日星官","text":"星官現出大公雞本相，一叫逼出原形，再叫便讓蠍子倒地。","source":["《西遊記》第55回","https://zh.wikisource.org/zh-hant/西遊記/第055回"]},
+    {"keys":["roland:rl_magic_horn"],"version":"義大利・阿斯托爾福","text":"騎士吹響讓聽者恐懼的號角，把盤旋奪食的哈耳庇厄逐出席間。","source":["阿里奧斯托《瘋狂奧蘭多》第 33 歌・Rose 英譯","https://en.wikisource.org/wiki/Orlando_Furioso_(Rose)/Canto_33"]}
+  ]},
+  {"kind":"echo","title":"鑽出一道小孔，竟能改變整個局面","common":"一處小到平常無人能過的洞口，恰好容得下變過身的來客。","difference":"悟空鑽破寶瓶是為了逃命，奧丁穿進山腹是為了取走深藏的酒。","sides":[
+    {"keys":["china:yin_yang_bottle_shituo"],"version":"中國・陰陽二氣瓶","text":"悟空把救命毫毛做成鑽具，鑽洩瓶中二氣，再化蟲從孔洞逃出。","source":["《西遊記》第75回","https://zh.wikisource.org/zh-hant/西遊記/第075回"]},
+    {"keys":["norse:odin"],"version":"北歐・山中詩蜜酒","text":"奧丁讓人鑽通山壁，化作蛇從小孔穿過，見到守酒的貢勒德。","source":["斯諾里《散文埃達》・詩歌的起源（Anderson 英譯）","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html#brage_IV"]}
+  ]},
+  {"kind":"echo","title":"一口吞下英雄，肚子裡怎麼反倒要開工？","common":"被吞下去的人在肚腹裡準備生火作業，主客立刻換了位置。","difference":"悟空用開伙的威脅逼青獅讓路，芬蘭歌者用打鐵的動靜逼巨人交出咒詞。","sides":[
+    {"keys":["china:green_lion_shituo"],"version":"中國・青獅","text":"青獅聽見悟空在肚裡盤算如何支鍋，接著又被折騰得求他快走。","source":["《西遊記》第75回","https://zh.wikisource.org/zh-hant/西遊記/第075回"]},
+    {"keys":["kalevala:kv_vipunen"],"version":"芬蘭・維普寧","text":"巨人吞下維納莫伊寧，對方在腹中架起鐵匠鋪，迫使他唱出需要的詞句。","source":["克勞福德英譯《卡勒瓦拉》第十六、十七歌〈尋找失落的詞〉","https://www.gutenberg.org/cache/epub/5186/pg5186-images.html"]}
+  ]},
+  {"kind":"echo","title":"被關在深處的人，怎麼讓外面知道還活著？","common":"囚徒被藏在看不見的地方，救援者得先找到一個可以確信的訊號。","difference":"悟空聽見鐵櫃裡的哭聲，瑪妮傑卻先聽見坑底的人笑了出來。","sides":[
+    {"keys":["china:tangsanzang_xiyou"],"version":"中國・錦香亭","text":"眾口一詞說唐僧已死，悟空循佛祖指點找到鐵櫃，才聽見師父哭泣。","source":["《西遊記》第77回","https://zh.wikisource.org/zh-hant/西遊記/第077回"]},
+    {"keys":["rostam:rs_bijan"],"version":"波斯・比詹受困","text":"比詹在送下坑的食物中發現救援的線索，忍不住笑出聲，引得瑪妮傑追問。","source":["費爾多西《列王紀》齊默恩英譯第十三篇〈比詹與瑪妮傑〉","https://classics.mit.edu/Ferdowsi/kings.13.byzunmanijeh.html"]}
+  ]},
+  {"kind":"echo","title":"有人願意把首位讓出來，為何受邀者不肯坐上去？","common":"當一個團體願把領導位置交出，受邀的人卻還有別的責任或追求。","difference":"求道者仍在找解脫之路，戰士則決定先輔佐年少的繼承人。","sides":[
+    {"keys":["buddhism:siddhartha"],"version":"佛教・訪師求道","text":"修到老師所傳的最高境界，求道者仍未找到離苦之路，兩度離開願意讓位的師門。","source":["巴利《中部 26》〈聖求經〉・Access to Insight 英譯","https://www.accesstoinsight.org/tipitaka/mn/mn.026.than.html"]},
+    {"keys":["beowulf:bw_beowulf"],"version":"盎格魯撒克遜・貝奧武夫","text":"王后願把王權交給貝奧武夫，他選擇支持年幼的赫阿德雷德。","source":["《貝奧武夫》Gummere 英譯・第XXXI至XXXII節","https://www.gutenberg.org/files/981/981-h/981-h.htm"]}
+  ]},
+  {"kind":"echo","title":"把食物推開，就離目標更近了嗎？","common":"修行者與赴天庭的人都要判斷，眼前的食物究竟該不該吃。","difference":"恢復飲食使求道者有力氣繼續修行，拒食卻使阿達帕錯失另一種生命。","sides":[
+    {"keys":["buddhism:five_ascetics"],"version":"佛教・五位同伴離去","text":"五比丘看見求道者重新吃飯，認定他放棄精進，沒有留下看見後來的成道。","source":["巴利《中部 36》〈薩遮迦大經〉・Access to Insight 英譯","https://www.accesstoinsight.org/tipitaka/mn/mn.036.than.html"]},
+    {"keys":["mesopotamia:adapa"],"version":"美索不達米亞・天庭賜食","text":"阿達帕記住恩基的警告，拒絕面前的食物和水，沒有接受天神給的生命。","source":["世界歷史百科〈阿達帕神話〉・泥板譯文與異讀","https://www.worldhistory.org/article/216/the-myth-of-adapa/"]}
+  ]},
+  {"kind":"echo","title":"人眼究竟適合看清多少？","common":"神明俯察人間，發現能看清多少直接影響人和神之間的距離。","difference":"梵天請佛陀留意有能力理解的人，基切造物者則收窄初人的視野。","sides":[
+    {"keys":["buddhism:brahma_sahampati"],"version":"佛教・勸請說法","text":"梵天提醒佛陀，世間仍有人眼中塵土很少，值得給他們一次聽聞的機會。","source":["巴利《中部 26》〈聖求經〉・Access to Insight 英譯","https://www.accesstoinsight.org/tipitaka/mn/mn.026.than.html"]},
+    {"keys":["maya:my_vision_limit"],"version":"基切・第一代玉米人","text":"最初的人目光能越過遠方，造物者向他們眼前吹霧，使視野受到限制。","source":["Christenson 英譯《波波爾・烏》〈玉米人的創造與視力的界限〉","https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=179"]}
+  ]},
+  {"kind":"echo","title":"明明已約好，見面時為何改了主意？","common":"幾個人事先議定如何行事，真正面對來者時，當下的反應卻蓋過了約定。","difference":"鹿野苑的舊友出於敬意起身，亞瑟王兩軍則因看見刀光而互相攻擊。","sides":[
+    {"keys":["buddhism:five_ascetics"],"version":"佛教・鹿野苑重逢","text":"五比丘約好只留空位，見到昔日同伴走近，卻有人接衣缽，有人備水。","source":["巴利《中部 26》〈聖求經〉・Access to Insight 英譯","https://www.accesstoinsight.org/tipitaka/mn/mn.026.than.html"]},
+    {"keys":["arthurian:camlann"],"version":"亞瑟王傳說・休戰會面","text":"為除蛇而拔出的劍被兩軍當成開戰訊號，剛談好的停戰隨即破裂。","source":["馬洛里《亞瑟之死》下卷・蝰蛇與決戰","https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#chap256"]}
+  ]},
+  {"kind":"echo","title":"要靠什麼提醒自己，別讓眼前的念頭作主？","common":"兩種練習都讓人預先想好，衝動升起時該由誰來把關。","difference":"羅睺羅要在行動前後自省，奧德修斯把制止自己的權力交給船員。","sides":[
+    {"keys":["buddhism:rahula"],"version":"佛教・以鏡自照","text":"佛陀用鏡子提醒羅睺羅，做事之前、進行中和完成後都要察看有無傷害。","source":["巴利《中部 61》〈教誡羅睺羅經〉・Access to Insight 英譯","https://www.accesstoinsight.org/tipitaka/mn/mn.061.than.html"]},
+    {"keys":["greek:odysseus"],"version":"希臘・塞壬之歌","text":"船長預見自己聽歌會失去判斷力，先吩咐船員聽到求救反而要加緊綁繩。","source":["荷馬《奧德賽》第 12 卷（Butler 英譯）","https://www.gutenberg.org/cache/epub/1727/pg1727-images.html#chap12"]}
+  ]},
+  {"kind":"echo","title":"有人口渴，取水的人為何一再折返？","common":"水明明就在附近，能不能送到需要的人嘴邊卻拖到了第三次。","difference":"阿難顧慮溪水混濁，芬恩則始終被舊日的怨恨牽制。","sides":[
+    {"keys":["buddhism:ananda"],"version":"佛教・旅途取水","text":"阿難兩度提議改往清河，第三次受託前去，發現車輪攪濁的溪水已經澄清。","source":["巴利《長部 16》〈大般涅槃經〉・Access to Insight 英譯","https://www.accesstoinsight.org/tipitaka/dn/dn.16.1-6.vaji.html"]},
+    {"keys":["fianna:fn_fionn"],"version":"愛爾蘭・芬恩掌中的水","text":"芬恩兩次任水從手中流掉，等他終於送水回來，迪爾姆德已等不及了。","source":["格雷戈里夫人《眾神與戰士》第七卷第八章〈本布爾本的野豬〉","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm"]}
+  ]},
+  {"kind":"echo","title":"人已到生命盡頭，為何還要再見一人？","common":"最後的時刻仍有人能靠近，聽見當事人非說不可的話。","difference":"佛陀讓陌生訪客進來求教，貝奧武夫則把身後的託付交給留守的戰士。","sides":[
+    {"keys":["buddhism:ananda"],"version":"佛教・樹林裡的請求","text":"阿難怕老師太累而婉拒來客，佛陀親自開口，讓須跋陀羅獲得問法的機會。","source":["巴利《長部 16》〈大般涅槃經〉・Access to Insight 英譯","https://www.accesstoinsight.org/tipitaka/dn/dn.16.1-6.vaji.html"]},
+    {"keys":["beowulf:bw_wiglaf"],"version":"盎格魯撒克遜・屠龍之後","text":"維格拉夫留在重傷的國王身邊，帶來寶物，也聽見國王對身後墓丘的交代。","source":["《貝奧武夫》第三十一至四十三節・龍穴、遺命與葬禮","https://www.gutenberg.org/files/981/981-h/981-h.htm"]}
+  ]},
+  {"kind":"echo","title":"火葬過後，後來的人要到哪裡記得他？","common":"送別一個重要人物的最後一步，是把記憶安放在能夠重訪的地方。","difference":"舍利分送各地建塔，英雄的墓丘則高踞一處，成了海上能望見的地標。","sides":[
+    {"keys":["buddhism:kushinagar"],"version":"佛教・拘尸那羅","text":"多方為舍利起爭執，最後同意均分八份，讓各地都能建塔供奉。","source":["巴利《長部 16》〈大般涅槃經〉・Access to Insight 英譯","https://www.accesstoinsight.org/tipitaka/dn/dn.16.1-6.vaji.html"]},
+    {"keys":["beowulf:bw_funeral"],"version":"盎格魯撒克遜・海岬墓丘","text":"族人焚化貝奧武夫的遺體，在海岸高處築起行船者能遠望的墓丘。","source":["《貝奧武夫》第三十一至四十三節・龍穴、遺命與葬禮","https://www.gutenberg.org/files/981/981-h/981-h.htm"]}
+  ]},
+  {"kind":"echo","title":"災禍還沒發生，先知眼中已經有了顏色","common":"預告把未來的死亡化成一幅看得見的景象，聽者卻不願照單全收。","difference":"女王拿軍情質疑先知，少女則想靠遠離愛情避開夢的預兆。","sides":[
+    {"keys":["ulster:ul_fedelma"],"version":"愛爾蘭・遠征前夕","text":"費德爾姆一再看見血染軍陣，梅芙列出敵軍不能出戰的理由，要她重看。","source":["《奪牛長征記》IV 節・Dunn 英譯","https://www.gutenberg.org/cache/epub/16464/pg16464-images.html"]},
+    {"keys":["nibelungen:nb_worms_story"],"version":"德意志・王女的鷹夢","text":"獵鷹被兩隻鷹撕裂，母親解作未來伴侶遭難，克里姆希爾德決心不嫁。","source":["《尼伯龍根之歌》第1歌・Needler 英譯","https://www.gutenberg.org/cache/epub/7321/pg7321-images.html#A1"]}
+  ]},
+  {"kind":"echo","title":"路邊立著一樣東西，過路人就得照做嗎？","common":"為行人設下的規矩附著在尋常物件上，考驗誰敢從它旁邊走過。","difference":"枝環要敵軍重現一道難題，柱上的帽子則要求路人行禮服從。","sides":[
+    {"keys":["ulster:ul_fergus"],"version":"愛爾蘭・立石上的枝環","text":"弗格斯讀出枝環上的文字，發現立下挑戰的徒弟還明令禁止他代勞。","source":["《奪牛長征記》VI 節・Dunn 英譯","https://www.gutenberg.org/cache/epub/16464/pg16464-images.html"]},
+    {"keys":["tell:tl_hat"],"version":"瑞士・柱上的帽子","text":"總督要眾人向帽子行禮，泰爾經過時沒有照做，引來射蘋果的懲罰。","source":["席勒劇作《威廉・泰爾》第三幕第三場、第四幕第一與第三場，Theodore Martin 英譯","https://www.gutenberg.org/files/6788/6788-h/6788-h.htm"]}
+  ]},
+  {"kind":"echo","title":"先知道會付出什麼，還要選擇這份榮耀嗎？","common":"兩位英雄都在行動以前聽見警告，知道自己的選擇會讓性命更危險。","difference":"少年願以短命換留名，迦爾納則不肯因求贈者別有打算就破壞施捨的聲譽。","sides":[
+    {"keys":["ulster:ul_cathbad"],"version":"愛爾蘭・卡斯巴的占言","text":"卡斯巴說當天持兵的少年將名留後世卻短命，庫丘林聽清代價仍向國王要武器。","source":["《奪牛長征記》VIIb 節・Dunn 英譯","https://www.gutenberg.org/cache/epub/16464/pg16464-images.html"]},
+    {"keys":["india:surya"],"version":"印度・太陽神託夢","text":"蘇利耶預告因陀羅會喬裝求取護甲，勸兒子別把天生的防護交出去。","source":["《摩訶婆羅多》森林篇第三百節・太陽神的勸告","https://www.wisdomlib.org/hinduism/book/the-mahabharata-mohan/d/doc7583.html"]}
+  ]},
+  {"kind":"echo","title":"戰士凱旋，怎麼還要旁人來解救？","common":"迎戰結束以後，勝者的身體仍被剛才的交鋒困住，得靠別人介入。","difference":"庫丘林體內的戰怒要靠冷水平息，索爾卻被倒下的巨人壓在地上。","sides":[
+    {"keys":["ulster:ul_cu"],"version":"愛爾蘭・少年回城","text":"眾人趁少年轉頭把他抱下車，接連換了三桶水才讓他冷靜下來。","source":["《奪牛長征記》VIIb 節・Dunn 英譯","https://www.gutenberg.org/cache/epub/16464/pg16464-images.html"]},
+    {"keys":["norse:magni"],"version":"北歐・瑪格尼抬腿","text":"巨人已死，大腿卻壓得索爾起不了身，年幼的瑪格尼趕來將它移開。","source":["斯諾里《散文埃達》・雷神與赫朗格尼爾（Anderson 英譯）","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html#poet_hrungner"]}
+  ]},
+  {"kind":"echo","title":"敵人的祝福，怎麼靠一句脫口而出的話拿到？","common":"求助者掩去身分，引導本來最不願意幫忙的人自己說出那句話。","difference":"老婦藉道謝換得傷癒，鞋匠則引出一句稱讚，好讓孩子有名字。","sides":[
+    {"keys":["celtic:morrigan"],"version":"愛爾蘭・摩莉甘的牛奶","text":"摩莉甘扮成擠奶婦人，讓口渴的庫丘林三次祝福她，治好他造成的傷。","source":["《奪牛長征記》XIVb、XV、XVIa 節・Dunn 英譯","https://www.gutenberg.org/cache/epub/16464/pg16464-images.html"]},
+    {"keys":["mabinogion:mb_arianrhod"],"version":"威爾斯・阿里安蘿德","text":"母親曾說只有自己能替孩子取名，卻在看見他的好身手時無意間說出名字。","source":["格斯特《馬比諾吉昂》英譯〈馬斯〉","https://www.gutenberg.org/cache/epub/5160/pg5160-images.html#chap10"]}
+  ]},
+  {"kind":"echo","title":"英雄終於睡著了，現在輪到誰守夜？","common":"戰士一閉上眼睛，平常陪在他身邊的存在便得接下警戒和戰鬥。","difference":"盧訶明說要讓兒子睡足三夜，拉赫什卻得自行決定要不要叫醒主人。","sides":[
+    {"keys":["ulster:ul_lugh"],"version":"愛爾蘭・父親接防","text":"盧訶替庫丘林查看傷口、敷上草藥，許諾在兒子熟睡時抵擋大軍。","source":["《奪牛長征記》XVII、XVIIa 節・Dunn 英譯","https://www.gutenberg.org/cache/epub/16464/pg16464-images.html"]},
+    {"keys":["rostam:rs_rakhsh"],"version":"波斯・旅途遇獅","text":"魯斯塔姆入睡後，獅子來襲，戰馬拉赫什獨自迎戰，沒有先喚醒騎士。","source":["菲爾多西《列王紀》・進軍馬贊德蘭，Helen Zimmern 英文改寫","https://classics.mit.edu/Ferdowsi/kings.6.marchintomazinderan.html"]}
+  ]},
+  {"kind":"echo","title":"開戰以前，能不能先還對方一份人情？","common":"兩軍之間還有師徒或賓主的舊情，當眾履行它可能立刻削弱己方戰力。","difference":"弗格斯依約率部後退，呂迪格爾卻把自己的防護送給即將交手的對方。","sides":[
+    {"keys":["ulster:ul_fergus"],"version":"愛爾蘭・兩次退讓","text":"庫丘林曾在老師只有木劍時讓他取勝，決戰中弗格斯便以退兵回報。","source":["《奪牛長征記》XIX、XXVIIa 節・Dunn 英譯","https://www.gutenberg.org/cache/epub/16464/pg16464-images.html"]},
+    {"keys":["nibelungen:nb_shield"],"version":"德意志・臨陣贈盾","text":"哈根請求一面好盾，呂迪格爾在即將刀兵相向時仍答應這份請求。","source":["《尼伯龍根之歌》第三十七歌・呂迪格爾的抉擇與贈盾","https://www.gutenberg.org/cache/epub/7321/pg7321-images.html"]}
+  ]},
+  {"kind":"echo","title":"一副身體，怎麼在山川之間留下痕跡？","common":"故事把沿途的山石河流與身體的不同部位放在一起，讓人循著地貌認出巨大的死者。","difference":"棕牛的歸途替原有的渡口和溪水命名，尤彌爾的身體則直接化成了大地。","sides":[
+    {"keys":["ulster:ul_finnbull"],"version":"愛爾蘭・白角牛的殘骸","text":"棕牛角上掛著對手的殘骸，沿途落下的肩胛與肝臟等部位成了地名的來歷。","source":["《奪牛長征記》XXVIII、XXIX 節・Dunn 英譯","https://www.gutenberg.org/cache/epub/16464/pg16464-images.html"]},
+    {"keys":["norse:ymir"],"version":"北歐・尤彌爾","text":"諸神用巨人的血造海，骨頭造山，牙齒和碎骨則成了地面的石塊。","source":["斯諾里《散文埃達》・冰火與世界的形成（Anderson 英譯）","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html#gylfe_IV"]}
+  ]},
+  {"kind":"echo","title":"大水退去後，神怎麼知道還有人活著？","common":"躲過災難的人重新生火，從地上升起的氣味或煙霧立刻傳到神明那裡。","difference":"夫妻烤魚的煙招來問罪，洪水倖存者的祭品香氣卻吸引眾神聚集。","sides":[
+    {"keys":["aztec:az_tezcatlipoca"],"version":"墨西加・燻黑天空的炊煙","text":"特斯卡特利波卡看見人間生火，下來責問躲進空樹避難的塔塔和妮妮。","source":["《太陽傳說》・墨西哥國立自治大學版","https://historicas.unam.mx/publicaciones/publicadigital/libros/000/000_04_03_LeyendaSoles.pdf#page=3"]},
+    {"keys":["mesopotamia:utnapishtim"],"version":"美索不達米亞・山上的獻祭","text":"烏特納皮什提姆脫險後在山上獻祭，眾神聞到香氣，紛紛圍了過來。","source":["《吉爾伽美什史詩》第 11 泥版（Kovacs 英譯）","https://www.ancienttexts.org/library/mesopotamian/gilgamesh/tab11.htm"]}
+  ]},
+  {"kind":"echo","title":"重造人類，需要什麼樣的骨頭？","common":"一場世界災難過後，人類的新身體都來自比自己更早存在的骨。","difference":"羽蛇神背回死者的真骨，希臘夫妻則要猜出神諭裡母親的骨指的是石頭。","sides":[
+    {"keys":["aztec:az_bones"],"version":"墨西加・冥界取骨","text":"羽蛇神重新收攏被鵪鶉啄散的骨頭，帶回去磨碎，再由眾神獻血。","source":["《太陽傳說》・墨西哥國立自治大學版","https://historicas.unam.mx/publicaciones/publicadigital/libros/000/000_04_03_LeyendaSoles.pdf#page=4"]},
+    {"keys":["greek:themis"],"version":"希臘羅馬・洪水後的神諭","text":"忒彌斯叫倖存的夫妻把大母親的骨頭往身後丟，地上的石塊便化成新人。","source":["奧維德《變形記》第 I 卷第 VIII 則起（Riley 英譯）","https://www.gutenberg.org/cache/epub/21765/pg21765-images.html#bookI_fableVIII"]}
+  ]},
+  {"kind":"echo","title":"救命的東西在山裡，能把整座山帶回去嗎？","common":"食物和藥草都藏在山裡，取用不易，兩位遠行者竟想到同一個大膽辦法。","difference":"羽蛇神綁好繩索也抬不起食物山，哈奴曼卻真的把峰頂送到了戰場。","sides":[
+    {"keys":["aztec:az_tonacatepetl"],"version":"墨西加・食物山","text":"一粒粒搬運無法解決往後的糧食，羽蛇神試圖負山失敗，眾神另請人打開山體。","source":["《太陽傳說》・墨西哥國立自治大學版","https://historicas.unam.mx/publicaciones/publicadigital/libros/000/000_04_03_LeyendaSoles.pdf#page=4"]},
+    {"keys":["india:hanuman"],"version":"印度・取藥救軍","text":"哈奴曼辨認不出藏起來的藥草，便拔起整座峰頂，把藥草一同帶走。","source":["《羅摩衍那》戰爭篇第74章","https://www.valmikiramayan.net/utf8/yuddha/sarga74/yuddha_74_prose.htm"]}
+  ]},
+  {"kind":"echo","title":"太陽停在原處，該催它走還是求它留下？","common":"日輪忽然停住，天體運轉的時刻變成神與戰士之間的交涉。","difference":"晨星之主急著讓停住的太陽移動，查理曼卻要趕在天黑以前完成追擊。","sides":[
+    {"keys":["aztec:az_dawn"],"version":"墨西加・晨星射日","text":"太陽停留四天後索取眾神的血，晨星之主射箭不中，反遭太陽還擊。","source":["《太陽傳說》・墨西哥國立自治大學版","https://historicas.unam.mx/publicaciones/publicadigital/libros/000/000_04_03_LeyendaSoles.pdf#page=5"]},
+    {"keys":["roland:rl_sun"],"version":"法國・延長白晝","text":"查理曼祈求白日暫留，讓大軍得以在天黑前追上撤走的敵人。","source":["《羅蘭之歌》Moncrieff 英譯・第CLXXVII至CLXXXIII節","https://www.gutenberg.org/cache/epub/391/pg391-images.html"]}
+  ]},
+  {"kind":"echo","title":"逃進水裡換一副身體，還會被捉到嗎？","common":"逃亡者把水中的動物形體當作最後的藏身處，追兵還是找到了他。","difference":"修洛特爾從田間逃向池水，北歐的洛基則要躲過一張自己曾經編過的網。","sides":[
+    {"keys":["aztec:az_xolotl"],"version":"墨西加・修洛特爾避死","text":"躲成同根雙稈的玉米、分身的龍舌蘭都被發現，最後變成水中的蠑螈。","source":["《佛羅倫斯抄本》第七卷第 6v 葉・蓋蒂研究所","https://florentinecodex.getty.edu/es/book/7/folio/6v"]},
+    {"keys":["norse:loki"],"version":"北歐・洛基藏身","text":"洛基化作鮭魚躲在水裡，眾神依照火灰裡的痕跡重製漁網圍捕他。","source":["斯諾里《散文埃達》・巴德爾之死與洛基受縛（Anderson 英譯）","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html#gylfe_XV"]}
   ]}
 ];
 </script>
 <script src="assets/portraits/illustrate.js"></script>
-<script src="assets/stories/catalog.js?v=108"></script>
+<script src="assets/stories/catalog.js?v=109"></script>
 <script>
 // 專屬 PNG 優先，其他節點由原始資料產生向量小像。
 const NODE_PORTRAITS = {
@@ -30561,7 +30785,7 @@ const atlas=document.getElementById('atlas'),atlasBody=document.getElementById('
 const atlasQuery=document.getElementById('atlasQuery'),atlasPage=document.getElementById('atlasPage'),atlasKind=document.getElementById('atlasKind');
 const atlasOpen=document.getElementById('atlasOpen');
 // 交匯按加入順序儲存；新一輪發布後，把起點設成前一版的交匯總數。
-const atlasRecentStart=721;
+const atlasRecentStart=771;
 const atlasRecent=document.getElementById('atlasRecent');
 let atlasMode='list', atlasFocus='';
 const atlasRows=CROSS_STORIES.map((story,i)=>({story,i,keys:story.sides.flatMap(s=>s.keys)}));
