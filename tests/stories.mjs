@@ -120,7 +120,7 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
   };
   const run=f=>evaluate('('+f.toString()+')()');
   const catalog=await evaluate('STORY_CATALOG');
-  assert.ok(catalog.length>=162);
+  assert.ok(catalog.length>=202);
   assert.ok(new Set(catalog.map(s=>s.page)).size>=36);
   assert.equal(new Set(catalog.map(s=>s.id)).size,catalog.length);
   const panels=await run(checkPanels);
@@ -155,7 +155,8 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
         return document.querySelector('.book[href$="#moon"]');
       });
       const additions=[['armour','黃金甲'],['foal','馬背石'],['pearl','獻珠'],['seat','危險席'],
-        ['cornsight','玉米造人'],['handwater','芬恩的手'],['pitmeal','比讓'],['twoapes','真假美猴王']].every(([id,term])=>{
+        ['cornsight','玉米造人'],['handwater','芬恩的手'],['pitmeal','比讓'],['twoapes','真假美猴王'],
+        ['laurel','達芙妮'],['hoofletters','伊歐'],['olivebed','橄欖樹床'],['shortshaft','辛德里'],['thirdbird','烏鴉']].every(([id,term])=>{
         q.value=term;q.dispatchEvent(new Event('input'));
         return document.querySelector('.book[href$="#'+id+'"]');
       });

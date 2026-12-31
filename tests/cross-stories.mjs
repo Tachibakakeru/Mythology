@@ -92,10 +92,10 @@ export async function checkCrossStories(){
   const ids=[...atlasBody.querySelectorAll('[data-story]')].map(b=>Number(b.dataset.story));
   check(latest.getAttribute('aria-pressed')==='true'&&ids.length===CROSS_STORIES.length-atlasRecentStart&&
     ids.every((v,i)=>v===atlasRecentStart+i)&&fits(),'latest stories');
-  input(atlasPage,'maya');
+  input(atlasPage,'greek');
   input(atlasKind,'echo');
-  input(atlasQuery,'做出一張人臉');
-  check(one(atlasBody,'[data-to="maya:my_wood_people"]')&&one(atlasBody,'[data-to="kalevala:kv_gold_bride"]'),'latest combined filters');
+  input(atlasQuery,'兩個人怎麼讓大地');
+  check(one(atlasBody,'[data-to="greek:pyrrha"]')&&one(atlasBody,'[data-to="norse:lif_lifthrasir"]'),'latest combined filters');
   one(atlas,'[data-mode=map]').click();
   check(one(atlasBody,'.atlas-branch')&&latest.getAttribute('aria-pressed')==='true','latest map');
   one(atlas,'[data-mode=list]').click();
@@ -266,7 +266,9 @@ export async function checkCrossStories(){
           check(crossDialog.open && columns.length===2 && crossDialog.scrollWidth<=crossDialog.clientWidth+1,'dialog '+key);
           check(mobile?rect(columns[0]).bottom<=rect(columns[1]).top:rect(columns[0]).top===rect(columns[1]).top,'layout '+key);
           check(one(crossDialog,'[data-to="'+target+'"]'),'destination '+target);
-          for(const im of crossDialog.querySelectorAll('img')) await im.decode().catch(()=>failures.push('image '+key));
+          for(const im of crossDialog.querySelectorAll('img')){
+            await im.decode().catch(()=>failures.push('image '+key+' → '+target+' '+(im.currentSrc||im.src)));
+          }
           one(crossDialog,'[data-to="'+target+'"]').click();
           await checkTarget(target);
           const back=one(at(target),'.cross-return');
@@ -278,7 +280,7 @@ export async function checkCrossStories(){
       }
     }
   }
-  check(types.size===5&&titles.size>=577&&endpoints.size>=1163&&endpoints.size===crossIndex.size,'story coverage');
+  check(types.size===5&&titles.size>=625&&endpoints.size>=1188&&endpoints.size===crossIndex.size,'story coverage');
   // Non-matches, including identical IDs belonging to different people.
   for(const page of ['india','buddhism']){
     openPantheon(page);openPanel(nodes.dhritarashtra);

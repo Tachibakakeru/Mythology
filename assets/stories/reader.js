@@ -5,7 +5,16 @@ let story=STORY_CATALOG.find(s=>s.id===location.hash.slice(1));
 let from=new URLSearchParams(location.search).get('from');
 const esc=s=>String(s).replace(/[&<>"']/g,t=>'&#'+t.charCodeAt(0)+';');
 const number=n=>String(n).padStart(2,'0');
-const portrait=(s,id)=>'assets/portraits/thumbs/'+storyKey(s,id==='hades'?'hades-v2':id).replace(':','/')+'.webp';
+// 系譜中有另存新版的原畫，目錄、正文與人物列共用同一份檔名對照。
+const portraitVersions={
+  'greek:hades':2,'greek:thanatos':2,'greek:talos':2,'greek:io':2,'greek:erichthonios':3,
+  'mesopotamia:lamassu':2,'mesopotamia:kusarikku':2,'japan:kanayamahiko':2,'japan:yosotahohime':2
+};
+function portrait(s,id,full=false){
+  const key=storyKey(s,id),version=portraitVersions[key];
+  const path=key.replace(':','/')+(version?'-v'+version:'');
+  return 'assets/portraits/'+(full?path+'.png':'thumbs/'+path+'.webp');
+}
 const scene=s=>'assets/scenes/'+s.page+'.webp';
 const bookUrl=s=>'stories.html#'+s.id;
 const normalize=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\s・·《》／/\-’']/g,'');
@@ -214,7 +223,7 @@ function showStory(){
     <img class="scene" src="${scene(story)}" alt="">
     <div><b>${place}　 /　${number(STORY_CATALOG.indexOf(story)+1)}</b>
     <h1>${name}</h1><p>${tr(story.lead,story.leadJa)}</p></div>
-    <img class="medal" alt="" src="assets/portraits/${page}/${story.cover}.png">
+    <img class="medal" alt="" src="${portrait(story,story.cover,true)}">
   </div>
   <div class="spread"><aside>
     <h2>${tr('登場人物與關聯','登場人物と関連項目')} <small>${cast.length}</small>
