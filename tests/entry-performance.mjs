@@ -54,6 +54,11 @@ diagnostic: try {
     await buildReadingIndex(evaluate);
     break diagnostic;
   }
+  if(process.argv.includes('--discovery')){
+    const {checkDiscovery}=await import('./guides.mjs');
+    await checkDiscovery({request,evaluate,pageErrors});
+    break diagnostic;
+  }
   if(process.argv.includes('--guides')){
     const {checkGuides}=await import('./guides.mjs');
     await checkGuides({request,evaluate,pageErrors});

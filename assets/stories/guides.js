@@ -6,7 +6,8 @@ const guides=(()=>{
     ['versions','異本對讀','異本比較','M12 6Q7 2 2 4v15q6-2 10 1 4-3 10-1V4q-5-2-10 2v14'],
     ['paths','人物關係','人物相関','M5 10a3 3 0 1 0 0-6 3 3 0 1 0 0 6M19 11a3 3 0 1 0 0-6 3 3 0 1 0 0 6M12 22a3 3 0 1 0 0-6 3 3 0 1 0 0 6M6 10l4 6m4 0 4-5M8 7h8'],
     ['themes','主題導讀','テーマ別','M12 2 22 12 12 22 2 12ZM8 16l3-5 5-3-3 5Z'],
-    ['study','個人書房','書斎','M3 4h5v16H3zM8 6h5v14H8zM14 5l4-1 4 15-4 1z']
+    ['study','個人書房','書斎','M3 4h5v16H3zM8 6h5v14H8zM14 5l4-1 4 15-4 1z'],
+    ...discovery.tabs
   ];
   const books=new Map(STORY_CATALOG.map(s=>[s.id,s]));
   const by=id=>books.get(id);
@@ -31,7 +32,7 @@ const guides=(()=>{
     if(window.readingNetwork)return Promise.resolve(window.readingNetwork);
     return pending||=new Promise((resolve,reject)=>{
       const el=document.createElement('script');
-      el.src='assets/stories/network.js?v=119';
+      el.src='assets/stories/network.js?v=120';
       el.onload=()=>resolve(window.readingNetwork);
       el.onerror=()=>{pending=null;el.remove();reject(Error('network'));};
       document.head.append(el);
@@ -289,11 +290,14 @@ const guides=(()=>{
     $('home').textContent='← 神話星圖';
     const paint=data=>{
       if(version!==epoch)return;
-      ({routes,versions,themes,paths,study})[active](q,data);
+      if(Object.hasOwn(discovery.renderers,active))discovery.renderers[active](root,q);
+      else ({routes,versions,themes,paths,study})[active](q,data);
       readingRoom.sync();
       scrollTo(0,y);
       arrive(root,7);
       const picked=root.querySelector('.map-body nav [aria-current=true]');
+      const rail=root.querySelector('.pickerRail [aria-current=true]');
+      if(rail)rail.parentNode.scrollLeft=rail.offsetLeft-rail.parentNode.offsetLeft-6;
       if(picked)picked.parentNode.scrollLeft=picked.offsetLeft-picked.parentNode.offsetLeft-10;
     };
     if(['paths','study'].includes(active)){
@@ -309,6 +313,7 @@ const guides=(()=>{
     const q=params(),id=story.id;
     const route=itineraries.find(r=>r.ids.includes(id)),trail=trails.find(t=>t[0]===q.get('route')&&t[3].some(x=>x[0]===id));
     const pairs=variants.filter(x=>x[2].includes(id)),links=[bookmark('story:'+id,tr('故事','物語'))];
+    links.push(...discovery.related(q,id));
     const close=reader.querySelector('.closing');
     let ids,key,back;
     if(trail){

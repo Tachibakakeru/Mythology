@@ -1,0 +1,286 @@
+'use strict';
+// 導覽資料與故事共用穩定的篇名代碼。每個連結都回到原篇，避免複製章節。
+const discovery=(()=>{
+  const tabs=[
+    ['sources','原典圖書館','原典図書館','M2 8 12 2l10 6ZM3 21h18M5 18V11m5 7V11m4 7V11m5 7V11'],
+    ['timeline','事件時間軸','年表','M3 12h18M6 9V5m6 14v-4m6-6V5M6 15V9m6 6V9m6 6V9'],
+    ['relics','神器流轉','神器の旅','M4 20l6-6m-4-4 8 8M9 12l9-10h4v4l-10 9M3 18l3 3'],
+    ['world','神話地圖','神話地図','M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15m6-12v15'],
+    ['quiz','知識挑戰','クイズ','M12 2 22 8l-4 12H6L2 8ZM9 9a3 3 0 1 1 4 3l-1 1v1m0 2v.3']
+  ];
+  const books=new Map(STORY_CATALOG.map(s=>[s.id,s]));
+  const getBook=id=>books.get(id);
+  const href=(view,args={})=>'stories.html?'+esc(new URLSearchParams({view,...args}));
+  const url=(id,chapter,ctx)=>'stories.html?'+esc(new URLSearchParams({chapter,desk:ctx.toString()}))+'#'+id;
+  const num=i=>String(i).padStart(2,'0');
+  const now=b=>b?' aria-current="true"':'';
+  const read=(id,n,ctx,label='閱讀本章')=>`<a class="visit" href="${url(id,n,ctx)}">${label} <span>↗</span></a>`;
+  const tabsFor=(view,data,key)=>`<nav class="pickerRail" aria-label="選擇${tabs.find(t=>t[0]===view)[1]}">${data.map(([k,name])=>`<a href="${href(view,{key:k})}"${now(key===k)}>${name}</a>`).join('')}</nav>`;
+  const art=(id)=>`<img loading="lazy" alt="" width="56" height="56" src="${portrait(getBook(id),getBook(id).cover)}">`;
+  const cite=([label,link])=>`<a class="original" target="_blank" rel="noopener noreferrer" href="${esc(link)}">${esc(label)} ↗</a>`;
+  const gateway=(id,n,ctx)=>`<div class="gateway">${art(id)}<div><small>${pages[getBook(id).page]} ・ 第 ${n} 章</small><strong>${esc(STORY_CHAPTERS[id].zh[n-1][0])}</strong></div>${read(id,n,ctx)}</div>`;
+  // 僅合併書目名稱。譯本、章節和資料機構一律保留原標題及連結。
+  function workName(label,previous=''){
+    const found=label.match(/[《『]([^》』]+)[》』]/)?.[1];
+    if(found)return found.replace(/^(中部|相應部|長部) [\d.]+$/,'$1').replace(/^楊家府$/,'楊家府世代忠勇通俗演義');
+    if(previous&&/^(同書|初篇|森林篇|第[一二三四五六七八九十百零〇\d]+[歌節葉卷章])/.test(label))return previous;
+    if(/Lovecraft|洛夫克拉夫特/.test(label))return '洛夫克拉夫特作品';
+    if(/Kwaidan|小泉八雲/.test(label))return '怪談';
+    if(/Yeshe|霍嶺大戰|降邊嘉措/.test(label))return '格薩爾王傳';
+    return label.split(/[・·，]/)[0].trim();
+  }
+  let works;
+  function shelves(){
+    if(works)return works;
+    const groups=new Map();
+    for(const book of books.values()){
+      const rows=STORY_CHAPTERS[book.id].sources;
+      let previous='';
+      for(const entry of rows){
+        const title=workName(entry[0],previous);
+        previous=title;
+        if(!groups.has(title))groups.set(title,new Map());
+        const records=groups.get(title);
+        if(!records.has(book.id))records.set(book.id,{book,refs:[]});
+        records.get(book.id).refs.push(entry);
+      }
+    }
+    works=Array.from(groups,([name,m])=>({name,rows:Array.from(m.values(),r=>({...r,
+      terms:normalize([name,...r.refs.map(x=>x[0]),r.book.title,r.book.lead,pages[r.book.page],r.book.cast.flat(),STORY_CHAPTERS[r.book.id].aliases||[]].join(' '))}))}));
+    return works.sort((a,b)=>b.rows.length-a.rows.length);
+  }
+  function library(root,q){
+    const all=shelves(),pageSize=12;
+    root.innerHTML=`<div class="stacks"><div class="archiveHead"><div><b>01　／　THE ARCHIVE</b><h1>原典圖書館</h1>
+      <p>${all.length} 種書目與資料來源，收錄 ${books.size} 篇故事</p></div>
+      <label>⌕ <input id="sourceQuery" type="search" aria-label="搜尋原典、出處、人物或故事" placeholder="搜尋書名、人物或篇章…" value="${esc(q.get('term')||'')}"></label></div>
+      <div class="libraryGrid"><nav aria-label="原典和參考資料" id="spines"></nav><div id="openBook"></div></div></div>`;
+    const search=$('sourceQuery');
+    function filter(typing=false){
+      const terms=search.value.trim().split(/\s+/).map(normalize);
+      const results=all.map(({name,rows})=>({name,rows:rows.filter(r=>terms.every(t=>r.terms.includes(t)))})).filter(g=>g.rows.length);
+      const chosen=results.find(w=>w.name===q.get('work'))||results[0];
+      const args=search.value?{term:search.value}:{};
+      const strip=$('spines'),body=$('openBook');
+      strip.innerHTML=results.map(({name,rows},i)=>`<a href="${href('sources',{...args,work:name})}"${now(chosen.name===name)} style="--stripe:${i*47%145+152}"><small>${num(i+1)}</small><span>${esc(name)}</span><i>${rows.length}</i></a>`).join('');
+      if(!chosen){body.innerHTML='<p role="status">沒有符合的書目，請試試其他書名或人物。</p>';return;}
+      const {name,rows}=chosen;
+      const total=Math.ceil(rows.length/pageSize);
+      const page=typing?1:Math.min(total,Math.max(1,parseInt(q.get('part'),10)||1));
+      const pagesTo=i=>href('sources',{...args,work:name,part:i});
+      const ctx=new URLSearchParams({view:'sources',...args,work:name,part:page});
+      body.innerHTML=`<div class="frontispiece"><small>卷宗　${num(results.indexOf(chosen)+1)}　／　${results.length}</small>
+        <h2>${esc(name)}</h2><p role="status">${rows.length} 篇故事　·　${rows.reduce((n,r)=>n+r.refs.length,0)} 筆引文出處</p><em aria-hidden="true">${esc(name[0])}</em></div>
+        ${rows.slice((page-1)*pageSize,page*pageSize).map(({book,refs},i)=>`<div class="folioRow">
+          <span>${num((page-1)*pageSize+i+1)}</span><div><a href="${url(book.id,1,ctx)}">${esc(book.title)}</a>
+          <small>${pages[book.page]}　·　${esc(book.cast.slice(0,3).map(c=>c[1]).join('、'))}</small>
+          <details><summary>核對出處　${refs.length}</summary>${refs.map(cite).join('')}</details></div></div>`).join('')}
+        ${total>1?`<nav class="folioPages">${page>1?'<a href="'+pagesTo(page-1)+'">← 上頁</a>':''} ${page} / ${total} ${page<total?'<a href="'+pagesTo(page+1)+'">下頁 →</a>':''}</nav>`:''}`;
+      const sel=strip.querySelector('[aria-current=true]');
+      strip.scrollTop=sel.offsetTop-10;strip.scrollLeft=sel.offsetLeft-6;
+    }
+    search.oninput=()=>filter(true);
+    filter();
+  }
+  const indexOf=(value,length)=>Math.max(0,Math.min(length-1,parseInt(value,10)||0));
+  function focusStep(root,q,count,draw){
+    const markers=root.querySelectorAll('[data-stop]');
+    const go=(index,move)=>{
+      q.set('at',index);
+      if(move)updateDiscovery(q);
+      markers.forEach(el=>el.setAttribute('aria-current',String(+el.dataset.stop===index)));
+      root.querySelectorAll('[data-shift]').forEach(el=>{
+        el.disabled=index+(+el.dataset.shift)<0||index+(+el.dataset.shift)>=count;
+        el.onclick=()=>go(index+(+el.dataset.shift),true);
+      });
+      const pager=root.querySelector('.turn output');
+      pager.value=num(index+1)+' / '+num(count);
+      draw(index);
+      const list=root.querySelector('.chronRail,.relicTrail,.ports');
+      const point=list.querySelector('[aria-current=true]');
+      const behavior=move&&!motion.matches?'smooth':'instant';
+      if(list.scrollWidth>list.clientWidth)list.scrollTo({left:point.offsetLeft+(point.offsetWidth-list.clientWidth)/2,behavior});
+      if(list.scrollHeight>list.clientHeight)list.scrollTo({top:point.offsetTop+(point.offsetHeight-list.clientHeight)/2,behavior});
+      if(move)arrive(root.querySelector('.caption'),5);
+    };
+    markers.forEach(el=>el.onclick=()=>go(+el.dataset.stop,true));
+    go(indexOf(q.get('at'),count),false);
+  }
+  const turn='<div class="turn"><button data-shift="-1" aria-label="上一站">←</button><output></output><button data-shift="1" aria-label="下一站">→</button></div>';
+  const led=(k,title,desc)=>`<div class="disHead"><div><b>${k}</b><h1>${title}</h1></div><p>${desc}</p></div>`;
+  function timeline(root,q){
+    const [k,name,editions]=chronicles.find(x=>x[0]===q.get('key'))||chronicles[0];
+    const edition=indexOf(q.get('edition'),editions.length),[text,series]=editions[edition];
+    const [title,...raw]=series.split('|'),events=raw.map(ev=>{
+      const [id,n,label]=ev.split(/[. ]/);return [id,+n,label];
+    });
+    const fit=indexOf(q.get('scale')??1,3);
+    const ctx=new URLSearchParams({view:'timeline',key:k,edition,scale:fit});
+    root.innerHTML=led('02　／　CHRONOLOGY','神話事件時間軸','按故事發生先後閱讀。節點間距不代表實際年數。')+
+      tabsFor('timeline',chronicles,k)+`<div class="epochs">
+        <div class="chronTop"><h2>${title}</h2><nav>${editions.map(([label],i)=>`<a href="${href('timeline',{key:k,edition:i,scale:fit})}"${now(edition===i)}>${label}</a>`).join('')}</nav></div>
+        <div class="chronRail" tabindex="0" aria-label="事件順序"><div>${events.map(([id,n,t],i)=>`<button data-stop="${i}"><i>${num(i+1)}</i><span>${t}</span></button>`).join('')}</div></div>
+        <div class="chronControls">${turn}<div><button id="shrink" aria-label="縮小時間軸">−</button><button id="grow" aria-label="放大時間軸">＋</button></div></div></div>
+        <div class="caption timelineStory" aria-live="polite"></div>`;
+    const scale=level=>{
+      ctx.set('scale',level);
+      const rail=root.querySelector('.chronRail');
+      rail.style.setProperty('--span',[92,148,220][level]+'px');
+      $('shrink').disabled=level===0;$('grow').disabled=level===2;
+      const zoom=step=>{
+        scale(level+step);
+        updateDiscovery(ctx);
+        // 沒有換站時，「閱讀本章」也要帶回剛調整的比例。
+        const visit=root.querySelector('.caption .visit');
+        const destination=new URL(visit.href);
+        destination.searchParams.set('desk',ctx);
+        visit.href=destination.href;
+        const mark=rail.querySelector('[aria-current=true]');
+        rail.scrollLeft=mark.offsetLeft+(mark.offsetWidth-rail.clientWidth)/2;};
+      $('shrink').onclick=()=>zoom(-1);$('grow').onclick=()=>zoom(1);
+    };
+    scale(fit);ctx.set('at',q.get('at')||0);
+    focusStep(root,ctx,events.length,i=>{
+      const [id,n,t]=events[i],book=getBook(id);
+      const other=variants.find(v=>v[2].includes(id));
+      const side=other?.[2].indexOf(id);
+      const row=other?.[4].findIndex(r=>r[side+3]===n);
+      root.querySelector('.caption').innerHTML=`<div class="engraving" style="background-image:linear-gradient(0deg,#061121bb,transparent),url('${scene(book)}')">${art(id)}</div>
+        <div><b>${name}　·　${text}</b><h2>${t}</h2><p>${esc(STORY_CHAPTERS[id].zh[n-1][1])}</p>
+        ${read(id,n,ctx,'第 '+n+' 章　'+esc(STORY_CHAPTERS[id].zh[n-1][0]))}
+        ${other?`<a class="original" href="${href('versions',{pair:other[0],side,row:Math.max(0,row)})}">對讀　${esc(other[1])} →</a>`:''}</div>`;
+    });
+  }
+  function relics(root,q){
+    const [k,name,desc,outline,events]=treasures.find(x=>x[0]===q.get('key'))||treasures[0];
+    const ctx=new URLSearchParams({view:'relics',key:k,at:q.get('at')||0});
+    root.innerHTML=led('03　／　RELIQUARY','神器流轉史','從一件器物出發，按原典選段追蹤得主、失落與重現。')+
+      tabsFor('relics',treasures,k)+`<div class="showcase"><div class="vault"><div class="glass">
+        <svg viewBox="0 0 220 220" aria-hidden="true" fill="none" stroke="currentColor">
+        <circle stroke-dasharray="1 5.35" stroke-width="7" cx="110" cy="110" r="99"/><circle cx="110" cy="110" r="90"/>
+        <path stroke-opacity=".45" d="M110 6 214 110 110 214 6 110Z M37 37H183V183H37Z"/>
+        <path transform="translate(46 46)" d="${outline}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="#bca2ff47"/></svg></div>
+        <h2>${name}</h2><p>${desc}</p></div>
+        <div class="custody"><div class="relicTrail">${events.map((s,i)=>`<button data-stop="${i}"><i>${num(i+1)}</i>${s[2]}</button>`).join('')}</div>
+        ${turn}<div class="caption" aria-live="polite"></div></div></div>`;
+    focusStep(root,ctx,events.length,i=>{
+      const [id,n,title,description]=events[i];
+      root.querySelector('.caption').innerHTML=`<h2>${title}</h2><p>${description}</p>${gateway(id,n,ctx)}`;
+    });
+  }
+  function world(root,q){
+    const [k,name,subtitle,coast,stops]=voyages.find(x=>x[0]===q.get('key'))||voyages[0];
+    const ctx=new URLSearchParams({view:'world',key:k,at:q.get('at')||0});
+    const route=stops.map(([x,y])=>x+','+y).join(' ');
+    const ridges=['pilgrim','lanka','zhou','troy'].includes(k)?'M25 196Q180 110 321 181T595 161M55 80l23-31 18 21 18-16 20 26M281 308l28-40 12 19 12-10 18 31':'M32 243q12-10 24 0t24 0 M340 40q12-10 24 0t24 0M277 337q12-10 24 0t24 0';
+    root.innerHTML=led('04　／　CARTOGRAPHY','神話世界地圖','路線示意圖按敘事順序繪製。地名取自故事，傳說場景不對應現實座標。')+
+      tabsFor('world',voyages,k)+`<div class="expedition"><div><div class="sea">
+        <svg viewBox="0 0 600 370" aria-hidden="true" fill="none">
+          <defs><pattern id="gridSea" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" stroke="#a1dcff" opacity=".15"/></pattern>
+          <pattern id="isohypse" width="25" height="16" patternUnits="userSpaceOnUse"><path d="M0 6Q6 0 12 6T25 6" stroke="#43dad6" opacity=".32"/></pattern></defs>
+          <path d="${coast}" fill="#206271" stroke="#69daca" stroke-width="3" fill-rule="evenodd"/><path d="${coast}" fill="url(#isohypse)"/>
+          <path fill="url(#gridSea)" d="M0 0H600V370H0Z"/><path d="${ridges}" stroke="#89e3de" stroke-width="2" opacity=".5"/>
+          <g transform="translate(555 323)" stroke="#afe7ee" fill="#103b57"><circle r="24"/><path d="M0-32 5-5 32 0 5 5 0 32-5 5-32 0-5-5Z"/></g>
+          <polyline points="${route}" stroke="#072038" stroke-width="7"/><polyline points="${route}" stroke="#a2dbeb" stroke-dasharray="6 6" stroke-width="2.2"/>
+          <polyline id="progressPath" stroke="#8dfff4" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        ${stops.map(([x,y,label],i)=>`<button title="${label}" aria-label="第 ${i+1} 站　${label}" data-stop="${i}" style="left:${x/6}%;top:${y/3.7}%">${i+1}</button>`).join('')}</div>
+        <div class="ports">${stops.map((s,i)=>`<button data-stop="${i}">${num(i+1)}　${s[2]}</button>`).join('')}</div></div>
+        <div class="voyageNotes"><b>${subtitle}</b>${turn}<div class="caption" aria-live="polite"></div></div></div>`;
+    focusStep(root,ctx,stops.length,i=>{
+      const [,,label,kind,id,n,paragraph=1]=stops[i];
+      $('progressPath').setAttribute('points',stops.slice(0,i+1).map(([x,y])=>x+','+y).join(' '));
+      root.querySelector('.caption').innerHTML=`<small>${name}　／　${kind}</small><h2>${label}</h2>
+        <p>${esc(STORY_CHAPTERS[id].zh[n-1][paragraph])}</p>${gateway(id,n,ctx)}`;
+    });
+  }
+  function shuffle(items){
+    const result=[...items];
+    for(let i=result.length-1;i>0;--i){
+      const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];
+    }
+    return result;
+  }
+  function quiz(root,q){
+    const modes=['綜合',...new Set(questions.map(x=>x[0]))];
+    const mode=modes.includes(q.get('mode'))?q.get('mode'):modes[0];
+    const ctx=new URLSearchParams({view:'quiz',mode});
+    const key='questions-v1:'+mode;
+    const pool=questions.map((item,i)=>i).filter(i=>mode==='綜合'||mode===questions[i][0]);
+    let round;
+    try{
+      const r=JSON.parse(get(key));
+      if(r&&r.list.length===5&&new Set(r.list).size===5&&r.list.every(i=>pool.includes(i))&&
+        Number.isInteger(r.current)&&r.current>=0&&r.current<=5&&Array.isArray(r.answers)&&
+        [r.current,r.current+1].includes(r.answers.length)&&r.answers.length<=5&&r.answers.every(i=>[0,1,2,3].includes(i))&&
+        r.order.length===5&&r.order.every(a=>Array.isArray(a)&&a.length===4&&[...a].sort().join('')==='0123'))round=r;
+    }catch{}
+    root.innerHTML=led('05　／　QUIZ','神話知識挑戰','每回五題。解答附上原章，回來能繼續作答。')+
+      `<nav class="pickerRail" aria-label="題型">${modes.map(m=>`<a href="${href('quiz',{mode:m})}"${now(m===mode)}>${m}</a>`).join('')}</nav>
+      <div id="trial" aria-live="polite"></div>`;
+    const stage=$('trial');
+    function start(list){
+      round={list:shuffle(list).slice(0,5),current:0,answers:[],order:Array.from({length:5},()=>shuffle([0,1,2,3]))};
+      draw();
+    }
+    function draw(focus=false){
+      save(key,JSON.stringify(round));
+      const {current:i,list,answers,order}=round;
+      const score=answers.filter(v=>v===0).length;
+      const gameover=i===list.length;
+      const dial=`<div class="dial" style="--fill:${answers.length*20}%"><div><b>${gameover?'答對':'第 '+num(i+1)+' 題'}</b><strong>${gameover?score:answers.length} / 5</strong><small>${gameover?'本回成績':'已作答'}</small></div></div>`;
+      if(gameover){
+        stage.innerHTML=dial+`<div class="testFrame"><h2>本回回顧</h2>${list.map((ix,j)=>{
+          const [,id,n,title,options,why,pair]=questions[ix];
+          return `<details class="review"><summary>${answers[j]?'✕':'✓'}　${title}</summary>
+            <p>你的選擇　${options.split('|')[answers[j]]}</p><p>答案　${options.split('|')[0]}。 ${why}</p>${read(id,n,ctx,'重讀原章')} ${pair?`<a href="${href('versions',{pair})}">查看異本 ↗</a>`:''}</details>`;
+        }).join('')}<button id="newRound" class="advance">換一組題目 ↻</button></div>`;
+        $('newRound').onclick=()=>{
+          const fresh=pool.filter(ix=>!list.includes(ix));
+          start([...shuffle(fresh),...shuffle(list)].slice(0,5));
+        };
+      }else{
+        const [group,id,n,title,choices,why,pair]=questions[list[i]],options=choices.split('|'),done=i<answers.length;
+        stage.innerHTML=dial+`<div class="testFrame"><b>${group}　·　${score} 題答對</b><h2>${title}</h2>
+          <div class="answers">${order[i].map((v,j)=>`<button data-answer="${v}" ${done?'disabled':''} class="${done?(v===0?'right':v===answers[i]?'wrong':''):''}"><i>${'ABCD'[j]}</i>${options[v]}${done?(v===0?' ✓':v===answers[i]?' ✕':''):''}</button>`).join('')}</div>
+          ${done?`<div class="verdict"><strong>${answers[i]?'答案是「'+options[0]+'」':'答對了'}</strong><p>${why}</p>
+          ${read(id,n,ctx,'看故事出處')} ${pair?`<a href="${href('versions',{pair})}">查看異本 ↗</a>`:''}
+          <button class="advance" id="nextQuestion">${i===4?'看本回成績':'下一題'} →</button></div>`:''}</div>`;
+        if(done)$('nextQuestion').onclick=()=>{++round.current;draw(true);};
+        else stage.querySelectorAll('[data-answer]').forEach(el=>el.onclick=()=>{
+          if(round.answers.length!==i)return;
+          answers.push(+el.dataset.answer);draw();$('nextQuestion').focus({preventScroll:true});
+        });
+      }
+      if(focus){stage.querySelector('h2').tabIndex=-1;stage.querySelector('h2').focus({preventScroll:true});}
+      arrive(stage.querySelector('.verdict')||stage.querySelector('.testFrame'),6);
+    }
+    if(round)draw();else start(pool);
+  }
+  const renderers={sources:library,timeline,relics,world,quiz};
+  function related(q,id){
+    const links=[];
+    const back=new URLSearchParams(q.get('desk')||'');
+    const from=tabs.find(t=>t[0]===back.get('view'));
+    if(from)links.push(`<a href="stories.html?${esc(back)}">↩ ${tr(from[1],from[2])}</a>`);
+    if(from?.[0]!=='sources'){
+      const title=workName(STORY_CHAPTERS[id].sources[0][0]);
+      links.push(`<a href="${href('sources',{work:title,term:getBook(id).title})}">${tr('原典圖書館','原典図書館')} · ${esc(title)}</a>`);
+    }
+    for(const [view,rows] of [['relics',treasures],['world',voyages]]){
+      if(from?.[0]===view)continue;
+      for(const row of rows){
+        const at=row[4].findIndex(s=>(view==='world'?s[4]:s[0])===id);
+        if(at>=0)links.push(`<a href="${href(view,{key:row[0],at})}">${view==='world'?tr('地圖','地図'):tr('神器','神器')} · ${row[1]}</a>`);
+      }
+    }
+    if(from?.[0]!=='timeline')for(const [key,name,editions] of chronicles){
+      for(const [edition,[,series]] of editions.entries()){
+        const at=series.split('|').slice(1).findIndex(s=>s.startsWith(id+'.'));
+        if(at>=0){links.push(`<a href="${href('timeline',{key,edition,at})}">${tr('時間軸','年表')} · ${name}</a>`);break;}
+      }
+    }
+    return links;
+  }
+  return {tabs,renderers,related,shelves};
+})();

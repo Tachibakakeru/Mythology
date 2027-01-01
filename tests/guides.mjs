@@ -38,7 +38,7 @@ export async function checkGuides({request,evaluate,pageErrors}){
       assert.equal(stroke,text,theme+' icon follows title');
       colors.add(text);
     }
-    assert.equal(colors.size,5,theme+' distinct navigation colors');
+    assert.equal(colors.size,10,theme+' distinct navigation colors');
   }
   await move(0,0);
   await evaluate('delete document.documentElement.dataset.theme');
@@ -191,14 +191,14 @@ function validate(){
     check(new Set(r.ids).size===r.ids.length,r.key+' duplicates');
     for(const id of r.ids)check(ids.has(id),id);
   }
-  check(trails.length>=42&&new Set(trails.map(t=>t[0])).size===trails.length,'theme keys');
-  check(variants.length>=47&&new Set(variants.map(v=>v[0])).size===variants.length,'pair keys');
+  check(trails.length>=62&&new Set(trails.map(t=>t[0])).size===trails.length,'theme keys');
+  check(variants.length>=80&&new Set(variants.map(v=>v[0])).size===variants.length,'pair keys');
   check(variants.every(([,title,pair,labels,rows,name])=>title&&name&&new Set(pair).size===2&&labels.length===2&&rows.length),'pair labels');
   for(const [k,,,stops] of trails){
     check(stops.length===4&&new Set(stops.map(s=>s[0])).size===4,k+' stations');
     for(const [id,prompt,answer] of stops)check(ids.has(id)&&prompt&&answer,k+id);
   }
-  for(const [key,count] of [['argovoyage',8],['gest',8],['volsung',31],['returns',12],['foresttale',10],['gylfi',9]]){
+  for(const [key,count] of [['argovoyage',8],['gest',8],['volsung',31],['returns',12],['foresttale',10],['gylfi',9],['librarygreece',6],['epitome',6],['eddavoices',12],['ancientrivers',8],['ancestralsongs',8]]){
     check(itineraries.find(r=>r.key===key)?.ids.length===count,key+' count');
   }
   for(const [k,,pair,,rows] of variants)for(const row of rows)pair.forEach((id,i)=>check(STORY_CHAPTERS[id]?.zh[row[i+3]-1],k+id));
@@ -220,7 +220,7 @@ function validate(){
     const sections=new Set(urls.map(url=>Number(url.match(/(?:#chap|iliad\.)(\d+)/)?.[1])));
     for(let i=1;i<=parts;i++)check(sections.has(i),key+' section '+i);
   }
-  check(Object.keys(STORY_COMPARISONS).length>=170,'linked comparisons');
+  check(Object.keys(STORY_COMPARISONS).length>=210,'linked comparisons');
   for(const [index,pair] of Object.entries(STORY_COMPARISONS)){
     check(new Set(pair).size===2&&pair.every(id=>ids.has(id)),'comparison '+index);
   }
@@ -245,4 +245,109 @@ async function importCases(){
   document.querySelector('#notice button').click();
   if(readingRoom.data.items.length!==count+1)issues.push('merge');
   return issues;
+}
+
+// Exercise the public links and the same controls used on a phone.
+export async function checkDiscovery({request,evaluate,pageErrors}){
+  const base=await evaluate('location.origin');
+  for(const [width,height] of [[320,568],[390,844],[667,375],[768,1024],[1280,840]]){
+    await request('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<701});
+    await request('Page.navigate',{url:base+'/stories.html?view=sources&case='+width});
+    for(let i=0;i<130;i++){
+      if(await evaluate("location.search.endsWith('case="+width+"')&&!!document.querySelector('.folioRow')").catch(()=>false))break;
+      await new Promise(r=>setTimeout(r,65));
+    }
+    const result=await evaluate('('+probeDiscovery.toString()+')()');
+    console.log(width,result);
+    assert.deepEqual(result.problems,[]);
+    assert.deepEqual(pageErrors,[]);
+  }
+}
+function probeDiscovery(){
+  const problems=[],check=(ok,label)=>{if(!ok)problems.push(label);};
+  const sel=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+  const fits=()=>check(document.documentElement.scrollWidth<=innerWidth,'width '+location.search);
+  const tap=s=>{const el=sel(s);if(!el)throw Error(s+' '+location.href);el.click();};
+  const tab=v=>tap('#explore [data-view="'+v+'"]');
+  const ctx=()=>new URL(location.href).searchParams;
+  const back=(view,control='.caption .visit')=>{
+    const link=sel(control),id=link.hash;
+    link.click();
+    check(!!sel('.chapter-menu')&&location.hash===id,'article '+id);
+    tap('.entry-links a[href*="view='+view+'"]');
+    check(ctx().get('view')===view,'back '+id);fits();
+  };
+  const valid=(id,n)=>check(!!STORY_CHAPTERS[id]?.zh[n-1],id+' chapter '+n);
+  check(chronicles.length>=7&&treasures.length>=7&&voyages.length>=6,'collections');
+  check(questions.length>=36&&new Set(questions.map(q=>q[3])).size===questions.length,'distinct questions');
+  for(const [,,editions] of chronicles)for(const [,series] of editions)for(const e of series.split('|').slice(1)){
+    const [id,n]=e.split(/[. ]/);valid(id,n);
+  }
+  for(const row of treasures)for(const [id,n] of row[4])valid(id,n);
+  for(const row of voyages)for(const [,,,,id,n,p=1] of row[4]){
+    valid(id,n);check(!!STORY_CHAPTERS[id]?.zh[n-1]?.[p],'map excerpt '+id);
+  }
+  const shelves=discovery.shelves();
+  const rows=shelves.flatMap(w=>w.rows);
+  for(const [title,id,label] of [['瘋狂奧蘭多','moon','第三十四歌'],['摩訶婆羅多','garuda','第二十三節'],['佛羅倫斯抄本','snakehill','第三葉正面']]){
+    const book=shelves.find(w=>w.name===title)?.rows.find(row=>row.book.id===id);
+    check(book?.refs.some(([ref])=>ref.startsWith(label)),title+' chapter reference');
+  }
+  check(new Set(rows.map(r=>r.book.id)).size===STORY_CATALOG.length,'source coverage');
+  check(rows.flatMap(r=>r.refs).length===STORY_CATALOG.flatMap(r=>STORY_CHAPTERS[r.id].sources).length,'source count');
+  check(all('#spines a').length===shelves.length,'shelves');
+  fits();
+  tap('.folioPages a');check(ctx().get('part')==='2','page 2');
+  const input=sel('#sourceQuery');
+  input.value='西遊記 孫悟空';input.dispatchEvent(new Event('input'));
+  check(!!sel('.folioRow')&&sel('.frontispiece').textContent.includes('西遊記'),'combination');
+  back('sources','.folioRow a');
+  check(sel('#sourceQuery').value==='西遊記 孫悟空','query');
+  let events=0;
+  for(const [view,data] of [['timeline',chronicles],['relics',treasures],['world',voyages]]){
+    tab(view);
+    data.forEach(([key],i)=>{
+      all('.pickerRail a')[i].click();fits();
+      if(view==='timeline'){
+        const span=sel('.chronRail button').offsetWidth;
+        tap('#grow');check(sel('.chronRail button').offsetWidth>span,'zoom');
+        const resume=new URLSearchParams(new URL(sel('.timelineStory .visit').href).searchParams.get('desk'));
+        check(resume.get('scale')==='2','zoom return '+key);
+        tap('#shrink');
+      }
+      const count=view==='timeline'?data[i][2].length:1;
+      for(let j=0;j<count;j++){
+        if(j)all('.chronTop a')[j].click();
+        const stops=all('.chronRail button,.relicTrail button,.ports button');
+        check(stops.length>1,'no steps '+key);
+        // 避免單一同步測試超過 Chromium 的歷史紀錄寫入速率限制。
+        for(const p of new Set([0,Math.floor(stops.length/2),stops.length-1])){
+          stops[p].click();fits();events++;
+          const dest=new URL(sel('.caption .visit').href);
+          check(!!STORY_CHAPTERS[dest.hash.slice(1)]?.zh[Number(dest.searchParams.get('chapter'))-1],key+' link');
+          check(sel('.turn output').value.startsWith(String(p+1).padStart(2,'0')),key+' position');
+        }
+        check(sel('[data-shift="1"]').disabled,'end');
+        tap('[data-shift="-1"]');
+        if(view==='world'){tap('.sea button');check(sel('.ports button').getAttribute('aria-current')==='true','map');}
+      }
+    });
+    const index=ctx().get('at');
+    back(view);check(ctx().get('at')===index,'restored '+view);
+  }
+  for(const [,id,n,,options,,pair] of questions){
+    check(!!STORY_CHAPTERS[id]?.zh[n-1]&&new Set(options.split('|')).size===4,'quiz '+id);
+    if(pair)check(variants.some(v=>v[0]===pair&&v[2].includes(id)),'variant '+id);
+  }
+  tab('quiz');fits();
+  for(let i=0;i<5;i++){
+    tap('[data-answer="'+(i===1?1:0)+'"]');fits();
+    check(all('.answers button:disabled').length===4,'locked');
+    if(i===0)back('quiz','.verdict .visit');
+    tap('#nextQuestion');
+  }
+  check(sel('.dial strong').textContent==='4 / 5'&&all('.review').length===5,'score');
+  const previous=all('.review summary').map(el=>el.textContent.slice(2));
+  tap('#newRound');check(!!sel('.answers button:enabled')&&!previous.includes(sel('.testFrame h2').textContent),'retry');
+  return {works:shelves.length,events,problems:problems.slice(0,6)};
 }

@@ -1,0 +1,158 @@
+/* 五種閱讀方式共用目錄和原章連結，各有自己的操作區。 */
+:is(body[data-page=sources],#explore a[data-view=sources]){--glow:#a6dfff;--deep:#155987}
+:is(body[data-page=timeline],#explore a[data-view=timeline]){--glow:#90aaff;--deep:#4058ac}
+:is(body[data-page=relics],#explore a[data-view=relics]){--glow:#deb2ff;--deep:#842994}
+:is(body[data-page=world],#explore a[data-view=world]){--glow:#65dfef;--deep:#006975}
+:is(body[data-page=quiz],#explore a[data-view=quiz]){--glow:#ff94b5;--deep:#a22150}
+@media(min-width:1010px){
+  #explore{grid-template-columns:repeat(10,minmax(0,1fr))}
+  #explore a{flex-direction:column;gap:5px;font-size:14px}
+}
+@media(max-width:620px){
+  #explore a{font-size:clamp(11px,3.25vw,14px);gap:2px;padding:6px 0;line-height:1.4}
+  #explore a[data-view=sources],#explore a[data-view=timeline]{letter-spacing:-.045em}
+  #explore svg{width:19px;height:19px}
+}
+.disHead,.archiveHead,.chronTop,.turn,.chronControls,.gateway,.folioRow,.folioPages,.pickerRail,.ports,.answers button,.relicTrail button{display:flex;align-items:center;gap:12px}
+.disHead,.archiveHead,.chronTop,.chronControls{justify-content:space-between}
+.disHead,.archiveHead{margin:8px 0 22px}
+.disHead p{max-width:27em;text-wrap:pretty}
+.disHead h1,.archiveHead h1{font-size:clamp(28px,3.4vw,46px);letter-spacing:.045em;margin-top:5px}
+#guide :is(.disHead,.archiveHead) b{font:600 12px/1.4 Georgia,serif;letter-spacing:.21em}
+.pickerRail,.chronTop nav,.folioPages{gap:7px}
+.pickerRail{margin:0 0 20px}
+.pickerRail a,.chronTop a,.folioPages a,.visit,.ports button{border-radius:24px;padding:9px 16px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);background:var(--paper);font-size:15px;color:var(--muted)}
+#guide :is(.pickerRail,.chronTop,.ports,.folioPages) :is(a,button):is(:hover,[aria-current=true]),.turn button:enabled:hover{background:color-mix(in srgb,var(--accent) 14%,var(--paper));border-color:var(--accent);color:var(--accent)}
+.turn{gap:10px;flex:none}
+.turn output{font:16px Georgia,serif;letter-spacing:.09em;color:var(--accent)}
+.turn button,.chronControls>div+div button{width:44px;height:44px;padding:0;display:inline-grid;place-items:center;font:20px system-ui}
+#guide button:disabled{cursor:default;opacity:.45}
+#guide button:enabled:active{transform:scale(.96)}
+.caption h2,.testFrame h2{font-size:clamp(23px,2.6vw,31px);margin:10px 0}
+#guide .caption p,.verdict p{font:18px/1.85 var(--serif);color:var(--ink)}
+#guide .visit,.advance{color:var(--bg);background:var(--accent);border-color:transparent;font-weight:650;gap:12px;padding-inline:18px}
+#guide .visit:hover,.advance:hover{background:var(--ink);color:var(--bg);transform:translateY(-2px)}
+.original{display:block;margin-top:12px;font-size:14px;overflow-wrap:anywhere}
+.gateway{border-top:1px solid var(--line);margin-top:22px;padding-top:15px;flex-wrap:wrap}
+.gateway img{border-radius:50%;width:46px;height:46px}
+.gateway>div{flex:1;min-width:112px}
+.gateway small,.caption small{font-size:13px;color:var(--accent)}
+/* 書庫以書脊選冊，書頁逐筆保留譯者與外部連結。 */
+.archiveHead label{padding:0 17px;height:49px;border:1px solid var(--line);border-radius:99px;background:var(--paper);display:flex;align-items:center;gap:10px;font-size:25px;color:var(--accent)}
+#sourceQuery{background:none;border:0;outline:0;color:var(--ink);width:min(28vw,350px);min-width:0;font:16px system-ui}
+.libraryGrid{display:grid;grid-template-columns:minmax(210px,31%) minmax(0,1fr);gap:clamp(12px,3.6vw,50px);align-items:start}
+#guide #spines{display:flex;flex-flow:column nowrap;align-items:stretch;position:sticky;top:14px;overflow:auto;max-height:86dvh;gap:6px;overscroll-behavior:contain;padding:4px}
+#spines a{position:relative;border-radius:6px 18px 18px 6px;display:flex;gap:10px;align-items:center;flex:none;min-height:52px;padding:9px 14px;border-left:6px double hsl(var(--stripe) 58% 64%);background:linear-gradient(100deg,color-mix(in srgb,hsl(var(--stripe) 75% 61%) 13%,var(--paper)),var(--paper));box-shadow:inset 0 1px 0 #a9d4ff24;color:var(--ink)}
+#spines :is(i,small),.folioRow>span{font:italic 15px Georgia,serif;color:var(--muted)}
+#spines span{flex:1;overflow-wrap:anywhere}
+#guide #spines a:is([aria-current=true],:hover){background:var(--wash);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.frontispiece{position:relative;isolation:isolate;overflow:hidden;border-radius:10px 32px 32px 10px;padding:clamp(20px,4vw,47px);background:repeating-linear-gradient(90deg,#92dcff33 0 1px,transparent 1px 5px) 4% center / 12px 100% no-repeat,linear-gradient(120deg,#204f81,#102044);outline:1px solid #abdaff52;outline-offset:-9px;color:#eff7ff}
+.frontispiece h2{font:600 clamp(25px,3.4vw,44px)/1.4 var(--serif);letter-spacing:.06em;overflow-wrap:anywhere;margin:10px 0}
+#guide .frontispiece p{color:#ccedff}
+.frontispiece em{position:absolute;right:1%;top:-45px;font:242px/1.3 var(--serif);color:#c8eeff17;z-index:-1;transform:rotate(-12deg)}
+.folioRow{align-items:baseline;border-bottom:1px solid var(--line);padding:16px 8px;gap:20px}
+.folioRow>div{min-width:0;overflow-wrap:anywhere}
+.folioRow>div>a{font:600 20px/1.55 var(--serif);color:var(--ink)}
+.folioRow small{display:block;color:var(--muted);margin:3px 0}
+#guide .folioRow summary{font-size:14px;padding:4px 0}
+.folioPages{justify-content:center;padding:16px}
+/* 事件刻度橫跨全幅，可改變間距。 */
+.epochs{border-block:1px solid var(--line);padding:20px 0 16px;background:radial-gradient(ellipse at center,#478aff21,transparent 75%)}
+.chronTop h2{font:500 21px var(--serif)}
+.chronRail{position:relative;overflow-x:auto;overscroll-behavior-x:contain;margin:14px 0}
+.chronRail>div{display:flex;align-items:center;width:max-content;background:linear-gradient(90deg,var(--line),var(--accent),var(--line)) center/100% 1px no-repeat}
+.chronRail button{flex:none;width:var(--span);height:176px;justify-content:center;position:relative;padding:0;border:none;background:transparent;border-radius:20px;color:var(--muted);font:15px/1.35 var(--serif)}
+.chronRail button i{border:1px solid var(--line);background:var(--bg);font:italic 17px Georgia;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;transition:box-shadow .28s}
+.chronRail button span{position:absolute;width:95%;padding-inline:3px;bottom:calc(50% + 31px)}
+.chronRail button:nth-child(even) span{bottom:auto;top:calc(50% + 31px)}
+.chronRail button:is(:hover,[aria-current=true]) i{color:var(--bg);background:var(--accent);box-shadow:0 0 0 6px var(--wash),0 0 0 7px var(--accent),0 0 22px #649bfe77}
+.chronRail button[aria-current=true]{color:var(--accent)}
+.timelineStory{margin-top:24px;display:grid;grid-template-columns:31% 1fr;gap:30px;align-items:center}
+.engraving{border-radius:130px 130px 25px 25px;display:grid;place-items:center;background-size:cover;background-position:center;min-height:235px;border:1px solid var(--line)}
+.engraving img{width:125px;height:125px;border-radius:50%;outline:1px solid #d0eaff99;outline-offset:7px}
+.timelineStory .visit{margin-top:14px}
+/* 神器陳列台 */
+.showcase{display:grid;grid-template-columns:43% 1fr;gap:5%;align-items:start}
+.vault{position:sticky;top:12px;isolation:isolate;border:1px solid #646eaa;text-align:center;color:#f0eaff;overflow:hidden;border-radius:48% 48% 24px 24px / 33% 33% 22px 22px;background:radial-gradient(ellipse at 50% 37%,#4d4287 0,#1d2050 36%,#0d1935 80%);padding:30px 6%}
+.vault:before{content:"";border-radius:50%;border:1px solid #afb5ff66;position:absolute;inset:58% 17% auto;height:7%;box-shadow:0 6px 18px #958dff44;z-index:-1}
+.glass svg{width:min(80%,322px);color:#e3d5ff;filter:drop-shadow(0 0 8px #9972ff88)}
+.glass svg>*:not(:last-child){opacity:.45}
+.vault h2{font:600 clamp(28px,4vw,44px)/1.4 var(--serif);letter-spacing:.18em;text-indent:.18em;margin:24px 0 8px}
+#guide .vault p{color:#d6d1f1}
+.relicTrail{display:grid;position:relative;gap:4px;background:linear-gradient(var(--line),var(--line)) 25px 50%/1px calc(100% - 42px) no-repeat}
+.relicTrail button{color:var(--muted);background:none;border:0;text-align:left;padding:6px 10px}
+.relicTrail i,.answers i{border:1px solid var(--line);width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--paper);font:16px Georgia}
+.relicTrail button[aria-current=true]{background:var(--wash);color:var(--accent)}
+.relicTrail button[aria-current=true] i{background:var(--accent);color:var(--bg)}
+.custody .turn{margin:20px 0}
+/* 海圖和航行札記 */
+.expedition{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(290px,1fr);gap:24px;align-items:center}
+.sea{position:relative;isolation:isolate;background:radial-gradient(ellipse at 38% 80%,#134c65,#0b2048);border-radius:28px;overflow:hidden;border:1px solid #59cbd091;box-shadow:inset 0 0 40px #091c38}
+.sea svg{display:block;width:100%}
+.sea button{position:absolute;translate:-50% -50%;padding:0;justify-content:center;width:38px;height:38px;min-height:0;background:#0a2a46;border:1px solid #a5f2ff;color:white;font:17px Georgia}
+.sea button[aria-current=true],.sea button:hover{background:#95f4f4;color:#08203a;box-shadow:0 0 0 5px #50fff039,0 0 0 6px #98edee}
+.ports{position:relative;gap:6px;flex-wrap:wrap;margin-top:15px}
+.ports button{font-size:14px;padding:7px 11px}
+.voyageNotes{background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 8%,var(--paper)),var(--paper));padding:22px;border-radius:26px}
+.voyageNotes .turn{justify-content:space-between;margin:12px 0 22px}
+#guide .voyageNotes .caption p{line-height:1.74;font-size:17px}
+/* 答題轉盤 */
+#trial{display:grid;grid-template-columns:30% minmax(0,1fr);gap:6%;align-items:center;padding:32px 4%;border-radius:42px;background:radial-gradient(circle at 18% 49%,#c84f9a1c,transparent 47%),var(--paper);border:1px solid var(--line)}
+.dial{width:100%;border-radius:50%;padding:9px;aspect-ratio:1;display:grid;background:conic-gradient(var(--accent) var(--fill),var(--line) 0);outline:1px dashed var(--accent);outline-offset:8px}
+.dial div{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;background:var(--bg)}
+.dial strong{font:italic clamp(28px,4.1vw,62px) Georgia,serif;color:var(--ink)}
+.dial small{color:var(--muted)}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0 12px}
+.answers button{padding:12px 16px 12px 12px;text-align:left;background:var(--bg);color:var(--ink);border-radius:22px}
+.answers button:enabled:hover{transform:translateY(-3px);border-color:var(--accent);background:var(--wash)}
+#guide .answers .right{border-color:#53bb9b;opacity:1;background:#20b69917}
+#guide .answers .wrong{border-color:var(--accent);opacity:1;background:#d8588317}
+.verdict{border-top:1px solid var(--line);padding-top:14px}
+.verdict p{margin:6px 0 14px}
+.advance{margin:10px auto 0 0;display:flex}
+.review{border-bottom:1px solid var(--line);padding-bottom:8px}
+#guide .review summary{padding:10px 0}
+@media(prefers-reduced-motion:no-preference){
+  .glass svg circle:first-child{transform-origin:center;animation:precession 70s linear infinite}
+  .glass svg path:last-child{animation:unfold .5s ease-out}
+  .sea button[aria-current=true]{animation:plot .43s ease-out}
+  @keyframes precession{to{transform:rotate(360deg)}}
+  @keyframes plot{from{scale:.7}}
+}
+@media(max-width:850px){
+  .expedition,.showcase,.timelineStory,#trial{display:block}
+  .vault{position:relative;top:0;display:grid;grid-template-columns:32% 1fr;align-items:center;text-align:left;padding:16px;gap:6px 16px;border-radius:28px}
+  .vault:before{display:none}.vault h2{margin:0;align-self:end}.vault p{align-self:start}
+  .glass{grid-row:span 2}.glass svg{width:100%}
+  .relicTrail,.ports,#guide #spines{display:flex;flex-flow:row nowrap;overflow:auto;padding:5px;position:relative;top:auto;margin:10px 0;gap:6px;background:none}
+  .relicTrail button,.ports button,#spines a{flex:none;border:1px solid var(--line);font-size:14px}
+  #spines a{max-width:88%;border-radius:20px;min-height:46px}
+  .libraryGrid{display:block}
+  .archiveHead,.disHead,.chronTop{display:block}
+  #guide .pickerRail{flex-wrap:nowrap;overflow:auto;padding:4px;gap:5px}
+  .pickerRail a{flex:none}
+  .chronTop nav,.archiveHead label{margin-top:12px}
+  #sourceQuery{width:100%}
+  .engraving{min-height:115px;border-radius:26px;margin-bottom:18px}
+  .engraving img{width:72px;height:72px}
+  .timelineStory{margin-top:14px}
+  .dial{width:112px;padding:5px;outline-offset:4px;margin:0 auto 20px}
+  #trial{padding:21px 17px;border-radius:26px}
+  .custody .turn{justify-content:space-between;margin:12px 0}
+  .disHead p,.archiveHead p{font-size:14px;margin-top:6px}
+}
+@media(max-width:540px){
+  .answers{grid-template-columns:1fr;gap:7px;margin-top:14px}
+  .answers button{padding:7px 12px}
+  .vault h2{font-size:23px}.vault p{font-size:14px}
+  .sea button{width:30px;height:30px;font-size:15px}
+  .voyageNotes{padding:16px}.folioRow{gap:10px}
+  .chronTop a,.pickerRail a{font-size:14px;padding:8px 12px}
+  .turn{gap:6px}.turn output{font-size:14px}
+  .disHead,.archiveHead{margin-bottom:12px}
+  .chronRail button{height:156px}
+}
+@media(max-width:360px){
+  .sea button{width:25px;height:25px;font-size:14px}
+  .turn button,.chronControls>div+div button{width:39px;height:39px}
+}

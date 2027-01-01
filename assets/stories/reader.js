@@ -322,6 +322,11 @@ function remember(){
 }
 // 目錄、內文、下一篇共用同一份資料。保留新分頁、外部連結與瀏覽器上一頁行為。
 let currentURL=location.href;
+// 原地移動地圖或時間軸，不為每個刻度累積一筆上一頁紀錄。
+function updateDiscovery(params){
+  history.replaceState(null,'','stories.html?'+params);
+  currentURL=location.href;
+}
 function followLocation(){
   if(currentURL===location.href)return;
   currentURL=location.href;

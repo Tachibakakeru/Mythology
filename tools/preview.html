@@ -99,7 +99,7 @@ async function check(){
   try{
     const reading=frame.contentWindow.location.pathname.endsWith('/stories.html');
     const files=reading?['stories.html','assets/stories/reader.js','assets/stories/reader.css','assets/stories/chapters.js']:['index.html'];
-    if(reading)files.push('assets/stories/guides.js','assets/stories/journeys.js','assets/stories/guides.css','assets/stories/network.js');
+    if(reading)files.push('assets/stories/discovery.js','assets/stories/discovery-data.js','assets/stories/discovery.css','assets/stories/guides.js','assets/stories/journeys.js','assets/stories/guides.css','assets/stories/network.js');
     files.push('assets/stories/library.js','assets/stories/catalog.js','assets/motion.css','assets/return-top.js');
     // 依次檢查，避免與預覽中的圖片、劇情頁導覽同時占滿本機連線。
     const versions=[];
@@ -127,6 +127,11 @@ async function check(){
   finally{checking=false;}
 }
 // 僅此開發入口輪詢；正式 index 不載入它，也不寫入使用者的編輯或偏好。
-if(['127.0.0.1','localhost'].includes(location.hostname)){check();setInterval(check,5000);}
+if(['127.0.0.1','localhost'].includes(location.hostname)){
+  check();
+  setInterval(check,5000);
+  // 背景分頁可能被暫停，恢復顯示時立刻比對檔案。
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
+}
 </script>
 </html>
