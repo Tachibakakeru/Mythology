@@ -29,6 +29,28 @@ const discovery=(()=>{
     if(/Yeshe|霍嶺大戰|降邊嘉措/.test(label))return '格薩爾王傳';
     return label.split(/[・·，]/)[0].trim();
   }
+  // 同一篇可能出現在多組異本裡。優先顯示剛讀過的那一章，保留另一側的版本位置。
+  function editionsFor(id,chapter){
+    return variants.filter(v=>v[2].includes(id)).map(([pair,title,ids,,rows])=>{
+      const side=ids.indexOf(id),row=rows.findIndex(r=>r[side+3]===chapter);
+      return {pair,title,exact:row>=0,link:href('versions',{pair,side,row:Math.max(0,row)})};
+    }).sort((a,b)=>Number(b.exact)-Number(a.exact));
+  }
+  function parallel(id,chapter){
+    const matches=editionsFor(id,chapter);
+    if(!matches.length)return '';
+    const link=({link,title,exact})=>`<a class="original" href="${link}">${exact?'本章對讀':'同篇對讀'}　${esc(title)} →</a>`;
+    return link(matches[0])+(matches.length>1
+      ?`<details class="moreEditions"><summary>另有 ${matches.length-1} 組對讀</summary>${matches.slice(1).map(link).join('')}</details>`:'');
+  }
+  function contents(book,ctx,terms){
+    const chapters=STORY_CHAPTERS[book.id].zh;
+    const hit=title=>terms.some(t=>t&&normalize(title).includes(t));
+    const matches=chapters.some(([title])=>hit(title));
+    return `<details class="folioIndex" ${matches?'open':''}><summary>章節索引　${chapters.length}</summary>
+      ${chapters.map(([title],i)=>`<a href="${url(book.id,i+1,ctx)}" class="${hit(title)?'matched':''}"><span>${num(i+1)}</span>${esc(title)}</a>`).join('')}
+    </details>`;
+  }
   let works;
   function shelves(){
     if(works)return works;
@@ -46,7 +68,7 @@ const discovery=(()=>{
       }
     }
     works=Array.from(groups,([name,m])=>({name,rows:Array.from(m.values(),r=>({...r,
-      terms:normalize([name,...r.refs.map(x=>x[0]),r.book.title,r.book.lead,pages[r.book.page],r.book.cast.flat(),STORY_CHAPTERS[r.book.id].aliases||[]].join(' '))}))}));
+      terms:normalize([name,...r.refs.map(x=>x[0]),r.book.title,r.book.lead,pages[r.book.page],r.book.cast.flat(),...STORY_CHAPTERS[r.book.id].zh.map(c=>c[0]),STORY_CHAPTERS[r.book.id].aliases||[]].join(' '))}))}));
     return works.sort((a,b)=>b.rows.length-a.rows.length);
   }
   function library(root,q){
@@ -74,6 +96,7 @@ const discovery=(()=>{
         ${rows.slice((page-1)*pageSize,page*pageSize).map(({book,refs},i)=>`<div class="folioRow">
           <span>${num((page-1)*pageSize+i+1)}</span><div><a href="${url(book.id,1,ctx)}">${esc(book.title)}</a>
           <small>${pages[book.page]}　·　${esc(book.cast.slice(0,3).map(c=>c[1]).join('、'))}</small>
+          ${contents(book,ctx,terms)}
           <details><summary>核對出處　${refs.length}</summary>${refs.map(cite).join('')}</details></div></div>`).join('')}
         ${total>1?`<nav class="folioPages">${page>1?'<a href="'+pagesTo(page-1)+'">← 上頁</a>':''} ${page} / ${total} ${page<total?'<a href="'+pagesTo(page+1)+'">下頁 →</a>':''}</nav>`:''}`;
       const sel=strip.querySelector('[aria-current=true]');
@@ -142,13 +165,10 @@ const discovery=(()=>{
     scale(fit);ctx.set('at',q.get('at')||0);
     focusStep(root,ctx,events.length,i=>{
       const [id,n,t]=events[i],book=getBook(id);
-      const other=variants.find(v=>v[2].includes(id));
-      const side=other?.[2].indexOf(id);
-      const row=other?.[4].findIndex(r=>r[side+3]===n);
       root.querySelector('.caption').innerHTML=`<div class="engraving" style="background-image:linear-gradient(0deg,#061121bb,transparent),url('${scene(book)}')">${art(id)}</div>
         <div><b>${name}　·　${text}</b><h2>${t}</h2><p>${esc(STORY_CHAPTERS[id].zh[n-1][1])}</p>
         ${read(id,n,ctx,'第 '+n+' 章　'+esc(STORY_CHAPTERS[id].zh[n-1][0]))}
-        ${other?`<a class="original" href="${href('versions',{pair:other[0],side,row:Math.max(0,row)})}">對讀　${esc(other[1])} →</a>`:''}</div>`;
+        ${parallel(id,n)}</div>`;
     });
   }
   function relics(root,q){
@@ -165,14 +185,14 @@ const discovery=(()=>{
         ${turn}<div class="caption" aria-live="polite"></div></div></div>`;
     focusStep(root,ctx,events.length,i=>{
       const [id,n,title,description]=events[i];
-      root.querySelector('.caption').innerHTML=`<h2>${title}</h2><p>${description}</p>${gateway(id,n,ctx)}`;
+      root.querySelector('.caption').innerHTML=`<h2>${title}</h2><p>${description}</p>${gateway(id,n,ctx)}${parallel(id,n)}`;
     });
   }
   function world(root,q){
     const [k,name,subtitle,coast,stops]=voyages.find(x=>x[0]===q.get('key'))||voyages[0];
     const ctx=new URLSearchParams({view:'world',key:k,at:q.get('at')||0});
     const route=stops.map(([x,y])=>x+','+y).join(' ');
-    const ridges=['pilgrim','lanka','zhou','troy'].includes(k)?'M25 196Q180 110 321 181T595 161M55 80l23-31 18 21 18-16 20 26M281 308l28-40 12 19 12-10 18 31':'M32 243q12-10 24 0t24 0 M340 40q12-10 24 0t24 0M277 337q12-10 24 0t24 0';
+    const ridges=['pilgrim','lanka','zhou','troy','medianroad','witnesspath','shangcourt','dawnroads'].includes(k)?'M25 196Q180 110 321 181T595 161M55 80l23-31 18 21 18-16 20 26M281 308l28-40 12 19 12-10 18 31':'M32 243q12-10 24 0t24 0 M340 40q12-10 24 0t24 0M277 337q12-10 24 0t24 0';
     root.innerHTML=led('04　／　CARTOGRAPHY','神話世界地圖','路線示意圖按敘事順序繪製。地名取自故事，傳說場景不對應現實座標。')+
       tabsFor('world',voyages,k)+`<div class="expedition"><div><div class="sea">
         <svg viewBox="0 0 600 370" aria-hidden="true" fill="none">
@@ -191,7 +211,7 @@ const discovery=(()=>{
       const [,,label,kind,id,n,paragraph=1]=stops[i];
       $('progressPath').setAttribute('points',stops.slice(0,i+1).map(([x,y])=>x+','+y).join(' '));
       root.querySelector('.caption').innerHTML=`<small>${name}　／　${kind}</small><h2>${label}</h2>
-        <p>${esc(STORY_CHAPTERS[id].zh[n-1][paragraph])}</p>${gateway(id,n,ctx)}`;
+        <p>${esc(STORY_CHAPTERS[id].zh[n-1][paragraph])}</p>${gateway(id,n,ctx)}${parallel(id,n)}`;
     });
   }
   function shuffle(items){
@@ -229,12 +249,24 @@ const discovery=(()=>{
       const score=answers.filter(v=>v===0).length;
       const gameover=i===list.length;
       const dial=`<div class="dial" style="--fill:${answers.length*20}%"><div><b>${gameover?'答對':'第 '+num(i+1)+' 題'}</b><strong>${gameover?score:answers.length} / 5</strong><small>${gameover?'本回成績':'已作答'}</small></div></div>`;
+      const compare=(id,n,pair)=>{
+        const target=editionsFor(id,n).find(v=>v.pair===pair);
+        return target?`<a href="${target.link}">查看異本 ↗</a>`:'';
+      };
       if(gameover){
         stage.innerHTML=dial+`<div class="testFrame"><h2>本回回顧</h2>${list.map((ix,j)=>{
           const [,id,n,title,options,why,pair]=questions[ix];
           return `<details class="review"><summary>${answers[j]?'✕':'✓'}　${title}</summary>
-            <p>你的選擇　${options.split('|')[answers[j]]}</p><p>答案　${options.split('|')[0]}。 ${why}</p>${read(id,n,ctx,'重讀原章')} ${pair?`<a href="${href('versions',{pair})}">查看異本 ↗</a>`:''}</details>`;
-        }).join('')}<button id="newRound" class="advance">換一組題目 ↻</button></div>`;
+            <p>你的選擇　${options.split('|')[answers[j]]}</p><p>答案　${options.split('|')[0]}。 ${why}</p>${read(id,n,ctx,'重讀原章')} ${pair?compare(id,n,pair):''}</details>`;
+        }).join('')}<div class="roundActions">
+          <button id="newRound" class="advance">換一組題目 ↻</button>
+          ${score<5?`<button id="retryMissed" class="advance">重練錯題（${5-score} 題）${score?'＋ 補足五題':''}</button>`:''}</div></div>`;
+        if(score<5)$('retryMissed').onclick=()=>{
+          const missed=list.filter((ix,j)=>answers[j]!==0);
+          const fresh=shuffle(pool.filter(ix=>!list.includes(ix)));
+          const spare=list.filter((ix,j)=>answers[j]===0);
+          start([...missed,...fresh,...spare].slice(0,5));
+        };
         $('newRound').onclick=()=>{
           const fresh=pool.filter(ix=>!list.includes(ix));
           start([...shuffle(fresh),...shuffle(list)].slice(0,5));
@@ -244,7 +276,7 @@ const discovery=(()=>{
         stage.innerHTML=dial+`<div class="testFrame"><b>${group}　·　${score} 題答對</b><h2>${title}</h2>
           <div class="answers">${order[i].map((v,j)=>`<button data-answer="${v}" ${done?'disabled':''} class="${done?(v===0?'right':v===answers[i]?'wrong':''):''}"><i>${'ABCD'[j]}</i>${options[v]}${done?(v===0?' ✓':v===answers[i]?' ✕':''):''}</button>`).join('')}</div>
           ${done?`<div class="verdict"><strong>${answers[i]?'答案是「'+options[0]+'」':'答對了'}</strong><p>${why}</p>
-          ${read(id,n,ctx,'看故事出處')} ${pair?`<a href="${href('versions',{pair})}">查看異本 ↗</a>`:''}
+          ${read(id,n,ctx,'看故事出處')} ${pair?compare(id,n,pair):''}
           <button class="advance" id="nextQuestion">${i===4?'看本回成績':'下一題'} →</button></div>`:''}</div>`;
         if(done)$('nextQuestion').onclick=()=>{++round.current;draw(true);};
         else stage.querySelectorAll('[data-answer]').forEach(el=>el.onclick=()=>{
@@ -259,7 +291,12 @@ const discovery=(()=>{
   }
   const renderers={sources:library,timeline,relics,world,quiz};
   function related(q,id){
-    const links=[];
+    const links=[],chapter=Number(q.get('chapter'));
+    // 保留原工具的回站位置。從別的入口來時，優先對到同篇同章。
+    function bestStop(stops,idAt,nAt){
+      const exact=stops.findIndex(s=>s[idAt]===id&&s[nAt]===chapter);
+      return exact<0?stops.findIndex(s=>s[idAt]===id):exact;
+    }
     const back=new URLSearchParams(q.get('desk')||'');
     const from=tabs.find(t=>t[0]===back.get('view'));
     if(from)links.push(`<a href="stories.html?${esc(back)}">↩ ${tr(from[1],from[2])}</a>`);
@@ -270,15 +307,22 @@ const discovery=(()=>{
     for(const [view,rows] of [['relics',treasures],['world',voyages]]){
       if(from?.[0]===view)continue;
       for(const row of rows){
-        const at=row[4].findIndex(s=>(view==='world'?s[4]:s[0])===id);
+        const at=view==='world'?bestStop(row[4],4,5):bestStop(row[4],0,1);
         if(at>=0)links.push(`<a href="${href(view,{key:row[0],at})}">${view==='world'?tr('地圖','地図'):tr('神器','神器')} · ${row[1]}</a>`);
       }
     }
     if(from?.[0]!=='timeline')for(const [key,name,editions] of chronicles){
+      let match;
       for(const [edition,[,series]] of editions.entries()){
-        const at=series.split('|').slice(1).findIndex(s=>s.startsWith(id+'.'));
-        if(at>=0){links.push(`<a href="${href('timeline',{key,edition,at})}">${tr('時間軸','年表')} · ${name}</a>`);break;}
+        if(!series.includes('|'+id+'.'))continue;
+        const stops=series.split('|').slice(1).map(e=>{const [book,n]=e.split(/[. ]/);return [book,+n];});
+        const at=bestStop(stops,0,1);
+        if(at<0)continue;
+        const exact=stops[at][1]===chapter;
+        if(!match||exact)match={key,edition,at};
+        if(exact)break;
       }
+      if(match)links.push(`<a href="${href('timeline',match)}">${tr('時間軸','年表')} · ${name}</a>`);
     }
     return links;
   }

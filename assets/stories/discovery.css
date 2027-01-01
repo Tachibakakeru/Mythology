@@ -53,6 +53,16 @@
 .folioRow{align-items:baseline;border-bottom:1px solid var(--line);padding:16px 8px;gap:20px}
 .folioRow>div{min-width:0;overflow-wrap:anywhere}
 .folioRow>div>a{font:600 20px/1.55 var(--serif);color:var(--ink)}
+.folioIndex a{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 14px;border-radius:16px;color:var(--ink);font-size:15px;overflow-wrap:anywhere}
+.folioIndex a span{font:italic 15px Georgia,serif;color:var(--muted)}
+.folioIndex a:is(.matched,:hover,:focus-visible){background:var(--wash);color:var(--accent)}
+#guide :is(.folioIndex,.moreEditions) summary{cursor:pointer;padding:9px 0;min-height:40px}
+.moreEditions{margin-top:5px;font-size:14px;color:var(--accent)}
+.moreEditions .original{margin:0;padding:8px 12px;border-radius:16px}
+.moreEditions .original:hover{background:var(--wash)}
+.roundActions{display:flex;gap:8px;flex-wrap:wrap}
+.roundActions .advance{margin:10px 0 0}
+#guide #retryMissed{background:var(--wash);color:var(--accent);border:1px solid var(--accent)}
 .folioRow small{display:block;color:var(--muted);margin:3px 0}
 #guide .folioRow summary{font-size:14px;padding:4px 0}
 .folioPages{justify-content:center;padding:16px}

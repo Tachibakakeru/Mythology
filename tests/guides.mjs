@@ -154,6 +154,19 @@ export async function checkGuides({request,evaluate,pageErrors}){
   await request('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   await click('#explore a[href*=routes]');
   assert.equal(await evaluate("document.querySelector('#guide').getAnimations({subtree:true}).length"),0);
+  await open('stories.html?chapter=3#rockhands','.entry-links a[href*=rockhand]');
+  assert.ok(await evaluate(`[...document.querySelectorAll('.entry-links a')].some(a=>{
+    const q=new URL(a.href).searchParams;
+    return q.get('key')==='argosails'&&q.get('at')==='6'&&q.get('edition')==='0';
+  })`),'specific timeline chapter');
+  await click('.entry-links a[href*="pair=rockhand"]');
+  await wait("!!document.querySelector('.diptych[data-side=\"1\"] details:nth-of-type(3)[open]')");
+  await open('stories.html?chapter=3#racingdog','.entry-links a[href*=fishgift]');
+  assert.ok(await evaluate(`[['fishgift','3'],['medianroad','7'],['tobias','11']].every(([key,n])=>
+    [...document.querySelectorAll('.entry-links a')].some(a=>{
+      const arg=new URL(a.href).searchParams;
+      return arg.get('key')===key&&arg.get('at')===n;
+    }))`),'chapter-specific relic, map and timeline');
   await open('stories.html?view=versions&pair=pagodafather&side=1&row=2','.diptych details[open]');
   await click('.diptych details[open] .take:last-child a');
   await wait("location.hash==='#palmtower'&&!!document.querySelector('.entry-links a[href*=pagodafather]')");
@@ -170,7 +183,7 @@ export async function checkGuides({request,evaluate,pageErrors}){
   await wait("location.hash==='#incensetablet'&&!!document.querySelector('.entry-links a[href*=stop]')");
   await click('.entry-links a[href*=stop]');
   await wait("location.search.includes('route=messages')&&location.search.includes('stop=incensetablet')");
-  for(const [index,left,right] of [[1315,'palmtower','runicguard'],[1208,'axeholes','bridearrows'],[1250,'daylightwish','stillnoon']]){
+  for(const [index,left,right] of [[415,'bee','gates'],[1396,'oarchief','anvil'],[1411,'olivegreen','sheath'],[1315,'palmtower','runicguard'],[1208,'axeholes','bridearrows'],[1250,'daylightwish','stillnoon']]){
     const link=`.entry-links a[href*="comparison=${index}"]`;
     await open('stories.html#'+left,link);
     for(const target of [right,left]){
@@ -187,18 +200,23 @@ export async function checkGuides({request,evaluate,pageErrors}){
 function validate(){
   const issues=[],check=(ok,k)=>{if(!ok)issues.push(k);};
   const ids=new Set(STORY_CATALOG.map(s=>s.id));
+  check(ids.size===STORY_CATALOG.length&&ids.size===Object.keys(STORY_CHAPTERS).length,'one chapter entry per story');
+  check(new Set(itineraries.map(r=>r.key)).size===itineraries.length,'unique itineraries');
+  for(const [id,[index,title]] of Object.entries(companionReadings)){
+    check(ids.has(id)&&STORY_COMPARISONS[index]?.includes(id)&&title,'reading '+id);
+  }
   for(const r of itineraries){
     check(new Set(r.ids).size===r.ids.length,r.key+' duplicates');
     for(const id of r.ids)check(ids.has(id),id);
   }
-  check(trails.length>=62&&new Set(trails.map(t=>t[0])).size===trails.length,'theme keys');
-  check(variants.length>=80&&new Set(variants.map(v=>v[0])).size===variants.length,'pair keys');
+  check(trails.length>=82&&new Set(trails.map(t=>t[0])).size===trails.length,'theme keys');
+  check(variants.length>=104&&new Set(variants.map(v=>v[0])).size===variants.length,'pair keys');
   check(variants.every(([,title,pair,labels,rows,name])=>title&&name&&new Set(pair).size===2&&labels.length===2&&rows.length),'pair labels');
   for(const [k,,,stops] of trails){
     check(stops.length===4&&new Set(stops.map(s=>s[0])).size===4,k+' stations');
     for(const [id,prompt,answer] of stops)check(ids.has(id)&&prompt&&answer,k+id);
   }
-  for(const [key,count] of [['argovoyage',8],['gest',8],['volsung',31],['returns',12],['foresttale',10],['gylfi',9],['librarygreece',6],['epitome',6],['eddavoices',12],['ancientrivers',8],['ancestralsongs',8]]){
+  for(const [key,count] of [['argovoyage',8],['gest',8],['volsung',31],['returns',12],['foresttale',10],['gylfi',9],['librarygreece',6],['epitome',6],['eddavoices',12],['ancientrivers',8],['ancestralsongs',8],['argopoem',12],['argoreturn',4],['raphaelroad',9],['dawnvoices',4],['openhouse',4],['investiture',8]]){
     check(itineraries.find(r=>r.key===key)?.ids.length===count,key+' count');
   }
   for(const [k,,pair,,rows] of variants)for(const row of rows)pair.forEach((id,i)=>check(STORY_CHAPTERS[id]?.zh[row[i+3]-1],k+id));
@@ -220,7 +238,7 @@ function validate(){
     const sections=new Set(urls.map(url=>Number(url.match(/(?:#chap|iliad\.)(\d+)/)?.[1])));
     for(let i=1;i<=parts;i++)check(sections.has(i),key+' section '+i);
   }
-  check(Object.keys(STORY_COMPARISONS).length>=210,'linked comparisons');
+  check(Object.keys(STORY_COMPARISONS).length>=268,'linked comparisons');
   for(const [index,pair] of Object.entries(STORY_COMPARISONS)){
     check(new Set(pair).size===2&&pair.every(id=>ids.has(id)),'comparison '+index);
   }
@@ -257,13 +275,23 @@ export async function checkDiscovery({request,evaluate,pageErrors}){
       if(await evaluate("location.search.endsWith('case="+width+"')&&!!document.querySelector('.folioRow')").catch(()=>false))break;
       await new Promise(r=>setTimeout(r,65));
     }
-    const result=await evaluate('('+probeDiscovery.toString()+')()');
-    console.log(width,result);
-    assert.deepEqual(result.problems,[]);
+    // 以獨立頁面分開操作，避免同一份文件短時間改寫過多次歷史紀錄。
+    for(const scope of ['timeline','collections']){
+      if(scope==='collections'){
+        await request('Page.navigate',{url:base+'/stories.html?view=sources&collections='+width});
+        for(let i=0;i<130;i++){
+          if(await evaluate("location.search.endsWith('collections="+width+"')&&!!document.querySelector('.folioRow')").catch(()=>false))break;
+          await new Promise(r=>setTimeout(r,65));
+        }
+      }
+      const result=await evaluate('('+probeDiscovery.toString()+')('+JSON.stringify(scope)+')');
+      console.log(width,scope,result);
+      assert.deepEqual(result.problems,[]);
+    }
     assert.deepEqual(pageErrors,[]);
   }
 }
-function probeDiscovery(){
+function probeDiscovery(scope){
   const problems=[],check=(ok,label)=>{if(!ok)problems.push(label);};
   const sel=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
   const fits=()=>check(document.documentElement.scrollWidth<=innerWidth,'width '+location.search);
@@ -278,8 +306,11 @@ function probeDiscovery(){
     check(ctx().get('view')===view,'back '+id);fits();
   };
   const valid=(id,n)=>check(!!STORY_CHAPTERS[id]?.zh[n-1],id+' chapter '+n);
-  check(chronicles.length>=7&&treasures.length>=7&&voyages.length>=6,'collections');
-  check(questions.length>=36&&new Set(questions.map(q=>q[3])).size===questions.length,'distinct questions');
+  check(chronicles.length>=12&&treasures.length>=13&&voyages.length>=11,'collections');
+  check(questions.length>=76&&new Set(questions.map(q=>q[3])).size===questions.length,'distinct questions');
+  for(const group of [chronicles,treasures,voyages]){
+    check(new Set(group.map(r=>r[0])).size===group.length,'duplicate collection keys');
+  }
   for(const [,,editions] of chronicles)for(const [,series] of editions)for(const e of series.split('|').slice(1)){
     const [id,n]=e.split(/[. ]/);valid(id,n);
   }
@@ -299,12 +330,17 @@ function probeDiscovery(){
   fits();
   tap('.folioPages a');check(ctx().get('part')==='2','page 2');
   const input=sel('#sourceQuery');
+  input.value='阿爾戈英雄紀 分開的雙手';input.dispatchEvent(new Event('input'));
+  const landing=sel('.folioIndex[open] a.matched');
+  check(landing?.hash==='#rockhands'&&new URL(landing.href).searchParams.get('chapter')==='3','chapter search');
+  fits();
   input.value='西遊記 孫悟空';input.dispatchEvent(new Event('input'));
   check(!!sel('.folioRow')&&sel('.frontispiece').textContent.includes('西遊記'),'combination');
   back('sources','.folioRow a');
   check(sel('#sourceQuery').value==='西遊記 孫悟空','query');
   let events=0;
   for(const [view,data] of [['timeline',chronicles],['relics',treasures],['world',voyages]]){
+    if((view==='timeline')!==(scope==='timeline'))continue;
     tab(view);
     data.forEach(([key],i)=>{
       all('.pickerRail a')[i].click();fits();
@@ -314,6 +350,11 @@ function probeDiscovery(){
         const resume=new URLSearchParams(new URL(sel('.timelineStory .visit').href).searchParams.get('desk'));
         check(resume.get('scale')==='2','zoom return '+key);
         tap('#shrink');
+      }
+      if(key==='firstmorning'){
+        const pairs=all('.caption .original').map(a=>new URL(a.href).searchParams.get('pair'));
+        check(pairs.includes('stonecompare')&&pairs.includes('gardencall'),'multiple comparisons');
+        tap('.moreEditions summary');fits();
       }
       const count=view==='timeline'?data[i][2].length:1;
       for(let j=0;j<count;j++){
@@ -339,6 +380,7 @@ function probeDiscovery(){
     check(!!STORY_CHAPTERS[id]?.zh[n-1]&&new Set(options.split('|')).size===4,'quiz '+id);
     if(pair)check(variants.some(v=>v[0]===pair&&v[2].includes(id)),'variant '+id);
   }
+  if(scope==='timeline')return {works:shelves.length,events,problems:problems.slice(0,6)};
   tab('quiz');fits();
   for(let i=0;i<5;i++){
     tap('[data-answer="'+(i===1?1:0)+'"]');fits();
@@ -347,6 +389,14 @@ function probeDiscovery(){
     tap('#nextQuestion');
   }
   check(sel('.dial strong').textContent==='4 / 5'&&all('.review').length===5,'score');
+  const missed=all('.review summary')[1].textContent.slice(2).trim();
+  tap('#retryMissed');fits();
+  const repeated=[];
+  for(let i=0;i<5;i++){
+    repeated.push(sel('.testFrame h2').textContent);
+    tap('[data-answer="0"]');tap('#nextQuestion');
+  }
+  check(repeated.includes(missed)&&new Set(repeated).size===5&&!sel('#retryMissed'),'repeat wrong answers');
   const previous=all('.review summary').map(el=>el.textContent.slice(2));
   tap('#newRound');check(!!sel('.answers button:enabled')&&!previous.includes(sel('.testFrame h2').textContent),'retry');
   return {works:shelves.length,events,problems:problems.slice(0,6)};

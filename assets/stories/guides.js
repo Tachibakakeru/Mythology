@@ -32,7 +32,7 @@ const guides=(()=>{
     if(window.readingNetwork)return Promise.resolve(window.readingNetwork);
     return pending||=new Promise((resolve,reject)=>{
       const el=document.createElement('script');
-      el.src='assets/stories/network.js?v=120';
+      el.src='assets/stories/network.js?v=121';
       el.onload=()=>resolve(window.readingNetwork);
       el.onerror=()=>{pending=null;el.remove();reject(Error('network'));};
       document.head.append(el);
@@ -330,8 +330,10 @@ const guides=(()=>{
       if(stops.some(([x])=>x===id))links.push(anchor(link('themes',{route,stop:id}),'主題導讀 · '+name));
     }
     for(const pair of pairs){
-      const row=pair[0]===q.get('pair')?Number(q.get('row'))||0:0;
-      links.push(anchor(link('versions',{pair:pair[0],side:pair[2].indexOf(id),row}),'異本對讀 · '+pair[1]));
+      const side=pair[2].indexOf(id),chapter=Number(q.get('chapter'));
+      const match=pair[4].findIndex(r=>r[side+3]===chapter);
+      const row=pair[0]===q.get('pair')?Number(q.get('row'))||0:Math.max(0,match);
+      links.push(anchor(link('versions',{pair:pair[0],side,row}),'異本對讀 · '+pair[1]));
     }
     if(q.has('a')&&q.has('b'))links.push(anchor(link('paths',{a:q.get('a'),b:q.get('b')}),'↩ 人物關係'));
     for(const [index,stories] of Object.entries(STORY_COMPARISONS)){
