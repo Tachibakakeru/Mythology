@@ -51,7 +51,31 @@ const discovery=(()=>{
       ${chapters.map(([title],i)=>`<a href="${url(book.id,i+1,ctx)}" class="${hit(title)?'matched':''}"><span>${num(i+1)}</span>${esc(title)}</a>`).join('')}
     </details>`;
   }
+  // 空白搜尋只需書目與排序。真正搜尋時才建立各篇的比對文字。
+  function termsFor(r,name){
+    return r.terms??=normalize([name,...r.refs.map(x=>x[0]),r.book.title,r.book.lead,pages[r.book.page],r.book.cast.flat(),
+      ...STORY_CHAPTERS[r.book.id].zh.map(c=>c[0]),STORY_CHAPTERS[r.book.id].aliases||[]].join(' '));
+  }
   let works;
+  // 同一份文件內重用書目文字索引。換頁後延續進度，不從第一本重做。
+  let group=0,row=0,warming=false;
+  function warmLibrary(){
+    if(warming||group===works?.length)return;
+    const all=shelves();
+    warming=true;
+    function next(){
+      const searching=$('sourceQuery')?.matches(':focus');
+      const end=performance.now()+(searching?7:4);
+      while(group<all.length&&performance.now()<end){
+        const {name,rows}=all[group];
+        termsFor(rows[row++],name);
+        if(row===rows.length){group++;row=0;}
+      }
+      if(group<all.length)setTimeout(next,searching?0:10);
+      else warming=false;
+    }
+    next();
+  }
   function shelves(){
     if(works)return works;
     const groups=new Map();
@@ -67,8 +91,7 @@ const discovery=(()=>{
         records.get(book.id).refs.push(entry);
       }
     }
-    works=Array.from(groups,([name,m])=>({name,rows:Array.from(m.values(),r=>({...r,
-      terms:normalize([name,...r.refs.map(x=>x[0]),r.book.title,r.book.lead,pages[r.book.page],r.book.cast.flat(),...STORY_CHAPTERS[r.book.id].zh.map(c=>c[0]),STORY_CHAPTERS[r.book.id].aliases||[]].join(' '))}))}));
+    works=Array.from(groups,([name,m])=>({name,rows:Array.from(m.values())}));
     return works.sort((a,b)=>b.rows.length-a.rows.length);
   }
   function library(root,q){
@@ -80,11 +103,11 @@ const discovery=(()=>{
     const search=$('sourceQuery');
     function filter(typing=false){
       const terms=search.value.trim().split(/\s+/).map(normalize);
-      const results=all.map(({name,rows})=>({name,rows:rows.filter(r=>terms.every(t=>r.terms.includes(t)))})).filter(g=>g.rows.length);
+      const results=search.value.trim()?all.map(({name,rows})=>({name,rows:rows.filter(r=>terms.every(t=>termsFor(r,name).includes(t)))})).filter(g=>g.rows.length):all;
       const chosen=results.find(w=>w.name===q.get('work'))||results[0];
       const args=search.value?{term:search.value}:{};
       const strip=$('spines'),body=$('openBook');
-      strip.innerHTML=results.map(({name,rows},i)=>`<a href="${href('sources',{...args,work:name})}"${now(chosen.name===name)} style="--stripe:${i*47%145+152}"><small>${num(i+1)}</small><span>${esc(name)}</span><i>${rows.length}</i></a>`).join('');
+      strip.innerHTML=results.map(({name,rows},i)=>`<a href="${href('sources',{...args,work:name})}"${now(chosen.name===name)} data-order="${num(i+1)}" data-count="${rows.length}" aria-label="${esc(name)}，${rows.length} 篇" style="--stripe:${i*47%145+152};--spine-width:${94+15*name.length}px">${esc(name)}</a>`).join('');
       if(!chosen){body.innerHTML='<p role="status">沒有符合的書目，請試試其他書名或人物。</p>';return;}
       const {name,rows}=chosen;
       const total=Math.ceil(rows.length/pageSize);
@@ -102,6 +125,7 @@ const discovery=(()=>{
     }
     search.oninput=()=>filter(true);
     filter();
+    setTimeout(warmLibrary,40);
   }
   const indexOf=(value,length)=>Math.max(0,Math.min(length-1,parseInt(value,10)||0));
   function focusStep(root,q,count,draw){
@@ -117,6 +141,8 @@ const discovery=(()=>{
       const pager=root.querySelector('.turn output');
       pager.value=num(index+1)+' / '+num(count);
       draw(index);
+      // 初次定位由 enableReadingRails 統一處理，避免先量測尚未包裝的版面。
+      if(!move)return;
       const list=root.querySelector('.chronRail,.relicTrail,.ports');
       const point=list.querySelector('[aria-current=true]');
       const behavior=move&&!motion.matches?'smooth':'instant';
@@ -182,7 +208,7 @@ const discovery=(()=>{
             <span>${yearText(first)}</span><span>${yearText(Math.round((first+last)/2))}</span><span>${yearText(last)}</span></div></div>
           ${lanes.map(([place,list],i)=>`<div class="age age${i}">
             <div><small>${place}</small><strong></strong><span class="eraDates"></span></div>
-            <div class="eraBand">${list.map(([start,label,end])=>{
+            <div class="eraBand"><i class="yearPin" aria-hidden="true"></i>${list.map(([start,label,end])=>{
               const size=100*(end-start+1)/(last-first+1);
               if(!label)return `<span class="eraGap" style="width:${size}%" aria-hidden="true"></span>`;
               const title=label+' · '+labels(start,end);
@@ -199,7 +225,12 @@ const discovery=(()=>{
     const dial=root.querySelector('.eraDial input'),slider=root.querySelector('.eraAxis input');
     const [prev,next]=root.querySelectorAll('.eraDial button');
     const panel=root.querySelector('.eraStory'),stops=root.querySelector('.eraStops');
-    function draw(y,save=true){
+    const grid=root.querySelector('.eraGrid'),active=root.querySelector('.periods a[aria-current]');
+    const rows=Array.from(grid.querySelectorAll('.age'),row=>({
+      label:row.querySelector('strong'),dates:row.querySelector('.eraDates'),pin:row.querySelector('.yearPin'),bands:row.querySelectorAll('.eraBand > :not(i)'),index:-1
+    }));
+    let lastStop;
+    function draw(y,save=true,dragging=false){
       const target=Math.max(eraWindows[0].first,Math.min(eraWindows.at(-1).last,y));
       if(target<first||target>last){
         const params=new URLSearchParams(q);
@@ -214,30 +245,36 @@ const discovery=(()=>{
       }
       year=target;
       dial.value=Math.abs(year);
-      const active=root.querySelector('.periods a[aria-current]');
-      const current=new URLSearchParams(q);
-      current.set('year',year);
-      active.href='stories.html?'+current;
+      const ctx=new URLSearchParams(q);
+      ctx.set('year',year);
+      if(save)active.href='stories.html?'+ctx;
       slider.value=year;
       slider.setAttribute('aria-valuetext',(year<0?'公元前':'公元')+Math.abs(year)+' 年');
       prev.disabled=year===eraWindows[0].first;next.disabled=year===eraWindows.at(-1).last;
-      root.querySelector('.eraGrid').style.setProperty('--when',pct(year)+'%');
-      root.querySelectorAll('.age').forEach((row,i)=>{
+      const position='translateX('+pct(year)+'%)';
+      rows.forEach((row,i)=>{
         const list=lanes[i][1],index=list.findLastIndex(([a])=>a<=year);
+        row.pin.style.transform=position;
+        if(index===row.index)return;
         const [a,label,b]=list[index];
-        row.querySelector('strong').textContent=label||'未收錄';
-        row.querySelector('.eraDates').textContent=labels(a,b);
-        row.querySelectorAll('.eraBand > *').forEach((el,j)=>el.setAttribute('aria-current',String(index===j)));
+        row.label.textContent=label||'未收錄';
+        row.dates.textContent=labels(a,b);
+        row.bands[row.index]?.removeAttribute('aria-current');
+        row.bands[index].setAttribute('aria-current','true');
+        row.index=index;
       });
-      for(const el of stops.children){
-        const selected=+el.dataset.year===year;
-        el.setAttribute('aria-current',String(selected));
-        if(selected&&stops.scrollWidth>stops.clientWidth){
+      // 拖曳時即時顯示年份與朝代，放開或鍵盤確認時才切換原典卡片與網址。
+      if(dragging)return;
+      const el=stops.querySelector('[data-year="'+year+'"]');
+      if(lastStop!==el){
+        lastStop?.removeAttribute('aria-current');
+        el?.setAttribute('aria-current','true');
+        lastStop=el;
+        if(el&&stops.scrollWidth>stops.clientWidth){
           const item=el.getBoundingClientRect(),rail=stops.getBoundingClientRect();
           if(item.left<rail.left||item.right>rail.right)stops.scrollLeft+=item.left-rail.left+(item.width-rail.width)/2;
         }
       }
-      const ctx=current;
       if(save)updateDiscovery(ctx);
       const [date,kind,name,title,summary,id,n,label,link]=anchors.reduce((a,b)=>Math.abs(a[0]-year)<=Math.abs(b[0]-year)?a:b);
       if(panel.dataset.date!==String(date)){
@@ -245,7 +282,9 @@ const discovery=(()=>{
         panel.innerHTML=`<div><button data-year="${date}"></button><b>${kind} · ${name}</b>
           <h2>${title}</h2><p>${summary}</p>${cite([label,link])}</div>${gateway(id,n,ctx)}`;
       }
-      panel.querySelector('button').textContent=date===year?yearText(date)+' 年':'本期最近的故事　'+yearText(date)+' 年 ↗';
+      const button=panel.querySelector('button');
+      const caption=date===year?yearText(date)+' 年':'本期最近的故事　'+yearText(date)+' 年 ↗';
+      if(button.textContent!==caption)button.textContent=caption;
       panel.querySelector('.visit').href='stories.html?'+new URLSearchParams({chapter:n,desk:ctx.toString()})+'#'+id;
     }
     root.querySelector('.almanac').onclick=panel.onclick=stops.onclick=e=>{
@@ -257,7 +296,7 @@ const discovery=(()=>{
     root.querySelectorAll('.eraSign button').forEach((el,i)=>{
       el.onclick=()=>draw((i?1:-1)*Math.abs(year));
     });
-    slider.oninput=()=>draw(+slider.value,false);
+    slider.oninput=()=>draw(+slider.value,false,true);
     slider.onchange=()=>draw(+slider.value);
     dial.onfocus=()=>dial.select();
     dial.onchange=()=>draw(/^\d{1,4}$/.test(dial.value)&&+dial.value?Math.sign(year)*Number(dial.value):year);
@@ -466,5 +505,5 @@ const discovery=(()=>{
     }
     return links;
   }
-  return {tabs,renderers,related,shelves};
+  return {tabs,renderers,related,shelves,warmLibrary};
 })();

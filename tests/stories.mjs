@@ -1,13 +1,13 @@
 // Invoked from the existing isolated browser in entry-performance.mjs --stories.
 import assert from 'node:assert/strict';
 
-function checkPanels(){
+function checkPanels(limit){
   const missing=[], keys=new Set();
   let relations=0;
   const style=document.createElement('style');
   style.textContent='*,*::before,*::after{animation:none!important;transition:none!important}';
   document.head.append(style);
-  for(const story of STORY_CATALOG){
+  for(const story of STORY_CATALOG.slice(-limit)){
     for(const [member] of story.cast){
       ++relations;
       const key=storyKey(story,member),[page,id]=key.split(':');
@@ -147,9 +147,58 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
   assert.ok(new Set(catalog.map(s=>s.page)).size>=36);
   assert.equal(new Set(catalog.map(s=>s.id)).size,catalog.length);
   assert.equal(new Set(catalog.map(s=>s.title)).size,catalog.length);
-  const panels=await run(checkPanels);
+  // --stories --latest=25 isolates the current batch without reloading the whole graph per chapter.
+  const latest=process.argv.find(a=>a.startsWith('--latest='));
+  const limit=latest?Number(latest.split('=')[1]):catalog.length;
+  assert.ok(Number.isInteger(limit)&&limit>0&&limit<=catalog.length);
+  const panels=await evaluate('('+checkPanels.toString()+')('+limit+')');
   console.log(panels);
   assert.deepEqual(panels.missing,[]);
+  if(latest){
+    for(const [width,height] of [[320,568],[1280,840]]){
+      await request('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<700});
+      const cross=await evaluate(`(()=>{
+        const recent=new Set(STORY_CATALOG.slice(-${limit}).map(b=>b.id));
+        let pairs=0;
+        const missing=[];
+        CROSS_STORIES.forEach((entry,index)=>{
+          for(const side of entry.sides)for(const key of side.keys){
+            if(!crossName(key,false)||!crossIndex.get(key)?.includes(entry))missing.push([index,key]);
+          }
+          const ids=STORY_COMPARISONS[index];
+          if(!ids?.some(id=>recent.has(id)))return;
+          pairs++;
+          compareCross(entry.sides[0].keys[0],entry);
+          const links=[...crossDialog.querySelectorAll('.cross-columns a[data-reading]')];
+          if(links.length!==2||links.some((a,i)=>a.hash!=='#'+ids[i])||
+            crossDialog.scrollWidth>crossDialog.clientWidth+1)missing.push([index,ids]);
+          crossDialog.close();
+        });
+        return {total:CROSS_STORIES.length,pairs,missing};
+      })()`);
+      console.log({width,cross});
+      assert.deepEqual(cross.missing,[]);
+    }
+    for(const [width,height] of [[320,568],[1280,840]]){
+      await request('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<700});
+      await navigate('stories.html#'+catalog.at(-limit).id);
+      const errors=await evaluate(`(async()=>{
+        const errors=[];
+        for(const book of STORY_CATALOG.slice(-${limit})){
+          history.replaceState(null,'','stories.html#'+book.id);
+          followLocation();
+          await Promise.all([...document.images].map(img=>img.decode().catch(()=>{})));
+          if(story?.id!==book.id)errors.push(book.id+' navigation');
+          errors.push(...(${checkArticle.toString()})());
+        }
+        return errors;
+      })()`);
+      assert.deepEqual(errors,[]);
+      console.log({width,articles:limit});
+    }
+    assert.deepEqual(pageErrors,[]);
+    return;
+  }
   for(const [width,height] of [[320,568],[320,280],[667,375],[768,1024],[390,844],[1280,840]]){
     await request('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<700});
     await navigate('stories.html?picker='+width+'x'+height);
@@ -158,6 +207,11 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
   for(const [width,height] of [[390,844],[1280,840]]){
     await request('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<700});
     await navigate('stories.html?width='+width);
+    // 首次輸入在背景建立索引，取消後只可保留最後一次查詢的結果。
+    await evaluate(`for(const value of ['魯特','阿丹','創世記']){query.value=value;query.dispatchEvent(new Event('input'))}`);
+    await wait('!query.hasAttribute("aria-busy")');
+    assert.ok(await evaluate("shownBooks.some(s=>s.id==='eastgate')&&query.value==='創世記'"));
+    await evaluate("query.value='';query.dispatchEvent(new Event('input'))");
     assert.equal(await evaluate("shownBooks.length"),catalog.length);
     assert.equal(await evaluate("document.querySelectorAll('.book').length"),18);
     assert.ok(await run(()=>{

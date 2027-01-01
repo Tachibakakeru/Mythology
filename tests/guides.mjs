@@ -473,7 +473,7 @@ async function testRails({request,evaluate},width){
   assert.deepEqual(check.out,[[639,'#melonvow'],[712,'#reedmist'],[778,'#horn'],[986,'#valley'],[1094,'#towersea'],[1185,'#lettershore']]);
   assert.equal(check.back,'778');
   assert.ok(check.fits&&check.loaded&&check.font.includes('MythWenKai'),JSON.stringify(check));
-  const ancient=await run(()=>{
+  const yearProbe=(anchors)=>{
     const one=s=>document.querySelector(s);
     const val=()=>Number(new URLSearchParams(location.search).get('year'));
     const jump=y=>{
@@ -483,7 +483,7 @@ async function testRails({request,evaluate},width){
     };
     one('.eraSign button').click();
     const visits=[];
-    for(const epoch of eraWindows){
+    if(anchors)for(const epoch of eraWindows){
       if(epoch.first>0&&val()<0)one('.eraSign button:last-child').click();
       jump(Math.abs(epoch.entry));
       for(const [y,,,,,id,n] of epoch.anchors){
@@ -494,14 +494,15 @@ async function testRails({request,evaluate},width){
         visits.push(y);
       }
     }
-    one('.eraSign button').click();
-    const edges=[jump(3000),jump(1001),jump(1000),jump(1),jump(0)];
+    if(anchors)return visits.length;
+    const edges=[jump(5000),jump(3001),jump(3000),jump(1001),jump(1000),jump(1),jump(0)];
     for(const sel of ['last','first','last']){
       one('.eraDial button:'+sel+'-child').click();edges.push(val());
     }
-    edges.push(jump(631),jump(632),jump(1200),jump(1201),jump(1500),jump(1501),jump(1900));
+    edges.push(jump(631),jump(632),jump(1200),jump(1201),jump(1500),jump(1501),jump(1900),jump(1901),jump(2000));
     const after=y=>{jump(y);return [...document.querySelectorAll('.age strong')].map(e=>e.textContent);};
     const overlap=after(1485),sur=after(1540),restored=after(1555),late=after(1897);
+    if(!after(1957).includes('迦納獨立後')||!after(1994).includes('民主選舉後'))throw Error('modern lanes');
     jump(1859);
     one('.eraStory .visit').click();
     one('.entry-links a[href*="year="]').click();
@@ -511,15 +512,23 @@ async function testRails({request,evaluate},width){
     const found=[...document.querySelectorAll('.age strong')].map(e=>e.textContent);
     one('.eraStory .visit').click();
     one('.entry-links a[href*="year="]').click();
-    return {edges,found,back:val(),count:visits.length,overlap,sur,restored,late,returned};
-  });
-  assert.ok(ancient.count>=44);
+    return {edges,found,back:val(),overlap,sur,restored,late,returned};
+  };
+  // 分開驗證 62 個定位及跨時段返回，避免同一文件在數秒內觸發瀏覽器的歷史紀錄寫入上限。
+  assert.ok(await run(yearProbe,true)>=62);
+  const path=await evaluate("location.origin+'/stories.html?view=timeline&year=778&edge='+innerWidth");
+  await request('Page.navigate',{url:path});
+  for(let n=0;n<120;n++){
+    if(await evaluate('location.href==='+JSON.stringify(path)+'&&!!document.querySelector(".eraDial input")').catch(()=>false))break;
+    await idle(70);
+  }
+  const ancient=await run(yearProbe,false);
   assert.ok(['明','馬利帝國','桑海帝國','都鐸王朝','印加帝國擴張'].every(t=>ancient.overlap.includes(t)));
   assert.ok(ancient.sur.includes('蘇爾王朝')&&ancient.restored.includes('蒙兀兒復辟'));
   assert.ok(ancient.late.includes('大韓帝國'));
   assert.equal(ancient.returned,1859);
   assert.equal(ancient.back,-701);
-  assert.deepEqual(ancient.edges,[-3000,-1001,-1000,-1,-1,1,-1,1,631,632,1200,1201,1500,1501,1900]);
+  assert.deepEqual(ancient.edges,[-5000,-3001,-3000,-1001,-1000,-1,-1,1,-1,1,631,632,1200,1201,1500,1501,1900,1901,2000]);
   assert.ok(['東周・春秋','新亞述帝國','前古典期'].every(t=>ancient.found.includes(t)));
   console.log(width,'rails, yearbook and font passed');
 }

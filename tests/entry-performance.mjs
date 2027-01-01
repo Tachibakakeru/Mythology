@@ -11,7 +11,7 @@ import { join, dirname, basename, resolve } from 'node:path';
 const chrome = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const profile = mkdtempSync(join(tmpdir(), 'mythology-entry-'));
 const port = process.argv.includes('--stories') ? 19340 : 19339;
-const child = spawn(chrome, ['--headless=new', '--no-first-run', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, 'http://127.0.0.1:7788/'], { stdio: 'ignore' });
+const child = spawn(chrome, ['--headless=new', '--no-first-run', '--disable-background-networking', '--disable-component-update', '--disable-sync', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, 'http://127.0.0.1:7788/'], { stdio: 'ignore' });
 let socket;
 diagnostic: try {
   let target;
@@ -49,6 +49,11 @@ diagnostic: try {
   for (let i = 0; i < 100 && !await evaluate(appReady); i++) await new Promise(resolve => setTimeout(resolve, 100));
   if (!await evaluate(appReady)) throw new Error('Mythology page did not initialize');
   if(pageErrors.length)throw new Error(pageErrors.join('\n'));
+  if(process.argv.includes('--reading-speed')){
+    const {readingSpeed}=await import('./reading-speed.mjs');
+    await readingSpeed({request,evaluate,pageErrors});
+    break diagnostic;
+  }
   if(process.argv.includes('--reading-index')){
     const {buildReadingIndex}=await import('../tools/reading-index.mjs');
     await buildReadingIndex(evaluate);
@@ -1252,6 +1257,12 @@ diagnostic: try {
   if (dirname(resolve(profile)) === resolve(tmpdir()) && basename(profile).startsWith('mythology-entry-')) {
     await exited;
     // Windows may release child-process profile handles just after the browser exits.
-    rmSync(profile, { recursive: true, force: true, maxRetries: 12, retryDelay: 250 });
+    try{
+      rmSync(profile, { recursive: true, force: true, maxRetries: 12, retryDelay: 250 });
+    }catch(error){
+      // Windows 可能仍鎖定隔離的測試快取，清理警告不可蓋過真正的驗證錯誤。
+      if(process.platform!=='win32'||!['EPERM','EBUSY'].includes(error.code))throw error;
+      console.warn('Temporary Chrome profile still locked:',profile,error.code);
+    }
   }
 }

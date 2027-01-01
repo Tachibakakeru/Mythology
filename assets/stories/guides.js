@@ -32,7 +32,7 @@ const guides=(()=>{
     if(window.readingNetwork)return Promise.resolve(window.readingNetwork);
     return pending||=new Promise((resolve,reject)=>{
       const el=document.createElement('script');
-      el.src='assets/stories/network.js?v=124';
+      el.src='assets/stories/network.js?v=125';
       el.onload=()=>resolve(window.readingNetwork);
       el.onerror=()=>{pending=null;el.remove();reject(Error('network'));};
       document.head.append(el);
@@ -56,17 +56,20 @@ const guides=(()=>{
       </details>`).join('')}</div></div>`;
   }
   // 選單只在需要時展開，網址保留所選題目，窄螢幕也能直接前後切換。
+  let fillMenu;
   function guideMenu(view,items,selected){
     const duet=view==='versions',field=duet?'pair':'route',unit=duet?'組':'條';
     const name=duet?'異本':'主題',index=items.findIndex(t=>t[0]===selected);
     const href=i=>link(view,{[field]:items[(i+items.length)%items.length][0]});
     const label=item=>duet?item[5]:item[1];
     const realm=item=>[...new Set(item[2].map(id=>pages[by(id).page]))].join(' × ');
+    // 收合時只需要題名。第一次開啟才建立完整導讀清單。
+    fillMenu=nav=>{nav.innerHTML=items.map((v,i)=>`<a href="${href(i)}" aria-current="${i===index}">
+          <small>${number(i+1)}　${duet?realm(v):'四站選讀'}</small>${esc(label(v))}</a>`).join('');};
     return `<div class="guide-menu">
       <a href="${href(index-1)}" aria-label="上一${unit}${name}">‹</a>
       <details><summary><span>${name}目錄 · ${items.length} ${unit}</span> ${esc(label(items[index]))}</summary>
-        <nav aria-label="${name}目錄">${items.map((v,i)=>`<a href="${href(i)}" aria-current="${i===index}">
-          <small>${number(i+1)}　${duet?realm(v):'四站選讀'}</small>${esc(label(v))}</a>`).join('')}</nav>
+        <nav aria-label="${name}目錄"></nav>
       </details>
       <a href="${href(index+1)}" aria-label="下一${unit}${name}">›</a>
     </div>`;
@@ -271,16 +274,27 @@ const guides=(()=>{
   }
   function show(y){
     const q=params(),version=++epoch;
+    const restoreScroll=y!==0||window.scrollY!==0;
     root=$('guide');
     active=!story&&tabs.some(t=>t[0]===q.get('view'))?q.get('view'):'';
-    $('explore').innerHTML=tabs.map(([key,label,jp,path])=>`<a data-view="${key}" aria-current="${active===key}" href="${link(key)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>${tr(label,jp)}</a>`).join('');
+    const menu=$('explore'),lang=ja?'ja':'zh';
+    if(menu.dataset.locale!==lang){
+      menu.dataset.locale=lang;
+      menu.innerHTML=tabs.map(([key,label,jp,path])=>`<a data-view="${key}" aria-current="${active===key}" href="${link(key)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>${tr(label,jp)}</a>`).join('');
+    }else{
+      for(const a of menu.children){
+        const current=String(a.dataset.view===active);
+        if(a.getAttribute('aria-current')!==current)a.setAttribute('aria-current',current);
+      }
+    }
     root.hidden=!active;
     root.replaceChildren();
-    document.body.dataset.page=active||story?.page||'catalog';
+    const page=active||story?.page||'catalog';
+    if(document.body.dataset.page!==page)document.body.dataset.page=page;
     if(!active)return false;
     if(picker.open)picker.close();
     window.onresize=null;
-    document.documentElement.lang='zh-Hant-TW';
+    if(document.documentElement.lang!=='zh-Hant-TW')document.documentElement.lang='zh-Hant-TW';
     document.title=tabs.find(t=>t[0]===active)[1]+'｜神話星圖';
     $('reader').hidden=$('shelf').hidden=$('locale').hidden=true;
     $('reader').replaceChildren();
@@ -292,10 +306,17 @@ const guides=(()=>{
       if(version!==epoch)return;
       if(Object.hasOwn(discovery.renderers,active))discovery.renderers[active](root,q);
       else ({routes,versions,themes,paths,study})[active](q,data);
+      const menuDetails=root.querySelector('.guide-menu details');
+      if(menuDetails){
+        const fill=fillMenu,nav=menuDetails.querySelector('nav');
+        const populate=()=>{if(!nav.childElementCount)fill(nav);};
+        menuDetails.querySelector('summary').addEventListener('click',populate,{once:true});
+        menuDetails.ontoggle=()=>{if(menuDetails.open)populate();};
+      }
       readingRoom.sync();
-      scrollTo(0,y);
-      arrive(root,7);
       enableReadingRails(root);
+      if(restoreScroll)scrollTo(0,y);
+      arrive(root,7);
     };
     if(['paths','study'].includes(active)){
       root.textContent='正在整理書目與系譜…';
@@ -418,13 +439,20 @@ function enableReadingRails(root){
       }
       update();
     }
+    let lastWidth=-1,lastSelection;
     function resize(){
       // 無按鈕時若放得下，直接顯示整排。保留桌面直式書架的 sticky 位置。
       const available=frame.clientWidth||rail.clientWidth;
       const side=frame.classList.contains('wide');
       const need=side ? rail.scrollWidth>available+1 : limit()>1;
       frame.classList.toggle('wide',need);
-      reveal();
+      // 項目高度可能在字型或非可視書目載入後變動，不要把手勢捲動拉回選取項。
+      const selected=rail.querySelector('[aria-current=true]');
+      if(lastWidth!==available||lastSelection!==selected){
+        lastWidth=available;
+        lastSelection=selected;
+        reveal();
+      }else update();
     }
     rail.addEventListener('scroll',update,{passive:true});
     rail.addEventListener('wheel',e=>{
@@ -463,8 +491,8 @@ function enableReadingRails(root){
     });
     const observer=new ResizeObserver(resize);
     observer.observe(rail);
-    if(rail.id==='spines')new MutationObserver(resize).observe(rail,{childList:true});
+    if(rail.id==='spines')new MutationObserver(()=>{if(rail.isConnected)requestAnimationFrame(()=>{if(rail.isConnected)resize();});}).observe(rail,{childList:true});
     if(rail.matches('.chronRail'))observer.observe(rail.firstElementChild);
-    resize();
+    // ResizeObserver 會在首次繪製前取得尺寸，免在各列插入時強迫整頁重新排版。
   }
 }

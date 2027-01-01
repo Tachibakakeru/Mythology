@@ -91,15 +91,30 @@ function indexBook(s){
         ...s.cast.flat(),...s.cast.map(([id])=>pages[storyKey(s,id).split(':')[0]]),...(entry.aliases||[]),...entry.zh.flat(),...(entry.ja||[]).flat()].join('|')));
     }
 }
-// 在閒置時間預建搜尋文字，輸入時仍能搜尋所有尚未索引的項目。
-let indexed=0;
+// 首次開啟即輸入也要讓鍵盤及捲動先得到回應。只對最後一次輸入更新整份結果。
+let indexed=0,indexTimer;
 function warmCatalog(){
+  clearTimeout(indexTimer);
   if(shelf.hidden)return;
-  const until=performance.now()+4;
+  const urgent=query.getAttribute('aria-busy')==='true';
+  const until=performance.now()+(urgent?8:4);
   while(indexed<STORY_CATALOG.length&&performance.now()<until)indexBook(STORY_CATALOG[indexed++]);
-  if(indexed<STORY_CATALOG.length)setTimeout(warmCatalog,32);
+  if(indexed<STORY_CATALOG.length)indexTimer=setTimeout(warmCatalog,urgent?0:8);
+  else{
+    if(urgent)renderBooks();
+    if(window.requestIdleCallback)requestIdleCallback(discovery.warmLibrary);
+  }
+}
+function searchBooks(){
+  if(query.value.trim()&&!filter&&indexed<STORY_CATALOG.length){
+    save('query',query.value);
+    query.setAttribute('aria-busy','true');
+    $('count').textContent='搜尋全部故事中…';
+    warmCatalog();
+  }else renderBooks();
 }
 function renderBooks(){
+  query.removeAttribute('aria-busy');
   const words=normalize(query.value);
   const books=STORY_CATALOG.filter(s=>{
     if(filter&&filter!==s.page&&!s.cast.some(([id])=>id.startsWith(filter+':')))return false;
@@ -107,7 +122,10 @@ function renderBooks(){
     indexBook(s);
     return searchText.get(s.id).includes(words);
   });
-  $('filters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.value===filter));
+  if(filters.dataset.selected!==filter){
+    filters.dataset.selected=filter;
+    filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.value===filter));
+  }
   $('empty').hidden=!!books.length;
   $('count').textContent=books.length+' 篇故事';
   $('toggleFilters').querySelector('span').textContent=pages[filter]||'全部體系';
@@ -191,8 +209,9 @@ function showShelf(){
   if(!filters.childElementCount)filters.innerHTML=Object.entries({'':'全部體系',...pages}).map(([key,name])=>
     `<button type="button" value="${key}">${name}</button>`).join('');
   query.value=get('query');
-  query.oninput=renderBooks;
-  if(indexed<STORY_CATALOG.length)setTimeout(warmCatalog,180);
+  query.oninput=searchBooks;
+  clearTimeout(indexTimer);
+  if(indexed<STORY_CATALOG.length)indexTimer=setTimeout(warmCatalog,16);
   renderBooks();
 }
 function nodeUrl(id,back=true){
