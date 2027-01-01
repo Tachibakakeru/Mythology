@@ -56,7 +56,13 @@ const chronicles=[
  ["osirisroad","尋回歐西里斯",[["木棺傳說","順著海浪找人|coffin.1 宴飲|swallowwing.1 王宮木柱|swallowwing.2 燕子夜巡|swallowwing.3 取出棺木|coffin.3 第二次尋找"],["歷史叢書","各地的墓|waxburials.1 同謀|waxburials.2 塑蠟像|waxburials.3 分別祭葬"]]],
  ["cedardate","烏魯克與雪松林",[["泥版史詩","相遇與出城|mudrival.1 民怨|mudrival.2 泥人|mudrival.3 空網|staraxe.3 斧頭之夢|sevenjugs.2 牧人營地|sevenjugs.3 角力|cedarpledge.2 談論死亡|cedarpledge.3 鑄斧|rooftopsmoke.2 禱告|rooftopsmoke.3 認親|mountainsleep.1 求夢|mountainsleep.2 山崩|windprison.2 風牆|windprison.3 伐木|bullbreath.1 回城|goldfriend.1 神的判決"],["蘇美詩","另一場林中遭遇|cedar.1 遠行|cedar.2 七道威光|cedar.3 歸來"]]],
  ["swordcity","耶路撒冷危局",[["撒母耳記下","數點與止疫|floorprice.1 清點|floorprice.2 止手|floorprice.3 購地"],["歷代志上","劍與祭壇|sheathedangel.1 名冊|sheathedangel.2 拔刀|sheathedangel.3 鞘中"],["列王紀下","聖殿的信|spreadletter.1 求問|spreadletter.2 展信|spreadletter.3 天明"],["歷代志下","城牆上的人|stoppedwells.1 堵泉|stoppedwells.2 喊話|stoppedwells.3 同禱"]]],
- ["exilevisions","但以理與王宮",[["經文章次","異象與拯救|furnacewind.1 金像|furnacewind.2 涼風|furnacewind.3 出爐|writingwall.1 牆上有手|writingwall.3 判決|lionseal.2 封印|lionseal.3 獅坑天明|ramcanal.1 公羊|ramcanal.2 斷角|ramcanal.3 加百列|lionlunch.1 灰上腳印|lionlunch.2 獅群斷糧|lionlunch.3 送飯"]]]
+ ["exilevisions","但以理與王宮",[["經文章次","異象與拯救|furnacewind.1 金像|furnacewind.2 涼風|furnacewind.3 出爐|writingwall.1 牆上有手|writingwall.3 判決|lionseal.2 封印|lionseal.3 獅坑天明|ramcanal.1 公羊|ramcanal.2 斷角|ramcanal.3 加百列|lionlunch.1 灰上腳印|lionlunch.2 獅群斷糧|lionlunch.3 送飯"]]],
+ ["watersign","泉邊的約定",[["威爾斯傳本","歐文與泉邊夫人|blackrain.1 鎖在樹下的碗|blackrain.2 鳥鳴之後|blackrain.3 半匹馬|yellowguide.1 把手放在肩上|yellowguide.2 窗外的喪列|yellowguide.3 兩次三年"],["法語傳本","伊凡與露奈特|pineproof.1 同一條路|pineproof.2 沸騰的冷泉|pineproof.3 拿不到的證物|closedpalm.1 被記住的禮數|closedpalm.2 血跡在說話|closedpalm.3 另一枚信物"]]],
+ ["woundedlion","荒野與獅子",[["威爾斯傳本","黑獅破牆|flasklake.1 離席|flasklake.2 藥該抹在哪裡|flasklake.3 最後一座城|blacklion.1 灰岩上的裂縫|blacklion.2 隔牆的嘆息|blacklion.3 第二次關門"],["法語傳本","傷獅歸來|riverbox.1 肉與麵包|riverbox.2 一道舊疤|riverbox.3 橋上的計策|lionlitter.1 被咬住的尾巴|lionlitter.2 誰為侍女作證|lionlitter.3 盾的另一面"]]],
+ ["garethveil","加雷斯的面具",[["馬洛里","比武場的身分|manycolours.1 一個人的隊伍|manycolours.2 侍從等到的空檔|manycolours.3 婚宴上的兩姊妹"],["丁尼生","河畔的四關|fourthpass.1 指名要來的人|fourthpass.2 白日將盡|fourthpass.3 誰說了結局"]]],
+ ["lastabbey","王國最後的見證人",[["馬洛里","戰後的去向|girdlethrow.1 還得再走一趟|girdlethrow.2 水邊的兩個答案|girdlethrow.3 劍帶纏上手柄|hundredtapers.1 來接兄長的人|hundredtapers.2 留在岸上的問題|hundredtapers.3 沒人報出名字|abbeykiss.1 先抵達的消息|abbeykiss.2 有人在場的告別|abbeykiss.3 沒能得到的吻"],["丁尼生","告別與黎明|abbeymist.1 一盞燈|abbeymist.2 霧中的腳步|abbeymist.3 離開以後|moonbrand.1 禮拜堂的缺口|moonbrand.2 替後人留下什麼|moonbrand.3 閉眼投出|lastheadland.1 背上的重量|lastheadland.2 沒有圓桌的明天|lastheadland.3 新年的光"]]],
+ ["hoardpoems","龍金與符文",[["英雄詩選","龍金的第一代主人|netprice.1 瀑布下的午餐|netprice.2 魚在網裡開口|netprice.3 剩下的一根鬚|hartname.1 龍身下的坑|hartname.2 答非所問|hartname.3 最後一位老師|twigcouncil.1 誰殺了龍|twigcouncil.2 火上起泡|twigcouncil.3 睡者身邊|runecup.1 頭盔底下|runecup.2 違逆的勝負|runecup.3 字要落在何處"]]],
+ ["sisterpoems","古德倫的記憶",[["第一首","揭開遮布|goosecry.1 比誰失去得多|goosecry.2 換一種安慰|goosecry.3 院子裡的回聲"],["第二首","馬背與織物|grassmane.1 低垂的馬頭|grassmane.2 金線裡的故人|grassmane.3 杯中的字"],["阿特利之歌","兩名俘虜|quietheart.1 金戒裡的狼毛|quietheart.2 盤中第一次顫動|quietheart.3 只剩一個知情人"],["格陵蘭阿特利歌","符文改寫|brokenkeel.1 帶路的人也改了信|brokenkeel.2 夫妻各讀一次|brokenkeel.3 沒有繫住的船"]]]
 ];
 const treasures=[
  ['kusanagi','草薙劍','蛇尾中的劍，後來隨天孫降臨。','M58 18 64 4 70 18 68 89H60ZM39 90Q64 81 89 90L85 96 68 94V118H60V94L43 96ZM59 122h10M64 19V81',[
@@ -141,7 +147,13 @@ const treasures=[
  ["motherlight","尋女的火炬","同一段路上的兩位持燈者。","M64 6Q8 46 46 65H82Q108 38 77 21Q79 44 60 45Q52 33 64 6ZM39 67H89V78H39ZM52 79 60 121H68L76 79",[["torchroad",1,"花田","呼喊先傳到遠方，來不及看見馬車。"],["torchroad",2,"第十天","母親手裡有火，迎面而來的赫卡忒也帶著光。"],["torchroad",3,"日車旁","兩位女神轉而去問看得最遠的神。"]]],
  ["cedaraxe","夢中的斧與遠行的斧","器物先預告友人，後來變成同行者手裡的工具。","M69 8H82V120H69ZM65 19Q33 27 15 11Q1 42 20 65Q40 39 65 43ZM83 20H104V43H83",[["staraxe",3,"斧在門前","寧孫把斧解作一個人，並未將它交給兒子。"],["cedarpledge",3,"工匠的火","朋友真的出現後，兩人去請工匠打造武器。"],["windprison",3,"雪松林","戰後，人們回到可以砍伐的林木，紮筏返航。"]]],
  ["kingsword","懸城之劍","《歷代志上》將停止行動與真正收刀分開來寫。","M64 5 78 27 72 84H56L50 27ZM33 85H95V94H33ZM60 94H68V116H60ZM64 17V76",[["sheathedangel",1,"瘟疫","一次人口清點把王帶到懲罰的選擇前。"],["sheathedangel",2,"刀仍在空中","使者已奉命住手，大衛看見刀仍指著城。"],["sheathedangel",3,"回到鞘內","祭壇上的火得到回應，命令才落到刀上。"]]],
- ["sacredcup","宴席上的聖器","跟著器物從聖殿的記憶讀到宮牆上的判詞。","M22 15H106Q104 73 70 77V101L95 115H33L58 101V77Q22 71 22 15ZM24 30H104M42 50 64 37 86 50 64 64Z",[["writingwall",1,"王的酒杯","從耶路撒冷帶走的器皿，被拿到伯沙撒的宴會。"],["writingwall",2,"先知的指控","但以理重提聖器，提醒君王他的選擇。"],["writingwall",3,"金鍊與紫袍","王能賞賜別的物品，卻換不回被數完的國祚。"]]]
+ ["sacredcup","宴席上的聖器","跟著器物從聖殿的記憶讀到宮牆上的判詞。","M22 15H106Q104 73 70 77V101L95 115H33L58 101V77Q22 71 22 15ZM24 30H104M42 50 64 37 86 50 64 64Z",[["writingwall",1,"王的酒杯","從耶路撒冷帶走的器皿，被拿到伯沙撒的宴會。"],["writingwall",2,"先知的指控","但以理重提聖器，提醒君王他的選擇。"],["writingwall",3,"金鍊與紫袍","王能賞賜別的物品，卻換不回被數完的國祚。"]]],
+ ["chainbasin","泉邊的銀碗","兩位旅人觸碰同一件器物，卻把勝敗帶往不同方向。","M16 50H112Q106 91 64 91T16 50ZM30 47Q66 33 99 47M56 91L48 102H80L72 91M100 49Q116 43 108 31Q96 24 101 14M29 32Q36 21 43 32Q36 44 29 32Z",[["blackrain",1,"鎖鏈","牧人說明器具與位置。"],["blackrain",2,"第一場雨","凱農喚來黑騎士，失去坐騎。"],["blackrain",3,"第二場雨","歐文贏得追擊的機會，卻失了馬。"]]],
+ ["tworings","隱身戒與信約戒","兩枚戒指在伊凡手裡先後出現。別把露奈特的援助和妻子的託付混在一起。","M34 44A29 29 0 1 0 35 44ZM86 44A29 29 0 1 0 87 44ZM17 33L30 20H44L54 33L36 50ZM72 33L84 21H97L108 34L89 51Z",[["closedpalm",1,"掌心","侍女記得伊凡的禮數，教他把戒石藏好。"],["closedpalm",2,"床邊","追兵知道他還在屋裡，仍然看不見他。"],["closedpalm",3,"歸期","另一枚戒從婚後的護身符變成失信的證據。"]]],
+ ["colourband","變色指環","混在人群裡的騎士，靠一只小小的指環換了一身又一身顏色。","M64 39A34 34 0 1 0 65 39ZM64 51A22 22 0 1 0 65 51ZM38 27L49 13H79L90 27L64 50ZM38 27H90M49 13L64 50L79 13",[["manycolours",1,"贈戒","萊歐妮絲幫助加雷斯匿名參戰。"],["manycolours",2,"暫存","侍從等到騎士喝水整盔，收下戒指。"],["manycolours",3,"離場","姓名傳遍會場，兄弟卻在場外互不相認。"]]],
+ ["lakebrand","艾克斯卡利伯歸湖","並讀馬洛里筆下的劍帶與丁尼生筆下的月光。兩次投劍分屬不同作品。","M64 9L77 26L70 82H58L51 26ZM64 14V78M35 76Q64 91 93 76V84Q64 99 35 84ZM61 91H67V113H61ZM20 38Q32 31 42 38M86 42Q96 34 108 42",[["girdlethrow",1,"傷者的囑託","國王要貝德維爾把劍交還水中。"],["girdlethrow",2,"寶石","劍柄的價值讓騎士兩度遲疑。"],["girdlethrow",3,"劍帶","馬洛里的騎士先纏好劍帶。"],["moonbrand",2,"另一版本","丁尼生讓騎士想像後世的寶庫。"],["moonbrand",3,"白綢","月下的手臂接住寶劍。"]]],
+ ["onewhisker","安德瓦利的戒指","跟著指環從瀑布到獸皮，最後看見一筆賠金如何帶來更多爭奪。","M29 51Q25 8 62 16Q102 13 99 50M23 65Q63 20 105 65Q104 115 64 115T23 65ZM47 61L64 43L81 61L64 77ZM17 34L7 53M110 34L120 53",[["netprice",1,"獸皮","旅人欠下的贖金要按整張皮計算。"],["netprice",2,"最後一件","安德瓦利沒能保住指環。"],["netprice",3,"鬍鬚","戒指蓋上最後的缺口。"],["ottergold",3,"薩迦續讀","父子間的爭奪接著發生。"]]],
+ ["wakesword","格拉姆與鎖甲","從屠龍的劍讀到救人的刀刃，再看女武神怎樣教人把劍柄變成書寫的地方。","M19 93L89 17L111 12L107 34L35 104ZM34 86L96 25M18 67L60 109M34 96L18 113L11 106L27 89ZM72 72H107M71 84H108M84 61V98M96 61V98",[["twigcouncil",1,"鑄劍者","兄弟的爭端演變成鑄劍者與持劍人的爭論。"],["twigcouncil",3,"鳥的警告","聽懂鳥語的人決定先除去雷金。"],["runecup",1,"盾牆","少年用格拉姆剖開貼身的鎖甲。"],["runecup",3,"劍柄","女武神講授求勝符文的刻法。"]]]
 ];
 
 // 座標是畫布上的敘事位置，沒有經緯度意義。地名區分地理名稱與傳說場景。
@@ -221,7 +233,13 @@ const voyages=[
  ["pillarcoast","木棺的海路","從尼羅河口到王宮梁下","M0 0H105L218 66 145 122 130 242 240 370H0ZM510 0H600V370H484L432 285 517 216 440 113Z",[[88,285,"尼羅河","敘事位置","coffin",1],[203,183,"海岸","敘事位置","swallowwing",1],[408,90,"比布魯斯","敘事位置","swallowwing",1],[510,184,"王宮","敘事位置","swallowwing",2],[410,286,"木柱","敘事位置","swallowwing",3],[112,100,"埃及","敘事位置","coffin",3]]],
  ["woodraft","雪松林遠行","兩個朋友怎樣走成一路","M0 0H600V124L475 83 306 145 128 60 0 97ZM0 263L179 207 329 218 440 164 600 300V370H0Z",[[73,114,"曠野","敘事位置","mudrival",2],[150,238,"城門","敘事位置","sevenjugs",3],[248,141,"屋頂","敘事位置","rooftopsmoke",2],[340,248,"營地","敘事位置","mountainsleep",1],[476,95,"林邊","敘事位置","windprison",1],[522,205,"木筏","敘事位置","windprison",3],[235,302,"回城","敘事位置","bullbreath",1]]],
  ["royalwalls","城牆之外","亞述圍城的平行場景","M0 0H154V97H325V48H540V142H600V370H407V253H293V328H103V208H0Z",[[93,82,"城外水源","敘事位置","stoppedwells",1],[210,158,"城牆","敘事位置","stoppedwells",2],[332,106,"聖殿","敘事位置","spreadletter",2],[490,207,"亞述營","敘事位置","spreadletter",3],[240,287,"尼尼微","敘事位置","spreadletter",3]]],
- ["lionroad","遠方的午餐","跟隨但以理增篇的視線","M0 0H600V75L397 135 241 87 0 150ZM0 273L96 179 260 256 447 196 600 250V370H0Z",[[80,114,"彼勒神廟","敘事位置","lionlunch",1],[224,225,"獅坑","敘事位置","lionlunch",2],[480,104,"猶大田邊","敘事位置","lionlunch",2],[399,222,"空中","敘事位置","lionlunch",3],[142,302,"坑口","敘事位置","lionlunch",3]]]
+ ["lionroad","遠方的午餐","跟隨但以理增篇的視線","M0 0H600V75L397 135 241 87 0 150ZM0 273L96 179 260 256 447 196 600 250V370H0Z",[[80,114,"彼勒神廟","敘事位置","lionlunch",1],[224,225,"獅坑","敘事位置","lionlunch",2],[480,104,"猶大田邊","敘事位置","lionlunch",2],[399,222,"空中","敘事位置","lionlunch",3],[142,302,"坑口","敘事位置","lionlunch",3]]],
+ ["owaintrail","歐文再訪泉邊","從宮廷裡的敗績說起，沿著客人、追兵、丈夫、流浪者的足跡走回來。","M0 0H600V53L482 90 380 66 267 130 173 80 0 136ZM0 266L90 210 206 282 399 240 600 296V370H0Z",[[80,115,"宮廷","敘事位置","blackrain",1],[221,71,"泉邊","敘事位置","blackrain",2],[408,87,"兩重城門","敘事位置","blackrain",3],[513,172,"喪列","敘事位置","yellowguide",2],[362,189,"凱爾利昂","敘事位置","yellowguide",3],[165,200,"湖畔","敘事位置","flasklake",2],[95,303,"灰岩","敘事位置","blacklion",1],[321,303,"囚室","敘事位置","blacklion",3]]],
+ ["lionsteps","獅子騎士的路","循法語詩人的敘事，找出第一次救人和後來還情的地方。","M0 0H600V103L498 68 329 161 155 106 0 185ZM0 330L132 267 267 300 452 231 600 244V370H0Z",[[67,85,"宮廷","敘事位置","pineproof",1],[261,124,"松蔭","敘事位置","pineproof",2],[412,75,"閘門","敘事位置","closedpalm",1],[526,133,"藏身處","敘事位置","closedpalm",2],[425,218,"隱士窗前","敘事位置","riverbox",1],[281,294,"橋上","敘事位置","riverbox",3],[182,205,"林間","敘事位置","lionlitter",1],[65,292,"火刑場","敘事位置","lionlitter",3]]],
+ ["endboat","最後的船與墳","馬洛里將岸邊訣別和修院重逢分給兩位騎士來講。","M0 0H333L226 74 273 131 165 201 182 311 0 370ZM600 15L431 100 475 189 360 240 337 370H600Z",[[74,76,"戰場","敘事位置","girdlethrow",1],[181,135,"水邊","敘事位置","girdlethrow",2],[298,95,"渡船","敘事位置","hundredtapers",1],[245,238,"留下的人","敘事位置","hundredtapers",2],[393,293,"隱修所","敘事位置","hundredtapers",3],[515,151,"女修院","敘事位置","abbeykiss",2]]],
+ ["poetfarewell","丁尼生的霧與潮","從王后與國王告別的修院，走到貝德維爾最後望見船影的岩頂。","M0 0H228L272 89 420 103 304 180 360 256 163 307 0 276ZM600 134L442 252 367 370H600Z",[[67,117,"修院","敘事位置","abbeymist",1],[181,70,"霧中的院門","敘事位置","abbeymist",2],[303,139,"殘堂","敘事位置","moonbrand",1],[181,241,"蘆葦間","敘事位置","moonbrand",2],[329,289,"湖心","敘事位置","moonbrand",3],[462,212,"黑船","敘事位置","lastheadland",1],[525,98,"岩頂","敘事位置","lastheadland",3]]],
+ ["dragonway","從瀑布到盾牆","由雷金講起舊事，再跟隕西格爾德的行程。","M0 0H600V98L456 44 380 150 273 106 184 153 80 84 0 117ZM0 286L119 249 284 275 446 196 600 258V370H0Z",[[69,72,"瀑布","敘事位置","netprice",1],[198,147,"父親家中","敘事位置","netprice",3],[312,77,"龍道","敘事位置","hartname",1],[464,124,"坑邊","敘事位置","hartname",3],[528,256,"火堆","敘事位置","twigcouncil",2],[327,290,"林中","敘事位置","twigcouncil",3],[172,248,"山脊","敘事位置","runecup",1]]],
+ ["lastinvitation","阿特利的邀請","沿兩首不同的歌走一趟。渡水的細節和兩顆心分屬不同敘述。","M0 0H288L177 89 263 214 184 370H0ZM600 0H490L383 112 454 204 335 370H600Z",[[85,86,"信使出發","敘事位置","brokenkeel",1],[147,201,"火光下","敘事位置","brokenkeel",2],[259,289,"渡船","敘事位置","brokenkeel",3],[403,233,"另一首的宮殿","敘事位置","quietheart",1],[492,128,"囚室","敘事位置","quietheart",2],[340,68,"心中的萊茵","敘事位置","quietheart",3]]]
 ];
 // 第一個選項為答案，呈現前混洗。每題回指章節，別本題直接連向兩個版本。
 const questions=[
@@ -332,7 +350,31 @@ const questions=[
  ["使者","furnacewind",3,"王在火爐裡數到幾位？","四位|三位|七位|兩位","王從外面望去，數到四個人。他們沒有捆綁，正在火中走動。第四位的模樣，在他看來像神明之子。他只叫原來那三人出來。官員湊近檢查，連衣上都沒有火味。王稱頌他們的神派來使者，經文沒有給這位使者人名。"],
  ["器物","writingwall",3,"伯沙撒賞給解字者什麼？","紫袍與金鍊|刀和劍|麵包|象牙","他將牆上的字解成三道判決。國祚已被數完，王放在秤上分量不足，國土將分給瑪代人與波斯人。紫袍和金鍊仍照約交到但以理身上。經文緊接著交代，當夜伯沙撒就被殺了。"],
  ["使者","ramcanal",3,"誰奉命替但以理解釋公羊的異象？","加百列|拉斐爾|米迦勒|烏列爾","水面上有人呼喚加百列，要他向觀看的人說明。先知驚懼倒地，使者觸摸他，扶他站起來。公羊被解為瑪代和波斯的王，公山羊指希臘，大角與四角分別指初王和分立的國。但以理病了幾天，回去辦公後仍為所見驚疑。"],
- ["尋訪","lionlunch",2,"哈巴谷本來要把飯送給誰？","收割的人|守衛|祭司|國王","眾人逼王交出但以理。他被拋進有七頭獅子的坑裡，獅子平日的食物也被停掉，為的是逼牠們吃人。遠在猶大的哈巴谷剛把麵包掰進燉菜裡，正想送給收割的人。天使卻叫他把飯送到巴比倫。","twodens"]
+ ["尋訪","lionlunch",2,"哈巴谷本來要把飯送給誰？","收割的人|守衛|祭司|國王","眾人逼王交出但以理。他被拋進有七頭獅子的坑裡，獅子平日的食物也被停掉，為的是逼牠們吃人。遠在猶大的哈巴谷剛把麵包掰進燉菜裡，正想送給收割的人。天使卻叫他把飯送到巴比倫。","twodens"],
+ ["騎士","blackrain",1,"泉邊的銀碗怎麼固定？","用鏈子繫住|藏進樹洞|釘在盾上|焊在城門上","凱農找的是比自己強的對手。林中一名牧人卻叫他往山上走，找一棵樹、一口泉，還有用鏈子繫住的銀碗。他舀水澆上大理石板。冰雹打下來，凱農只好把盾的一端護住馬頭，另一端擋在自己頭頂。","stormstone"],
+ ["騎士","pineproof",3,"伊凡為何急著追趕傷者？","想拿到獲勝的憑據|想取回披風|追趕自己的馬|受了王后的委託","對手受了致命傷，伏身逃去。伊凡緊追其後。他若空手回去，誰能堵住凱的嘴？馬踏上城門下的機關，閘刃削掉了馬臀和兩只馬刺。前面又有一道門降下。他急著讓別人看見勝利，現在卻得設法不讓任何人看見自己。","stormstone"],
+ ["騎士","yellowguide",1,"歐文如何讓看不見他的嚮導知道他到了？","把手放上她的肩|吹響號角|彈奏豎琴|扔下一枚錢幣","金髮的露妮德隔著門教他使用一枚戒指。城裡的人趕來，地上只有半匹馬，遍尋不見剛才還騎在上面的人。她已約好等在上馬石旁。歐文走過人群，把手輕輕放上她的肩。感覺到重量，她才領他進屋。","twojewels"],
+ ["騎士","closedpalm",1,"露奈特為何願意救伊凡？","曾受他以禮相待|受王后派遣|和他是兄妹|受人僱用","露奈特曾奉命到亞瑟的宮廷，當時很少有人理會她。伊凡卻對她有禮。如今他殺傷了她的主人，她仍願意相助。她把戒指交給他，要他把寶石收在掌心。追兵湧進來時，騎士只要坐定，便能從他們眼前消失。","twojewels"],
+ ["騎士","flasklake",2,"夫人原先交代要在什麼地方上藥？","心口附近|手背|腳踝|後頸","夫人叫侍女把馬和衣物留在旁邊，拿香膏塗在那人心口附近。侍女索性把一整瓶都倒在他身上，躲開看他醒來。她把空瓶交回去，坦承已經用完。夫人心疼價值一百四十鎊的藥，卻仍囑咐她好好照料病人。","lostsalve"],
+ ["騎士","riverbox",3,"伊凡康復後，空藥盒去了哪裡？","被侍女拋進水中|送回摩根手中|留在床頭|埋在樹下","回去的路上，侍女把空盒扔進水裡。她向女主人聲稱坐騎失足，自己差點落水，手裡的盒子就這樣丟了。夫人惋惜失去藥膏，仍給騎士休養的地方。等到阿利耶伯爵進犯，康復的伊凡上馬迎戰，替收留他的夫人解了圍。","lostsalve"],
+ ["騎士","blacklion",3,"牢門被石頭堵住後，黑獅怎麼出去？","撞破牆壁|躍過護城河|等人開門|挖出鑰匙","火已經點起，兩名青年準備處死露妮德。歐文上前應戰，對方也要求把獅子隔開。他把牠送進囚室，拿石頭堵住門。獅子聽見主人陷入苦戰，直接破牆而出，殺死兩名對手。歐文和露妮德回到泉邊，後來還帶夫人去了亞瑟宮廷。","lionward"],
+ ["騎士","lionlitter",3,"伊凡用什麼載走受傷的獅子？","盾牌|馬車|披風|樹枝","三人要求獅子退開。牠起先聽命，直到主人被打得招架不住，才衝入戰圈。勝負翻轉，獅子也受了重傷。露奈特和夫人和解。伊凡仍不肯報出自己的本名。他把盾當成擔架，安置好無法隨行的獅子，帶牠一起求醫。","lionward"],
+ ["王國","manycolours",2,"加雷斯回到比武場時，戒指還在誰手裡？","侍從|高文|傳令官|王后","加雷斯離場整頓頭盔，侍從請他喝水前先交出戒指，免得弄丟。等他喝完，匆匆戴盔上馬，少做了一件事。戒指仍在侍從手裡。對方正中下懷。少了變色的掩護，傳令官終於認出這位騎士，在場邊喊出了加雷斯的姓名。","bridechoice"],
+ ["王國","fourthpass",3,"丁尼生筆下的死亡騎士卸下偽裝後是誰？","年輕的少年|年老的巫師|莉妮特|蘭斯洛特","一擊破開偽裝，裡頭露出年輕的臉。少年說，是哥哥們要他向亞瑟最強的騎士挑戰。他們根本不相信有人過得了前面幾關。城裡以歌舞迎接眾人。詩人卻留下兩種婚姻結局。舊故事把姊姊許給英雄，後來的說法選了和他走完這一程的莉妮特。","bridechoice"],
+ ["王國","abbeykiss",3,"蘭斯洛特最後請求什麼，王后沒有答應？","臨別一吻|一封信|同行祈禱|一匹馬","臨別，他只求再吻一次。桂妮薇兒拒絕了。兩人分開走，誰也沒有把對方帶回原來的生活。蘭斯洛特在小堂遇見隱修士和貝德維爾，留下修行。多年後他與同伴徒步趕往修院，仍遲了一步。這次他護送的是王后的遺體。","abbeyguest"],
+ ["王國","abbeymist",1,"誰在不知情時向桂妮薇兒抱怨王后？","見習修女|湖中夫人|高文|院長","桂妮薇兒藏身艾姆斯伯里，身旁只有一位年輕的見習修女。女孩不認得她，只想靠閒談和唱歌打發漫長的夜晚。話題繞到王國的興衰。女孩聽說一切好日子都讓王后斷送了。坐在燈邊的客人愈聽愈難受，又不願說明緣故。","abbeyguest"],
+ ["王國","girdlethrow",3,"馬洛里筆下，貝德維爾投劍前做了什麼？","把劍帶繞在柄上|卸下寶石|折斷劍尖|以白布包住整把劍","第三次，貝德維爾把劍帶繞在柄上，盡力向水中央扔去。一隻手臂從水上接住劍，揮動三次，連劍一同沒入水下。國王聽完這番回報，立刻要他把自己背到岸邊。這一次，水上已有一艘小船在等。","thirdcast"],
+ ["王國","moonbrand",2,"丁尼生的騎士擔心失去什麼？","能讓後人相信王國的物證|下一場比武的資格|城門鑰匙|自己的盾","第二次走回湖邊，他想得更遠。少了這把劍，人們怎會相信這樣的國王曾經活過？若把它安放在寶庫，日後還能讓人指著它說故事。他再次空手回去。亞瑟卻聽出這個受過自己恩惠的人還在違命。國王等得虛弱，連親自起身動手的話都說了出來。","thirdcast"],
+ ["王國","hundredtapers",3,"隱修士如何知道墓中人的身分？","他並不知道|憑戒指辨認|有人交給他一封信|王后說出姓名","清晨，貝德維爾在小堂裡看到一座新墳。隱修士說午夜有一群女子送來遺體，留下百支蠟燭和百枚金幣，請他安葬。隱修士不知道死者是誰。貝德維爾認定是自己的君王，換下衣服，留下祈禱。敘事者則把無法確知的部分留給了後人。","vanishbarge"],
+ ["王國","lastheadland",3,"目送黑船的貝德維爾最後看到了什麼？","新年的日出|一座新墳|燃燒的戰車|失而復得的劍","船駛遠了。貝德維爾爬上岩壁，想再望一眼。他耳邊彷彿有遠方群眾迎接君王的聲音，又不能確定那聲音究竟從哪裡來。天邊只剩一點愈來愈小的黑影，終於連黑影也看不見了。新年的太陽升起，留在岸上的騎士仍望著遠方。","vanishbarge"],
+ ["英雄詩","netprice",2,"安德瓦利在網裡是什麼模樣？","狗魚|水獺|海蛇|巨鷹","洛基借來海中女神蘭的網，回到瀑布捕住一尾狗魚。魚說自己叫安德瓦利，受命運女神所迫，長久住在水裡。洛基要他交出財富。安德瓦利交出黃金，卻想藏住一枚戒指。洛基連最後這件東西都拿走了。","otterterms"],
+ ["英雄詩","hartname",2,"西格爾德先用哪一種動物替自己取名？","雄鹿|灰馬|老鷹|巨狼","詩間的散文解釋，垂死者要是知道對手姓名，臨終的咒語便可能生效。少年先自稱高貴的雄鹿，又說自己沒有父母。法夫尼爾不信。少年終於說出自己是西格蒙德之子西格爾德。龍又追問，究竟是誰讓他做出這件事？","dragonvoice"],
+ ["英雄詩","twigcouncil",2,"什麼讓西格爾德忽然聽懂鳥語？","舌頭沾了龍血|戴上頭盔|點燃樹皮|念了咒語","雷金切下兄長的心，喝過血，叫少年把心烤給他吃。自己躺下睡去。西格爾德見肉汁冒泡，伸指頭試熟，燙得把手指送進嘴裡。血沾到舌頭的一刻，枝頭上的鳥鳴變成了可以聽懂的話。","firetaste"],
+ ["英雄詩","runecup",3,"哪裡可以刻下求勝的符文？","劍柄|井壁|鞋底|船帆","求勝的符文可以刻在劍柄上，還要兩次呼喚提爾。防人以酒欺騙的符文，則要落在飲角和手背。接下來，教誨從戰場走到產床、船身和療傷的手。西格爾德用劍把她放出來，如今得記住許多用劍也辦不到的事。","wakingrunes"],
+ ["英雄詩","goosecry",3,"古德倫終於哭出來時，驚動哪種動物？","鵝|鹿|野兔|鮭魚","她低下頭，長髮鬆開，淚水落在膝頭。哭聲大得驚動院子裡的鵝。沉默終於有了出口。接下來說話的是古德倫自己。她唱起丈夫在眾人之中何等出色，也把詛咒投向令她失去丈夫的人。布倫希爾德聽見了她的話。","firstweeping"],
+ ["英雄詩","grassmane",1,"格拉尼怎麼回答古德倫？","把頭垂向草地|踢開門|奔向河裡|嘶鳴三次","古德倫聽到馬匹回來，卻沒有看見西格爾德。她走向格拉尼，含著眼淚問牠。灰馬把頭垂到草上，牠知道主人已不在。她再去找兄弟。貢納爾低下頭，霍格尼才說出可以循著烏鴉叫聲找到他的地方。這首歌把尋人的路帶到戶外。","goldstitch"],
+ ["英雄詩","quietheart",2,"第一顆心如何露出破綻？","顫抖不止|刻有符文|藏在盒裡|覆著金箔","貢納爾落入敵手。被問到藏金之處，他要求先把霍格尼的心拿來。眾人找了另一個人希亞利，拿他的心試圖蒙混過去。貢納爾看見盤中還在顫抖的心，便說這一定是希亞利的。若仍在胸膛裡，只怕抖得更厲害。","goldrefusal"],
+ ["英雄詩","brokenkeel",1,"誰改動了古德倫留下的警告？","溫吉|貢納爾|霍格尼|柯斯特貝拉","阿特利打算對付妻子的兄弟。古德倫察覺後刻下符文，託人送去。使者溫吉動過那些字，讓邀請看來像是好事。酒宴上，兄弟答應赴約。到了夜裡，霍格尼的妻子柯斯特貝拉借著火光細讀，發現字跡和她所知的古德倫不大相稱。","changedrunes"]
 ];
 
 // 起年含當年，交替年採新期。各區僅擇一條脈絡，不等同當年的全部政權。
@@ -418,11 +460,78 @@ const eraWindows=(()=>{
     [100,"作者生平・約年","普魯塔克","神話傳到希臘作家筆下，伊西斯成了誰？","普魯塔克約生於 46 年，卒於 120 年前後。選他在世的一年讀伊西斯化燕的故事。這是希臘語作者筆下的埃及神話，故事發生和作品寫成都沒有繫於這一年。","swallowwing",2,"傅爾曼大學・普魯塔克生平","https://folio.furman.edu/dramaturg/Plutarch/Plutarch_Alexander/index.html"],
     [406,"漢譯紀年","法華經","火宅只有一道門，怎樣讓孩子離開？","鳩摩羅什譯出《妙法蓮華經》。沿著漢譯本讀〈譬喻品〉，看看父親如何改換說法，讓沉迷遊戲的孩子願意自己跑出門。","house",2,"日本國立文化財機構・細字法華經","https://emuseum.nich.go.jp/detail?content_base_id=100207&content_part_id=0&content_pict_id=0&langId=en&webView="]
   ];
+  // 跨期共用分界。重疊的政權分列，資料空白由年表畫成斜線。
+  const laterRefs={
+    kor2:['韓國國立古宮博物館・大韓帝國','https://www.gogung.go.kr/gogungEn/main/contents.do?menuNo=1000022'],
+    kaz:['普林斯頓大學・忽必烈建元','https://static.artmuseum.princeton.edu/asian-art/china/timeline'],
+    suri:['北印度・蘇爾王朝與復辟','https://www.metmuseum.org/de/toah/ht/08/ssa.html'],
+    chin:["哥倫比亞大學・宋元明清","https://afe.easia.columbia.edu/timelines/china_timeline.htm"],
+    korea:["大都會博物館・高麗與朝鮮","https://www.metmuseum.org/toah/hd/koru/hd_koru.htm"],
+    njer:["大都會博物館・日本藝術分期","https://resources.metmuseum.org/resources/metpublications/pdf/Japanese_Art_from_the_Gerry_Collection_in_The_Metropolitan_Museum_of_Art.pdf#page=14"],
+    af:["薩赫爾・馬利、桑海與塞古","https://www.metmuseum.org/exhibitions/sahel-art-empire-sahara"],
+    amer:["阿茲特克帝國與三城同盟","https://www.metmuseum.org/exhibitions/listings/2018/golden-kingdoms/exhibition-galleries"],
+    ande:["安地斯・印加分期","https://www.metmuseum.org/es/toah/ht/08/sanc.html"],
+    india:["北印度・德里蘇丹國","https://artistproject.metmuseum.org/toah/ht/07/ssn.html"],
+    thaim:["東南亞・阿瑜陀耶","https://www.metmuseum.org/de/toah/ht/08/sse"],
+    ince:["新西班牙與秘魯總督區","https://www.metmuseum.org/exhibitions/listings/2013/interwoven-globe"],
+    mex:["美國國會圖書館・墨西哥獨立","https://www.loc.gov/exhibits/mexican-revolution-and-the-united-states/independence-sp.html"],
+    indp:["美國國會圖書館・英屬印度","https://tile.loc.gov/storage-services/service/ll/llglrdppub/2019668765/2019668765.pdf#page=32"],
+    pers:["伊朗・薩法維王朝","https://www.metmuseum.org/essays/the-art-of-the-safavids-before-1600"],
+    mugh:["印度・蒙兀兒王朝","https://www.metmuseum.org/it/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-five/chapter-four/introduction"],
+    tud:["英格蘭・王室年表","https://www.royal.uk/english-monarchs-ad-400-1603"],
+    eng:["英格蘭・約克王朝末年","https://www.royal.uk/richard-iii"],
+    euro:["英國王室・斯圖亞特","https://www.royal.uk/stuarts"],
+    civil:["英國王室・共和時期","https://www.royal.uk/interregnum-1649-1660?facet=app&mode=light"],
+    han:["英國王室・漢諾威","https://www.royal.uk/hanoverians"]
+  };
+  const east=['中國',[[1127,'南宋'],[1279,'元'],[1368,'明'],[1644,'清'],[1912]]];
+  const korea=['朝鮮半島',[[918,'高麗'],[1392,'朝鮮王朝'],[1897,'大韓帝國'],[1910]]];
+  const islands=['日本列島',[[1185,'鎌倉'],[1333,'南北朝'],[1392,'室町'],[1568,'桃山'],[1615,'江戶'],[1868,'明治'],[1912]]];
+  const ayutthaya=['昭披耶河流域',[[1351,'阿瑜陀耶王國'],[1767]]];
+  const south=['北印度',[[1206,'德里蘇丹國'],[1526,'蒙兀兒王朝'],[1540,'蘇爾王朝'],[1555,'蒙兀兒復辟'],[1858,'英屬印度'],[1947]]];
+  const mali=['西非・馬利',[[1230,'馬利帝國'],[1600]]];
+  const songhay=['西非・桑海',[[1464,'桑海帝國'],[1591]]];
+  const segu=['西非・塞古',[[1640,'塞古王國'],[1861]]];
+  const mexico=['墨西哥中部',[[1428,'阿茲特克三城同盟'],[1521,'西班牙征服後'],[1535,'新西班牙總督區'],[1821,'墨西哥獨立後'],[1901]]];
+  const andes=['安地斯中部',[[1438,'印加帝國擴張'],[1532,'西班牙征服初期'],[1542,'秘魯總督區'],[1824]]];
+  const iranLater=['伊朗高原',[[1501,'薩法維王朝'],[1722]]];
+  const england=['英格蘭／英國',[[1485,'都鐸王朝'],[1603,'斯圖亞特王朝'],[1649,'共和時期'],[1660,'斯圖亞特復辟'],[1714,'漢諾威王朝'],[1901]]];
+  const manuscripts=[
+    [1250,"手稿世紀・約年","萊茵河底","一個人死去，怎麼就再也問不出黃金在哪裡？","《尼伯龍根之歌》的重要傳本留自十三世紀。取世紀中點翻到末歌，再與北歐〈阿特利之歌〉對讀，看看最後保住祕密的換成了誰。","last",3,"聯合國教科文組織・《尼伯龍根之歌》手稿","https://media.unesco.org/sites/default/files/webform/mow001/germany_song_of_the_nibelungs.pdf#page=3"],
+    [1275,"抄本年代・約年","冰島王室手稿","渡海前的警告，到底有幾種寫法？","《詩體埃達》的王室手稿約抄於 1270 年代。這裡取十年中點，讀兩首阿特利歌中寫到改字的那一篇。抄寫年月與詩歌在口頭流傳的時間並不相同。","brokenkeel",2,"印第安納大學《中世紀評論》・詩體埃達","https://scholarworks.iu.edu/journals/index.php/tmr/article/view/40243"],
+    [1350,"手稿年代・約年","威爾斯白書","有人傾倒銀碗，為什麼全谷遭殃？","《瑞德赫白書》抄於十四世紀中葉，保存了威爾斯故事的重要早期見證。沿著歐文的路去看銀碗。本篇依格斯特的後世英譯轉述，並非這部手稿的逐字翻譯。","blackrain",1,"威爾斯國家圖書館・白書","https://www.library.wales/discover-learn/digital-exhibitions/manuscripts/the-middle-ages/white-book-of-rhydderch?L=0"],
+    [1390,"抄本區間・約年","赫格斯特紅書","為什麼兄弟得隔著一支銅號說悄悄話？","《赫格斯特紅書》的抄寫工作約在 1382 年至 1400 年間進行。選取其中一年，重讀盧德與勒維利斯如何防備偷聽者。紅書與白書保留的篇目也不盡相同。","threeplagues",1,"威爾斯國家圖書館・白書與紅書","https://www.library.wales/discover-learn/digital-exhibitions/manuscripts/the-middle-ages/white-book-of-rhydderch?L=0"],
+    [1450,"歌謠年代・約年","羅賓漢與修士","進得了城門，還出得去嗎？","研究者常把〈羅賓漢與修士〉放在十五世紀中葉。走進歌謠裡的諾丁漢，從一次參加彌撒的決定開始，看看森林好漢一旦進城，誰先認出了他。","churchdoor",2,"羅徹斯特大學・諾丁漢郡長","https://d.lib.rochester.edu/robin-hood/theme/sheriff-of-nottingham.html"],
+    [1470,"地方記述","薩爾嫩白書","一場射箭怎麼進了地方文書？","薩爾嫩的書記漢斯・施里伯在這一年前後編成白書，寫下早期的泰爾傳說。故事入口採後來席勒的戲劇版本，讀者可沿出處回看這個故事在瑞士早期的記載。","apple",2,"瑞士國家博物館・泰爾與白書","https://blog.nationalmuseum.ch/en/2019/04/tells-birth-in-the-white-book-of-sarnen/"],
+    [1485,"印刷紀年","亞瑟之死","國王的最後一道命令為何得下三遍？","威廉・卡克斯頓印行馬洛里的《亞瑟之死》。現存手稿與印本之間有不少出入。這裡從貝德維爾兩度藏劍讀起，再向後翻到丁尼生，看看寶劍怎麼變成一件留給後人的證物。","girdlethrow",2,"大英圖書館・溫徹斯特手稿","https://searcharchives.bl.uk/catalog/032-001998125"],
+    [1516,"初版紀年","瘋狂奧蘭多","飛馬降落前，誰先拿到戒指？","阿里奧斯托在費拉拉刊行四十歌本。這裡借初版年份打開鷹馬與戒指的故事。本站所讀是後來的英譯，章次依各篇標注。","ringrescue",2,"聖母大學珍本館・阿里奧斯托","https://rarebooks.library.nd.edu/exhibits/durand/epic/ariosto.html"],
+    [1532,"修訂紀年","月上尋智","書多了六歌，月亮上又多了什麼？","《瘋狂奧蘭多》定本擴為四十六歌。這裡以定本刊行年定位阿斯托爾福的月上旅程，並不表示這一段是新添的六歌之一。","moon",2,"聖母大學珍本館・四十六歌本","https://rarebooks.library.nd.edu/exhibits/durand/epic/ariosto.html"],
+    [1577,"編纂紀年","佛羅倫斯抄本","一團羽毛怎麼改變了蛇山？","《佛羅倫斯抄本》在十六世紀記錄納瓦人的語言與記憶。讀第三卷裡的蛇山故事時，可以同時看見兩層時間。神的誕生在敘事之初，寫下故事的人生活在征服之後。","snakehill",1,"蓋蒂研究所・數位佛羅倫斯抄本","https://florentinecodex.getty.edu/resources/1_Richter_Houtrouw"],
+    [1592,"現存刊本","西遊記","唐朝的取經路，為什麼在明代又見一次？","現存早期百回本《西遊記》刊行於明代。前一時段可按小說裡的貞觀年號看取經緣起，這裡換成讀者拿到書的年代，從水簾洞口開始讀。","waterfall",2,"哈佛大學・宇文所安中國文學選集","https://sowen.scholars.harvard.edu/sites/g/files/omnuum3386/files/sowen/files/owen_stephen_-_an_anthology_of_chinese_literature_-_beginnings_to_1911.pdf#page=770"],
+    [1707,"抄錄區間・約年","基切人的創世書","蝙蝠屋的漫長一夜，後人如何讀到？","紐伯里圖書館把希梅內斯在奇奇卡斯特南戈抄錄的《波波爾・烏》手稿定在 1700 到 1715 年之間。以其中一年標記文字傳承，故事裡的雙子還在等待天亮。","bat",1,"紐伯里圖書館・基切語與西班牙語抄本","https://www.newberry.org/collection/research-guide/popol-vuh"],
+    [1804,"戲劇首演","威廉・泰爾","船上的囚犯怎麼反倒掌了舵？","席勒的《威廉・泰爾》在威瑪首演，同年付印。回到押送途中的湖面，讀風浪如何把主導權從守衛手中交到囚犯手裡。","ledge",2,"福坦莫大學・席勒劇作導言","https://sourcebooks.fordham.edu/Mod/1805schiller-willtell.asp"],
+    [1835,"初版紀年","舊卡勒瓦拉","歌者如何把散落的聲音聚在一起？","倫羅特發表《卡勒瓦拉》第一版。這一年標記採集與編排的成果。本站從後世英譯的琴聲故事切入，歌次依擴編本，兩版編排並不相同。","harp",2,"芬蘭文學學會・兩版卡勒瓦拉","https://tietava.finlit.fi/en/kalevala/what-is-the-kalevala-and-who-are-the-characters-whose-adventures-we-can-read-about-in-it/"],
+    [1849,"擴編紀年","新卡勒瓦拉","歌者離開時，還有誰留在岸上？","擴編本問世。讀到第五十歌，前面幾十歌裡熟悉的老歌者，在一個會說話的嬰孩面前遇到了自己難以回答的質問。","berryjudge",3,"芬蘭文學學會・史詩編纂","https://tietava.finlit.fi/en/kalevala/what-is-the-kalevala-and-who-are-the-characters-whose-adventures-we-can-read-about-in-it/"],
+    [1859,"詩集出版","王后在修院","明明坐在她面前，為何不知道她是誰？","丁尼生早期的《國王牧歌》收錄〈桂妮薇兒〉。同一座修院，馬洛里讓蘭斯洛特來訪，丁尼生卻先安排一名不知道內情的見習修女。","abbeymist",1,"羅徹斯特大學・丁尼生出版年表","https://d.lib.rochester.edu/camelot/publication/idylls-of-the-king-1859-1885.html"],
+    [1869,"組詩增補","黑船遠去","同一艘船，詩人讓它駛向哪裡？","〈亞瑟之逝〉在這批組詩中出版，並吸收了丁尼生早年寫過的篇章。跟著貝德維爾登上岩頂，再回頭看十五世紀印本的那座新墳。","lastheadland",3,"羅徹斯特大學・亞瑟之逝","https://d.lib.rochester.edu/camelot/publication/idylls-of-the-king-1859-1885.html"],
+    [1872,"組詩增補","加雷斯與莉妮特","跟他走完這一段路的人，會成為新娘嗎？","〈加雷斯與莉妮特〉面世。結尾讓兩位講故事的人各說一種婚事。從這一年往回翻到馬洛里，還能讀到同一場婚宴上的另一位新娘。","fourthpass",3,"羅徹斯特大學・加雷斯與莉妮特","https://d.lib.rochester.edu/camelot/publication/idylls-of-the-king-1859-1885.html"],
+    [1888,"英譯紀年","芬蘭史詩英譯","英語讀者怎麼讀到會求藥的蜜蜂？","克勞福德的《卡勒瓦拉》英譯問世。本站採用的正是這份譯文。跟著母親差遣的蜜蜂出發，分清口頭傳唱、芬蘭文編本與英譯本的不同時間。","bee",3,"古騰堡計畫・克勞福德英譯本","https://www.gutenberg.org/files/5186/5186-h/5186-h.htm"]
+  ];
+  const latePeriod=(first,last,entry,name,regions,keys)=>({
+    first,last,entry,name,regions,
+    anchors:manuscripts.filter(([y])=>first<=y&&y<=last),
+    refs:keys.split(' ').map(k=>laterRefs[k]),
+    note:'中國以 1279 年南宋結束為分界，國號「大元」則始於 1271 年。日本採藝術史分期，江戶從 1615 年起算。北印度以德里政權為主線。美洲的征服分界標示局勢轉折，各地抵抗仍持續。'
+  });
   return [
     ...epochs.map(([first,last,name,entry,regions,keys])=>({
       first,last,name,entry,regions,refs:keys.map(k=>refs[k]),
       anchors:dates.filter(([y])=>y>=first&&y<=last)
     })),
-    {...eraAtlas,name:'中古',entry:778,regions:[...eraAtlas.regions,maya],refs:[...eraAtlas.refs,refs.ma4]}
+    {...eraAtlas,name:'中古',entry:778,regions:[...eraAtlas.regions,maya,korea],refs:[...eraAtlas.refs,refs.ma4,laterRefs.korea]},
+    latePeriod(1201,1500,1485,'中世紀後期',[east,korea,islands,ayutthaya,south,mali,songhay,mexico,andes,england],
+      'chin kaz korea njer thaim india af amer ande eng tud'),
+    latePeriod(1501,1900,1592,'近世與近代',[east,korea,islands,ayutthaya,south,iranLater,england,mali,songhay,segu,mexico,andes],
+      'chin kaz korea kor2 njer thaim india mugh suri indp pers tud euro civil han af amer ande ince mex')
   ];
 })();

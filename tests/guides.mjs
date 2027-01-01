@@ -278,7 +278,7 @@ export async function checkDiscovery({request,evaluate,pageErrors}){
     await testRails({request,evaluate},width);
     await evaluate("document.querySelector('#explore [data-view=sources]').click()");
     // 以獨立頁面分開操作，避免同一份文件短時間改寫過多次歷史紀錄。
-    for(const scope of ['timeline:0','timeline:1','timeline:2','relics','world','quiz']){
+    for(const scope of ['timeline:0','timeline:1','timeline:2','timeline:3','relics:0','relics:1','world:0','world:1','quiz']){
       await request('Page.navigate',{url:base+'/stories.html?view=sources&'+scope+'='+width});
       for(let i=0;i<130;i++){
         if(await evaluate("location.search.endsWith('"+scope+"="+width+"')&&!!document.querySelector('.folioRow')").catch(()=>false))break;
@@ -343,7 +343,7 @@ function probeDiscovery(scope){
     if(view!==scope.split(':')[0])continue;
     tab(view);
     data.forEach(([key],i)=>{
-      if(view==='timeline'&&i%3!==Number(scope.split(':')[1]))return;
+      if(i%(view==='timeline'?4:2)!==Number(scope.split(':')[1]))return;
       all('.pickerRail a')[i].click();fits();
       check(ctx().get('key')===key,'picker '+key);
       if(view==='timeline'){
@@ -468,7 +468,7 @@ async function testRails({request,evaluate},width){
     document.querySelector('.entry-links a[href*="year="]').click();
     return {found,out,edges,fits,font,loaded,back:document.querySelector('.eraDial input').value};
   });
-  assert.deepEqual(check.found,['唐朝（復唐）','加洛林王朝','奈良時代','阿拔斯王朝','古典期']);
+  assert.deepEqual(check.found,['唐朝（復唐）','加洛林王朝','奈良時代','阿拔斯王朝','古典期','未收錄']);
   assert.deepEqual(check.edges,['武周','唐朝（復唐）','加洛林王朝','卡佩王朝','鎌倉時代']);
   assert.deepEqual(check.out,[[639,'#melonvow'],[712,'#reedmist'],[778,'#horn'],[986,'#valley'],[1094,'#towersea'],[1185,'#lettershore']]);
   assert.equal(check.back,'778');
@@ -499,17 +499,27 @@ async function testRails({request,evaluate},width){
     for(const sel of ['last','first','last']){
       one('.eraDial button:'+sel+'-child').click();edges.push(val());
     }
-    edges.push(jump(631),jump(632));
+    edges.push(jump(631),jump(632),jump(1200),jump(1201),jump(1500),jump(1501),jump(1900));
+    const after=y=>{jump(y);return [...document.querySelectorAll('.age strong')].map(e=>e.textContent);};
+    const overlap=after(1485),sur=after(1540),restored=after(1555),late=after(1897);
+    jump(1859);
+    one('.eraStory .visit').click();
+    one('.entry-links a[href*="year="]').click();
+    const returned=val();
     one('.eraSign button').click();
     jump(701);
     const found=[...document.querySelectorAll('.age strong')].map(e=>e.textContent);
     one('.eraStory .visit').click();
     one('.entry-links a[href*="year="]').click();
-    return {edges,found,back:val(),count:visits.length};
+    return {edges,found,back:val(),count:visits.length,overlap,sur,restored,late,returned};
   });
-  assert.ok(ancient.count>=25);
+  assert.ok(ancient.count>=44);
+  assert.ok(['明','馬利帝國','桑海帝國','都鐸王朝','印加帝國擴張'].every(t=>ancient.overlap.includes(t)));
+  assert.ok(ancient.sur.includes('蘇爾王朝')&&ancient.restored.includes('蒙兀兒復辟'));
+  assert.ok(ancient.late.includes('大韓帝國'));
+  assert.equal(ancient.returned,1859);
   assert.equal(ancient.back,-701);
-  assert.deepEqual(ancient.edges,[-3000,-1001,-1000,-1,-1,1,-1,1,631,632]);
+  assert.deepEqual(ancient.edges,[-3000,-1001,-1000,-1,-1,1,-1,1,631,632,1200,1201,1500,1501,1900]);
   assert.ok(['東周・春秋','新亞述帝國','前古典期'].every(t=>ancient.found.includes(t)));
   console.log(width,'rails, yearbook and font passed');
 }

@@ -144,7 +144,7 @@ const discovery=(()=>{
   function yearbook(root,q){
     const initial=Number(q.get('year'));
     const period=eraWindows.find(w=>Number.isInteger(initial)&&initial>=w.first&&initial<=w.last);
-    const {first,last,regions,anchors,refs}=period||eraWindows.at(-1);
+    const {first,last,regions,anchors,refs,note}=period||eraWindows.find(w=>w.first<=778&&w.last>=778);
     let year=period?initial:778;
     const pct=y=>100*(y-first)/(last-first);
     const labels=(start,end)=>yearText(start)+'–'+yearText(end);
@@ -193,8 +193,8 @@ const discovery=(()=>{
       </div>
       <section class="eraStory" aria-live="polite"></section>
       <details class="eraRefs"><summary>年代怎麼來的？　查看分期出處</summary>
-        <p>公元前 3000 年至公元 1200 年，公元前 1 年後直接接公元 1 年。色帶用來並讀各地分期，跨時段的朝代會分段顯示。考古文化與政治王朝的界線未必同樣清楚，這裡只列每地的一條主線。故事標籤分辨傳說紀年、歷史背景、文獻與作者年代，世紀中點僅供定位。</p>
-        <p>${first===632?'法蘭克自 843 年起沿西支追蹤，鎌倉時代起點採 1185 年。':'夏按傳世年代列入。兩河流域選取不同時期的代表政權。日本古墳與飛鳥的分界有多種取法，這裡取 552 年。'}</p>
+        <p>公元前 ${-eraWindows[0].first} 年至公元 ${eraWindows.at(-1).last} 年，公元前 1 年後直接接公元 1 年。色帶用來並讀各地分期，跨時段的朝代會分段顯示。考古文化與政治王朝的界線未必同樣清楚，這裡只列每地的一條主線。故事標籤分辨傳說紀年、歷史背景、文獻與作者年代，世紀中點僅供定位。</p>
+        <p>${note||(first===632?'法蘭克自 843 年起沿西支追蹤，鎌倉時代起點採 1185 年。':'夏按傳世年代列入。兩河流域選取不同時期的代表政權。日本古墳與飛鳥的分界有多種取法，這裡取 552 年。')}</p>
         ${refs.map(cite).join(' ')}</details>`;
     const dial=root.querySelector('.eraDial input'),slider=root.querySelector('.eraAxis input');
     const [prev,next]=root.querySelectorAll('.eraDial button');
@@ -214,6 +214,10 @@ const discovery=(()=>{
       }
       year=target;
       dial.value=Math.abs(year);
+      const active=root.querySelector('.periods a[aria-current]');
+      const current=new URLSearchParams(q);
+      current.set('year',year);
+      active.href='stories.html?'+current;
       slider.value=year;
       slider.setAttribute('aria-valuetext',(year<0?'公元前':'公元')+Math.abs(year)+' 年');
       prev.disabled=year===eraWindows[0].first;next.disabled=year===eraWindows.at(-1).last;
@@ -233,7 +237,7 @@ const discovery=(()=>{
           if(item.left<rail.left||item.right>rail.right)stops.scrollLeft+=item.left-rail.left+(item.width-rail.width)/2;
         }
       }
-      const ctx=new URLSearchParams(q);ctx.set('year',year);
+      const ctx=current;
       if(save)updateDiscovery(ctx);
       const [date,kind,name,title,summary,id,n,label,link]=anchors.reduce((a,b)=>Math.abs(a[0]-year)<=Math.abs(b[0]-year)?a:b);
       if(panel.dataset.date!==String(date)){
