@@ -75,7 +75,7 @@ const discovery=(()=>{
     const all=shelves(),pageSize=12;
     root.innerHTML=`<div class="stacks"><div class="archiveHead"><div><b>01　／　THE ARCHIVE</b><h1>原典圖書館</h1>
       <p>${all.length} 種書目與資料來源，收錄 ${books.size} 篇故事</p></div>
-      <label>⌕ <input id="sourceQuery" type="search" aria-label="搜尋原典、出處、人物或故事" placeholder="搜尋書名、人物或篇章…" value="${esc(q.get('term')||'')}"></label></div>
+      <label>⌕ <input id="sourceQuery" type="search" aria-label="搜尋原典、出處、人物或故事" placeholder="哪本書、哪個人，或哪一章？" value="${esc(q.get('term')||'')}"></label></div>
       <div class="libraryGrid"><nav aria-label="原典和參考資料" id="spines"></nav><div id="openBook"></div></div></div>`;
     const search=$('sourceQuery');
     function filter(typing=false){
@@ -99,8 +99,6 @@ const discovery=(()=>{
           ${contents(book,ctx,terms)}
           <details><summary>核對出處　${refs.length}</summary>${refs.map(cite).join('')}</details></div></div>`).join('')}
         ${total>1?`<nav class="folioPages">${page>1?'<a href="'+pagesTo(page-1)+'">← 上頁</a>':''} ${page} / ${total} ${page<total?'<a href="'+pagesTo(page+1)+'">下頁 →</a>':''}</nav>`:''}`;
-      const sel=strip.querySelector('[aria-current=true]');
-      strip.scrollTop=sel.offsetTop-10;strip.scrollLeft=sel.offsetLeft-6;
     }
     search.oninput=()=>filter(true);
     filter();
@@ -131,7 +129,107 @@ const discovery=(()=>{
   }
   const turn='<div class="turn"><button data-shift="-1" aria-label="上一站">←</button><output></output><button data-shift="1" aria-label="下一站">→</button></div>';
   const led=(k,title,desc)=>`<div class="disHead"><div><b>${k}</b><h1>${title}</h1></div><p>${desc}</p></div>`;
+  function modeTabs(q,dates){
+    const base=new URLSearchParams(q);
+    base.delete('year');
+    base.set('view','timeline');
+    const years=new URLSearchParams(base);
+    years.set('year',q.get('year')||778);
+    return `<nav class="chronMode" aria-label="時間軸模式">
+      <a href="${href('timeline',Object.fromEntries(base))}"${now(!dates)}>故事順序</a>
+      <a href="${href('timeline',Object.fromEntries(years))}"${now(dates)}>同年看世界</a></nav>`;
+  }
+  function yearbook(root,q){
+    const {first,last,regions,anchors,refs}=eraAtlas;
+    const pct=y=>100*(Math.min(last,Math.max(y,first))-first)/(last-first);
+    const initial=Number(q.get('year'));
+    let year=Number.isInteger(initial)&&initial>=first&&initial<=last?initial:778;
+    root.innerHTML=led('02　／　WORLD CHRONOLOGY','神話事件時間軸','挑一年，看看同一片月光下，別處正是哪個朝代。')+modeTabs(q,true)+`
+      <nav class="eraStops" aria-label="選擇故事年份">${anchors.map(([y,,s])=>`<button data-year="${y}"><i>${y}</i>${s}</button>`).join('')}</nav>
+      <div class="almanac">
+        <div class="eraSky">
+          <svg aria-hidden="true" viewBox="0 0 540 148" preserveAspectRatio="xMaxYMax slice">
+            <defs><linearGradient id="mist" x2="0" y2="1"><stop stop-color="#94bfff" stop-opacity=".5"/><stop offset="1" stop-color="#4776c6" stop-opacity=".05"/></linearGradient></defs>
+            <circle cx="365" cy="83" r="56" fill="#d2f3ff"/><circle cx="365" cy="83" r="67" fill="none" stroke="#bcecff" opacity=".4"/>
+            <path fill="url(#mist)" d="M0 147 71 122 138 101 178 111 229 74 282 92 325 65 346 81 364 76 398 94 452 42 540 80V148Z"/>
+            <path fill="#335788" d="M55 148 213 109 261 116 322 94 379 111 412 89 435 90 498 60 540 83V148Z"/>
+            <path fill="#192f54" d="M120 148 289 116 337 124 392 111 419 108 431 102 431 76 419 73 438 68 438 60 429 58 442 51 443 46 448 39 453 46 454 51 467 58 458 60 458 68 477 73 465 76 465 103 515 88 540 94V148Z"/>
+            <path fill="#152644" d="M0 148 75 130 138 137 212 125 297 141 388 130 459 131 540 102V148Z"/>
+            <path d="m303 46q7-2 11 3 0-6 7-7m-51 27q8-2 10 2 2-5 9-6" stroke="#b2ddff" fill="none"/>
+          </svg>
+          <div><small>公元　／　CE</small><div class="eraDial">
+          <button aria-label="前一年">−</button><input type="text" inputmode="numeric" aria-label="輸入公元年份" maxlength="4" size="4"><button aria-label="後一年">＋</button></div>
+          <span>輸入年份，或拖曳下方刻度</span></div>
+        </div>
+        <div class="eraGrid">
+          <div class="eraAxis"><small>年代對照</small><div>
+            <input aria-label="選擇公元年份" type="range" min="${first}" max="${last}" step="1">
+            <span>${first}</span><span>916</span><span>${last}</span></div></div>
+          ${regions.map(([place,list],i)=>`<div class="age age${i}">
+            <div><small>${place}</small><strong></strong><span class="eraDates"></span></div>
+            <div class="eraBand">${list.slice(0,-1).map(([start,label],j)=>{
+              const end=list[j+1][0],size=pct(end)-pct(start);
+              return `<button style="width:${size}%" data-year="${Math.max(first,start)}" title="${label} · ${start}–${end}" aria-label="${label} ${start} 至 ${end}">${size>19?label:''}</button>`;
+            }).join('')}</div></div>`).join('')}
+          <small class="eraNote">點選色帶，跳到這段時期的起點。交替年採新分期，法蘭克一列自 843 年起沿西支追蹤。</small>
+        </div>
+      </div>
+      <section class="eraStory" aria-live="polite"></section>
+      <details class="eraRefs"><summary>年代怎麼來的？　查看分期出處</summary>
+        <p>涵蓋公元 ${first} 至 ${last} 年。史詩對應歷史背景，神話可依成書時間定位，小說則可採書中年號。各列只呈現選定的分期，未列出所有同時並存的政權。鎌倉時代的起點採 1185 年。</p>
+        ${refs.map(cite).join(' ')}</details>`;
+    const dial=root.querySelector('.eraDial input'),slider=root.querySelector('.eraAxis input');
+    const [prev,next]=root.querySelectorAll('.eraDial button');
+    const panel=root.querySelector('.eraStory'),stops=root.querySelector('.eraStops');
+    function draw(y,save=true){
+      year=Math.min(last,Math.max(first,y));
+      dial.value=slider.value=year;
+      prev.disabled=year===first;next.disabled=year===last;
+      root.querySelector('.eraGrid').style.setProperty('--when',pct(year)+'%');
+      root.querySelectorAll('.age').forEach((row,i)=>{
+        const list=regions[i][1],index=list.findLastIndex(([a])=>a<=year);
+        const [a,label]=list[index],b=list[index+1][0];
+        row.querySelector('strong').textContent=label;
+        row.querySelector('.eraDates').textContent=a+'–'+b;
+        row.querySelectorAll('button').forEach((el,j)=>el.setAttribute('aria-current',String(index===j)));
+      });
+      for(const el of stops.children){
+        const selected=+el.dataset.year===year;
+        el.setAttribute('aria-current',String(selected));
+        if(selected&&save&&stops.scrollWidth>stops.clientWidth){
+          const item=el.getBoundingClientRect(),rail=stops.getBoundingClientRect();
+          if(item.left<rail.left||item.right>rail.right)stops.scrollLeft+=item.left-rail.left+(item.width-rail.width)/2;
+        }
+      }
+      const ctx=new URLSearchParams(q);ctx.set('year',year);
+      if(save)updateDiscovery(ctx);
+      const [date,kind,name,title,summary,id,n,label,link]=anchors.reduce((a,b)=>Math.abs(a[0]-year)<=Math.abs(b[0]-year)?a:b);
+      if(panel.dataset.date!==String(date)){
+        panel.dataset.date=date;
+        panel.innerHTML=`<div><button data-year="${date}"></button><b>${kind} · ${name}</b>
+          <h2>${title}</h2><p>${summary}</p>${cite([label,link])}</div>${gateway(id,n,ctx)}`;
+      }
+      panel.querySelector('button').textContent=date===year?date+' 年':'最近的故事　'+date+' 年 ↗';
+      panel.querySelector('.visit').href='stories.html?'+new URLSearchParams({chapter:n,desk:ctx.toString()})+'#'+id;
+    }
+    root.querySelector('.almanac').onclick=panel.onclick=stops.onclick=e=>{
+      const button=e.target.closest('[data-year]');
+      if(button)draw(+button.dataset.year);
+    };
+    prev.onclick=()=>draw(year-1);next.onclick=()=>draw(year+1);
+    slider.oninput=()=>draw(+slider.value,false);
+    slider.onchange=()=>draw(+slider.value);
+    dial.onfocus=()=>dial.select();
+    dial.onchange=()=>draw(/^\d{3,4}$/.test(dial.value)?+dial.value:year);
+    dial.onkeydown=e=>{
+      if(e.key==='Enter')dial.blur();
+      if(e.key==='Escape'){dial.value=year;dial.blur();}
+      if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();draw(year+(e.key==='ArrowUp'?1:-1));}
+    };
+    draw(year,false);
+  }
   function timeline(root,q){
+    if(q.has('year'))return yearbook(root,q);
     const [k,name,editions]=chronicles.find(x=>x[0]===q.get('key'))||chronicles[0];
     const edition=indexOf(q.get('edition'),editions.length),[text,series]=editions[edition];
     const [title,...raw]=series.split('|'),events=raw.map(ev=>{
@@ -139,7 +237,7 @@ const discovery=(()=>{
     });
     const fit=indexOf(q.get('scale')??1,3);
     const ctx=new URLSearchParams({view:'timeline',key:k,edition,scale:fit});
-    root.innerHTML=led('02　／　CHRONOLOGY','神話事件時間軸','按故事發生先後閱讀。節點間距不代表實際年數。')+
+    root.innerHTML=led('02　／　CHRONOLOGY','神話事件時間軸','順著故事往前走，或挑一年，看看世界另一端。各站按情節排列。')+modeTabs(q,false)+
       tabsFor('timeline',chronicles,k)+`<div class="epochs">
         <div class="chronTop"><h2>${title}</h2><nav>${editions.map(([label],i)=>`<a href="${href('timeline',{key:k,edition:i,scale:fit})}"${now(edition===i)}>${label}</a>`).join('')}</nav></div>
         <div class="chronRail" tabindex="0" aria-label="事件順序"><div>${events.map(([id,n,t],i)=>`<button data-stop="${i}"><i>${num(i+1)}</i><span>${t}</span></button>`).join('')}</div></div>
@@ -174,7 +272,7 @@ const discovery=(()=>{
   function relics(root,q){
     const [k,name,desc,outline,events]=treasures.find(x=>x[0]===q.get('key'))||treasures[0];
     const ctx=new URLSearchParams({view:'relics',key:k,at:q.get('at')||0});
-    root.innerHTML=led('03　／　RELIQUARY','神器流轉史','從一件器物出發，按原典選段追蹤得主、失落與重現。')+
+    root.innerHTML=led('03　／　RELIQUARY','神器流轉史','一件寶物換了幾雙手？沿著線索，看它如何失落，又在誰手中重現。')+
       tabsFor('relics',treasures,k)+`<div class="showcase"><div class="vault"><div class="glass">
         <svg viewBox="0 0 220 220" aria-hidden="true" fill="none" stroke="currentColor">
         <circle stroke-dasharray="1 5.35" stroke-width="7" cx="110" cy="110" r="99"/><circle cx="110" cy="110" r="90"/>
@@ -193,7 +291,7 @@ const discovery=(()=>{
     const ctx=new URLSearchParams({view:'world',key:k,at:q.get('at')||0});
     const route=stops.map(([x,y])=>x+','+y).join(' ');
     const ridges=['pilgrim','lanka','zhou','troy','medianroad','witnesspath','shangcourt','dawnroads'].includes(k)?'M25 196Q180 110 321 181T595 161M55 80l23-31 18 21 18-16 20 26M281 308l28-40 12 19 12-10 18 31':'M32 243q12-10 24 0t24 0 M340 40q12-10 24 0t24 0M277 337q12-10 24 0t24 0';
-    root.innerHTML=led('04　／　CARTOGRAPHY','神話世界地圖','路線示意圖按敘事順序繪製。地名取自故事，傳說場景不對應現實座標。')+
+    root.innerHTML=led('04　／　CARTOGRAPHY','神話世界地圖','跟著旅人的腳步，一站一站讀下去。地圖依故事安排，位置僅供示意。')+
       tabsFor('world',voyages,k)+`<div class="expedition"><div><div class="sea">
         <svg viewBox="0 0 600 370" aria-hidden="true" fill="none">
           <defs><pattern id="gridSea" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" stroke="#a1dcff" opacity=".15"/></pattern>
@@ -235,7 +333,7 @@ const discovery=(()=>{
         [r.current,r.current+1].includes(r.answers.length)&&r.answers.length<=5&&r.answers.every(i=>[0,1,2,3].includes(i))&&
         r.order.length===5&&r.order.every(a=>Array.isArray(a)&&a.length===4&&[...a].sort().join('')==='0123'))round=r;
     }catch{}
-    root.innerHTML=led('05　／　QUIZ','神話知識挑戰','每回五題。解答附上原章，回來能繼續作答。')+
+    root.innerHTML=led('05　／　QUIZ','神話知識挑戰','讀過的故事，還記得多少？每回五題，翻回原章找線索也能接著答。')+
       `<nav class="pickerRail" aria-label="題型">${modes.map(m=>`<a href="${href('quiz',{mode:m})}"${now(m===mode)}>${m}</a>`).join('')}</nav>
       <div id="trial" aria-live="polite"></div>`;
     const stage=$('trial');
@@ -311,6 +409,8 @@ const discovery=(()=>{
         if(at>=0)links.push(`<a href="${href(view,{key:row[0],at})}">${view==='world'?tr('地圖','地図'):tr('神器','神器')} · ${row[1]}</a>`);
       }
     }
+    const dated=eraAtlas.anchors.find(a=>a[5]===id);
+    if(dated&&from?.[0]!=='timeline')links.push(`<a href="${href('timeline',{year:dated[0]})}">同年看世界 · ${dated[0]} 年</a>`);
     if(from?.[0]!=='timeline')for(const [key,name,editions] of chronicles){
       let match;
       for(const [edition,[,series]] of editions.entries()){

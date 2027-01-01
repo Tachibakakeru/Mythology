@@ -275,6 +275,8 @@ export async function checkDiscovery({request,evaluate,pageErrors}){
       if(await evaluate("location.search.endsWith('case="+width+"')&&!!document.querySelector('.folioRow')").catch(()=>false))break;
       await new Promise(r=>setTimeout(r,65));
     }
+    await testRails({request,evaluate},width);
+    await evaluate("document.querySelector('#explore [data-view=sources]').click()");
     // 以獨立頁面分開操作，避免同一份文件短時間改寫過多次歷史紀錄。
     for(const scope of ['timeline','collections']){
       if(scope==='collections'){
@@ -400,4 +402,76 @@ function probeDiscovery(scope){
   const previous=all('.review summary').map(el=>el.textContent.slice(2));
   tap('#newRound');check(!!sel('.answers button:enabled')&&!previous.includes(sel('.testFrame h2').textContent),'retry');
   return {works:shelves.length,events,problems:problems.slice(0,6)};
+}
+
+// 以實際滑鼠與觸控事件驗證拖曳，不用改寫 scrollLeft 模擬成功。
+async function testRails({request,evaluate},width){
+  const run=async(fn,...args)=>evaluate('('+fn.toString()+')(...'+JSON.stringify(args)+')');
+  const point=async sel=>run(s=>{
+    const el=document.querySelector(s);
+    el.scrollIntoView({block:'center',behavior:'instant'});
+    const {x,y,width,height}=el.getBoundingClientRect();
+    return {x:Math.round(x+width*.8),y:Math.round(y+height*.5),width:Math.round(width),max:el.scrollWidth-el.clientWidth};
+  },sel);
+  const idle=ms=>new Promise(r=>setTimeout(r,ms));
+  const mouse=(type,x,y,buttons=1)=>request('Input.dispatchMouseEvent',{type,x,y,button:'left',buttons,clickCount:1});
+  const pick=async view=>{await run(v=>document.querySelector('#explore [data-view="'+v+'"]').click(),view);await idle(230);};
+  const pos=s=>run(s=>document.querySelector(s).scrollLeft,s);
+  for(const [view,sel] of [['sources','#spines'],['timeline','.pickerRail'],['timeline','.chronRail'],['relics','.pickerRail'],['relics','.relicTrail'],['world','.pickerRail'],['world','.ports'],['quiz','.pickerRail']]){
+    await pick(view);
+    const {x,y,width:w,max}=await point(sel);
+    if(max<2){assert.ok(width>850||sel!== '#spines',sel);continue;}
+    const before=await evaluate('location.href'),left=await pos(sel);
+    const dx=left>=max-1?-1:1;
+    await mouse('mousePressed',x,y);
+    for(let i=1;i<=5;i++)await mouse('mouseMoved',x-dx*Math.round(i*w*.1),y);
+    await mouse('mouseReleased',x-dx*Math.round(w*.5),y,0);
+    assert.equal(await evaluate('location.href'),before,'drag opened '+sel);
+    assert.ok(Math.abs(await pos(sel)-left)>1,'drag '+view+sel+' '+width);
+    if(view==='sources'){
+      await request('Input.dispatchMouseEvent',{type:'mouseWheel',x,y,deltaX:0,deltaY:255});
+      await idle(150);
+      assert.ok(await pos(sel)>w*.5+50,'wheel');
+      await run(s=>document.querySelector(s).nextElementSibling.click(),sel);
+      await idle(450);
+      const v=await pos(sel);
+      assert.ok(v>w+120,'arrow');
+      await request('Emulation.setTouchEmulationEnabled',{enabled:true});
+      const touch=(type,x)=>request('Input.dispatchTouchEvent',{type,touchPoints:x?[{x,y}]:[]});
+      await touch('touchStart',x);
+      for(let i=1;i<=6;i++)await touch('touchMove',x-i*w*.08);
+      await touch('touchEnd');
+      await idle(260);
+      assert.ok(await pos(sel)>v+5,'swipe');
+      await request('Emulation.setTouchEmulationEnabled',{enabled:false});
+      assert.equal(await evaluate('location.href'),before);
+    }
+  }
+  await pick('timeline');
+  await evaluate("document.querySelector('.chronMode a:last-child').click()");
+  await idle(320);
+  const check=await run(async()=>{
+    await document.fonts.ready;
+    const dial=document.querySelector('.eraDial input');
+    const at=y=>{dial.value=y;dial.dispatchEvent(new Event('change'));return [...document.querySelectorAll('.age strong')].map(s=>s.textContent)};
+    const found=at(778);
+    const out=[];
+    for(const b of document.querySelectorAll('.eraStops button')){
+      b.click();out.push([+dial.value,document.querySelector('.eraStory .visit').hash]);
+    }
+    const edges=[at(690)[0],at(705)[0],at(751)[1],at(987)[1],at(1185)[2]];
+    const fits=document.documentElement.scrollWidth<=innerWidth;
+    at(778);
+    const font=getComputedStyle(document.querySelector('#guide h1')).fontFamily;
+    const loaded=[...document.fonts].some(f=>f.family==='MythWenKai'&&f.status==='loaded');
+    document.querySelector('.eraStory .visit').click();
+    document.querySelector('.entry-links a[href*="year="]').click();
+    return {found,out,edges,fits,font,loaded,back:document.querySelector('.eraDial input').value};
+  });
+  assert.deepEqual(check.found,['唐朝（復唐）','加洛林王朝','奈良時代','阿拔斯王朝']);
+  assert.deepEqual(check.edges,['武周','唐朝（復唐）','加洛林王朝','卡佩王朝','鎌倉時代']);
+  assert.deepEqual(check.out,[[639,'#melonvow'],[712,'#reedmist'],[778,'#horn'],[986,'#valley'],[1094,'#towersea'],[1185,'#lettershore']]);
+  assert.equal(check.back,'778');
+  assert.ok(check.fits&&check.loaded&&check.font.includes('MythWenKai'),JSON.stringify(check));
+  console.log(width,'rails, yearbook and font passed');
 }

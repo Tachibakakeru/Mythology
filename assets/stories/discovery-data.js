@@ -283,3 +283,33 @@ const questions=[
  ["異本","deerterrace",3,"《殷本紀》寫紂王最後登上哪裡？","鹿臺|摘星樓|封神臺|女媧宮","摘星樓是《封神演義》的場景。","lasttower"],
  ["異本","straightline",2,"《封神演義》裡文王夢見的猛虎有什麼特徵？","脅生雙翼|有九條尾巴|口吐烈火|額上有角","散宜生解作飛熊的徵兆。","brookdream"]
 ];
+
+// 起年含當年，交替年採新期。各區僅擇一條脈絡，不等同當年的全部政權。
+// 日期是閱讀索引，分別指書中紀年、編纂年或歷史背景。
+const eraAtlas={
+  first:632,last:1200,
+  regions:[
+    ['中國',[[618,'唐朝'],[690,'武周'],[705,'唐朝（復唐）'],[907,'五代十國'],[960,'北宋'],[1127,'南宋'],[1279]]],
+    ['法蘭克／法國',[[482,'墨洛溫王朝'],[751,'加洛林王朝'],[843,'西法蘭克'],[987,'卡佩王朝'],[1328]]],
+    ['日本',[[538,'飛鳥時代'],[710,'奈良時代'],[794,'平安時代'],[1185,'鎌倉時代'],[1333]]],
+    ['哈里發政權',[[632,'四大哈里發'],[661,'倭馬亞王朝'],[750,'阿拔斯王朝'],[1258]]]
+  ],
+  refs:[
+    ['大都會藝術博物館・唐代','https://www.metmuseum.org/essays/tang-dynasty-618-906'],
+    ['加州大學出版社・武周','https://content.ucpress.edu/chapters/11340.excerpt.pdf#page=14'],
+    ['大都會藝術博物館・五代十國','https://www.metmuseum.org/toah/ht/06/eac'],
+    ['哥倫比亞大學・中國年表','https://www.cc.columbia.edu/itc/eacp/japanworks/timelines/china_timeline.htm'],
+    ['法蘭克諸王與凡爾登條約','https://www.metmuseum.org/toah/ht/06/euwf'],
+    ['法國與卡佩王朝','https://www.metmuseum.org/fr/toah/ht/07/euwf.html'],
+    ['日本時代與君主','https://www.metmuseum.org/ja/toah/hd/jaru/hd_jaru.htm'],
+    ['伊斯蘭世界君主','https://www.metmuseum.org/pt/toah/hd/isru/hd_isru.htm']
+  ],
+  anchors:[
+    [639,'小說紀年','西行緣起','長安的法會，怎麼開到了西天？','《西遊記》第十二回把水陸大會寫在貞觀十三年。這裡按年號換算，書中另寫的干支與年號不合。這個年份只用來讀小說，歷史上玄奘西行的時間另有考證。','melonvow',3,'《西遊記》第十二回','https://zh.wikisource.org/zh-hant/西遊記/第012回'],
+    [712,'成書年代','古事記','天地初開，怎麼會有年份？','《古事記》在這一年編成。第一卷寫天地初分，神明接連現身。年表標出人們寫下神話的時代。至於開天闢地的那一刻，書裡沒有紀年。','reedmist',1,'國學院大學・古事記','https://d-museum.kokugakuin.ac.jp/bts/detail/?id=3809'],
+    [778,'歷史背景','羅蘭之歌','羅蘭吹響號角時，長安是哪個朝代？','隆塞斯瓦列斯山口的伏擊發生於這一年。史詩讓羅蘭和奧利維耶爭論該不該求援。年份來自山口之戰，兩人的對話則留在詩裡。','horn',2,'法國國家圖書館・羅蘭','https://catalogue.bnf.fr/ark:/12148/cb119482423'],
+    [986,'歷史背景','楊家將','楊業等的援軍，為何沒有來？','宋太宗雍熙三年北伐，楊業兵敗被俘。翻開演義，先看守在谷口的人怎麼離開，再看楊令公回頭，故事把兩地的時間扣在一起。','valley',1,'國立故宮博物院・楊家將','https://theme.npm.edu.tw/Academic/ChineseArtDownload.ashx?bid=10118&eid=219#page=3'],
+    [1094,'歷史背景','熙德之歌','從瓦倫西亞的塔頂，望得見什麼？','熙德在這一年攻取瓦倫西亞。詩裡，等希梅娜帶著女兒進城，丈夫領她們登高看海。兩次登塔的景象，藏著一家人不同的心情。登塔本身沒有確切日期。','towersea',1,'軍事學院《熙德之歌》年表','https://www.citadel.edu/mlng/wp-content/uploads/sites/86/El-Cid_Edition-2022-published.pdf#page=37'],
+    [1185,'歷史背景','義經記','打了勝仗，為何還進不了鎌倉？','相傳源義經這年受阻於腰越，寫信向兄長陳情。《義經記》把得勝的歸途寫成一段等待。平安與鎌倉的分界有不同取法，此表採 1185 年。','lettershore',1,'鎌倉市・滿福寺與腰越狀','https://www.city.kamakura.kanagawa.jp/soudan/flat_meeting_2025.html']
+  ]
+};

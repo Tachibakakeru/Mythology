@@ -76,7 +76,7 @@ const guides=(()=>{
     const side=Number(q.get('side')==='1'),row=Number(q.get('row')||0);
     const realm=[...new Set(ids.map(id=>pages[by(id).page]))].join(' × ');
     root.innerHTML=`${guideMenu('versions',variants,pair)}<div class="duet" style="--scene:url('${new URL(scene(by(ids[0])),document.baseURI).href}')">
-      ${titleBlock('異本對讀　／　'+realm,question,'展開段落比較兩種講法，或選擇版本回到原文所在的章節。')}
+      ${titleBlock('異本對讀　／　'+realm,question,'同一個轉折，兩部書怎麼說？展開段落並排讀，也可以回到各自的章節。')}
       </div>
       <div class="diptych" data-side="${side}"><div class="players">${ids.map((id,i)=>`<button aria-pressed="${side===i}" data-player="${i}">${thumb(id)}${labels[i]}</button>`).join('')}</div>
       ${rows.map(([field,a,b,m,n],j)=>`<details ${j===row?'open':''}><summary>${number(j+1)}　${field}</summary><div>${ids.map((id,i)=>`<div class="take"><b>${labels[i]}</b><p>${[a,b][i]}</p>${anchor(link('',{pair,side:i,row:j,chapter:[m,n][i]},id),'讀第 '+[m,n][i]+' 章 →')}</div>`).join('')}</div></details>`).join('')}
@@ -150,7 +150,7 @@ const guides=(()=>{
     };
     const search=side=>`<div class="finder">${emblem(keys[side])}<label>${side?'乙方':'甲方'}<input type="search" autocomplete="off" data-side="${side}" placeholder="搜尋名稱、別名" value="${esc(nodes[pair[side]]?.[1]||'')}"></label>
       <div class="hits" hidden></div><span>${pages[keys[side].split(':')[0]]||'選擇一個節點'}</span></div>`;
-    root.innerHTML=`<div class="sky">${titleBlock('雙人查詢','人物關係','可查人物、神獸或器物，點名稱回系譜。')}
+    root.innerHTML=`<div class="sky">${titleBlock('雙人查詢','人物關係','他們在哪一段故事裡相遇？選兩位人物，也可以試試神獸與器物。')}
       <svg aria-hidden="true" viewBox="0 0 700 100"><path d="M12 78Q350 -48 688 78"/><circle cx="350" cy="15" r="4"/></svg>
       <div class="finders">${search(0)}<a class="swap" aria-label="互換" href="${go(keys[1],keys[0])}">⇄</a>${search(1)}</div></div>
       <div id="relation" aria-live="polite"></div>`;
@@ -295,10 +295,7 @@ const guides=(()=>{
       readingRoom.sync();
       scrollTo(0,y);
       arrive(root,7);
-      const picked=root.querySelector('.map-body nav [aria-current=true]');
-      const rail=root.querySelector('.pickerRail [aria-current=true]');
-      if(rail)rail.parentNode.scrollLeft=rail.offsetLeft-rail.parentNode.offsetLeft-6;
-      if(picked)picked.parentNode.scrollLeft=picked.offsetLeft-picked.parentNode.offsetLeft-10;
+      enableReadingRails(root);
     };
     if(['paths','study'].includes(active)){
       root.textContent='正在整理書目與系譜…';
@@ -391,3 +388,83 @@ const guides=(()=>{
   });
   return {show,position,shortest};
 })();
+
+// 不干擾原生觸控捲動。滑鼠移動超過門檻後才捕捉，短按仍能開連結。
+function enableReadingRails(root){
+  for(const rail of root.querySelectorAll('#spines,.pickerRail,.chronRail,.relicTrail,.ports,.map-body nav,.eraStops')){
+    const frame=document.createElement('div');
+    frame.className='railFrame';
+    rail.before(frame);
+    const arrows=[-1,1].map(dir=>{
+      const b=document.createElement('button');
+      b.type='button';b.className='railArrow';
+      b.setAttribute('aria-label',dir<0?'向左捲動':'向右捲動');
+      b.innerHTML='<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>';
+      b.onclick=()=>rail.scrollBy({left:dir*rail.clientWidth*.8,behavior:motion.matches?'instant':'smooth'});
+      return b;
+    });
+    frame.append(arrows[0],rail,arrows[1]);
+    const limit=()=>rail.scrollWidth-rail.clientWidth;
+    const update=()=>{
+      arrows[0].disabled=rail.scrollLeft<1;
+      arrows[1].disabled=rail.scrollLeft>=limit()-1;
+    };
+    function reveal(){
+      const mark=rail.querySelector('[aria-current=true]');
+      if(mark){
+        const r=rail.getBoundingClientRect(),p=mark.getBoundingClientRect();
+        if(limit()>1)rail.scrollLeft+=p.left-r.left+(p.width-r.width)/2;
+        else if(rail.scrollHeight>rail.clientHeight+1)rail.scrollTop+=p.top-r.top-6;
+      }
+      update();
+    }
+    function resize(){
+      // 無按鈕時若放得下，直接顯示整排。保留桌面直式書架的 sticky 位置。
+      const available=frame.clientWidth||rail.clientWidth;
+      const side=frame.classList.contains('wide');
+      const need=side ? rail.scrollWidth>available+1 : limit()>1;
+      frame.classList.toggle('wide',need);
+      reveal();
+    }
+    rail.addEventListener('scroll',update,{passive:true});
+    rail.addEventListener('wheel',e=>{
+      if(e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY)||limit()<2)return;
+      const dx=e.deltaY*(e.deltaMode===1?22:e.deltaMode===2?rail.clientWidth:1);
+      if(dx>0?rail.scrollLeft>=limit()-1:rail.scrollLeft<=0)return;
+      e.preventDefault();rail.scrollLeft+=dx;
+    },{passive:false});
+    let grab=null,dragged=false;
+    rail.addEventListener('dragstart',e=>e.preventDefault());
+    rail.addEventListener('pointerdown',e=>{
+      dragged=false;
+      if(e.pointerType==='mouse'&&e.button===0&&limit()>1)grab={id:e.pointerId,x:e.clientX,left:rail.scrollLeft};
+    });
+    rail.addEventListener('pointermove',e=>{
+      if(!grab||e.pointerId!==grab.id||!(e.buttons&1))return;
+      const dx=grab.x-e.clientX;
+      if(!dragged&&Math.abs(dx)<5)return;
+      if(!dragged){
+        rail.setPointerCapture(e.pointerId);dragged=true;rail.classList.add('grabbing');
+      }
+      rail.scrollLeft=grab.left+dx;
+    });
+    const end=()=>{grab=null;rail.classList.remove('grabbing');};
+    for(const type of ['pointerup','lostpointercapture','pointercancel'])rail.addEventListener(type,end);
+    rail.addEventListener('click',e=>{
+      if(dragged&&e.detail){e.preventDefault();e.stopImmediatePropagation();}
+      dragged=false;
+    },true);
+    rail.addEventListener('keydown',e=>{
+      if(e.altKey||e.metaKey||e.ctrlKey||limit()<2)return;
+      const items=[...rail.querySelectorAll('a,button')],i=items.indexOf(e.target.closest('a,button'));
+      const next={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:items.length-1}[e.key];
+      if(next===undefined)return;
+      e.preventDefault();items[Math.max(0,Math.min(next,items.length-1))]?.focus();
+    });
+    const observer=new ResizeObserver(resize);
+    observer.observe(rail);
+    if(rail.id==='spines')new MutationObserver(resize).observe(rail,{childList:true});
+    if(rail.matches('.chronRail'))observer.observe(rail.firstElementChild);
+    resize();
+  }
+}

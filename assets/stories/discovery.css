@@ -166,3 +166,101 @@
   .sea button{width:25px;height:25px;font-size:14px}
   .turn button,.chronControls>div+div button{width:39px;height:39px}
 }
+
+/* 保留整頁上下捲動，只有溢位的選項列佔用兩側按鈕空間。 */
+.railFrame{display:contents}
+.railFrame:not(.wide)>.railArrow{display:none}
+.railFrame.wide{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px;align-items:center;min-width:0}
+#guide .wide>:is(.pickerRail,.chronRail,.ports,.relicTrail,#spines,nav){cursor:grab;user-select:none;min-width:0;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior-y:auto;scrollbar-width:none}
+#guide .wide :is(button,a){-webkit-user-drag:none}
+#guide .wide .grabbing,#guide .wide .grabbing *{cursor:grabbing;scroll-behavior:auto}
+#guide .railFrame.wide>.pickerRail{margin:0}
+.railFrame.wide:has(.pickerRail){margin-bottom:16px}
+#guide .railArrow{border:1px solid var(--line);border-radius:50%;justify-content:center;padding:0;width:clamp(34px,5vw,42px);aspect-ratio:1;min-height:0;color:var(--accent);background:var(--paper);transition:background .18s,transform .18s,opacity .18s}
+.railArrow svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.railArrow:last-child svg{transform:scaleX(-1)}
+#guide .railArrow:disabled{opacity:.32;cursor:default}
+#guide .railArrow:enabled:hover{background:var(--wash)}
+#guide .railArrow:enabled:active{transform:scale(.89)}
+@media(max-width:850px){
+ #guide #spines{overscroll-behavior-y:auto}
+ #guide :is(.pickerRail,.ports,.relicTrail,#spines){flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain}
+}
+
+/* 同年看世界 */
+.chronMode,.eraStops,.eraDial{display:flex;align-items:center;gap:6px}
+.chronMode{padding:4px;width:fit-content;max-width:100%;background:var(--paper);border:1px solid var(--line);border-radius:40px;margin:0 auto 18px}
+.chronMode a{padding:10px clamp(12px,3vw,28px);border-radius:32px;font-size:15px}
+.chronMode a[aria-current=true]{background:var(--accent);color:var(--bg)}
+.chronMode a:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+#guide .eraStops{flex-flow:row nowrap;overflow-x:auto;min-width:0;padding:4px;gap:7px;overscroll-behavior-x:contain}
+.eraStops button,.eraStory button,.eraDial button{background:var(--paper);border-radius:32px;border:1px solid var(--line);padding:9px 14px;justify-content:center;flex:none;color:var(--ink)}
+.eraStops button{font-size:15px;min-height:44px;flex:1 0 auto}
+.eraStops i{font:italic 17px Georgia;margin-right:7px;color:var(--accent)}
+.eraStops button:is([aria-current=true],:hover),.eraStory button:hover,.eraDial button:enabled:hover{border-color:var(--accent);background:var(--wash)}
+.almanac{margin:14px 0 20px;border:1px solid var(--line);border-radius:30px;overflow:hidden;background:linear-gradient(130deg,var(--paper),var(--bg))}
+.eraSky{background:linear-gradient(110deg,#112541,#28477c);position:relative;isolation:isolate;min-height:148px;display:flex;align-items:center;padding:16px 5%;color:#e0f3ff}
+.eraSky svg{position:absolute;right:0;bottom:0;height:100%;width:min(70%,540px);z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 43%)}
+.eraSky span,.eraSky small{font-size:14px;color:#c3dcff}
+.eraDial{gap:10px;margin:3px 0}
+.eraDial input{font:italic 52px/1.12 Georgia,serif;letter-spacing:.02em;background:transparent;color:white;border:0;width:2.42em;text-align:center;border-radius:18px;padding:0}
+.eraDial button{justify-content:center;font-size:21px;width:40px;height:40px;padding:0;color:#def2ff;background:#172e51;border-color:#88b5f586}
+.eraDial button:enabled:hover{color:var(--ink)}
+.eraGrid{padding:20px clamp(15px,3vw,36px);--col:clamp(124px,20vw,198px)}
+.eraAxis,.age{display:grid;grid-template-columns:var(--col) minmax(0,1fr);align-items:center}
+.eraAxis>div{display:flex;justify-content:space-between;position:relative;padding-top:22px;font:15px Georgia;color:var(--muted)}
+.eraAxis input{position:absolute;left:-9px;top:-10px;width:calc(100% + 18px);height:40px;padding:0;margin:0;appearance:none;background:linear-gradient(var(--line),var(--line)) center / 100% 3px no-repeat;cursor:ew-resize;border:none}
+.eraAxis input::-webkit-slider-thumb{appearance:none;border:3px solid var(--bg);width:18px;height:18px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.eraAxis input::-moz-range-thumb{border:3px solid var(--bg);width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.age{--hue:#75cfff;min-height:65px}
+.age1{--hue:#ba9bff}
+.age2{--hue:#fc9fc5}
+.age3{--hue:#67e0ce}
+.age strong,.age small{display:block}
+.age small,.eraAxis small,.eraNote{color:var(--muted);font-size:14px;line-height:1.5}
+.age strong{font-size:17px;color:color-mix(in srgb,var(--hue) 74%,var(--ink))}
+:root[data-theme=light] .age strong{color:var(--deep)}
+.eraBand{display:flex;position:relative}
+.eraBand button{flex:none;display:block;border:none;border-radius:10px;padding:0;overflow:hidden;white-space:nowrap;background:color-mix(in srgb,var(--hue) 14%,var(--paper));color:var(--ink);box-shadow:inset 0 0 0 1px var(--bg);font-size:14px;height:38px;text-overflow:ellipsis}
+.eraBand button[aria-current=true],.eraBand button:hover{background:var(--hue);color:#0b1b36}
+.eraBand:after{content:"";position:absolute;left:var(--when);top:-14px;bottom:-14px;width:2px;background:linear-gradient(var(--ink) 15px,transparent 15px calc(100% - 15px),var(--ink) calc(100% - 15px));pointer-events:none;opacity:.8}
+.eraBand:before{content:"";position:absolute;left:var(--when);top:-2px;width:8px;height:8px;border-radius:50%;background:var(--ink);border:2px solid var(--bg);z-index:1;transform:translateX(-43%);pointer-events:none}
+.eraBand button:focus-visible{outline-offset:-3px}
+.age .eraDates{display:block;font:13px Georgia;color:var(--muted);margin-top:1px}
+.age{padding:5px 0}
+.eraDial input:focus-visible,.eraAxis input:focus-visible{outline:2px solid #7abefc;outline-offset:2px}
+.eraDial button:disabled{opacity:.45;cursor:default}
+@media(prefers-reduced-motion:reduce){#guide .railArrow{transition:none}}
+.eraNote{display:block;margin-top:12px}
+.eraStory{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:22px;padding:12px}
+.eraStory b,.eraStory button{font-size:14px;color:var(--accent);margin:0 10px 8px 0}
+.eraStory p,.eraRefs p{line-height:1.9;margin:10px 0}
+.eraRefs{margin:16px 0;padding:18px 22px;background:var(--paper);border-radius:24px}
+.eraRefs summary{color:var(--accent);cursor:pointer}
+@media(max-width:720px){
+ .eraStory{display:block;padding:6px}
+ .eraGrid{--col:112px}
+ .eraBand button{font-size:0}
+ .eraSky svg{width:78%;height:auto;right:-10%;opacity:.85}
+ .age strong{font-size:16px}
+ .age small{font-size:13px}
+ .eraDial input{font-size:42px}
+ .eraDial{gap:4px}
+ .eraSky{min-height:125px}
+ .eraSky span{font-size:12px}
+}
+@media(max-width:460px){.eraSky svg{height:auto;width:105%;right:-27%;mask-image:linear-gradient(90deg,transparent 42%,#000 68%)}}
+
+/* 霞鶩文楷 TC，隨站提供書名與章名用字。長篇正文沿用閱讀字體。 */
+@font-face{font-family:MythWenKai;src:url('WenKai-Titles.woff') format('woff');font-weight:400;font-display:swap}
+html[lang^="zh"] :is(#guide,#reader,#shelf) :is(h1,h2,.folioRow>div>a,.book .name){
+ font-family:MythWenKai,"Kaiti TC","DFKai-SB",var(--serif);
+ font-weight:400;line-height:1.44;letter-spacing:.035em;text-wrap:balance;
+}
+html[lang^="zh"] :is(#guide,#reader,#shelf) h1{letter-spacing:.065em;text-shadow:0 3px 20px color-mix(in srgb,var(--accent) 20%,transparent)}
+html[lang^="zh"] #guide .folioRow>div>a{font-size:clamp(19px,1.65vw,23px)}
+html[lang^="zh"] #reader article section h2{font-size:clamp(24px,2.35vw,31px)}
+html[lang^="zh"] #guide :is(.archiveHead,.disHead,.guide-title)>div>b,html[lang^="zh"] #guide .guide-title>b{letter-spacing:.15em}
+@media(prefers-reduced-motion:no-preference){
+ .eraBand button,.eraStops button,.chronMode a{transition:color .18s,background-color .18s,border-color .18s}
+}
