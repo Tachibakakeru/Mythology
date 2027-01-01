@@ -278,13 +278,11 @@ export async function checkDiscovery({request,evaluate,pageErrors}){
     await testRails({request,evaluate},width);
     await evaluate("document.querySelector('#explore [data-view=sources]').click()");
     // 以獨立頁面分開操作，避免同一份文件短時間改寫過多次歷史紀錄。
-    for(const scope of ['timeline','collections']){
-      if(scope==='collections'){
-        await request('Page.navigate',{url:base+'/stories.html?view=sources&collections='+width});
-        for(let i=0;i<130;i++){
-          if(await evaluate("location.search.endsWith('collections="+width+"')&&!!document.querySelector('.folioRow')").catch(()=>false))break;
-          await new Promise(r=>setTimeout(r,65));
-        }
+    for(const scope of ['timeline:0','timeline:1','timeline:2','relics','world','quiz']){
+      await request('Page.navigate',{url:base+'/stories.html?view=sources&'+scope+'='+width});
+      for(let i=0;i<130;i++){
+        if(await evaluate("location.search.endsWith('"+scope+"="+width+"')&&!!document.querySelector('.folioRow')").catch(()=>false))break;
+        await new Promise(r=>setTimeout(r,65));
       }
       const result=await evaluate('('+probeDiscovery.toString()+')('+JSON.stringify(scope)+')');
       console.log(width,scope,result);
@@ -342,10 +340,12 @@ function probeDiscovery(scope){
   check(sel('#sourceQuery').value==='西遊記 孫悟空','query');
   let events=0;
   for(const [view,data] of [['timeline',chronicles],['relics',treasures],['world',voyages]]){
-    if((view==='timeline')!==(scope==='timeline'))continue;
+    if(view!==scope.split(':')[0])continue;
     tab(view);
     data.forEach(([key],i)=>{
+      if(view==='timeline'&&i%3!==Number(scope.split(':')[1]))return;
       all('.pickerRail a')[i].click();fits();
+      check(ctx().get('key')===key,'picker '+key);
       if(view==='timeline'){
         const span=sel('.chronRail button').offsetWidth;
         tap('#grow');check(sel('.chronRail button').offsetWidth>span,'zoom');
@@ -382,7 +382,7 @@ function probeDiscovery(scope){
     check(!!STORY_CHAPTERS[id]?.zh[n-1]&&new Set(options.split('|')).size===4,'quiz '+id);
     if(pair)check(variants.some(v=>v[0]===pair&&v[2].includes(id)),'variant '+id);
   }
-  if(scope==='timeline')return {works:shelves.length,events,problems:problems.slice(0,6)};
+  if(scope!=='quiz')return {works:shelves.length,events,problems:problems.slice(0,6)};
   tab('quiz');fits();
   for(let i=0;i<5;i++){
     tap('[data-answer="'+(i===1?1:0)+'"]');fits();
@@ -468,10 +468,48 @@ async function testRails({request,evaluate},width){
     document.querySelector('.entry-links a[href*="year="]').click();
     return {found,out,edges,fits,font,loaded,back:document.querySelector('.eraDial input').value};
   });
-  assert.deepEqual(check.found,['唐朝（復唐）','加洛林王朝','奈良時代','阿拔斯王朝']);
+  assert.deepEqual(check.found,['唐朝（復唐）','加洛林王朝','奈良時代','阿拔斯王朝','古典期']);
   assert.deepEqual(check.edges,['武周','唐朝（復唐）','加洛林王朝','卡佩王朝','鎌倉時代']);
   assert.deepEqual(check.out,[[639,'#melonvow'],[712,'#reedmist'],[778,'#horn'],[986,'#valley'],[1094,'#towersea'],[1185,'#lettershore']]);
   assert.equal(check.back,'778');
   assert.ok(check.fits&&check.loaded&&check.font.includes('MythWenKai'),JSON.stringify(check));
+  const ancient=await run(()=>{
+    const one=s=>document.querySelector(s);
+    const val=()=>Number(new URLSearchParams(location.search).get('year'));
+    const jump=y=>{
+      const d=one('.eraDial input');
+      d.value=y;d.dispatchEvent(new Event('change'));
+      return val();
+    };
+    one('.eraSign button').click();
+    const visits=[];
+    for(const epoch of eraWindows){
+      if(epoch.first>0&&val()<0)one('.eraSign button:last-child').click();
+      jump(Math.abs(epoch.entry));
+      for(const [y,,,,,id,n] of epoch.anchors){
+        one('.eraStops [data-year="'+y+'"]').click();
+        const a=one('.eraStory .visit');
+        if(val()!==y||a.hash!=='#'+id||Number(new URL(a.href).searchParams.get('chapter'))!==n)throw Error('chapter '+y);
+        if(document.documentElement.scrollWidth>innerWidth)throw Error('overflow '+y);
+        visits.push(y);
+      }
+    }
+    one('.eraSign button').click();
+    const edges=[jump(3000),jump(1001),jump(1000),jump(1),jump(0)];
+    for(const sel of ['last','first','last']){
+      one('.eraDial button:'+sel+'-child').click();edges.push(val());
+    }
+    edges.push(jump(631),jump(632));
+    one('.eraSign button').click();
+    jump(701);
+    const found=[...document.querySelectorAll('.age strong')].map(e=>e.textContent);
+    one('.eraStory .visit').click();
+    one('.entry-links a[href*="year="]').click();
+    return {edges,found,back:val(),count:visits.length};
+  });
+  assert.ok(ancient.count>=25);
+  assert.equal(ancient.back,-701);
+  assert.deepEqual(ancient.edges,[-3000,-1001,-1000,-1,-1,1,-1,1,631,632]);
+  assert.ok(['東周・春秋','新亞述帝國','前古典期'].every(t=>ancient.found.includes(t)));
   console.log(width,'rails, yearbook and font passed');
 }

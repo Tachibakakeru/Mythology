@@ -139,13 +139,28 @@ const discovery=(()=>{
       <a href="${href('timeline',Object.fromEntries(base))}"${now(!dates)}>故事順序</a>
       <a href="${href('timeline',Object.fromEntries(years))}"${now(dates)}>同年看世界</a></nav>`;
   }
+  const yearText=y=>y<0?'前'+(-y):String(y);
+  const datedStories=eraWindows.flatMap(w=>w.anchors);
   function yearbook(root,q){
-    const {first,last,regions,anchors,refs}=eraAtlas;
-    const pct=y=>100*(Math.min(last,Math.max(y,first))-first)/(last-first);
     const initial=Number(q.get('year'));
-    let year=Number.isInteger(initial)&&initial>=first&&initial<=last?initial:778;
+    const period=eraWindows.find(w=>Number.isInteger(initial)&&initial>=w.first&&initial<=w.last);
+    const {first,last,regions,anchors,refs}=period||eraWindows.at(-1);
+    let year=period?initial:778;
+    const pct=y=>100*(y-first)/(last-first);
+    const labels=(start,end)=>yearText(start)+'–'+yearText(end);
+    // Slice the period bands to the current window, including uncharted gaps.
+    const lanes=regions.map(([place,list])=>{
+      const starts=list.filter(([a])=>a>first&&a<=last).map(([a])=>a);
+      const edges=[first,...starts,last+1];
+      return [place,edges.slice(0,-1).map((a,i)=>[a,list.findLast(([x])=>x<=a)?.[1],edges[i+1]-1])];
+    });
     root.innerHTML=led('02　／　WORLD CHRONOLOGY','神話事件時間軸','挑一年，看看同一片月光下，別處正是哪個朝代。')+modeTabs(q,true)+`
-      <nav class="eraStops" aria-label="選擇故事年份">${anchors.map(([y,,s])=>`<button data-year="${y}"><i>${y}</i>${s}</button>`).join('')}</nav>
+      <nav class="periods" aria-label="切換年代">${eraWindows.map(w=>{
+        const params=new URLSearchParams(q);
+        params.set('year',w.first===first?year:w.entry);
+        return `<a href="${href('timeline',Object.fromEntries(params))}"${now(w.first===first)}>${w.name}<small>${labels(w.first,w.last)}</small></a>`;
+      }).join('')}</nav>
+      <nav class="eraStops" aria-label="選擇故事年份">${anchors.map(([y,,s])=>`<button data-year="${y}"><i>${yearText(y)}</i>${s}</button>`).join('')}</nav>
       <div class="almanac">
         <div class="eraSky">
           <svg aria-hidden="true" viewBox="0 0 540 148" preserveAspectRatio="xMaxYMax slice">
@@ -157,46 +172,63 @@ const discovery=(()=>{
             <path fill="#152644" d="M0 148 75 130 138 137 212 125 297 141 388 130 459 131 540 102V148Z"/>
             <path d="m303 46q7-2 11 3 0-6 7-7m-51 27q8-2 10 2 2-5 9-6" stroke="#b2ddff" fill="none"/>
           </svg>
-          <div><small>公元　／　CE</small><div class="eraDial">
-          <button aria-label="前一年">−</button><input type="text" inputmode="numeric" aria-label="輸入公元年份" maxlength="4" size="4"><button aria-label="後一年">＋</button></div>
-          <span>輸入年份，或拖曳下方刻度</span></div>
+          <div><div class="eraSign" role="group" aria-label="紀元"><button aria-pressed="${year<0}">公元前</button><button aria-pressed="${year>0}">公元</button></div><div class="eraDial">
+          <button aria-label="前一年">−</button><input type="text" inputmode="numeric" aria-label="輸入年份" maxlength="4" size="4"><button aria-label="後一年">＋</button></div>
+          <span>選紀元後輸入年份，或拖曳刻度</span></div>
         </div>
         <div class="eraGrid">
           <div class="eraAxis"><small>年代對照</small><div>
-            <input aria-label="選擇公元年份" type="range" min="${first}" max="${last}" step="1">
-            <span>${first}</span><span>916</span><span>${last}</span></div></div>
-          ${regions.map(([place,list],i)=>`<div class="age age${i}">
+            <input aria-label="選擇年份" type="range" min="${first}" max="${last}" step="1">
+            <span>${yearText(first)}</span><span>${yearText(Math.round((first+last)/2))}</span><span>${yearText(last)}</span></div></div>
+          ${lanes.map(([place,list],i)=>`<div class="age age${i}">
             <div><small>${place}</small><strong></strong><span class="eraDates"></span></div>
-            <div class="eraBand">${list.slice(0,-1).map(([start,label],j)=>{
-              const end=list[j+1][0],size=pct(end)-pct(start);
-              return `<button style="width:${size}%" data-year="${Math.max(first,start)}" title="${label} · ${start}–${end}" aria-label="${label} ${start} 至 ${end}">${size>19?label:''}</button>`;
+            <div class="eraBand">${list.map(([start,label,end])=>{
+              const size=100*(end-start+1)/(last-first+1);
+              if(!label)return `<span class="eraGap" style="width:${size}%" aria-hidden="true"></span>`;
+              const title=label+' · '+labels(start,end);
+              return `<button style="width:${size}%" data-year="${start}" title="${title}" aria-label="${title}">${size>19?label:''}</button>`;
             }).join('')}</div></div>`).join('')}
-          <small class="eraNote">點選色帶，跳到這段時期的起點。交替年採新分期，法蘭克一列自 843 年起沿西支追蹤。</small>
+          <small class="eraNote">點色帶可跳到圖內首年。色帶只顯示這個時段內的年份，斜線處未收錄。古代分期為約數，交替年採新分期。</small>
         </div>
       </div>
       <section class="eraStory" aria-live="polite"></section>
       <details class="eraRefs"><summary>年代怎麼來的？　查看分期出處</summary>
-        <p>涵蓋公元 ${first} 至 ${last} 年。史詩對應歷史背景，神話可依成書時間定位，小說則可採書中年號。各列只呈現選定的分期，未列出所有同時並存的政權。鎌倉時代的起點採 1185 年。</p>
+        <p>公元前 3000 年至公元 1200 年，公元前 1 年後直接接公元 1 年。色帶用來並讀各地分期，跨時段的朝代會分段顯示。考古文化與政治王朝的界線未必同樣清楚，這裡只列每地的一條主線。故事標籤分辨傳說紀年、歷史背景、文獻與作者年代，世紀中點僅供定位。</p>
+        <p>${first===632?'法蘭克自 843 年起沿西支追蹤，鎌倉時代起點採 1185 年。':'夏按傳世年代列入。兩河流域選取不同時期的代表政權。日本古墳與飛鳥的分界有多種取法，這裡取 552 年。'}</p>
         ${refs.map(cite).join(' ')}</details>`;
     const dial=root.querySelector('.eraDial input'),slider=root.querySelector('.eraAxis input');
     const [prev,next]=root.querySelectorAll('.eraDial button');
     const panel=root.querySelector('.eraStory'),stops=root.querySelector('.eraStops');
     function draw(y,save=true){
-      year=Math.min(last,Math.max(first,y));
-      dial.value=slider.value=year;
-      prev.disabled=year===first;next.disabled=year===last;
+      const target=Math.max(eraWindows[0].first,Math.min(eraWindows.at(-1).last,y));
+      if(target<first||target>last){
+        const params=new URLSearchParams(q);
+        params.set('year',target);
+        const focus=document.activeElement;
+        updateDiscovery(params);
+        yearbook(root,params);
+        enableReadingRails(root);
+        if(focus===dial)root.querySelector('.eraDial input').focus({preventScroll:true});
+        if(focus===prev||focus===next)root.querySelectorAll('.eraDial button')[+(focus===next)].focus({preventScroll:true});
+        return;
+      }
+      year=target;
+      dial.value=Math.abs(year);
+      slider.value=year;
+      slider.setAttribute('aria-valuetext',(year<0?'公元前':'公元')+Math.abs(year)+' 年');
+      prev.disabled=year===eraWindows[0].first;next.disabled=year===eraWindows.at(-1).last;
       root.querySelector('.eraGrid').style.setProperty('--when',pct(year)+'%');
       root.querySelectorAll('.age').forEach((row,i)=>{
-        const list=regions[i][1],index=list.findLastIndex(([a])=>a<=year);
-        const [a,label]=list[index],b=list[index+1][0];
-        row.querySelector('strong').textContent=label;
-        row.querySelector('.eraDates').textContent=a+'–'+b;
-        row.querySelectorAll('button').forEach((el,j)=>el.setAttribute('aria-current',String(index===j)));
+        const list=lanes[i][1],index=list.findLastIndex(([a])=>a<=year);
+        const [a,label,b]=list[index];
+        row.querySelector('strong').textContent=label||'未收錄';
+        row.querySelector('.eraDates').textContent=labels(a,b);
+        row.querySelectorAll('.eraBand > *').forEach((el,j)=>el.setAttribute('aria-current',String(index===j)));
       });
       for(const el of stops.children){
         const selected=+el.dataset.year===year;
         el.setAttribute('aria-current',String(selected));
-        if(selected&&save&&stops.scrollWidth>stops.clientWidth){
+        if(selected&&stops.scrollWidth>stops.clientWidth){
           const item=el.getBoundingClientRect(),rail=stops.getBoundingClientRect();
           if(item.left<rail.left||item.right>rail.right)stops.scrollLeft+=item.left-rail.left+(item.width-rail.width)/2;
         }
@@ -209,22 +241,26 @@ const discovery=(()=>{
         panel.innerHTML=`<div><button data-year="${date}"></button><b>${kind} · ${name}</b>
           <h2>${title}</h2><p>${summary}</p>${cite([label,link])}</div>${gateway(id,n,ctx)}`;
       }
-      panel.querySelector('button').textContent=date===year?date+' 年':'最近的故事　'+date+' 年 ↗';
+      panel.querySelector('button').textContent=date===year?yearText(date)+' 年':'本期最近的故事　'+yearText(date)+' 年 ↗';
       panel.querySelector('.visit').href='stories.html?'+new URLSearchParams({chapter:n,desk:ctx.toString()})+'#'+id;
     }
     root.querySelector('.almanac').onclick=panel.onclick=stops.onclick=e=>{
       const button=e.target.closest('[data-year]');
       if(button)draw(+button.dataset.year);
     };
-    prev.onclick=()=>draw(year-1);next.onclick=()=>draw(year+1);
+    const step=d=>draw(year+d||d);
+    prev.onclick=()=>step(-1);next.onclick=()=>step(1);
+    root.querySelectorAll('.eraSign button').forEach((el,i)=>{
+      el.onclick=()=>draw((i?1:-1)*Math.abs(year));
+    });
     slider.oninput=()=>draw(+slider.value,false);
     slider.onchange=()=>draw(+slider.value);
     dial.onfocus=()=>dial.select();
-    dial.onchange=()=>draw(/^\d{3,4}$/.test(dial.value)?+dial.value:year);
+    dial.onchange=()=>draw(/^\d{1,4}$/.test(dial.value)&&+dial.value?Math.sign(year)*Number(dial.value):year);
     dial.onkeydown=e=>{
       if(e.key==='Enter')dial.blur();
-      if(e.key==='Escape'){dial.value=year;dial.blur();}
-      if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();draw(year+(e.key==='ArrowUp'?1:-1));}
+      if(e.key==='Escape'){dial.value=Math.abs(year);dial.blur();}
+      if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();step(e.key==='ArrowUp'?1:-1);}
     };
     draw(year,false);
   }
@@ -409,8 +445,8 @@ const discovery=(()=>{
         if(at>=0)links.push(`<a href="${href(view,{key:row[0],at})}">${view==='world'?tr('地圖','地図'):tr('神器','神器')} · ${row[1]}</a>`);
       }
     }
-    const dated=eraAtlas.anchors.find(a=>a[5]===id);
-    if(dated&&from?.[0]!=='timeline')links.push(`<a href="${href('timeline',{year:dated[0]})}">同年看世界 · ${dated[0]} 年</a>`);
+    const dated=datedStories.find(a=>a[5]===id);
+    if(dated&&from?.[0]!=='timeline')links.push(`<a href="${href('timeline',{year:dated[0]})}">同年看世界 · ${yearText(dated[0])} 年</a>`);
     if(from?.[0]!=='timeline')for(const [key,name,editions] of chronicles){
       let match;
       for(const [edition,[,series]] of editions.entries()){

@@ -264,3 +264,20 @@ html[lang^="zh"] #guide :is(.archiveHead,.disHead,.guide-title)>div>b,html[lang^
 @media(prefers-reduced-motion:no-preference){
  .eraBand button,.eraStops button,.chronMode a{transition:color .18s,background-color .18s,border-color .18s}
 }
+
+/* 年代入口在手機上保持兩列，年份可用數字鍵盤輸入。 */
+.periods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:760px;margin:0 auto 16px}
+.periods a,.eraSign button{border-radius:22px;border:1px solid var(--line);padding:9px 6px;text-align:center;background:var(--paper);color:var(--ink)}
+.periods a{font:20px/1.35 MythWenKai,var(--serif)}
+.periods small{display:block;font:14px/1.45 Georgia,serif;color:var(--muted)}
+.periods a:is([aria-current],:hover){border-color:var(--accent);background:var(--wash);color:var(--accent)}
+.eraSign{display:flex;gap:5px}
+.eraSign button{padding:5px 14px;min-height:36px;font-size:15px;color:#e0f3ff;background:#122a4b;border-color:#6c99c5}
+.eraSign button:hover,.eraSign button[aria-pressed=true]{color:#112541;background:#b9e4ff}
+.age4{--hue:#a3df9e}
+.age5{--hue:#ffac9b}
+.age6{--hue:#96acee}
+.eraGap{border-radius:10px;height:38px;background:repeating-linear-gradient(125deg,var(--line) 0 1px,transparent 1px 7px)}
+.age>div:first-child{padding-right:6px}
+@media(max-width:640px){.periods{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.periods a{font-size:17px;padding:6px 3px}.eraAxis>div{font-size:12px}.eraDates{font-size:12px}.eraAxis span:nth-of-type(2){display:none}}
+@media(prefers-reduced-motion:no-preference){.periods a,.eraSign button{transition:background-color .18s,color .18s,border-color .18s}}
