@@ -1,5 +1,5 @@
 // This function runs inside the isolated test page, using the same controls as a reader.
-export async function checkCrossStories(){
+export async function checkCrossStories(latestOnly=false){
   // appReady 標記圖譜資料已就緒，回頂按鈕則由 defer 腳本綁定捲動事件。
   if(document.readyState!=='complete')await new Promise(resolve=>window.addEventListener('load',resolve,{once:true}));
   const failures=[];
@@ -111,8 +111,9 @@ export async function checkCrossStories(){
     ids.every((v,i)=>v===atlasRecentStart+i)&&fits(),'latest stories');
   input(atlasPage,'greek');
   input(atlasKind,'echo');
-  input(atlasQuery,'伊阿宋 亞瑟王');
-  check(one(atlasBody,'[data-to="greek:jason"]')&&one(atlasBody,'[data-to="arthurian:arthur"]'),'latest combined filters');
+  input(atlasQuery,'卡利斯托 伊西斯');
+  for(let i=0;atlasQuery.hasAttribute('aria-busy')&&i<1000;i++)await new Promise(r=>setTimeout(r,10));
+  check(one(atlasBody,'[data-to="greek:kallisto"]')&&one(atlasBody,'[data-to="egypt:isis"]'),'latest combined filters');
   one(atlas,'[data-mode=map]').click();
   check(one(atlasBody,'.atlas-branch')&&latest.getAttribute('aria-pressed')==='true','latest map');
   one(atlas,'[data-mode=list]').click();
@@ -288,13 +289,14 @@ export async function checkCrossStories(){
   one(atlas,'.atlas-x').click();
   home.style.display='none';
   await document.fonts.ready;
-  for(const story of CROSS_STORIES){
+  for(const [index,story] of CROSS_STORIES.entries()){
     types.add(story.kind);
     for(const side of story.sides){
       check(side.source[1].startsWith('https://'),'source '+side.keys[0]);
       for(const key of side.keys){
         endpoints.add(key);
         check(crossIndex.get(key).filter(s=>s===story).length===1,'index '+key);
+        if(latestOnly&&index<atlasRecentStart)continue;
         const entry=await open(key),sheet=at(key);
         check(entry.open && !entry.hidden && entry.querySelectorAll('a').length>=2,'links '+key);
         const other=story.sides.find(s=>s!==side);

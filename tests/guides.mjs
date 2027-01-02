@@ -506,9 +506,9 @@ async function testRails({request,evaluate},width){
     document.querySelector('.entry-links a[href*="year="]').click();
     return {found,out,edges,fits,font,loaded,back:document.querySelector('.eraDial input').value};
   });
-  assert.deepEqual(check.found,['唐朝（復唐）','加洛林王朝','奈良時代','阿拔斯王朝','古典期','未收錄','桑奇佛教遺跡','莫高窟石窟藝術','婆羅浮屠營建期',...Array(4).fill('未收錄'),'阿克蘇姆王國',...Array(4).fill('未收錄')]);
+  assert.deepEqual(check.found,['唐朝（復唐）','加洛林王朝','奈良時代','阿拔斯王朝','古典期','未收錄','奇琴伊察早期建築','未收錄','桑奇佛教遺跡','莫高窟石窟藝術','婆羅浮屠營建期',...Array(4).fill('未收錄'),'阿克蘇姆王國',...Array(4).fill('未收錄')]);
   assert.deepEqual(check.edges,['武周','唐朝（復唐）','加洛林王朝','卡佩王朝','鎌倉時代']);
-  assert.deepEqual(check.out,[[639,'#melonvow'],[712,'#reedmist'],[778,'#horn'],[825,'#craneclaw'],[850,'#freshwell'],[900,'#fielddetour'],[922,'#glassfloor'],[950,'#uprightsigh'],[986,'#valley'],[1021,'#goldensail'],[1050,'#glassfloor'],[1094,'#towersea'],[1100,'#leafborder'],[1150,'#fawnturn'],[1185,'#lettershore'],[1200,'#lastpole']]);
+  assert.deepEqual(check.out,[[639,'#melonvow'],[690,'#cornsight'],[712,'#reedmist'],[778,'#horn'],[825,'#craneclaw'],[850,'#freshwell'],[880,'#wingedletter'],[900,'#fielddetour'],[922,'#glassfloor'],[950,'#uprightsigh'],[986,'#valley'],[1021,'#goldensail'],[1050,'#glassfloor'],[1094,'#towersea'],[1100,'#leafborder'],[1120,'#sandflag'],[1150,'#fawnturn'],[1185,'#lettershore'],[1200,'#lastpole']]);
   assert.equal(check.back,'778');
   assert.ok(check.fits&&check.loaded&&check.font.includes('MythWenKai'),JSON.stringify(check));
   const yearProbe=(anchors)=>{
@@ -570,7 +570,7 @@ async function testRails({request,evaluate},width){
       await idle(70);
     }
   }
-  assert.ok(visited>=119);
+  assert.ok(visited>=140);
   const ancient=await run(yearProbe,false);
   assert.ok(['明','馬利帝國','桑海帝國','都鐸王朝','印加帝國擴張'].every(t=>ancient.overlap.includes(t)));
   assert.ok(ancient.sur.includes('蘇爾王朝')&&ancient.restored.includes('蒙兀兒復辟'));

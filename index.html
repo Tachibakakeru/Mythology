@@ -6,6 +6,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2341'/%3E%3Ccircle cx='32' cy='32' r='21' stroke='%2381cfff' fill='none'/%3E%3Cpath fill='%23ffdc9b' d='M32 3 38 26 61 32 38 38 32 61 26 38 3 32 26 26Z'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="assets/stories/WenKai-Titles.woff?v=129" as="font" type="font/woff" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" media="(min-width: 701px)" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400..700&display=swap">
 <style>
@@ -28,7 +29,9 @@
   /* 星圖首頁。保留自轉輪的半徑計算，動畫只改變輪軸角度。 */
   :root{--starlight:#88ecde;--ease:cubic-bezier(.22,.82,.22,1);--serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--ui:system-ui,"Microsoft JhengHei",sans-serif;}
   :root[data-theme="light"]{--starlight:#006d70;}
+  @font-face{font-family:AtlasKai;src:url("assets/stories/WenKai-Titles.woff?v=129") format("woff");font-weight:100 900;font-display:swap;unicode-range:U+3000-9FFF,U+FF00-FFEF}
   #home{
+    --serif:AtlasKai,"PMingLiU","Songti TC",serif;
     position:relative; isolation:isolate; min-height:100vh;min-height:100svh;
     display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:clip;
     --cw:clamp(222px,min(36svh,38vw),318px);--ch:calc(var(--cw) * 1.34);
@@ -62,7 +65,8 @@
     linear-gradient(to left,color-mix(in srgb,var(--starlight) 48%,transparent),transparent) left center/calc(100% - 25px) 1px no-repeat;}
   #home h1::after{transform:scaleX(-1);margin:0 0 0 8px;}
   .star-type{position:relative;display:inline-block;width:1.115em;color:transparent;text-shadow:none;}
-  .star-type svg{width:1em;height:1em;position:absolute;top:50%;left:0;transform:translateY(-48%);overflow:visible;color:var(--starlight);filter:drop-shadow(0 0 12px #70eed348);}
+  .star-type svg{width:1em;height:1em;position:absolute;top:50%;left:0;transform:translateY(-48%);overflow:visible;color:#79baff;filter:drop-shadow(0 0 10px #4196ff59);}
+  :root[data-theme="light"] .star-type svg{color:#165bb5;filter:drop-shadow(0 0 8px #438ff336);}
   .star-needle{transform-origin:50px 24px;transition:transform .64s var(--ease);}
   .masthead p{font:500 clamp(13px,1.67svh,17px)/1.6 var(--serif);color:#aec8e4;letter-spacing:.22em;margin:9px 0 0;padding-left:.22em;}
   #homeSearchWrap{position:relative;width:min(540px,87%);z-index:31;margin:clamp(14px,2.9svh,34px) 0 clamp(20px,4.5svh,55px);}
@@ -76,11 +80,16 @@
   #wheelStage{perspective:1050px;perspective-origin:50% 44%;position:relative;width:100%;height:var(--ch);display:flex;justify-content:center;align-items:center;touch-action:pan-y;}
   #wheel{position:relative;width:var(--cw);height:var(--ch);transform-style:preserve-3d;transition:transform .62s cubic-bezier(.21,.78,.25,1);}
   #wheel.dragging{transition:none;}
+  #wheel{will-change:transform}
+  #wheel .myth-icon:not(.offstage){will-change:transform,opacity}
+  #wheel.dragging .myth-icon{transition:none}
+  #wheelStage .myth-icon{font-family:AtlasKai,"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;}
+  #wheelStage .myth-icon .label{font-family:var(--serif)}
   .myth-icon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer;
     text-align:center;backface-visibility:hidden;isolation:isolate;overflow:hidden;border-radius:18px;color:white;
-    background:#0f2541;box-shadow:0 13px 25px #0006;transition:opacity .48s var(--ease),box-shadow .42s,scale .5s var(--ease);
+    background:#0f2541;box-shadow:0 13px 25px #0006;transition:opacity .48s var(--ease),scale .5s var(--ease);
     padding:0 7% 11%;font-size:clamp(13px,calc(var(--cw)*.052),17px);-webkit-user-select:none;user-select:none;}
-  #wheel:not([style]) .myth-icon:not(.front),.myth-icon.region-hidden,.myth-icon.later>*{display:none;}
+  #wheel:not([style]) .myth-icon:not(.front),.myth-icon.region-hidden,.myth-icon.offstage{display:none;}
   .myth-icon.disabled{cursor:default;pointer-events:none;}
   .myth-icon:not(.front){opacity:.63;scale:.89;}
   .myth-icon.front{box-shadow:0 22px 34px -12px #000a,0 0 0 1.5px var(--starlight),0 0 30px #8bc7ff52;}
@@ -717,7 +726,9 @@
   .node.has-cross:not(.blank)::before,.ycard.has-cross::before{content:"";position:absolute;right:5px;top:3px;width:19px;height:12px;background:var(--bg2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25 16' fill='none' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6.5' stroke='%233db4f9'/%3E%3Ccircle cx='17' cy='8' r='6.5' stroke='%23e5ab49'/%3E%3C/svg%3E") center/contain no-repeat;border-radius:12px;pointer-events:none;z-index:1;}
   .ycard.has-cross::before{top:auto;bottom:3px;}
   #atlas{width:min(1010px,96vw);height:min(836px,94vh);height:min(836px,94dvh);max-width:none;max-height:none;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--text);font:inherit;box-shadow:0 25px 100px #01061485;}
-  #atlas[open]{display:flex;flex-direction:column;}
+  #atlas[open]{display:flex;flex-direction:column;font-family:AtlasKai,"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;--serif:AtlasKai,"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;}
+  .atlas-item:nth-child(n+3),.atlas-branch:nth-child(n+5){content-visibility:auto;contain-intrinsic-block-size:auto 280px}
+  @media(min-height:501px){#atlasBody{contain:strict;min-height:0}}
   #atlas::backdrop{background:rgba(3,10,24,.74);}
   #atlas header{padding:17px 24px 13px;border-bottom:1px solid var(--line);background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 11%,var(--bg2)),var(--bg2) 69%);}
   #atlas :is(button,input,select){font:inherit;font-size:.89rem;color:inherit;min-width:0;border:1px solid var(--line);background:var(--bg2);border-radius:10px;padding:8px 11px;}
@@ -1466,31 +1477,37 @@ const reducedMotion=matchMedia('(prefers-reduced-motion:reduce)');
     '<circle cx="'+Math.round(rand()*1440)+'" cy="'+Math.round(rand()*820)+'" r="'+(.35+rand()**4*1.15).toFixed(1)+'" opacity="'+(.28+rand()*.72).toFixed(2)+'"/>').join('');
 }
 function coverWheel(){
-  const range=wheelCoverRange;
+  const range=wheelCoverRange+1;
   for(let d=-range;d<=range && WHEEL_N;d++){
     const card=wheelCards[((Math.round(wheelIndex)+d)%WHEEL_N+WHEEL_N)%WHEEL_N];
+    loadCover(card,d===0);
+  }
+}
+function loadCover(card,front){
     const page=card.dataset.pantheon||card.dataset.legend;
-    if(!page||card.dataset.cover)continue;
+    if(!page||card.dataset.cover)return;
     const url='assets/atlas/'+page+'.webp';
     card.dataset.cover='pending';
     const image=new Image();
-    image.fetchPriority=d===0?'high':'low';
+    image.fetchPriority=front?'high':'low';
+    image.decoding='async';
     image.onload=()=>{card.style.setProperty('--cover','url("'+url+'")');card.dataset.cover=page;};
     image.onerror=()=>{delete card.dataset.cover};
     image.src=url;
-  }
 }
 function syncWheel(){
   emptySky.hidden=!!WHEEL_N;
   if(!WHEEL_N)return;
   const front=(wheelIndex%WHEEL_N+WHEEL_N)%WHEEL_N;
   wheelCurrent.textContent=String(front+1).padStart(2,'0');
-  wheelTotal.textContent=String(WHEEL_N).padStart(2,'0');
+  const total=String(WHEEL_N).padStart(2,'0');
+  if(wheelTotal.textContent!==total)wheelTotal.textContent=total;
   starNeedle.style.transform='rotate('+(90*wheelIndex)+'deg)';
   for(const card of wheelCards){
     const active=card===wheelCards[front];
+    if(card.getAttribute('aria-hidden')===String(!active))continue;
     card.tabIndex=active?0:-1;
-    card.setAttribute('role','button');
+    if(!card.hasAttribute('role'))card.setAttribute('role','button');
     card.setAttribute('aria-hidden',String(!active));
   }
   coverWheel();
@@ -1499,8 +1516,6 @@ const wheelDots = document.getElementById('wheelDots');
 // 傳說卡片的文字寫在 LEGENDS，這時還沒下載到；先放空卡占住位置，數量不同時由資料那段補齊並重排
 wheelEl.insertAdjacentHTML('beforeend','<div class="myth-icon" data-region="other"></div>'.repeat(19));
 let allWheelCards = [...wheelEl.children];  // 用於地區篩選枚舉
-// 每張卡的圖示與文字都要花時間排版，先排正面附近看得到的，其餘由 fillCards() 補
-allWheelCards.forEach(c=>c.classList.add('later'));
 let appReady = false, waitingCard = null;   // 圖譜資料是否載完；載完前先點了哪張卡
 let wheelCards = allWheelCards.slice();  // 篩選後目前顯示的卡片，可重建
 let WHEEL_N = wheelCards.length;
@@ -1523,9 +1538,10 @@ function wheelMeasure(){
   getComputedStyle(wheelEl).transform;
   wheelEl.classList.remove('dragging');
 }
-let wheelIndex = 0;
+let wheelIndex = 0, wheelAnchor=null, lastDragSlot=null, wheelBusyUntil=0;
 
 function wheelRender(){
+  wheelBusyUntil=performance.now()+660;
   syncWheel();
   if(!WHEEL_N){
     wheelEl.style.transform = 'translateZ(0)';
@@ -1538,17 +1554,23 @@ function wheelRender(){
   showCards();
   if(appReady) warmNearby();
 }
-function showCards(){
-  const near = wheelCoverRange;
-  for(let d=-near; d<=near; d++) wheelCards[(((Math.round(wheelIndex)+d)%WHEEL_N)+WHEEL_N)%WHEEL_N]?.classList.remove('later');
-}
-// 趁空檔一次補一張，直到全部都有內容
-function fillCards(){
-  whenIdle(()=>{
-    const card = wheelEl.querySelector('.later:not(:empty)');
-    if(card){ card.classList.remove('later'); fillCards(); }
+// 保留原來的圓柱與角度，僅繪製可見弧段。點圓點跨多格時保留途中所有卡片。
+function showCards(settled=false){
+  const slot=Math.round(wheelIndex), from=settled||wheelAnchor==null?slot:wheelAnchor;
+  const near=wheelCoverRange+1;
+  const lo=Math.min(slot,from)-near,hi=Math.max(slot,from)+near;
+  wheelCards.forEach((card,i)=>{
+    const visible=lo+((i-lo)%WHEEL_N+WHEEL_N)%WHEEL_N<=hi;
+    card.classList.toggle('offstage',!visible);
+    if(visible){
+      if(Math.abs(slot-from)>1)loadCover(card,false);
+    }
   });
+  wheelAnchor=slot;
 }
+wheelEl.addEventListener('transitionend',e=>{
+  if(e.target===wheelEl&&e.propertyName==='transform'&&!wheelDrag)showCards(true);
+});
 function wheelGoTo(i){
   if(!WHEEL_N) return;
   // 轉往最近的等價角度，避免從尾端跳回開頭時整圈倒轉
@@ -1564,6 +1586,7 @@ function wheelStep(dir){ if(WHEEL_N&&!wheelDrag){ wheelIndex += dir; wheelRender
 // 地區篩選變動後，重新枚舉可見卡片、重排轉輪與圓點
 function rebuildWheel(){
   const prevFrontCard = wheelCards.length ? wheelCards[((wheelIndex % WHEEL_N) + WHEEL_N) % WHEEL_N] : null;
+  wheelAnchor=null;
   wheelCards = allWheelCards.filter(c=>!c.classList.contains('region-hidden'));
   WHEEL_N = wheelCards.length;
   WHEEL_STEP = WHEEL_N ? 360 / WHEEL_N : 0;
@@ -1626,11 +1649,14 @@ function wheelDragMove(x){
     const position=-Math.atan2(matrix.m31,matrix.m11)*180/Math.PI/WHEEL_STEP;
     wheelDrag.base=position+Math.round((wheelIndex-position)/WHEEL_N)*WHEEL_N;
     wheelDrag.moved=true;
+    lastDragSlot=null;
+    if(appReady)stopWarmup();
     wheelEl.classList.add('dragging');
   }
   wheelIndex = wheelDrag.base - dx / 120;   // 每 120px 轉一格
   wheelEl.style.transform = `translateZ(${-WHEEL_R}px) rotateY(${-wheelIndex * WHEEL_STEP}deg)`;
-  showCards(); coverWheel();
+  const slot=Math.round(wheelIndex);
+  if(slot!==lastDragSlot){lastDragSlot=slot;showCards();coverWheel();}
 }
 let wheelJustDragged = false;
 function wheelDragEnd(){
@@ -1800,7 +1826,6 @@ document.addEventListener('keydown', e=>{
 // （wheelStage 的滾輪監聽已另外處理：面板開著時滾輪不會轉動背景卡片轉輪）
 
 applyRegionFilter();
-fillCards();
 </script>
 
 <div id="japan">
@@ -13866,7 +13891,7 @@ function applyJapanLocale(){
   document.getElementById('ysearchInput').placeholder=t.searchYokai;
 }
 function toggleJapanLocale(){
-  atlasTerms.clear();
+  resetAtlasSearch();
   japanLocale = japanLocale==='ja' ? 'zh-TW' : 'ja';
   localStorage.setItem('japanLocale', japanLocale);
   applyJapanLocale();
@@ -25561,11 +25586,35 @@ const CROSS_STORIES = [
   {"kind":"echo","title":"會拆網的人，怎麼又讓網給纏住了？","common":"懂得網的原理，仍可能輸給更懂得利用局勢的人。","difference":"鵪鶉失去合作，洛基留下被敵人讀懂的灰痕。","sides":[{"keys":["buddhism:poison_hatred"],"version":"《本生經》第 33 則・Sammodamāna","text":"鳥群各擔一個網眼就能脫逃，爭起功勞時卻被一網打盡。","source":["《本生經》第 33 則・Sammodamāna（Rhys Davids 英譯）","https://www.gutenberg.org/cache/epub/51880/pg51880-images.html#Page_295"]},{"keys":["norse:loki"],"version":"《散文埃達》","text":"洛基把網燒掉，眾神從灰裡認出做法，重織一張捕他。","source":["斯諾里《散文埃達》・巴德爾之死與洛基受縛（Anderson 英譯）","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html#gylfe_XV"]}]},
   {"kind":"echo","title":"這一次，究竟是誰在背網？","common":"落入陷阱前的反應，決定了獵物和獵人的位置。","difference":"鵪鶉爭誰該先抬，騎士用號角逆轉了位置。","sides":[{"keys":["buddhism:paramita_ethics"],"version":"巴比特改寫《本生故事》第 VII 篇","text":"鵪鶉彼此等候，沒有一隻肯先把網抬起來。","source":["巴比特改寫《本生故事》第 VII 篇（Ellen C. Babbitt）","https://www.gutenberg.org/cache/epub/62514/pg62514-images.html#VII"]},{"keys":["roland:rl_caligorante"],"version":"《瘋狂奧蘭多》","text":"阿斯托爾福吹響號角，巨人跌進陷阱，最後還得替他背網。","source":["阿里奧斯托《瘋狂奧蘭多》第 15 歌・Rose 英譯","https://en.wikisource.org/wiki/Orlando_Furioso_(Rose)/Canto_15"]}]},
   {"kind":"echo","title":"探路的同伴回來，就代表大家都安全了嗎？","common":"先派一位通過險地，再讓大隊跟進。","difference":"大魚看見的池水是真的，卻沒試出鶴的心思，鴿子失去的尾羽則讓船員讀出時機。","sides":[{"keys":["buddhism:precept_no_lying"],"version":"《本生經》第 38 則・Baka","text":"獨眼大魚從新池平安歸來，卻成了第一個真正搬家時遇害的乘客。","source":["《本生經》第 38 則・Baka（Rhys Davids 英譯）","https://www.gutenberg.org/cache/epub/51880/pg51880-images.html#Page_315"]},{"keys":["greek:argonautai_note"],"version":"《書庫》","text":"鴿子只被夾掉尾羽，船員趁兩岩再度分開時衝了過去。","source":["偽阿波羅多洛斯《書庫》1.9.21–22（Frazer 英譯）","https://www.theoi.com/Text/Apollodorus1.html#9"]}]},
-  {"kind":"echo","title":"被安排在最後吃掉，還來得及做什麼？","common":"捕食者把最後的獵物留到最靠近自己的地方。","difference":"螃蟹控制鶴頸，奧德修斯則靠假名阻斷求援。","sides":[{"keys":["buddhism:path_right_view"],"version":"巴比特改寫《本生故事》第 XVII 篇","text":"蟹不肯乘在鶴背上，堅持自己夾緊鶴頸才出發。","source":["巴比特改寫《本生故事》第 XVII 篇（Ellen C. Babbitt）","https://www.gutenberg.org/cache/epub/62514/pg62514-images.html#XVII"]},{"keys":["greek:polyphemos"],"version":"《書庫》","text":"奧德修斯報上假名「沒有人」，使聽見呼救的其他巨人轉身離去。","source":["偽阿波羅多洛斯《書庫》摘要 7.4–9（Frazer 英譯）","https://www.theoi.com/Text/ApollodorusE.html#7"]}]}
+  {"kind":"echo","title":"被安排在最後吃掉，還來得及做什麼？","common":"捕食者把最後的獵物留到最靠近自己的地方。","difference":"螃蟹控制鶴頸，奧德修斯則靠假名阻斷求援。","sides":[{"keys":["buddhism:path_right_view"],"version":"巴比特改寫《本生故事》第 XVII 篇","text":"蟹不肯乘在鶴背上，堅持自己夾緊鶴頸才出發。","source":["巴比特改寫《本生故事》第 XVII 篇（Ellen C. Babbitt）","https://www.gutenberg.org/cache/epub/62514/pg62514-images.html#XVII"]},{"keys":["greek:polyphemos"],"version":"《書庫》","text":"奧德修斯報上假名「沒有人」，使聽見呼救的其他巨人轉身離去。","source":["偽阿波羅多洛斯《書庫》摘要 7.4–9（Frazer 英譯）","https://www.theoi.com/Text/ApollodorusE.html#7"]}]},
+  {"kind":"echo","title":"誰把失去母親的孩子抱回家？","common":"兩個孩子都在母親身邊以外獲得照護。","difference":"一個由父親託人照顧，一個得靠尋訪。","sides":[{"keys":["greek:kallisto"],"version":"《書庫》 3.8.2","text":"瑪亞接下宙斯帶來的阿耳卡斯。","source":["《書庫》 3.8.2（Frazer 英譯）","https://www.theoi.com/Text/Apollodorus3.html"]},{"keys":["egypt:isis"],"version":"《埃及諸神傳說》","text":"伊西斯循著狗群找到棄嬰，親手養大阿努比斯。","source":["Budge《埃及諸神傳說》・普魯塔克《論伊西斯與歐西里斯》§14","https://www.gutenberg.org/cache/epub/9411/pg9411-images.html#id00648"]}]},
+  {"kind":"echo","title":"兵器落下以前，天上來了什麼？","common":"親人的性命都繫在最後一刻。","difference":"獵人不知眼前是誰，父親卻知道。","sides":[{"keys":["greek:arkas"],"version":"《變形記》 II.401–530","text":"疾風把持矛的兒子和母熊一起捲走。","source":["《變形記》 II.401–530（More 英譯）","https://www.theoi.com/Text/OvidMetamorphoses2.html"]},{"keys":["angels:angel_yhwh"],"version":"《創世記》","text":"使者兩度呼叫亞伯拉罕，阻止他傷害以撒。","source":["《創世記》第 22 章 第 1–19 節（KJV）","https://www.biblegateway.com/passage/?search=Genesis+22&version=KJV"]}]},
+  {"kind":"echo","title":"巨人的肩膀能搬走什麼難題？","common":"兩次遠行都要靠肩上承載的重量。","difference":"一個背著指路人，一個背走擋路的山。","sides":[{"keys":["greek:orion"],"version":"《書庫》 1.4.3–5","text":"巨人把能指路的少年舉到高處。","source":["《書庫》 1.4.3–5（Frazer 英譯）","https://www.theoi.com/Text/Apollodorus1.html"]},{"keys":["china:kuae_sons_liezi"],"version":"《列子》","text":"夸娥氏二子背走愚公家門前的兩座山。","source":["《列子》〈湯問篇〉","https://zh.wikisource.org/zh-hant/列子/湯問篇"]}]},
+  {"kind":"echo","title":"求子的人等了多久？","common":"神祇用意外的禮物回應求子。","difference":"孩子一個從土地誕生，一個由母親長年懷著。","sides":[{"keys":["greek:orion"],"version":"《歲時記》 V.493–544","text":"牛皮埋進土裡十個月，老人的願望實現。","source":["《歲時記》 V.493–544（Frazer 英譯）","https://www.theoi.com/Text/OvidFasti5.html"]},{"keys":["norse:rerir"],"version":"《沃爾松格薩迦》","text":"雷里爾夫婦得到神賜的蘋果，王后等了六個冬天。","source":["《沃爾松格薩迦》第 2 章・Morris、Magnússon 英譯","https://www.gutenberg.org/cache/epub/1152/pg1152-images.html#link2HCH0002"]}]},
+  {"kind":"echo","title":"留下一尊像，就能留住誰？","common":"兩個故事都把思念寄託在一件有形的東西上。","difference":"狗群由此安定，國王卻決定放行。","sides":[{"keys":["greek:cheiron"],"version":"《書庫》 3.4.4","text":"喀戎用獵人的形像安撫失去主人的狗群。","source":["《書庫》 3.4.4（Frazer 英譯）","https://www.theoi.com/Text/Apollodorus3.html"]},{"keys":["egypt:khonsu"],"version":"《埃及諸神傳說》","text":"國王留下神像，夢中的金鷹卻已經飛回埃及。","source":["Budge《埃及諸神傳說》・貝克騰公主求援","https://www.gutenberg.org/cache/epub/9411/pg9411-images.html#id00395"]}]},
+  {"kind":"echo","title":"鹿身裡傳出的聲音屬於誰？","common":"追鹿的人被熟悉的呼聲牽動。","difference":"一個說不出自己的名字，一個能冒用別人的聲音。","sides":[{"keys":["greek:artemis"],"version":"《變形記》 III.138–252","text":"獵人化鹿後無法叫停認識自己的狗。","source":["《變形記》 III.138–252（More 英譯）","https://www.theoi.com/Text/OvidMetamorphoses3.html"]},{"keys":["india:sita"],"version":"《羅摩衍那》","text":"摩利遮臨死時借用羅摩的聲音，悉多聽見求救。","source":["《羅摩衍那》格里菲斯英譯・林中的訪客","https://www.gutenberg.org/cache/epub/24869/pg24869-images.html#toc487"]}]},
+  {"kind":"echo","title":"神的憤怒落在誰身上？","common":"家庭成員被迫傷害最親的人。","difference":"一邊是父母瘋狂，一邊是兄弟因變形相殘。","sides":[{"keys":["greek:ino"],"version":"《書庫》 3.4.3","text":"寄養酒神招來的瘋狂，讓伊諾的孩子喪生。","source":["《書庫》 3.4.3（Frazer 英譯）","https://www.theoi.com/Text/Apollodorus3.html"]},{"keys":["norse:vali_lokison"],"version":"《散文埃達》","text":"眾神懲罰洛基時，讓他的兒子瓦利化狼攻擊兄弟。","source":["斯諾里《散文埃達》・巴德爾之死與洛基受縛（Anderson 英譯）","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html#gylfe_XV"]}]},
+  {"kind":"echo","title":"身體裡的水，能證明哪一種親緣？","common":"看似微小的水滴把不同世代連在一起。","difference":"泡沫是求情所據，眼淚直接帶來新生命。","sides":[{"keys":["greek:aphrodite"],"version":"《變形記》 IV.416–542","text":"維納斯提起自己的誕生，把海沫變成向海神求助的理由。","source":["《變形記》 IV.416–542（More 英譯）","https://www.theoi.com/Text/OvidMetamorphoses4.html"]},{"keys":["egypt:shu"],"version":"《埃及諸神傳說》","text":"創世者重見舒與泰芙努特，眼淚落下而生出人類。","source":["Budge《埃及諸神傳說》・創世文甲本","https://www.gutenberg.org/cache/epub/9411/pg9411-images.html#id00201"]}]},
+  {"kind":"echo","title":"水上的神祇如何回應一場陰謀？","common":"船上的神明都用變形挫敗敵手。","difference":"一位改變船具，另一位改變自己。","sides":[{"keys":["greek:dionysos"],"version":"《書庫》 3.5.3","text":"酒神把海盜賴以操船的槳變成蛇。","source":["《書庫》 3.5.3（Frazer 英譯）","https://www.theoi.com/Text/Apollodorus3.html"]},{"keys":["egypt:horus"],"version":"《埃及諸神傳說》","text":"荷魯斯察覺謀反，化作有翼日輪迎擊敵人。","source":["Budge《埃及諸神傳說》・埃德富神廟・貝赫代提出征","https://www.gutenberg.org/cache/epub/9411/pg9411-images.html#id00255"]}]},
+  {"kind":"echo","title":"同船的人能看懂同一個預兆嗎？","common":"少數人先質疑眼前的情形。","difference":"舵手只救了自己，商人的判斷護住同伴。","sides":[{"keys":["greek:dionysos"],"version":"《荷馬頌歌》 VII.1–59","text":"舵手從綁不住的繩結察覺異常，船主拒絕聽勸。","source":["《荷馬頌歌》 VII.1–59（Evelyn-White 英譯）","https://www.theoi.com/Text/HomericHymns3.html"]},{"keys":["buddhism:path_right_view"],"version":"《本生故事》","text":"商隊領隊請同行的人核對風和雨雲，再決定是否倒水。","source":["巴比特改寫《本生故事》第 X 篇（Ellen C. Babbitt）","https://www.gutenberg.org/cache/epub/62514/pg62514-images.html#X"]}]},
+  {"kind":"echo","title":"誰看見了另一重面貌？","common":"熟悉的人因判斷失誤遭到傷害。","difference":"一個受神力迷惑，一個質疑別人的辨認。","sides":[{"keys":["greek:agaue"],"version":"《書庫》 3.5.2","text":"阿高厄在祭儀中把兒子看成野獸。","source":["《書庫》 3.5.2（Frazer 英譯）","https://www.theoi.com/Text/Apollodorus3.html"]},{"keys":["china:tangsanzang_xiyou"],"version":"《西遊記》","text":"唐僧見悟空打殺眼前的人，難信徒弟看見的是妖魔。","source":["《西遊記》第27回〈屍魔三戲唐三藏〉","https://zh.wikisource.org/zh-hant/西遊記/第027回"]}]},
+  {"kind":"echo","title":["是誰喊了一聲「野豬」？","「猪だ」と叫んだのは誰か"],"common":["錯誤的獵物名稱都讓家人陷入險境。","どちらも「猪」という呼び声が家族の命を危険にさらす。"],"difference":["母親受狂亂蒙蔽，兄長蓄意設局。","母は狂乱の中で見誤り、兄たちは故意に弟を欺く。"],"sides":[{"keys":["greek:autonoe"],"version":["《變形記》 III.509–576、690–733","『変身物語』第3巻 509–576、690–733"],"text":["阿高厄對姊妹喊著「野豬」，奧托諾厄等人圍捕的卻是阿高厄的親生兒子。","アガウエが姉妹に猪だと叫ぶ。アウトノエたちが追い詰めたのは、アガウエ自身の息子だった。"],"source":[["《變形記》 III.509–576、690–733（More 英譯）","『変身物語』第3巻 509–576、690–733（モア英訳）"],"https://www.theoi.com/Text/OvidMetamorphoses3.html"]},{"keys":["japan:okuninushi"],"version":["《古事記》","『古事記』"],"text":["大國主奉命接住野豬，哥哥們放下來的卻是燒紅的石頭。","大国主神は猪を受け止めるよう命じられる。兄たちが山から転がしたのは真っ赤に焼けた石だった。"],"source":[["《古事記》上卷・八十神的加害","『古事記』上巻・八十神の仕打ち"],"https://zh.wikisource.org/zh-hant/古事記/上卷"]}]},
+  {"kind":"echo","title":"哪一瞬間，鳥叫變成了話語？","common":"人從鳥鳴裡取得旁人聽不見的消息。","difference":"一項能力出於補償，另一項出於用指尖試探熟度的動作。","sides":[{"keys":["greek:teiresias"],"version":"《書庫》 3.6.7・斐瑞居德斯說","text":"雅典娜讓先知聽得懂各種鳥鳴。","source":["《書庫》 3.6.7・斐瑞居德斯說（Frazer 英譯）","https://www.theoi.com/Text/Apollodorus3.html"]},{"keys":["norse:sigurd"],"version":"《沃爾松格薩迦》","text":"西格爾德嚐到龍血，忽然聽懂枝上的鳥在商量什麼。","source":["《沃爾松格薩迦》第 19 章・Morris、Magnússon 英譯","https://www.gutenberg.org/cache/epub/1152/pg1152-images.html#link2HCH0019"]}]},
+  {"kind":"echo","title":"說出判詞的人自己要付什麼代價？","common":"回答看似簡單的問題，都讓答話者失去主動。","difference":"裁判招來懲罰，爭位者說出了反對自己的理由。","sides":[{"keys":["greek:teiresias"],"version":"《變形記》 III.316–338","text":"裁判回答了兩位神的問題，卻得罪其中一位。","source":["《變形記》 III.316–338（More 英譯）","https://www.theoi.com/Text/OvidMetamorphoses3.html"]},{"keys":["egypt:set"],"version":"《切斯特・貝蒂紙草一號》","text":"賽特替陌生寡婦判案，伊西斯揭開那也是他自己的王位爭議。","source":["《切斯特・貝蒂紙草一號》〈荷魯斯與賽特之爭〉・Gardiner 英譯頁 17","https://chesterbeatty.ie/assets/uploads/2018/11/The-Library-of-A.-Chestera-Beatty-Description-of-a-Hieratic-Papyrus-with-a-Mythological-Story-Love-Songs-and-Other-Miscellaneous-Texts.pdf#page=24"]}]},
+  {"kind":"echo","title":"先前開出的婚約，能因贏家出乎意料而反悔嗎？","common":"婚姻都繫在一個危險的條件上。","difference":"一個由本人訂下規則，一個由女兒要求父親守約。","sides":[{"keys":["greek:atalante"],"version":"《書庫》 3.9.2","text":"阿塔蘭忒訂下比賽條件，追不上對手便依約成婚。","source":["《書庫》 3.9.2（Frazer 英譯）","https://www.theoi.com/Text/Apollodorus3.html"]},{"keys":["china:panhu_dog"],"version":"《搜神記》","text":"盤瓠帶回敵將的頭，公主堅持父王應履行承諾。","source":["《搜神記》卷十四・盤瓠","https://zh.wikisource.org/zh-hant/搜神記/第14卷"]}]},
+  {"kind":"echo","title":"一顆果子能讓結果偏離多遠？","common":"果實都經過旁人的安排。","difference":"賽場上的干預成功，宴席上的毒計錯中他人。","sides":[{"keys":["greek:aphrodite"],"version":"《變形記》 X.560–704","text":"金蘋果讓跑得更快的人走了遠路。","source":["《變形記》 X.560–704（More 英譯）","https://www.theoi.com/Text/OvidMetamorphoses10.html"]},{"keys":["arthurian:guinevere"],"version":"《亞瑟之死》","text":"原本對付高文的毒蘋果，讓另一位騎士喪命，王后蒙冤。","source":["馬洛里《亞瑟之死》下卷・宴會上的毒果","https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#chap195"]}]},
+  {"kind":"echo","title":"冥府的門打開了，誰能決定去留？","common":"回到地上都要面對另一方提出的要求。","difference":"一邊分配時間，一邊交換人選。","sides":[{"keys":["greek:persephone"],"version":"《書庫》 3.14.4","text":"冥后不肯交還阿多尼斯，宙斯分配他一年的時間。","source":["《書庫》 3.14.4（Frazer 英譯）","https://www.theoi.com/Text/Apollodorus3.html"]},{"keys":["mesopotamia:ereshkigal"],"version":"牛津大學 ETCSL 1.4.1","text":"伊南娜得以離開冥界，仍須交出一個替身。","source":["牛津大學 ETCSL 1.4.1・Inana’s descent to the nether world","https://etcsl.orinst.ox.ac.uk/section1/tr141.htm"]}]},
+  {"kind":"echo","title":["摯愛倒下後，還來得及做什麼？","大切な人が倒れたあと、何ができるのか"],"common":["與野豬有關的災難發生後，摯愛之人趕來相救。","猪にまつわる悲劇のあと、愛する人を救おうと駆けつける。"],"difference":["一邊只留紀念，一邊得以復生。","一方では花が形見となり、もう一方では命が戻る。"],"sides":[{"keys":["greek:adonis"],"version":["《變形記》 X.519–559、705–739","『変身物語』第10巻 519–559、705–739"],"text":["愛神只能讓獵人的血開成花。","女神は狩人の血から花を咲かせ、彼をしのぶ。"],"source":[["《變形記》 X.519–559、705–739（More 英譯）","『変身物語』第10巻 519–559、705–739（モア英訳）"],"https://www.theoi.com/Text/OvidMetamorphoses10.html"]},{"keys":["japan:kamimusubi"],"version":["《古事記》","『古事記』"],"text":["大國主被灼熱的石頭燙死，母親向神皇產靈神求救。她派來兩位女神，讓大國主起死回生。","大国主神が焼け石で命を落とすと、母は神産巣日神に助けを求める。遣わされた二柱の女神が大国主神を生き返らせる。"],"source":[["《古事記》上卷・八十神的加害","『古事記』上巻・八十神の仕打ち"],"https://zh.wikisource.org/zh-hant/古事記/上卷"]}]},
+  {"kind":"echo","title":"布面和刻痕裡，誰讀出了不能當面說的警告？","common":"文字都必須越過阻撓。","difference":"一封信織在衣上，另一封要辨認被覆蓋的原文。","sides":[{"keys":["greek:prokne"],"version":"《書庫》 3.14.8","text":"菲羅墨拉在衣料上織出自己的遭遇。","source":["《書庫》 3.14.8（Frazer 英譯）","https://www.theoi.com/Text/Apollodorus3.html"]},{"keys":["norse:gudrun"],"version":"《沃爾松格薩迦》","text":"古德露恩送出警告，讀信的人從被改過的符文察覺危險。","source":["《沃爾松格薩迦》第 34–36 章・Morris、Magnússon 英譯","https://www.gutenberg.org/cache/epub/1152/pg1152-images.html#link2HCH0034"]}]},
+  {"kind":"echo","title":"一匹布能替織者辦成什麼事？","common":"織機把無法獨力完成的事帶到另一個人手上。","difference":"一邊織出證詞，一邊織出工價。","sides":[{"keys":["greek:philomela"],"version":"《變形記》 VI.412–674","text":"布上的記號把求援送到姊姊眼前。","source":["《變形記》 VI.412–674（More 英譯）","https://www.theoi.com/Text/OvidMetamorphoses6.html"]},{"keys":["china:dongyong_heavenly_weaver"],"version":"《搜神記》","text":"天女替董永織成布匹，償還他自認欠下的債。","source":["《搜神記》卷一・董永","https://zh.wikisource.org/zh-hant/搜神記/第01卷"]}]},
+  {"kind":"echo","title":"神馬到了誰的手裡？","common":"駿馬在兩段父子故事裡成了珍貴的禮物。","difference":"一份是補償父親，一份是酬謝兒子。","sides":[{"keys":["greek:tros"],"version":"《荷馬頌歌》 V.202–217","text":"父親收到駿馬和孩子長生的消息。","source":["《荷馬頌歌》 V.202–217（Evelyn-White 英譯）","https://www.theoi.com/Text/HomericHymns3.html"]},{"keys":["norse:magni"],"version":"《散文埃達》","text":"幼小的瑪格尼替父親搬走巨人的腳，得到父親送的駿馬。","source":["斯諾里《散文埃達》・雷神與赫朗格尼爾（Anderson 英譯）","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html#poet_hrungner"]}]},
+  {"kind":"echo","title":"飛回神界的鳥，爪中帶著誰？","common":"神明都借鳥翼移動另一個人。","difference":"一次帶走，一次救回，同行者的處境不同。","sides":[{"keys":["greek:ganymedes"],"version":"《變形記》 X.155–161","text":"朱比特親自變鷹，將少年帶離人間。","source":["《變形記》 X.155–161（More 英譯）","https://www.theoi.com/Text/OvidMetamorphoses10.html"]},{"keys":["norse:loki"],"version":"《散文埃達》","text":"洛基借隼衣救出伊登，還得把她變成堅果才能帶走。","source":["《散文埃達》〈詩語法〉・夏基與伊登，Anderson 英譯","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html"]}]},
+  {"kind":"echo","title":"一封信，能讓戰功換成信任嗎？","common":"有戰功的人都得面對掌權者的疑心。","difference":"一封殺人信終於失效，一封申訴信未能挽回局面。","sides":[{"keys":["greek:bellerophon"],"version":"《書庫》 2.3.1–2","text":"呂基亞王看過戰績，才把殺他的信交給英雄。","source":["《書庫》 2.3.1–2（Frazer 英譯）","https://www.theoi.com/Text/Apollodorus2.html"]},{"keys":["yoshitsune:ys_yoshitsune"],"version":"《義經記》","text":"義經在腰越陳情，戰功仍未替他打開鎌倉的門。","source":["《義經記》卷四・義経平家の討手に上り給ふ事","https://ja.wikisource.org/wiki/義経記#義経平家の討手に上り給ふ事"]}]},
+  {"kind":"echo","title":"孫輩和戰士，都得背著誰的名聲？","common":"戰場上，祖先和親屬的名譽都影響當下的選擇。","difference":"一人用家世答問，一人據此延後求援。","sides":[{"keys":["greek:bellerophon"],"version":"《伊里亞德》 VI.152–211","text":"格勞科斯對敵人說起父親要他光耀先人的叮囑。","source":["《伊里亞德》 VI.152–211（Murray 英譯）","https://www.theoi.com/Text/HomerIliad6.html"]},{"keys":["roland:rl_roland"],"version":"《羅蘭之歌》","text":"羅蘭起先拒絕吹號求援，擔心親族因此蒙羞。","source":["《羅蘭之歌》牛津本，第 83–87、128–176 節，Scott Moncrieff 英譯","https://www.gutenberg.org/cache/epub/391/pg391-images.html"]}]}
 ];
 </script>
 <script src="assets/portraits/illustrate.js"></script>
-<script src="assets/stories/catalog.js?v=128"></script>
+<script src="assets/stories/catalog.js?v=129"></script>
 <script src="assets/stories/library.js?v=115"></script>
 <style>
 .room-tools{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.room-tools .cross-btn{width:auto;min-height:38px;padding:6px 10px;text-decoration:none}.room-tools button[aria-pressed=true]{border-color:currentColor;color:#ff9486}
@@ -31644,7 +31693,7 @@ function fillNodeForm(owner){
 }
 function cancelNodeEdit(){ delete drafts[editOwner.p]; showEditForm('p'); }
 function saveNodeEdit(){
-  atlasTerms.clear();
+  resetAtlasSearch();
   if(!editingNodeId) return;
   const id = editingNodeId;
   const ov = {
@@ -31686,7 +31735,7 @@ function saveNodeEdit(){
   openPanel(n);
 }
 function resetNodeEdit(){
-  atlasTerms.clear();
+  resetAtlasSearch();
   if(!editingNodeId) return;
   const id = editingNodeId, own = P.builtin?.[id];
   // 檔案本身帶著這個節點的編輯時（匯出檔），要留一筆紀錄蓋過它；只刪掉的話，重新整理又會讀回來
@@ -31924,11 +31973,8 @@ const KANJI_VARIANTS = {
   '霊':'靈','顔':'顏','駆':'驅','騒':'騷','験':'驗','髪':'髮','鶏':'雞','麦':'麥','黄':'黃',
   '斉':'齊','歳':'歲','浜':'濱','塁':'壘','点':'點','価':'價','仏':'佛','来':'來','両':'兩'
 };
-function normKanji(s){
-  let out = '';
-  for(const ch of s) out += (KANJI_VARIANTS[ch] || ch);
-  return out;
-}
+const kanjiPattern=new RegExp('['+Object.keys(KANJI_VARIANTS).join('')+']','gu');
+function normKanji(s){return s.replace(kanjiPattern,ch=>KANJI_VARIANTS[ch]);}
 let nodeSearchDetails=new Map();
 function matchNodes(q){
   const hits=searchPageNodes(currentPantheon,nodes,q);
@@ -32999,7 +33045,7 @@ function patchYokaiCard(id){
   });
 }
 function saveYokaiEdit(){
-  atlasTerms.clear();
+  resetAtlasSearch();
   homeSearchPages=null;
   if(!currentYokaiId) return;
   const id = currentYokaiId;
@@ -33029,7 +33075,7 @@ function saveYokaiEdit(){
   openYPanel(id);
 }
 function resetYokaiEdit(){
-  atlasTerms.clear();
+  resetAtlasSearch();
   homeSearchPages=null;
   if(!currentYokaiId) return;
   const id = currentYokaiId;
@@ -33549,17 +33595,17 @@ const atlas=document.getElementById('atlas'),atlasBody=document.getElementById('
 const atlasQuery=document.getElementById('atlasQuery'),atlasPage=document.getElementById('atlasPage'),atlasKind=document.getElementById('atlasKind');
 const atlasOpen=document.getElementById('atlasOpen');
 // 交匯按加入順序儲存；新一輪發布後，把起點設成前一版的交匯總數。
-const atlasRecentStart=1396;
+const atlasRecentStart=1599;
 const atlasRecent=document.getElementById('atlasRecent');
 let atlasMode='list', atlasFocus='';
 const atlasRows=CROSS_STORIES.map((story,i)=>({story,i,keys:story.sides.flatMap(s=>s.keys)}));
 // 先顯示首屏。搜尋文字分幀準備，跨篩選、切換模式與返回共用。
-const atlasTerms=new Map();
+const atlasTerms=new Map(),atlasKeyTerms=new Map();
 function atlasSearchText(row){
   if(!atlasTerms.has(row)){
     const {story,keys}=row;
-    const parts=[story.title,story.common,story.difference,CROSS_KINDS[story.kind][0],...story.sides.flatMap(s=>[s.version,s.text]),...keys.flatMap(atlasSearchTerms)];
-    atlasTerms.set(row,normalizePageSearch(parts.flat().join('|')));
+    const parts=[story.title,story.common,story.difference,CROSS_KINDS[story.kind][0],...story.sides.flatMap(s=>[s.version,s.text])];
+    atlasTerms.set(row,normalizePageSearch(parts.flat().join('|'))+'|'+keys.map(atlasSearchTerms).join('|'));
   }
   return atlasTerms.get(row);
 }
@@ -33567,24 +33613,42 @@ atlasOpen.insertAdjacentHTML('afterbegin',crossSymbol);
 document.getElementById('atlasTitle').insertAdjacentHTML('afterbegin',crossSymbol);
 atlasOpen.disabled=false;
 function atlasSearchTerms(key){
+  if(atlasKeyTerms.has(key))return atlasKeyTerms.get(key);
   const [page,id]=key.split(':'),y=page==='yokai',p=PANTHEONS[page];
   const def=(y?YOKAI_DEFS:p.defs).find(d=>d[0]===id);
   const names=(y?YOKAI_NAMES:p.names)[id]||{};
-  return [crossName(key,false),crossPage(key,false),def[1],def[2],...Object.values(names)].flat();
+  const terms=normalizePageSearch([crossName(key,false),crossPage(key,false),def[1],def[2],...Object.values(names)].flat(2).join('|'));
+  atlasKeyTerms.set(key,terms);
+  return terms;
 }
-// 首次輸入不用在同一幀整理所有譯名。關閉後不再佔用空檔。
-let atlasPreparing=false;
-function prepareAtlasSearch(){
-  if(atlasPreparing||atlasTerms.size===atlasRows.length)return;
-  atlasPreparing=true;
-  let i=0;
-  whenIdle(function step(idle){
-    if(!atlas.open||i===atlasRows.length||atlasTerms.size===atlasRows.length){atlasPreparing=false;return;}
-    const end=performance.now()+4;
-    do{atlasSearchText(atlasRows[i++]);}
-    while(i<atlasRows.length&&idle.timeRemaining()>2&&performance.now()<end);
-    whenIdle(step);
-  });
+// 旋轉時只用剩餘的空檔，實際拖曳先讓路。輸入後分段執行，避免連續計時器的最小等待時間。
+let atlasCursorRow=0,atlasJob=0;
+function resetAtlasSearch(){
+  ++atlasJob;
+  atlasCursorRow=0;
+  atlasTerms.clear();
+  atlasKeyTerms.clear();
+}
+function prepareAtlasSearch(urgent=false){
+  if(atlasCursorRow===atlasRows.length)return;
+  const job=++atlasJob;
+  function schedule(){
+    if(!urgent)whenIdle(step);
+    else if(window.scheduler?.postTask)scheduler.postTask(()=>step(),{priority:'user-visible'});
+    else setTimeout(step,0);
+  }
+  function step(idle){
+    if(job!==atlasJob||(!atlas.open&&document.getElementById('home').style.display==='none'))return;
+    if(!urgent&&wheelDrag){setTimeout(()=>{if(job===atlasJob)schedule();},100);return;}
+    const rotating=performance.now()<wheelBusyUntil;
+    if(idle&&idle.timeRemaining()<4){schedule();return;}
+    const end=performance.now()+(urgent?6:rotating?1:3);
+    do{atlasSearchText(atlasRows[atlasCursorRow++]);}
+    while(atlasCursorRow<atlasRows.length&&performance.now()<end&&(!idle||idle.timeRemaining()>2));
+    if(atlasCursorRow<atlasRows.length)schedule();
+    else if(atlas.open&&atlasQuery.hasAttribute('aria-busy'))renderAtlas();
+  }
+  schedule();
 }
 function showAtlas(resume){
   closeRegionFilter();
@@ -33594,9 +33658,12 @@ function showAtlas(resume){
     for(const page of new Set([...crossIndex.keys()].map(k=>k.split(':')[0]))) atlasPage.add(new Option(crossPage(page+':',false),page));
   }
   // 從節點返回時，保留已經捲到的批次與焦點。一般重開則重置到首批。
+  stopWarmup();
+  wheelBusyUntil=0;
   if(!resume)renderAtlas();
   if(!atlasQuery.value)prepareAtlasSearch();
   atlas.showModal();
+  if(resume&&atlasQuery.hasAttribute('aria-busy'))prepareAtlasSearch(true);
   if(!resume)atlasBody.scrollTop=0;
   if(resume){
     atlasBody.scrollTop=resume.scroll;
@@ -33629,7 +33696,7 @@ function atlasGraph(rows,keys){
   keys.sort((a,b)=>degree(b)-degree(a));
   if(!keys.includes(atlasFocus)){
     const q=normalizePageSearch(atlasQuery.value);
-    atlasFocus=keys.find(k=>(!atlasPage.value||k.startsWith(atlasPage.value+':'))&&normalizePageSearch(atlasSearchTerms(k).join('|')).includes(q))
+    atlasFocus=keys.find(k=>(!atlasPage.value||k.startsWith(atlasPage.value+':'))&&atlasSearchTerms(k).includes(q))
       ||keys.find(k=>k.startsWith(atlasPage.value+':'))||keys[0];
   }
   const options=keys.map(k=>`<option value="${k}" ${k===atlasFocus?'selected':''}>${esc(crossName(k,false))} · ${esc(crossPage(k,false))} (${degree(k)})</option>`).join('');
@@ -33758,15 +33825,15 @@ atlas.addEventListener('scroll',closeAtlasChoices);
 atlasBody.addEventListener('scroll',()=>{if(atlasOwner?.id==='atlasCenter')closeAtlasChoices();});
 window.addEventListener('resize',closeAtlasChoices);
 // 全部交匯都參與搜尋與統計。捲動接近尾端才追加卡片，鍵盤與舊瀏覽器也能手動續讀。
-const atlasBatch=12;
+const atlasBatch=matchMedia('(max-width:900px)').matches?3:6;
 const atlasObserver=window.IntersectionObserver&&new IntersectionObserver(entries=>{
   for(const e of entries)if(e.isIntersecting&&atlas.open&&e.target.isConnected)appendAtlas(e.target);
-},{root:atlasBody,rootMargin:'900px 0px'});
+},{root:atlasBody,rootMargin:'200px 0px'});
 let atlasResults=[];
 function appendAtlas(more){
   const list=more.previousElementSibling;
   const start=list.childElementCount;
-  const batch=atlasResults.slice(start,start+atlasBatch);
+  const batch=atlasResults.slice(start,start+(start>=12?12:atlasBatch));
   list.insertAdjacentHTML('beforeend',batch.map(atlasCard).join(''));
   if(document.activeElement===more)list.children[start].querySelector('button')?.focus({preventScroll:true});
   if(list.childElementCount>=atlasResults.length){
@@ -33781,6 +33848,13 @@ function renderAtlas(){
   closeAtlasChoices();
   if(atlas.open)atlasBody.scrollTop=0;
   const terms=atlasQuery.value.trim().split(/\s+/).map(normalizePageSearch).filter(Boolean);
+  if(terms.length&&atlasCursorRow<atlasRows.length){
+    atlasQuery.setAttribute('aria-busy','true');
+    document.getElementById('atlasCount').textContent='搜尋全部交匯中…';
+    prepareAtlasSearch(true);
+    return;
+  }
+  atlasQuery.removeAttribute('aria-busy');
   const recent=atlasRecent.getAttribute('aria-pressed')==='true';
   const rows=atlasRows.filter(r=>(!recent||r.i>=atlasRecentStart)&&(!atlasKind.value||atlasKind.value===r.story.kind)
     &&(!atlasPage.value||r.keys.some(k=>k.startsWith(atlasPage.value+':')))&&terms.every(q=>atlasSearchText(r).includes(q)));
@@ -33850,34 +33924,42 @@ const yokaiTexts = ()=>[
   ...Object.values(yokais).map(y=>sized('ycard',yokaiText(y)))];
 async function warmPage(key, stopped){
   if(warmedPages.has(key)) return;
+  await new Promise(r=>whenIdle(r));
+  if(stopped())return;
   const p = PANTHEONS[key], root = p ? japanEl : document.getElementById('yokai'), list = p ? pageTexts(key) : yokaiTexts();
-  if(document.fonts?.size){   // 手機用系統字型，不必載
+  if(document.fonts?.size&&matchMedia('(min-width:701px)').matches){   // 手機用系統字型，不必載
     const text = root.textContent+JSON.stringify(p ? [p.title,p.placeholder,p.labels,p.editBtn,p.defs,p.names] : [yokais,YOKAI_NAMES,YOKAI_DESC_ZH])+list.map(t=>t.html).join('');
     await document.fonts.load('14px "Noto Serif TC"',[...new Set(text)].join('')).catch(()=>{});
   }
+  if(stopped())return;
   if(!p || !warmedPages.size) list.unshift(...uiTexts(root));
   const sizes = p ? list.filter(t=>!textSizes.has(t.key)) : [];
   while(sizes.length || list.length){
     const idle = await new Promise(r=>whenIdle(r));
+    const until=performance.now()+3;
     do{
       if(stopped()) return;
       if(sizes.length) measureTexts(sizes.splice(0,20));   // 開頁一定要用到的尺寸先量
       else measureTexts(list.splice(0,4),true);
-    }while((sizes.length || list.length) && idle.timeRemaining()>3);
+    }while((sizes.length || list.length) && idle.timeRemaining()>3 && performance.now()<until);
   }
   warmedPages.add(key);
 }
 // 依序準備 keys() 列出的頁面，離開目前這一頁（stay 不成立）就停
+function stopWarmup(){
+  ++warmRun;
+  clearTimeout(warmTimer);
+}
 function warmPages(keys, stay){
   clearTimeout(warmTimer);
   const run = ++warmRun, stopped = ()=>run!==warmRun || !stay();
   warmTimer = setTimeout(async()=>{
     for(const key of keys()) if(!stopped()) await warmPage(key,stopped);
-  },400);
+  },1000);
 }
 function warmNearby(){
   warmPages(()=>[0,1,-1].map(d=>cardPage(wheelCards[(Math.round(wheelIndex)+d+WHEEL_N*1000)%WHEEL_N])).flatMap(k=>k==='japan' ? [k,'yokai'] : k||[]),
-    ()=>document.getElementById('home').style.display!=='none');
+    ()=>!atlas.open&&!wheelDrag&&document.getElementById('home').style.display!=='none');
 }
 
 /* ============ 首頁頁面搜尋：不改變地區偏好或轉盤排列 ============ */
@@ -34047,8 +34129,10 @@ appReady = true;
 wheelEl.querySelectorAll('.loading').forEach(c=>c.classList.remove('loading'));
 if(waitingCard?.classList.contains('front')) waitingCard.click();
 if(homeSearchInput.value.trim()) renderHomeSearch();
-fillCards();
-if(!openStoryTarget())warmNearby();
+if(!openStoryTarget()){
+  warmNearby();
+  prepareAtlasSearch();
+}
 </script>
 </body>
 </html>

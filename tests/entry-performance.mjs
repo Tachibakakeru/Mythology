@@ -49,6 +49,11 @@ diagnostic: try {
   for (let i = 0; i < 100 && !await evaluate(appReady); i++) await new Promise(resolve => setTimeout(resolve, 100));
   if (!await evaluate(appReady)) throw new Error('Mythology page did not initialize');
   if(pageErrors.length)throw new Error(pageErrors.join('\n'));
+  if(process.argv.includes('--home-speed')){
+    const {homeSpeed}=await import('./home-speed.mjs');
+    await homeSpeed({request,evaluate,pageErrors});
+    break diagnostic;
+  }
   if(process.argv.includes('--reading-speed')){
     const {readingSpeed}=await import('./reading-speed.mjs');
     await readingSpeed({request,evaluate,pageErrors});
@@ -199,7 +204,9 @@ diagnostic: try {
     if(coverage.failCount||coverage.vectors+coverage.originals!==coverage.total||pageErrors.length)process.exitCode=1;
     break diagnostic;
   }
-  for(const [width,height] of [[1280,840],[768,1024],[320,568],[390,844],[667,375]]){
+  const latestOnly=process.argv.includes('--cross-latest');
+  if(latestOnly)await request('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+  for(const [width,height] of latestOnly?[[1280,840],[320,568]]:[[1280,840],[768,1024],[320,568],[390,844],[667,375]]){
     await request('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<=700});
     await request('Page.navigate',{url:'http://127.0.0.1:7788/?cross'+width});
     for(let i=0;i<120;i++){
@@ -207,10 +214,11 @@ diagnostic: try {
       await new Promise(r=>setTimeout(r,50));
     }
     if(!await evaluate(appReady))throw new Error('Cross-story test page did not initialize');
-    const crossStories=await evaluate('('+checkCrossStories.toString()+')()');
+    const crossStories=await evaluate('('+checkCrossStories.toString()+')('+latestOnly+')');
     console.log(JSON.stringify({width,crossStories}));
     if(crossStories.failures.length||pageErrors.length)process.exitCode=1;
   }
+  if(latestOnly)break diagnostic;
   await request('Emulation.clearDeviceMetricsOverride');
   if(pageErrors.length)throw new Error(pageErrors.join('\n'));
   {
