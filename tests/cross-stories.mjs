@@ -111,9 +111,9 @@ export async function checkCrossStories(latestOnly=false){
     ids.every((v,i)=>v===atlasRecentStart+i)&&fits(),'latest stories');
   input(atlasPage,'greek');
   input(atlasKind,'echo');
-  input(atlasQuery,'卡利斯托 伊西斯');
+  input(atlasQuery,'涅墨亞獅 迦爾納');
   for(let i=0;atlasQuery.hasAttribute('aria-busy')&&i<1000;i++)await new Promise(r=>setTimeout(r,10));
-  check(one(atlasBody,'[data-to="greek:kallisto"]')&&one(atlasBody,'[data-to="egypt:isis"]'),'latest combined filters');
+  check(one(atlasBody,'[data-to="greek:nemean_lion"]')&&one(atlasBody,'[data-to="india:karna"]'),'latest combined filters');
   one(atlas,'[data-mode=map]').click();
   check(one(atlasBody,'.atlas-branch')&&latest.getAttribute('aria-pressed')==='true','latest map');
   one(atlas,'[data-mode=list]').click();

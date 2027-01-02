@@ -6,7 +6,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2341'/%3E%3Ccircle cx='32' cy='32' r='21' stroke='%2381cfff' fill='none'/%3E%3Cpath fill='%23ffdc9b' d='M32 3 38 26 61 32 38 38 32 61 26 38 3 32 26 26Z'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" href="assets/stories/WenKai-Titles.woff?v=129" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/stories/WenKai-Titles.woff?v=130" as="font" type="font/woff" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" media="(min-width: 701px)" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400..700&display=swap">
 <style>
@@ -29,7 +29,7 @@
   /* 星圖首頁。保留自轉輪的半徑計算，動畫只改變輪軸角度。 */
   :root{--starlight:#88ecde;--ease:cubic-bezier(.22,.82,.22,1);--serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--ui:system-ui,"Microsoft JhengHei",sans-serif;}
   :root[data-theme="light"]{--starlight:#006d70;}
-  @font-face{font-family:AtlasKai;src:url("assets/stories/WenKai-Titles.woff?v=129") format("woff");font-weight:100 900;font-display:swap;unicode-range:U+3000-9FFF,U+FF00-FFEF}
+  @font-face{font-family:AtlasKai;src:url("assets/stories/WenKai-Titles.woff?v=130") format("woff");font-weight:100 900;font-display:swap;unicode-range:U+3000-9FFF,U+FF00-FFEF}
   #home{
     --serif:AtlasKai,"PMingLiU","Songti TC",serif;
     position:relative; isolation:isolate; min-height:100vh;min-height:100svh;
@@ -25610,11 +25610,35 @@ const CROSS_STORIES = [
   {"kind":"echo","title":"神馬到了誰的手裡？","common":"駿馬在兩段父子故事裡成了珍貴的禮物。","difference":"一份是補償父親，一份是酬謝兒子。","sides":[{"keys":["greek:tros"],"version":"《荷馬頌歌》 V.202–217","text":"父親收到駿馬和孩子長生的消息。","source":["《荷馬頌歌》 V.202–217（Evelyn-White 英譯）","https://www.theoi.com/Text/HomericHymns3.html"]},{"keys":["norse:magni"],"version":"《散文埃達》","text":"幼小的瑪格尼替父親搬走巨人的腳，得到父親送的駿馬。","source":["斯諾里《散文埃達》・雷神與赫朗格尼爾（Anderson 英譯）","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html#poet_hrungner"]}]},
   {"kind":"echo","title":"飛回神界的鳥，爪中帶著誰？","common":"神明都借鳥翼移動另一個人。","difference":"一次帶走，一次救回，同行者的處境不同。","sides":[{"keys":["greek:ganymedes"],"version":"《變形記》 X.155–161","text":"朱比特親自變鷹，將少年帶離人間。","source":["《變形記》 X.155–161（More 英譯）","https://www.theoi.com/Text/OvidMetamorphoses10.html"]},{"keys":["norse:loki"],"version":"《散文埃達》","text":"洛基借隼衣救出伊登，還得把她變成堅果才能帶走。","source":["《散文埃達》〈詩語法〉・夏基與伊登，Anderson 英譯","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html"]}]},
   {"kind":"echo","title":"一封信，能讓戰功換成信任嗎？","common":"有戰功的人都得面對掌權者的疑心。","difference":"一封殺人信終於失效，一封申訴信未能挽回局面。","sides":[{"keys":["greek:bellerophon"],"version":"《書庫》 2.3.1–2","text":"呂基亞王看過戰績，才把殺他的信交給英雄。","source":["《書庫》 2.3.1–2（Frazer 英譯）","https://www.theoi.com/Text/Apollodorus2.html"]},{"keys":["yoshitsune:ys_yoshitsune"],"version":"《義經記》","text":"義經在腰越陳情，戰功仍未替他打開鎌倉的門。","source":["《義經記》卷四・義経平家の討手に上り給ふ事","https://ja.wikisource.org/wiki/義経記#義経平家の討手に上り給ふ事"]}]},
-  {"kind":"echo","title":"孫輩和戰士，都得背著誰的名聲？","common":"戰場上，祖先和親屬的名譽都影響當下的選擇。","difference":"一人用家世答問，一人據此延後求援。","sides":[{"keys":["greek:bellerophon"],"version":"《伊里亞德》 VI.152–211","text":"格勞科斯對敵人說起父親要他光耀先人的叮囑。","source":["《伊里亞德》 VI.152–211（Murray 英譯）","https://www.theoi.com/Text/HomerIliad6.html"]},{"keys":["roland:rl_roland"],"version":"《羅蘭之歌》","text":"羅蘭起先拒絕吹號求援，擔心親族因此蒙羞。","source":["《羅蘭之歌》牛津本，第 83–87、128–176 節，Scott Moncrieff 英譯","https://www.gutenberg.org/cache/epub/391/pg391-images.html"]}]}
+  {"kind":"echo","title":"孫輩和戰士，都得背著誰的名聲？","common":"戰場上，祖先和親屬的名譽都影響當下的選擇。","difference":"一人用家世答問，一人據此延後求援。","sides":[{"keys":["greek:bellerophon"],"version":"《伊里亞德》 VI.152–211","text":"格勞科斯對敵人說起父親要他光耀先人的叮囑。","source":["《伊里亞德》 VI.152–211（Murray 英譯）","https://www.theoi.com/Text/HomerIliad6.html"]},{"keys":["roland:rl_roland"],"version":"《羅蘭之歌》","text":"羅蘭起先拒絕吹號求援，擔心親族因此蒙羞。","source":["《羅蘭之歌》牛津本，第 83–87、128–176 節，Scott Moncrieff 英譯","https://www.gutenberg.org/cache/epub/391/pg391-images.html"]}]},
+  {"kind":"echo","title":"防身的那層皮，可以脫下來嗎？","common":"英雄得決定誰將穿著刀槍難入的護身物。","difference":"一位戰後才穿上，另一位在決戰前交出去。","sides":[{"keys":["greek:nemean_lion"],"version":"狄奧多羅斯《歷史叢書》4.11.3–4","text":"赫拉克勒斯把對手的獅皮披上，從此帶著牠的防禦力。","source":["狄奧多羅斯《歷史叢書》4.11.3–4（Oldfather 英譯）","https://www.theoi.com/Text/DiodorusSiculus4A.html"]},{"keys":["india:karna"],"version":"森林篇第三百零八節・因陀羅的交換","text":"迦爾納明知來求鎧甲的是因陀羅，仍割下與生俱來的護甲。","source":["森林篇第三百零八節・因陀羅的交換","https://www.wisdomlib.org/hinduism/book/the-mahabharata-mohan/d/doc7591.html"]}]},
+  {"kind":"echo","title":"一支毒箭還能等多久？","common":"箭傷使時間成了生死的條件。","difference":"一篇講毒的來源，一篇問哪些問題值得讓治療等候。","sides":[{"keys":["greek:hydra"],"version":"狄奧多羅斯《歷史叢書》4.11.5–6","text":"許德拉的毒讓利箭射出的傷口無法治癒。","source":["狄奧多羅斯《歷史叢書》4.11.5–6（Oldfather 英譯）","https://www.theoi.com/Text/DiodorusSiculus4A.html"]},{"keys":["buddhism:siddhartha"],"version":"巴利《中部》MN 63・摩羅迦小經","text":"佛陀用毒箭作比喻，等問清射手和箭羽的來歷，傷者早已死去。","source":["巴利《中部》MN 63・摩羅迦小經（Access to Insight）","https://www.accesstoinsight.org/tipitaka/mn/mn.063.than.html"]}]},
+  {"kind":"echo","title":"能把恐懼關進容器裡嗎？","common":"一位有權勢的人想用容器避開他害怕的生命。","difference":"一個封住自己，一個封住威脅他的孩子。","sides":[{"keys":["greek:eurystheus"],"version":"狄奧多羅斯《歷史叢書》4.12.1–8","text":"國王看見活野豬，自己躲入大甕。","source":["狄奧多羅斯《歷史叢書》4.12.1–8（Oldfather 英譯）","https://www.theoi.com/Text/DiodorusSiculus4A.html"]},{"keys":["mwindo:mw_drum"],"version":"Biebuyck・姆溫多與尼揚加人的英雄敘事","text":"父親把兒子封進鼓裡，河水竟把鼓送往孩子的親族。","source":["Biebuyck・姆溫多與尼揚加人的英雄敘事","https://danielbiebuyck.com/wp-content/uploads/2018/07/mwindo.pdf#page=11"]}]},
+  {"kind":"echo","title":"看見金鹿以後，誰設下了圈套？","common":"追上閃亮的鹿，得先讀懂牠的行動。","difference":"獵人的計策和獵物的計策剛好相反。","sides":[{"keys":["greek:herakles"],"version":"狄奧多羅斯《歷史叢書》4.13.1","text":"關於活捉金角鹿，一說是獵人先張好網。","source":["狄奧多羅斯《歷史叢書》4.13.1（Oldfather 英譯）","https://www.theoi.com/Text/DiodorusSiculus4A.html"]},{"keys":["india:rama"],"version":"《羅摩衍那》格里菲斯英譯・林中的訪客","text":"摩利遮變成金鹿，把追趕牠的羅摩帶離悉多身旁。","source":["《羅摩衍那》格里菲斯英譯・林中的訪客","https://www.gutenberg.org/cache/epub/24869/pg24869-images.html#toc487"]}]},
+  {"kind":"echo","title":"聲音要把遠方的人趕走，還是叫回來？","common":"危急時刻，手裡的器物把力量送到遠處。","difference":"一件響器驅散來客，另一件喚回同伴。","sides":[{"keys":["greek:herakles"],"version":"狄奧多羅斯《歷史叢書》4.13.2","text":"赫拉克勒斯連續搖響銅器，逼湖鳥遠離作物。","source":["狄奧多羅斯《歷史叢書》4.13.2（Oldfather 英譯）","https://www.theoi.com/Text/DiodorusSiculus4A.html"]},{"keys":["roland:rl_olifant"],"version":"《羅蘭之歌》牛津本，第 83–87、128–176 節，Scott Moncrieff 英譯","text":"羅蘭在後衛受創後吹響象牙號，盼遠去的大軍回頭。","source":["《羅蘭之歌》牛津本，第 83–87、128–176 節，Scott Moncrieff 英譯","https://www.gutenberg.org/cache/epub/391/pg391-images.html"]}]},
+  {"kind":"echo","title":"讓水到場，還是先讓水消失？","common":"指揮者改動水路，改變對手能做的事。","difference":"一方借水代勞，一方讓敵人無水可取。","sides":[{"keys":["greek:eurystheus"],"version":"狄奧多羅斯《歷史叢書》4.13.3","text":"一條河被引進牛舍，國王的難題一天就解完了。","source":["狄奧多羅斯《歷史叢書》4.13.3（Oldfather 英譯）","https://www.theoi.com/Text/DiodorusSiculus4A.html"]},{"keys":["angels:angel_yhwh"],"version":"《歷代志下》 第 32 章","text":"希西家與眾人堵住城外水源，不讓來犯的軍隊輕易取水。","source":["《歷代志下》 第 32 章（USCCB）","https://bible.usccb.org/bible/2chronicles/32"]}]},
+  {"kind":"echo","title":"誰把難以控制的動物變成坐騎？","common":"一趟旅程得靠原先惹出難題的動物走完。","difference":"牛本來就是任務的目標，龍則得補回自己造成的損失。","sides":[{"keys":["greek:kretan_bull"],"version":"狄奧多羅斯《歷史叢書》4.13.4","text":"奉命帶走的公牛，背著英雄游離克里特。","source":["狄奧多羅斯《歷史叢書》4.13.4（Oldfather 英譯）","https://www.theoi.com/Text/DiodorusSiculus4A.html"]},{"keys":["china:bailongma_xiyou"],"version":"《西遊記》第15回","text":"吞了唐僧坐騎的龍，經觀音點明身分後化成白馬。","source":["《西遊記》第15回","https://zh.wikisource.org/zh-hant/西遊記/第015回"]}]},
+  {"kind":"echo","title":"勝利以後，誰來牽走馬群？","common":"降伏威脅之後，馬匹成了一份隆重的禮物。","difference":"一群馬供奉神明，一群馬酬謝遠來的武士。","sides":[{"keys":["greek:herakles"],"version":"狄奧多羅斯《歷史叢書》4.15.3–4","text":"國王把英雄押回的食人馬獻給赫拉。","source":["狄奧多羅斯《歷史叢書》4.15.3–4（Oldfather 英譯）","https://www.theoi.com/Text/DiodorusSiculus4A.html"]},{"keys":["beowulf:bw_hrothgar"],"version":"《貝奧武夫》第 XV–XVI 節","text":"赫羅斯加把八匹馬贈給貝奧武夫，其中一匹配著王家戰鞍。","source":["《貝奧武夫》第 XV–XVI 節（Gummere 英譯）","https://www.gutenberg.org/cache/epub/981/pg981-images.html#linkcitation15a"]}]},
+  {"kind":"echo","title":"俘虜值多少，由誰開價？","common":"握有俘虜的人也握有決定贖物的權力。","difference":"戰陣上交付隨身物，法場前索回兩個人。","sides":[{"keys":["greek:amazones_note"],"version":"狄奧多羅斯《歷史叢書》4.16.1–4","text":"墨拉尼珀交出自己的腰帶，換得釋放。","source":["狄奧多羅斯《歷史叢書》4.16.1–4（Oldfather 英譯）","https://www.theoi.com/Text/DiodorusSiculus4A.html"]},{"keys":["mabinogion:mb_mouse"],"version":"格斯特英譯《馬比諾吉昂》第三支〈李爾之子馬納維丹〉","text":"馬納維丹不收財貨，扣住母鼠，堅持要失蹤的親人重獲自由。","source":["格斯特英譯《馬比諾吉昂》第三支〈李爾之子馬納維丹〉","https://www.gutenberg.org/cache/epub/5160/pg5160-images.html"]}]},
+  {"kind":"echo","title":"獵物還在眼前，為什麼先跟人交手？","common":"動物歸誰，成了一場當面較量。","difference":"前者打完帶走牛，後者交手才知道遇見了誰。","sides":[{"keys":["greek:chrysaor"],"version":"狄奧多羅斯《歷史叢書》4.17.1–4、18.2–3","text":"英雄分別向三座軍營的首領挑戰，取走西方牛群。","source":["狄奧多羅斯《歷史叢書》4.17.1–4、18.2–3（Oldfather 英譯）","https://www.theoi.com/Text/DiodorusSiculus4A.html"]},{"keys":["india:arjuna"],"version":"《摩訶婆羅多》森林篇第 39 節・Ganguli 英譯","text":"阿周那與獵人為同一頭野豬起爭執，最後才認出對手是濕婆。","source":["《摩訶婆羅多》森林篇第 39 節・Ganguli 英譯","https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-xxxix"]}]},
+  {"kind":"echo","title":"從地下帶回同伴，要留下替身嗎？","common":"走出冥界需要得到允許。","difference":"一篇讓同行的人增加，一篇向生者索取代價。","sides":[{"keys":["greek:theseus"],"version":"狄奧多羅斯《歷史叢書》4.25.1、26.1","text":"冥后厚待英雄，兩名囚徒和拴著鍊子的冥犬都能離開。","source":["狄奧多羅斯《歷史叢書》4.25.1、26.1（Oldfather 英譯）","https://www.theoi.com/Text/DiodorusSiculus4B.html"]},{"keys":["mesopotamia:inanna"],"version":"牛津大學 ETCSL 1.4.1・Inana’s descent to the nether world","text":"伊南娜得以上行，追隨而來的冥界使者卻要求交出替身。","source":["牛津大學 ETCSL 1.4.1・Inana’s descent to the nether world","https://etcsl.orinst.ox.ac.uk/section1/tr141.htm"]}]},
+  {"kind":"echo","title":"名單上只寫蘋果，就能拿任何果子交差嗎？","common":"果園遠在天邊，名字決定了旅人得去哪裡。","difference":"一邊保存多種解讀，一邊把選擇收窄到一處。","sides":[{"keys":["greek:hesperides_note"],"version":"狄奧多羅斯《歷史叢書》4.26.2–4、27.1–5","text":"金蘋果傳說在史家筆下還能讀成金色的羊群。","source":["狄奧多羅斯《歷史叢書》4.26.2–4、27.1–5（Oldfather 英譯）","https://www.theoi.com/Text/DiodorusSiculus4B.html"]},{"keys":["celtic:lugh"],"version":"格雷戈里夫人《眾神與戰士》・魯格索取命價","text":"魯格先說要三顆蘋果，等誓言立下才指定東方的花園。","source":["格雷戈里夫人《眾神與戰士》・魯格索取命價","https://www.gutenberg.org/files/14465/14465-h/14465-h.htm#L7"]}]},
+  {"kind":"echo","title":"一座城和幾百頭牲畜，能用同一個數字衡量嗎？","common":"牲畜的數量牽動了整座城的代價。","difference":"軍隊翻轉貢額，買賣揭穿荒唐的估價。","sides":[{"keys":["greek:amphitryon"],"version":"《書庫》2.4.11","text":"年貢原本是百牛，勝負翻轉後換成雙倍。","source":["《書庫》2.4.11（Frazer 英譯）","https://www.theoi.com/Text/Apollodorus2.html"]},{"keys":["buddhism:text_jataka"],"version":"《本生經》第 5 則・Taṇḍulanāḷi","text":"宮廷估價人把五百匹馬折成一份米，又用同一份米標出整座城的價錢。","source":["《本生經》第 5 則・Taṇḍulanāḷi（Rhys Davids 英譯）","https://www.gutenberg.org/cache/epub/51880/pg51880-images.html#Page_172"]}]},
+  {"kind":"echo","title":"牆上的武器，可以交給誰？","common":"久掛牆上的舊甲兵，再次回到活人手裡。","difference":"一群人靠它守城，一家人為它重提亡者。","sides":[{"keys":["greek:herakles"],"version":"狄奧多羅斯《歷史叢書》4.10.2–6","text":"失去武器的青年取下祖先供在神廟的戰甲。","source":["狄奧多羅斯《歷史叢書》4.10.2–6（Oldfather 英譯）","https://www.theoi.com/Text/DiodorusSiculus4A.html"]},{"keys":["nibelungen:nb_hagen"],"version":"《尼伯龍根之歌》第27歌・Needler 英譯","text":"哈根在宴席贈禮時指名要一面舊盾，牽動女主人的喪親記憶。","source":["《尼伯龍根之歌》第27歌・Needler 英譯","https://www.gutenberg.org/cache/epub/7321/pg7321-images.html#A27"]}]},
+  {"kind":"echo","title":"住進陌生人家裡，防備多少才夠？","common":"來客得在主人的屋簷下判斷自己是否安全。","difference":"信任落空與猜疑解除，結出不同的主客關係。","sides":[{"keys":["greek:iole"],"version":"《書庫》2.6.1–2","text":"相信赫拉克勒斯清白的伊菲托斯死在主人手裡。","source":["《書庫》2.6.1–2（Frazer 英譯）","https://www.theoi.com/Text/Apollodorus2.html"]},{"keys":["yoshitsune:ys_yoshitsune"],"version":"《義經記》卷二・伊勢三郎義経の臣下にはじめて成る事","text":"義經把刀藏在膝下，後來才知道持械的主人是在護衛他。","source":["《義經記》卷二・伊勢三郎義経の臣下にはじめて成る事","https://ja.wikisource.org/wiki/義経記#伊勢三郎義経の臣下にはじめて成る事"]}]},
+  {"kind":"echo","title":"眼睛看錯一次，就足以定罪嗎？","common":"主人安排視線，來客得當場判斷眼前景物。","difference":"前者把視野當證據，後者給了重新辨認的機會。","sides":[{"keys":["greek:iole"],"version":"狄奧多羅斯《歷史叢書》4.31.1–4","text":"竊馬者帶王子登高，以看不見馬為由反咬他誣告。","source":["狄奧多羅斯《歷史叢書》4.31.1–4（Oldfather 英譯）","https://www.theoi.com/Text/DiodorusSiculus4B.html"]},{"keys":["demons:jinn_note"],"version":"《古蘭經》〈螞蟻章〉 27:29-44","text":"女王走進宮廷，先辨認變了樣的寶座，又把玻璃地面看成水。","source":["《古蘭經》〈螞蟻章〉 27:29-44","https://quran.com/27/29-44"]}]},
+  {"kind":"echo","title":"神的器具被人取走，誰能讓它回到原位？","common":"爭奪一件器具也挑戰了神的職權。","difference":"一場爭執有第三者介入，一場婚禮由失主親自收場。","sides":[{"keys":["greek:apollon"],"version":"《書庫》2.6.2–3","text":"阿波羅為三腳座與英雄相爭，宙斯降雷制止。","source":["《書庫》2.6.2–4（Frazer 英譯）","https://www.theoi.com/Text/Apollodorus2.html"]},{"keys":["norse:thor"],"version":"《詩體埃達》〈索列姆之歌〉第 1–32 節，Bellows 英譯","text":"索爾扮作新娘，等失竊的鎚子被捧到膝上才動手。","source":["《詩體埃達》〈索列姆之歌〉第 1–32 節，Bellows 英譯","https://en.wikisource.org/wiki/The_Poetic_Edda_%28tr._Bellows%29/Thrymskvitha"]}]},
+  {"kind":"echo","title":"被制住的人，怎麼重新獲得自由？","common":"有權放人的一方，在聽懂他人身世或理由後改變決定。","difference":"一人離開奴籍，兩人得以回到親人身旁。","sides":[{"keys":["greek:herakles"],"version":"狄奧多羅斯《歷史叢書》4.31.5–8","text":"女王得知奴隸的出身與事蹟，讓他重獲自由。","source":["狄奧多羅斯《歷史叢書》4.31.5–8（Oldfather 英譯）","https://www.theoi.com/Text/DiodorusSiculus4B.html"]},{"keys":["buddhism:yakshas"],"version":"《本生經》第 6 則・Devadhamma","text":"水怪聽懂長兄為何選擇救小弟，最後把兩個弟弟都交還。","source":["《本生經》第 6 則・Devadhamma（Rhys Davids 英譯）","https://www.gutenberg.org/cache/epub/51880/pg51880-images.html#Page_178"]}]},
+  {"kind":"echo","title":"休戰已經談好，軍隊為何還會衝出去？","common":"兩軍面對面時，一個消息或動作就能讓休戰瓦解。","difference":"一方有意乘隙，一方誤讀原本的約定。","sides":[{"keys":["greek:herakles"],"version":"《書庫》2.7.2","text":"守將得知敵方統帥生病，主動襲擊營地。","source":["《書庫》2.7.2（Frazer 英譯），前因見《書庫》2.5.5","https://www.theoi.com/Text/Apollodorus2.html"]},{"keys":["arthurian:mordred"],"version":"馬洛里《亞瑟之死》下卷・蝰蛇與決戰","text":"一名騎士拔劍對付蝰蛇，雙方軍隊卻都把亮刃當作開戰信號。","source":["馬洛里《亞瑟之死》下卷・蝰蛇與決戰","https://www.gutenberg.org/cache/epub/1252/pg1252-images.html#chap256"]}]},
+  {"kind":"echo","title":"誰敢替一樁舊案重新作證？","common":"一個離開現場的人回來，往日的裁斷才有轉機。","difference":"放逐者的裁決獲肯定，死者的證言還人清白。","sides":[{"keys":["greek:eurystheus"],"version":"狄奧多羅斯《歷史叢書》4.33.2–4","text":"因仲裁而遭逐的王子被召回，接管父親的國家。","source":["狄奧多羅斯《歷史叢書》4.33.2–4（Oldfather 英譯），前因見《書庫》2.5.5","https://www.theoi.com/Text/DiodorusSiculus4B.html"]},{"keys":["china:sun_wukong"],"version":"《西遊記》第97回","text":"孫悟空往陰司追索死者，寇員外終能親口說出案情。","source":["《西遊記》第97回","https://zh.wikisource.org/zh-hant/西遊記/第097回"]}]},
+  {"kind":"echo","title":"求婚結束，失去的寶物能取回嗎？","common":"婚約牽動一件有特殊力量的財物。","difference":"失敗者能換回所失，成功一方反而失去利器。","sides":[{"keys":["greek:deianeira"],"version":"《書庫》2.7.5","text":"河神另拿一支能供應飲食的角，贖回斷角。","source":["《書庫》2.7.5（Frazer 英譯）","https://www.theoi.com/Text/Apollodorus2.html"]},{"keys":["norse:freyr_sword"],"version":"斯諾里《散文埃達》・格爾德與斯基尼爾的旅程","text":"弗雷把能自行作戰的劍交給求婚的使者，往後失去了這件武器。","source":["斯諾里《散文埃達》・格爾德與斯基尼爾的旅程（Anderson 英譯）","https://www.gutenberg.org/cache/epub/18947/pg18947-images.html#gylfe_XI"]}]},
+  {"kind":"echo","title":"河水退開以後，要等多久才能吃上飯？","common":"水利故事也關心田裡的收成。","difference":"一篇讓人看見收成，一篇記下收成之前的缺口。","sides":[{"keys":["greek:herakles"],"version":"狄奧多羅斯《歷史叢書》4.35.3–4","text":"卡呂冬的沃土和灌溉，在詩人的牛角裡化成時果。","source":["狄奧多羅斯《歷史叢書》4.35.3–4（Oldfather 英譯）","https://www.theoi.com/Text/DiodorusSiculus4B.html"]},{"keys":["china:yu"],"version":"《史記》〈夏本紀〉","text":"禹治水時還得調度各地餘糧，救濟不足的地方。","source":["《史記》〈夏本紀〉","https://zh.wikisource.org/zh-hant/史記/卷002"]}]},
+  {"kind":"echo","title":"火葬時，兵器應該交到誰手裡？","common":"臨終安排讓兵器最後一次說出人與人的關係。","difference":"弓由生者帶走，劍和死者留在一起。","sides":[{"keys":["greek:hebe"],"version":"《書庫》2.7.7","text":"波伊阿斯點火，得到英雄交給他的弓。","source":["《書庫》2.7.7（Frazer 英譯）","https://www.theoi.com/Text/Apollodorus2.html"]},{"keys":["norse:brynhild"],"version":"《沃爾松格薩迦》第 32 章","text":"布倫希爾德要求劍仍橫在自己和西格爾德中間，重現從前的界線。","source":["《沃爾松格薩迦》第 32 章（Morris、Magnússon 英譯）","https://www.gutenberg.org/cache/epub/1152/pg1152-images.html#link2HCH0032"]}]},
+  {"kind":"echo","title":"找不到遺骨，還能留下墓嗎？","common":"祭祀者得在不能直接辨認遺體的情況下安葬神聖人物。","difference":"一座空墳見證升天的信念，多座墓地來自分開傳達的託付。","sides":[{"keys":["greek:philoktetes"],"version":"狄奧多羅斯《歷史叢書》4.38.4–5、39.1–4","text":"同伴在灰中找不到骨頭，仍替英雄築了一座墳。","source":["狄奧多羅斯《歷史叢書》4.38.4–5、39.1–4（Oldfather 英譯）","https://www.theoi.com/Text/DiodorusSiculus4B.html"]},{"keys":["egypt:isis"],"version":"狄奧多羅斯《歷史叢書》 1.21–22","text":"伊西斯分別交代各地祭司秘密安葬，許多地方因而都相信自己保有神墓。","source":["狄奧多羅斯《歷史叢書》 1.21–22","https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/1A%2A.html"]}]}
 ];
 </script>
 <script src="assets/portraits/illustrate.js"></script>
-<script src="assets/stories/catalog.js?v=129"></script>
+<script src="assets/stories/catalog.js?v=130"></script>
 <script src="assets/stories/library.js?v=115"></script>
 <style>
 .room-tools{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.room-tools .cross-btn{width:auto;min-height:38px;padding:6px 10px;text-decoration:none}.room-tools button[aria-pressed=true]{border-color:currentColor;color:#ff9486}
@@ -33595,10 +33619,13 @@ const atlas=document.getElementById('atlas'),atlasBody=document.getElementById('
 const atlasQuery=document.getElementById('atlasQuery'),atlasPage=document.getElementById('atlasPage'),atlasKind=document.getElementById('atlasKind');
 const atlasOpen=document.getElementById('atlasOpen');
 // 交匯按加入順序儲存；新一輪發布後，把起點設成前一版的交匯總數。
-const atlasRecentStart=1599;
+const atlasRecentStart=1623;
 const atlasRecent=document.getElementById('atlasRecent');
 let atlasMode='list', atlasFocus='';
 const atlasRows=CROSS_STORIES.map((story,i)=>({story,i,keys:story.sides.flatMap(s=>s.keys)}));
+// 初次開啟沒有篩選，直接沿用交匯索引的順序及總數。
+const atlasAllKeys=[...crossIndex.keys()];
+const atlasSystems=new Set(atlasAllKeys.map(k=>k.split(':')[0]));
 // 先顯示首屏。搜尋文字分幀準備，跨篩選、切換模式與返回共用。
 const atlasTerms=new Map(),atlasKeyTerms=new Map();
 function atlasSearchText(row){
@@ -33655,7 +33682,7 @@ function showAtlas(resume){
   closeHomeSearch();
   if(!atlasKind.options[1]){
     for(const [kind,[label]] of Object.entries(CROSS_KINDS)) atlasKind.add(new Option(label,kind));
-    for(const page of new Set([...crossIndex.keys()].map(k=>k.split(':')[0]))) atlasPage.add(new Option(crossPage(page+':',false),page));
+    for(const page of atlasSystems) atlasPage.add(new Option(crossPage(page+':',false),page));
   }
   // 從節點返回時，保留已經捲到的批次與焦點。一般重開則重置到首批。
   stopWarmup();
@@ -33693,7 +33720,7 @@ function atlasGraph(rows,keys){
   const counts=new Map();
   for(const {keys} of rows)for(const key of keys)counts.set(key,(counts.get(key)||0)+1);
   const degree=k=>counts.get(k);
-  keys.sort((a,b)=>degree(b)-degree(a));
+  keys=keys.slice().sort((a,b)=>degree(b)-degree(a));
   if(!keys.includes(atlasFocus)){
     const q=normalizePageSearch(atlasQuery.value);
     atlasFocus=keys.find(k=>(!atlasPage.value||k.startsWith(atlasPage.value+':'))&&atlasSearchTerms(k).includes(q))
@@ -33856,10 +33883,12 @@ function renderAtlas(){
   }
   atlasQuery.removeAttribute('aria-busy');
   const recent=atlasRecent.getAttribute('aria-pressed')==='true';
-  const rows=atlasRows.filter(r=>(!recent||r.i>=atlasRecentStart)&&(!atlasKind.value||atlasKind.value===r.story.kind)
-    &&(!atlasPage.value||r.keys.some(k=>k.startsWith(atlasPage.value+':')))&&terms.every(q=>atlasSearchText(r).includes(q)));
-  const keys=[...new Set(rows.flatMap(r=>r.keys))];
-  const pages=new Set(keys.map(k=>k.split(':')[0]));
+  const kind=atlasKind.value,page=atlasPage.value;
+  const candidates=recent?atlasRows.slice(atlasRecentStart):atlasRows;
+  const rows=!kind&&!page&&!terms.length?candidates:candidates.filter(r=>(!kind||kind===r.story.kind)
+    &&(!page||r.keys.some(k=>k.startsWith(page+':')))&&terms.every(q=>atlasSearchText(r).includes(q)));
+  const keys=rows===atlasRows?atlasAllKeys:[...new Set(rows.flatMap(r=>r.keys))];
+  const pages=rows===atlasRows?atlasSystems:new Set(keys.map(k=>k.split(':')[0]));
   document.getElementById('atlasCount').textContent=`${rows.length} 組交匯 · ${keys.length} 個節點 · ${pages.size} 個體系`;
   atlas.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===atlasMode)));
   atlasObserver?.disconnect();

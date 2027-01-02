@@ -57,7 +57,7 @@ async function probe(){
   atlasQuery.value='';
   atlasRecent.click();
   if(atlasResults.length!==atlasRows.length-atlasRecentStart)throw Error('recent');
-  atlasQuery.value='卡利斯托 伊西斯';atlasQuery.dispatchEvent(new Event('input',{bubbles:true}));
+  atlasQuery.value='涅墨亞獅 迦爾納';atlasQuery.dispatchEvent(new Event('input',{bubbles:true}));
   if(!atlasResults.length)throw Error('new cross');
   atlas.querySelector('[data-mode=map]').click();
   if(!atlasBody.querySelector('.atlas-branch'))throw Error('map');

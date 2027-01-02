@@ -55,6 +55,42 @@ export async function checkGuides({request,evaluate,pageErrors}){
   const times=[];
   for(const [width,height] of [[320,568],[390,844],[667,375],[768,1024],[1280,840]]){
     await request('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<700});
+    for(const view of ['themes','versions','routes','timeline','relics','world','quiz']){
+      await click('#explore [data-view="'+view+'"]');
+      assert.ok(await evaluate(`(()=>{
+        const box=document.querySelector('.guide-menu details'),nav=box?.querySelector('nav');
+        if(!nav||box.open||nav.children.length)return false;
+        const open=()=>box.querySelector('summary').click();
+        open();
+        const input=box.querySelector('input');
+        const type=value=>{input.value=value;input.dispatchEvent(new Event('input'));};
+        const pager=box.querySelector('.guide-pages');
+        if(!pager.hidden){
+          const first=nav.firstElementChild.href;
+          pager.lastElementChild.click();
+          if(nav.firstElementChild.href===first)return false;
+          pager.firstElementChild.click();
+          if(nav.firstElementChild.href!==first)return false;
+        }
+        const item=nav.lastElementChild;
+        if(!item||nav.scrollWidth>nav.clientWidth+1||nav.clientHeight>innerHeight*.4)return false;
+        type('no-such-option-0000');
+        if(nav.querySelector('a:not([hidden])'))return false;
+        type(item.lastChild.textContent);
+        if(!Array.from(nav.children).some(a=>a.href===item.href&&a.offsetWidth)||document.documentElement.scrollWidth>innerWidth)return false;
+        input.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+        if(box.open)return false;
+        open();
+        document.body.click();
+        if(box.open)return false;
+        open();
+        input.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));
+        if(!nav.contains(document.activeElement))return false;
+        const dest=document.activeElement.href;
+        input.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+        return location.href===dest;
+      })()`),view+' compact picker '+width);
+    }
     for(const [view,selector] of [['paths','.chain'],['study','.desk'],['themes','.vista'],['versions','.take'],['routes','.map-head']]){
       const result=await evaluate(`(()=>{
         const now=performance.now();
@@ -69,14 +105,22 @@ export async function checkGuides({request,evaluate,pageErrors}){
         const items=document.querySelectorAll('${controls}');
         return items.length>1&&[...items].every(el=>parseFloat(getComputedStyle(el).borderTopLeftRadius)>=12);
       })()`),view+' rounded controls at '+width);
-      if(view==='versions'||view==='themes'){
+      if(['versions','themes','routes'].includes(view)){
         await click('.guide-menu summary');
         const menu=await evaluate(`(()=>{
           const nav=document.querySelector('.guide-menu details[open] nav');
-          return [nav.children.length,nav.querySelectorAll('[aria-current=true]').length,
+          const active=nav.querySelectorAll('[aria-current=true]').length;
+          const links=new Set();
+          const next=document.querySelector('.guide-pages button:last-child');
+          for(let n=0;n<80;n++){
+            for(const a of nav.children)links.add(a.href);
+            if(next.disabled)break;
+            next.click();
+          }
+          return [links.size,active,
             nav.scrollWidth<=nav.clientWidth+1&&document.documentElement.scrollWidth<=innerWidth];
         })()`);
-        assert.deepEqual(menu,[await evaluate(view==='themes'?'trails.length':'variants.length'),1,true],view+' menu '+width);
+        assert.deepEqual(menu,[await evaluate(view==='themes'?'trails.length':view==='routes'?'itineraries.length':'variants.length'),1,true],view+' menu '+width);
         await click('.guide-menu summary');
       }
       if(view==='versions'){
@@ -173,6 +217,7 @@ export async function checkGuides({request,evaluate,pageErrors}){
   await click('.entry-links a[href*=pagodafather]');
   await wait("!!document.querySelector('.diptych[data-side=\"1\"] details:nth-of-type(3)[open]')");
   await click('.guide-menu summary');
+  await evaluate(`(()=>{const input=document.querySelector('.guide-search input');input.value=variants.find(v=>v[0]==='forestpayment')[5];input.dispatchEvent(new Event('input'));})()`);
   await click('.guide-menu nav a[href*=forestpayment]');
   await wait("location.search.includes('pair=forestpayment')&&!!document.querySelector('.duet')");
   await click('.guide-menu>a:last-child');
@@ -281,7 +326,8 @@ export async function checkDiscovery({request,evaluate,pageErrors}){
     await testRails({request,evaluate},width);
     await evaluate("document.querySelector('#explore [data-view=sources]').click()");
     // 以獨立頁面分開操作，避免同一份文件短時間改寫過多次歷史紀錄。
-    for(const scope of ['timeline:0','timeline:1','timeline:2','timeline:3','timeline:4','timeline:5','relics:0','relics:1','relics:2','world:0','world:1','world:2','quiz']){
+    for(const scope of await evaluate(`['timeline','relics','world'].flatMap((v,i)=>
+      Array.from({length:Math.ceil([chronicles,treasures,voyages][i].length/(i?16:5))},(_,j)=>v+':'+j)).concat('quiz')`)){
       await request('Page.navigate',{url:base+'/stories.html?view=sources&'+scope+'='+width});
       for(let i=0;i<130;i++){
         if(await evaluate("location.search.endsWith('"+scope+"="+width+"')&&!!document.querySelector('.folioRow')").catch(()=>false))break;
@@ -353,8 +399,12 @@ function probeDiscovery(scope){
     if(view!==scope.split(':')[0])continue;
     tab(view);
     data.forEach(([key],i)=>{
-      if(i%(view==='timeline'?6:3)!==Number(scope.split(':')[1]))return;
-      all('.pickerRail a')[i].click();fits();
+      if(Math.floor(i/(view==='timeline'?5:16))!==Number(scope.split(':')[1]))return;
+      tap('.guide-menu summary');
+      const search=sel('.guide-search input');
+      search.value=data[i][1];
+      search.dispatchEvent(new Event('input'));
+      all('.guide-menu nav a').find(a=>new URL(a.href).searchParams.get('key')===key).click();fits();
       check(ctx().get('key')===key,'picker '+key);
       if(view==='timeline'){
         const span=sel('.chronRail button').offsetWidth;
@@ -427,7 +477,7 @@ async function testRails({request,evaluate},width){
   const mouse=(type,x,y,buttons=1)=>request('Input.dispatchMouseEvent',{type,x,y,button:'left',buttons,clickCount:1});
   const pick=async view=>{await run(v=>document.querySelector('#explore [data-view="'+v+'"]').click(),view);await idle(230);};
   const pos=s=>run(s=>document.querySelector(s).scrollLeft,s);
-  for(const [view,sel] of [['sources','#spines'],['timeline','.pickerRail'],['timeline','.chronRail'],['relics','.pickerRail'],['relics','.relicTrail'],['world','.pickerRail'],['world','.ports'],['quiz','.pickerRail']]){
+  for(const [view,sel] of [['sources','#spines'],['timeline','.chronRail'],['relics','.relicTrail'],['world','.ports']]){
     await pick(view);
     const {x,y,width:w,max}=await point(sel);
     if(max<2){assert.ok(width>850||sel!== '#spines',sel);continue;}
@@ -521,7 +571,7 @@ async function testRails({request,evaluate},width){
     };
     one('.eraSign button').click();
     const visits=[];
-    if(anchors)for(const epoch of eraWindows.filter(w=>anchors===1?w.first<632:w.first>=632)){
+    if(anchors)for(const epoch of eraWindows.filter(w=>anchors===1?w.first<632:anchors===2?w.first>=632&&w.first<1501:w.first>=1501)){
       if(epoch.first>0&&val()<0)one('.eraSign button:last-child').click();
       jump(Math.abs(epoch.entry));
       for(const [y,,,,,id,n] of epoch.anchors){
@@ -561,7 +611,7 @@ async function testRails({request,evaluate},width){
   };
   // 分開驗證 各年定位及跨時段返回，避免同一文件在數秒內觸發瀏覽器的歷史紀錄寫入上限。
   let visited=0;
-  for(const part of [1,2]){
+  for(const part of [1,2,3]){
     visited+=await run(yearProbe,part);
     const path=await evaluate("location.origin+'/stories.html?view=timeline&year=778&edge='+innerWidth")+'&partTest='+part;
     await request('Page.navigate',{url:path});
@@ -570,7 +620,7 @@ async function testRails({request,evaluate},width){
       await idle(70);
     }
   }
-  assert.ok(visited>=140);
+  assert.ok(visited>=160);
   const ancient=await run(yearProbe,false);
   assert.ok(['明','馬利帝國','桑海帝國','都鐸王朝','印加帝國擴張'].every(t=>ancient.overlap.includes(t)));
   assert.ok(ancient.sur.includes('蘇爾王朝')&&ancient.restored.includes('蒙兀兒復辟'));

@@ -20,7 +20,7 @@ export async function readingSpeed({request,evaluate,pageErrors}){
     const result=await evaluate('('+probe.toString()+')()');
     console.log(width,rate+'x',JSON.stringify(result));
     assert.deepEqual(pageErrors,[]);
-    for(const [name,ms] of Object.entries({drag:50,lookup:100,catalog:100,switches:200})){
+    for(const [name,ms] of Object.entries({drag:50,steadyDrag:50,lookup:100,catalog:100,switches:200,picker:200,filter:100})){
       if(result[name].p95>=ms)slow.push(width+' '+name+' '+result[name].p95+'ms');
     }
   }
@@ -31,9 +31,10 @@ async function probe(){
   const frame=()=>new Promise(r=>requestAnimationFrame(r));
   const click=s=>one(s).click();
   const input=(s,v)=>{const el=one(s);el.value=v;el.dispatchEvent(new Event('input'));};
-  async function measure(items,fn){
+  async function measure(items,fn,prepare){
     const samples=[],intervals=[],slowFrames=[];
     for(const item of items){
+      prepare?.(item);
       if(items.length<=10)await new Promise(r=>setTimeout(r,240));
       await frame();
       const t=performance.now();
@@ -72,6 +73,9 @@ async function probe(){
   await Promise.all([cover.decode(),coin.decode()]);
   const switches=await measure(['versions','themes','routes','sources','timeline','world','relics','quiz','themes','sources'],v=>click('#explore [data-view="'+v+'"]'));
   const lookup=await measure(terms,v=>input('#sourceQuery',v));
+  const picker=await measure(['timeline','world','quiz','relics','routes','themes','versions'],
+    ()=>click('.guide-menu summary'),v=>click('#explore [data-view="'+v+'"]'));
+  const filter=await measure(['火','水','石','牛','山','河','月','城','天',''],v=>input('.guide-search input',v));
   click('#explore [data-view=timeline]');
   click('.chronMode a:last-child');
   click('.eraCurrent');
@@ -80,6 +84,11 @@ async function probe(){
   if(one('.eraDial input').value!=='1866')throw Error('drag did not move');
   one('.eraAxis input').dispatchEvent(new Event('change'));
   if(new URL(location).searchParams.get('year')!=='1866'||!one('.eraStory .visit'))throw Error('year not committed');
+  // 保留上方同一幀連續切換的壓力測試，再單獨量測四次點擊及已開啟年表的拖曳。
+  const openYears=await measure(['#explore [data-view=timeline]','.chronMode a:last-child','.eraCurrent','.periods a[href*="year=1592"]'],click);
+  await new Promise(r=>setTimeout(r,260));
+  const steadyDrag=await measure(Array.from({length:90},(_,i)=>1510+i*4),v=>input('.eraAxis input',v));
+  if(one('.eraDial input').value!=='1866')throw Error('steady drag did not move');
   observer.disconnect();
-  return {catalog,switches,lookup,drag,longestTasks:longTasks.sort((a,b)=>b-a).slice(0,5)};
+  return {catalog,switches,lookup,picker,filter,drag,openYears,steadyDrag,longestTasks:longTasks.sort((a,b)=>b-a).slice(0,5)};
 }

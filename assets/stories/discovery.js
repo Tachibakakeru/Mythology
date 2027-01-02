@@ -15,7 +15,7 @@ const discovery=(()=>{
   const num=i=>String(i).padStart(2,'0');
   const now=b=>b?' aria-current="true"':'';
   const read=(id,n,ctx,label='閱讀本章')=>`<a class="visit" href="${url(id,n,ctx)}">${label} <span>↗</span></a>`;
-  const tabsFor=(view,data,key)=>`<nav class="pickerRail" aria-label="選擇${tabs.find(t=>t[0]===view)[1]}">${data.map(([k,name])=>`<a href="${href(view,{key:k})}" style="--tab-size:${name.length}em"${now(key===k)}>${name}</a>`).join('')}</nav>`;
+  const tabsFor=(view,data,key)=>guides.guideMenu(view,data,key);
   const art=(id)=>`<img loading="lazy" alt="" width="56" height="56" src="${portrait(getBook(id),getBook(id).cover)}">`;
   const cite=([label,link])=>`<a class="original" target="_blank" rel="noopener noreferrer" href="${esc(link)}">${esc(label)} ↗</a>`;
   const gateway=(id,n,ctx)=>`<div class="gateway">${art(id)}<div><small>${pages[getBook(id).page]} ・ 第 ${n} 章</small><strong>${esc(STORY_CHAPTERS[id].zh[n-1][0])}</strong></div>${read(id,n,ctx)}</div>`;
@@ -498,7 +498,7 @@ const discovery=(()=>{
         r.order.length===5&&r.order.every(a=>Array.isArray(a)&&a.length===4&&[...a].sort().join('')==='0123'))round=r;
     }catch{}
     root.innerHTML=led('05　／　QUIZ','神話知識挑戰','讀過的故事，還記得多少？每回五題，翻回原章找線索也能接著答。')+
-      `<nav class="pickerRail" aria-label="題型">${modes.map(m=>`<a href="${href('quiz',{mode:m})}"${now(m===mode)}>${m}</a>`).join('')}</nav>
+      tabsFor('quiz',modes.map(m=>[m,m]),mode)+`
       <div id="trial" aria-live="polite"></div>`;
     const stage=$('trial');
     function start(list){

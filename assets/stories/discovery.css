@@ -13,16 +13,15 @@
   #explore a[data-view=sources],#explore a[data-view=timeline]{letter-spacing:-.045em}
   #explore svg{width:19px;height:19px}
 }
-.disHead,.archiveHead,.chronTop,.turn,.chronControls,.gateway,.folioRow,.folioPages,.pickerRail,.ports,.answers button,.relicTrail button{display:flex;align-items:center;gap:12px}
+.disHead,.archiveHead,.chronTop,.turn,.chronControls,.gateway,.folioRow,.folioPages,.ports,.answers button,.relicTrail button{display:flex;align-items:center;gap:12px}
 .disHead,.archiveHead,.chronTop,.chronControls{justify-content:space-between}
 .disHead,.archiveHead{margin:8px 0 22px}
 .disHead p{max-width:27em;text-wrap:pretty}
 .disHead h1,.archiveHead h1{font-size:clamp(28px,3.4vw,46px);letter-spacing:.045em;margin-top:5px}
 #guide :is(.disHead,.archiveHead) b{font:600 12px/1.4 Georgia,serif;letter-spacing:.21em}
-.pickerRail,.chronTop nav,.folioPages{gap:7px}
-.pickerRail{margin:0 0 20px}
-.pickerRail a,.chronTop a,.folioPages a,.visit,.ports button{border-radius:24px;padding:9px 16px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);background:var(--paper);font-size:15px;color:var(--muted)}
-#guide :is(.pickerRail,.chronTop,.ports,.folioPages) :is(a,button):is(:hover,[aria-current=true]),.turn button:enabled:hover{background:color-mix(in srgb,var(--accent) 14%,var(--paper));border-color:var(--accent);color:var(--accent)}
+.chronTop nav,.folioPages{gap:7px}
+.chronTop a,.folioPages a,.visit,.ports button{border-radius:24px;padding:9px 16px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);background:var(--paper);font-size:15px;color:var(--muted)}
+#guide :is(.chronTop,.ports,.folioPages) :is(a,button):is(:hover,[aria-current=true]),.turn button:enabled:hover{background:color-mix(in srgb,var(--accent) 14%,var(--paper));border-color:var(--accent);color:var(--accent)}
 .turn{gap:10px;flex:none}
 .turn output{font:16px Georgia,serif;letter-spacing:.09em;color:var(--accent)}
 .turn button,.chronControls>div+div button{width:44px;height:44px;padding:0;display:inline-grid;place-items:center;font:20px system-ui}
@@ -150,8 +149,6 @@
   #spines a{width:var(--spine-width);max-width:88cqi;border-radius:20px;min-height:46px}
   .libraryGrid{display:block}
   .archiveHead,.disHead,.chronTop{display:block}
-  #guide .pickerRail{flex-wrap:nowrap;overflow:auto;padding:4px;gap:5px}
-  .pickerRail a{flex:none}
   .chronTop nav,.archiveHead label{margin-top:12px}
   #sourceQuery{width:100%}
   .engraving{min-height:115px;border-radius:26px;margin-bottom:18px}
@@ -168,7 +165,7 @@
   .vault h2{font-size:23px}.vault p{font-size:14px}
   .sea button{width:30px;height:30px;font-size:15px}
   .voyageNotes{padding:16px}.folioRow{gap:10px}
-  .chronTop a,.pickerRail a{font-size:14px;padding:8px 12px}
+  .chronTop a{font-size:14px;padding:8px 12px}
   .turn{gap:6px}.turn output{font-size:14px}
   .disHead,.archiveHead{margin-bottom:12px}
   .chronRail button{height:156px}
@@ -182,11 +179,9 @@
 .railFrame{display:contents}
 .railFrame:not(.wide)>.railArrow{display:none}
 .railFrame.wide{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px;align-items:center;min-width:0}
-#guide .wide>:is(.pickerRail,.chronRail,.ports,.relicTrail,#spines,nav){cursor:grab;user-select:none;min-width:0;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior-y:auto;scrollbar-width:none}
+#guide .wide>:is(.chronRail,.ports,.relicTrail,#spines,nav){cursor:grab;user-select:none;min-width:0;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior-y:auto;scrollbar-width:none}
 #guide .wide :is(button,a){-webkit-user-drag:none}
 #guide .wide .grabbing,#guide .wide .grabbing *{cursor:grabbing;scroll-behavior:auto}
-#guide .railFrame.wide>.pickerRail{margin:0}
-.railFrame.wide:has(.pickerRail){margin-bottom:16px}
 #guide .railArrow{border:1px solid var(--line);border-radius:50%;justify-content:center;padding:0;width:clamp(34px,5vw,42px);aspect-ratio:1;min-height:0;color:var(--accent);background:var(--paper);transition:background .18s,transform .18s,opacity .18s}
 .railArrow svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .railArrow:last-child svg{transform:scaleX(-1)}
@@ -195,12 +190,10 @@
 #guide .railArrow:enabled:active{transform:scale(.89)}
 @media(max-width:850px){
  #guide #spines{overscroll-behavior-y:auto}
- #guide :is(.pickerRail,.ports,.relicTrail,#spines){flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain}
- #guide :is(.pickerRail,.chronRail,#spines,.relicTrail,.ports){contain:inline-size layout}
+ #guide :is(.ports,.relicTrail,#spines){flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain}
+ #guide :is(.chronRail,#spines,.relicTrail,.ports){contain:inline-size layout}
  /* 長橫列先保留按鈕位置，接近畫面才排版文字與圖片。 */
- #guide .pickerRail a,.map-body nav a,.chronRail button{content-visibility:auto}
- #guide .pickerRail a{contain-intrinsic-size:auto var(--tab-size,112px) auto 24px}
- .map-body nav a{contain-intrinsic-size:auto 176px auto 50px}
+ #guide .chronRail button{content-visibility:auto}
  .chronRail button{contain-intrinsic-inline-size:var(--span)}
 }
 
@@ -270,7 +263,7 @@
 @media(max-width:460px){.eraSky svg{height:auto;width:105%;right:-27%;mask-image:linear-gradient(90deg,transparent 42%,#000 68%)}}
 
 /* 霞鶩文楷 TC，隨站提供書名與章名用字。長篇正文沿用閱讀字體。 */
-@font-face{font-family:MythWenKai;src:url('WenKai-Titles.woff?v=129') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:MythWenKai;src:url('WenKai-Titles.woff?v=130') format('woff');font-weight:400;font-display:swap}
 html[lang^="zh"] :is(#guide,#reader,#shelf) :is(h1,h2,.folioRow>div>a,.book .name){
  font-family:MythWenKai,"Kaiti TC","DFKai-SB",var(--serif);
  font-weight:400;line-height:1.44;letter-spacing:.035em;text-wrap:balance;

@@ -32,7 +32,7 @@ const guides=(()=>{
     if(window.readingNetwork)return Promise.resolve(window.readingNetwork);
     return pending||=new Promise((resolve,reject)=>{
       const el=document.createElement('script');
-      el.src='assets/stories/network.js?v=129';
+      el.src='assets/stories/network.js?v=130';
       el.onload=()=>resolve(window.readingNetwork);
       el.onerror=()=>{pending=null;el.remove();reject(Error('network'));};
       document.head.append(el);
@@ -49,31 +49,110 @@ const guides=(()=>{
       ${titleBlock('閱讀路線　／　'+r.ids.length+' 篇',r.name,r.lead)}
       <a class="call" href="${last?resume(last):link('',{route:r.key},id)}">${last?'續讀第 '+(r.ids.indexOf(last[1])+1)+' 篇 · 第 '+last[2]+' 章':'從第一篇開始'} →</a>
       <svg viewBox="0 0 520 110" aria-hidden="true"><path d="M2 105 Q70 10 175 65T333 74Q411 8 511 26"/><circle cx="511" cy="26" r="5"/></svg></div>
-      <div class="map-body"><nav aria-label="選作品">${itineraries.map(o=>`<a href="${link('routes',{route:o.key})}" aria-current="${r===o}">${thumb(o.ids[0],true)}<span>${o.name}<small>${o.ids.length} 篇${saved(o.key)?' · 續讀中':''}</small></span></a>`).join('')}</nav>
+      ${guideMenu('routes',itineraries.map(o=>[o.key,o.name,o.ids]),r.key)}
+      <div class="map-body">
       <div class="stops">${r.groups.map(([name,ids])=>`<details ${ids.includes(last?.[1]||id)?'open':''}>
         <summary>${name}<small>${ids.length} 篇</small></summary>
         ${ids.map(x=>`<a href="${link('',{route:r.key},x)}" aria-current="${last?.[1]===x}"><i>${number(++index)}</i><span>${by(x).title}<small>${STORY_CHAPTERS[x].sources.map(s=>s[0]).join('、')}</small></span></a>`).join('')}
       </details>`).join('')}</div></div>`;
   }
   // 選單只在需要時展開，網址保留所選題目，窄螢幕也能直接前後切換。
-  let fillMenu;
+  let menuData;
   function guideMenu(view,items,selected){
-    const duet=view==='versions',field=duet?'pair':'route',unit=duet?'組':'條';
-    const name=duet?'異本':'主題',index=items.findIndex(t=>t[0]===selected);
+    const [name,unit,field='key']={
+      themes:['主題','條','route'],versions:['異本','組','pair'],routes:['路線','條','route'],
+      timeline:['故事線','條'],relics:['神器','件'],world:['旅程','條'],quiz:['題型','種','mode']
+    }[view];
+    const index=items.findIndex(t=>t[0]===selected);
     const href=i=>link(view,{[field]:items[(i+items.length)%items.length][0]});
-    const label=item=>duet?item[5]:item[1];
-    const realm=item=>[...new Set(item[2].map(id=>pages[by(id).page]))].join(' × ');
-    // 收合時只需要題名。第一次開啟才建立完整導讀清單。
-    fillMenu=nav=>{nav.innerHTML=items.map((v,i)=>`<a href="${href(i)}" aria-current="${i===index}">
-          <small>${number(i+1)}　${duet?realm(v):'四站選讀'}</small>${esc(label(v))}</a>`).join('');};
+    const label=item=>view==='versions'?item[5]:item[1];
+    function hint([key,,data,,stops]){
+      switch(view){
+        case 'versions':return [...new Set(data.map(id=>pages[by(id).page]))].join(' × ');
+        case 'routes':return data.length+' 篇'+(saved(key)?' · 續讀中':'');
+        case 'themes':return '四站選讀';
+        case 'timeline':return data.length+' 條敘事線';
+        case 'relics':case 'world':return stops.length+' 站';
+        default:return '';
+      }
+    }
+    // 只排當頁的選項。第一次輸入關鍵字時才建完整的搜尋資料。
+    menuData={index,items,
+      option(i){
+        const v=items[i];
+        return `<a href="${href(i)}" aria-current="${i===index}"><small>${number(i+1)}　${esc(hint(v))}</small>${esc(label(v))}</a>`;
+      },
+      words(v,i){
+        const more=view==='themes'?[v[2],...v[3].map(([id])=>by(id).title)]:
+          view==='routes'||view==='versions'?[v[1],...v[2].map(id=>by(id).title)]:
+          view==='timeline'?v[2]:view==='world'||view==='relics'?[v[2],v[4].map(t=>t[2])]:[];
+        return normalize([number(i+1),label(v),hint(v),...more].join('|'));
+      }
+    };
     return `<div class="guide-menu">
       <a href="${href(index-1)}" aria-label="上一${unit}${name}">‹</a>
-      <details><summary><span>${name}目錄 · ${items.length} ${unit}</span> ${esc(label(items[index]))}</summary>
+      <details><summary><span>${name}目錄 · ${number(index+1)} / ${items.length}</span> ${esc(label(items[index]))}</summary>
+        <div class="guide-search"><input type="search" autocomplete="off" placeholder="搜尋${name}…" aria-label="搜尋${name}"><output></output></div>
+        <div class="guide-pages"><button type="button">上一頁</button><span></span><button type="button">下一頁</button></div>
         <nav aria-label="${name}目錄"></nav>
       </details>
       <a href="${href(index+1)}" aria-label="下一${unit}${name}">›</a>
     </div>`;
   }
+  function bindMenu(menu){
+    const fill=menuData,nav=menu.querySelector('nav'),input=menu.querySelector('input');
+    const status=menu.querySelector('output'),summary=menu.querySelector('summary');
+    const pager=menu.querySelector('.guide-pages'),[prev,next]=pager.querySelectorAll('button');
+    const size=matchMedia('(max-width:560px)').matches?6:12;
+    const all=fill.items.map((_,i)=>i);
+    let words,results=all,start=Math.floor(fill.index/size)*size;
+    function paint(){
+      nav.innerHTML=results.slice(start,start+size).map(fill.option).join('');
+      nav.scrollTop=0;
+      status.textContent=results.length?results.length+' 項':'查無結果';
+      pager.hidden=results.length<=size;
+      pager.querySelector('span').textContent=(start/size+1)+' / '+Math.ceil(results.length/size);
+      prev.disabled=start===0;
+      next.disabled=start+size>=results.length;
+    }
+    prev.onclick=()=>{start-=size;paint();};
+    next.onclick=()=>{start+=size;paint();};
+    summary.addEventListener('click',paint,{once:true});
+    menu.ontoggle=()=>{
+      if(!menu.open)return;
+      if(!status.textContent)paint();
+      const current=nav.querySelector('[aria-current=true]');
+      if(current)nav.scrollTop+=current.getBoundingClientRect().top-nav.getBoundingClientRect().top-(nav.clientHeight-current.offsetHeight)/2;
+    };
+    input.oninput=()=>{
+      const query=normalize(input.value);
+      if(query)words||=fill.items.map(fill.words);
+      results=query?all.filter(i=>words[i].includes(query)):all;
+      start=0;
+      paint();
+    };
+    menu.onkeydown=e=>{
+      if(e.isComposing||!menu.open)return;
+      if(e.key==='Escape'){
+        e.preventDefault();
+        menu.open=false;
+        summary.focus();
+      }else if(e.target===input&&e.key==='Enter'){
+        e.preventDefault();
+        nav.firstElementChild?.click();
+      }else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+        e.preventDefault();
+        const shown=Array.from(nav.children),i=shown.indexOf(e.target);
+        (e.key==='ArrowDown'?shown[i+1]:i<0?shown.at(-1):shown[i-1]||input)?.focus();
+      }
+    };
+    nav.onclick=e=>{if(e.target.closest('a'))menu.open=false;};
+  }
+  // 等外部按鈕收到點擊才收合，避免觸控放開前版面先往上移。
+  document.addEventListener('click',e=>{
+    const menu=root?.querySelector('.guide-menu details[open]');
+    if(menu&&!menu.contains(e.target))menu.open=false;
+  });
   function versions(q){
     const [pair,question,ids,labels,rows]=variants.find(v=>v[0]===q.get('pair'))||variants[0];
     const side=Number(q.get('side')==='1'),row=Number(q.get('row')||0);
@@ -308,12 +387,7 @@ const guides=(()=>{
       if(Object.hasOwn(discovery.renderers,active))discovery.renderers[active](root,q);
       else ({routes,versions,themes,paths,study})[active](q,data);
       const menuDetails=root.querySelector('.guide-menu details');
-      if(menuDetails){
-        const fill=fillMenu,nav=menuDetails.querySelector('nav');
-        const populate=()=>{if(!nav.childElementCount)fill(nav);};
-        menuDetails.querySelector('summary').addEventListener('click',populate,{once:true});
-        menuDetails.ontoggle=()=>{if(menuDetails.open)populate();};
-      }
+      if(menuDetails)bindMenu(menuDetails);
       readingRoom.sync();
       enableReadingRails(root);
       if(restoreScroll)scrollTo(0,y);
@@ -364,6 +438,15 @@ const guides=(()=>{
       const step=(x,dir)=>anchor(link('',{route:key},x),dir+' '+by(x).title);
       close.innerHTML=(i?step(ids[i-1],'← 上一篇'):'')+anchor(back,(trail?'導讀':'路線')+'目次 · '+(i+1)+' / '+ids.length)+(i<ids.length-1?step(ids[i+1],'下一篇 →'):'');
     }
+    if(links.length>5){
+      // 從導讀、路線或其他工具進入時，讓返回入口留在收合區外。
+      const more=links.splice(1).filter(a=>{
+        if(a.includes('>↩ ')){links.push(a);return false;}
+        return true;
+      });
+      if(links.length===1)links.push(more.shift());
+      links.push(`<details class="entry-more"><summary>${tr('更多延伸閱讀','関連リンク')} · ${more.length}</summary><div>${more.join('')}</div></details>`);
+    }
     reader.querySelector('.hero').insertAdjacentHTML('afterend','<nav class="entry-links">'+links.join('')+'</nav>');
     // 每篇的卷首印記也負責直接選章，正文可隨時用目錄跳讀。
     const [tint,mark]=bookMarks[story.page];
@@ -408,15 +491,15 @@ const guides=(()=>{
   document.addEventListener('librarychange',()=>{
     if(active==='study'){study(params(),window.readingNetwork);readingRoom.sync();}
   });
-  return {show,position,shortest};
+  return {show,position,shortest,guideMenu};
 })();
 
 // 不干擾原生觸控捲動。滑鼠移動超過門檻後才捕捉，短按仍能開連結。
 function enableReadingRails(root){
-  for(const rail of root.querySelectorAll('#spines,.pickerRail,.chronRail,.relicTrail,.ports,.map-body nav,.eraStops')){
+  for(const rail of root.querySelectorAll('#spines,.chronRail,.relicTrail,.ports,.eraStops')){
     const frame=document.createElement('div');
     // 長清單在窄螢幕先預留箭頭，避免首次繪製前把整列排版兩次。resize 仍按實際寬度校正。
-    const longRow=(rail.id==='spines'?rail.childElementCount>1:rail.childElementCount>=10&&rail.matches('.pickerRail,.map-body nav'))&&matchMedia('(max-width:850px)').matches;
+    const longRow=rail.id==='spines'&&rail.childElementCount>1&&matchMedia('(max-width:850px)').matches;
     frame.className=longRow?'railFrame wide':'railFrame';
     rail.before(frame);
     const arrows=[-1,1].map(dir=>{
