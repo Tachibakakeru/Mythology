@@ -214,7 +214,10 @@ function validate(){
   check(variants.every(([,title,pair,labels,rows,name])=>title&&name&&new Set(pair).size===2&&labels.length===2&&rows.length),'pair labels');
   for(const [k,,,stops] of trails){
     check(stops.length===4&&new Set(stops.map(s=>s[0])).size===4,k+' stations');
-    for(const [id,prompt,answer] of stops)check(ids.has(id)&&prompt&&answer,k+id);
+    for(const [id,prompt,answer,via] of stops){
+      check(ids.has(id)&&prompt&&answer,k+id);
+      if(via)check(STORY_COMPARISONS[companionReadings[via]?.[0]]?.includes(id),k+' route comparison '+id);
+    }
   }
   for(const [key,count] of [['argovoyage',8],['gest',8],['volsung',31],['returns',12],['foresttale',10],['gylfi',9],['librarygreece',6],['epitome',6],['eddavoices',12],['ancientrivers',8],['ancestralsongs',8],['argopoem',12],['argoreturn',4],['raphaelroad',9],['dawnvoices',4],['openhouse',4],['investiture',8]]){
     check(itineraries.find(r=>r.key===key)?.ids.length===count,key+' count');
@@ -278,7 +281,7 @@ export async function checkDiscovery({request,evaluate,pageErrors}){
     await testRails({request,evaluate},width);
     await evaluate("document.querySelector('#explore [data-view=sources]').click()");
     // 以獨立頁面分開操作，避免同一份文件短時間改寫過多次歷史紀錄。
-    for(const scope of ['timeline:0','timeline:1','timeline:2','timeline:3','relics:0','relics:1','world:0','world:1','quiz']){
+    for(const scope of ['timeline:0','timeline:1','timeline:2','timeline:3','timeline:4','timeline:5','relics:0','relics:1','relics:2','world:0','world:1','world:2','quiz']){
       await request('Page.navigate',{url:base+'/stories.html?view=sources&'+scope+'='+width});
       for(let i=0;i<130;i++){
         if(await evaluate("location.search.endsWith('"+scope+"="+width+"')&&!!document.querySelector('.folioRow')").catch(()=>false))break;
@@ -343,7 +346,7 @@ function probeDiscovery(scope){
     if(view!==scope.split(':')[0])continue;
     tab(view);
     data.forEach(([key],i)=>{
-      if(i%(view==='timeline'?4:2)!==Number(scope.split(':')[1]))return;
+      if(i%(view==='timeline'?6:3)!==Number(scope.split(':')[1]))return;
       all('.pickerRail a')[i].click();fits();
       check(ctx().get('key')===key,'picker '+key);
       if(view==='timeline'){
@@ -417,9 +420,14 @@ async function testRails({request,evaluate},width){
   const mouse=(type,x,y,buttons=1)=>request('Input.dispatchMouseEvent',{type,x,y,button:'left',buttons,clickCount:1});
   const pick=async view=>{await run(v=>document.querySelector('#explore [data-view="'+v+'"]').click(),view);await idle(230);};
   const pos=s=>run(s=>document.querySelector(s).scrollLeft,s);
-  for(const [view,sel] of [['sources','#spines'],['timeline','.pickerRail'],['timeline','.chronRail'],['relics','.pickerRail'],['relics','.relicTrail'],['world','.pickerRail'],['world','.ports'],['quiz','.pickerRail']]){
+  for(const [view,sel] of [['sources','#spines'],['timeline','.pickerRail'],['timeline','.chronRail'],['relics','.pickerRail'],['relics','.relicTrail'],['world','.pickerRail'],['world','.ports'],['quiz','.pickerRail'],['timeline','.periods']]){
     await pick(view);
+    if(sel==='.periods'){
+      await evaluate("document.querySelector('.chronMode a:last-child').click()");
+      await idle(240);
+    }
     const {x,y,width:w,max}=await point(sel);
+    if(sel==='.periods'&&width<=640)assert.ok(max>1,'mobile periods must scroll horizontally');
     if(max<2){assert.ok(width>850||sel!== '#spines',sel);continue;}
     const before=await evaluate('location.href'),left=await pos(sel);
     const dx=left>=max-1?-1:1;
@@ -495,14 +503,21 @@ async function testRails({request,evaluate},width){
       }
     }
     if(anchors)return visits.length;
-    const edges=[jump(5000),jump(3001),jump(3000),jump(1001),jump(1000),jump(1),jump(0)];
+    const edges=[jump(13000),jump(5001),jump(5000),jump(3001),jump(3000),jump(1001),jump(1000),jump(1),jump(0)];
     for(const sel of ['last','first','last']){
       one('.eraDial button:'+sel+'-child').click();edges.push(val());
     }
-    edges.push(jump(631),jump(632),jump(1200),jump(1201),jump(1500),jump(1501),jump(1900),jump(1901),jump(2000));
+    edges.push(jump(631),jump(632),jump(1200),jump(1201),jump(1500),jump(1501),jump(1900),jump(1901),jump(2000),jump(2001),jump(2025));
     const after=y=>{jump(y);return [...document.querySelectorAll('.age strong')].map(e=>e.textContent);};
     const overlap=after(1485),sur=after(1540),restored=after(1555),late=after(1897);
     if(!after(1957).includes('迦納獨立後')||!after(1994).includes('民主選舉後'))throw Error('modern lanes');
+    if(!after(2019).includes('令和')||!after(2022).includes('查爾斯三世'))throw Error('contemporary lanes');
+    one('.eraSign button').click();
+    jump(6500);
+    if(one('.eraDial input').maxLength<5)throw Error('five-digit year');
+    one('.eraStory .visit').click();
+    one('.entry-links a[href*="year=2019"]').click();
+    if(val()!==2019||one('.eraStory .visit').hash!=='#manyarts')throw Error('multiple dates per story');
     jump(1859);
     one('.eraStory .visit').click();
     one('.entry-links a[href*="year="]').click();
@@ -514,8 +529,8 @@ async function testRails({request,evaluate},width){
     one('.entry-links a[href*="year="]').click();
     return {edges,found,back:val(),overlap,sur,restored,late,returned};
   };
-  // 分開驗證 62 個定位及跨時段返回，避免同一文件在數秒內觸發瀏覽器的歷史紀錄寫入上限。
-  assert.ok(await run(yearProbe,true)>=62);
+  // 分開驗證 各年定位及跨時段返回，避免同一文件在數秒內觸發瀏覽器的歷史紀錄寫入上限。
+  assert.ok(await run(yearProbe,true)>=80);
   const path=await evaluate("location.origin+'/stories.html?view=timeline&year=778&edge='+innerWidth");
   await request('Page.navigate',{url:path});
   for(let n=0;n<120;n++){
@@ -528,7 +543,7 @@ async function testRails({request,evaluate},width){
   assert.ok(ancient.late.includes('大韓帝國'));
   assert.equal(ancient.returned,1859);
   assert.equal(ancient.back,-701);
-  assert.deepEqual(ancient.edges,[-5000,-3001,-3000,-1001,-1000,-1,-1,1,-1,1,631,632,1200,1201,1500,1501,1900,1901,2000]);
+  assert.deepEqual(ancient.edges,[-13000,-5001,-5000,-3001,-3000,-1001,-1000,-1,-1,1,-1,1,631,632,1200,1201,1500,1501,1900,1901,2000,2001,2025]);
   assert.ok(['東周・春秋','新亞述帝國','前古典期'].every(t=>ancient.found.includes(t)));
   console.log(width,'rails, yearbook and font passed');
 }

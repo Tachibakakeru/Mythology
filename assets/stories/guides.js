@@ -32,7 +32,7 @@ const guides=(()=>{
     if(window.readingNetwork)return Promise.resolve(window.readingNetwork);
     return pending||=new Promise((resolve,reject)=>{
       const el=document.createElement('script');
-      el.src='assets/stories/network.js?v=125';
+      el.src='assets/stories/network.js?v=126';
       el.onload=()=>resolve(window.readingNetwork);
       el.onerror=()=>{pending=null;el.remove();reject(Error('network'));};
       document.head.append(el);
@@ -104,7 +104,8 @@ const guides=(()=>{
       <a class="call" href="${link('',{route},id)}">讀這一篇 →</a>
       <details><summary>讀後再看 · 這一站有何不同？</summary><p>${difference}</p>${source(id)}</details>
       <div id="related"></div></div>`;
-    const [i,title]=companionReadings[id];
+    // 同一篇可在不同路線對照不同伙伴，舊路線保留原來的連結。
+    const [i,title]=companionReadings[stops[n][3]||id];
     $('related').innerHTML='<h3>延伸對讀 · 神話交匯</h3>'+anchor(atlas(i,{route,stop:id}),title+' ↗');
   }
   let adjacency,terms;
@@ -412,9 +413,13 @@ const guides=(()=>{
 
 // 不干擾原生觸控捲動。滑鼠移動超過門檻後才捕捉，短按仍能開連結。
 function enableReadingRails(root){
-  for(const rail of root.querySelectorAll('#spines,.pickerRail,.chronRail,.relicTrail,.ports,.map-body nav,.eraStops')){
+  for(const rail of root.querySelectorAll('#spines,.pickerRail,.chronRail,.relicTrail,.ports,.map-body nav,.periods,.eraStops')){
     const frame=document.createElement('div');
-    frame.className='railFrame';
+    // 長清單在窄螢幕先預留箭頭，避免首次繪製前把整列排版兩次。resize 仍按實際寬度校正。
+    const longRow=rail.childElementCount>=10&&(
+      (rail.matches('.pickerRail,#spines')&&matchMedia('(max-width:850px)').matches)||
+      (rail.matches('.periods')&&matchMedia('(max-width:640px)').matches));
+    frame.className=longRow?'railFrame wide':'railFrame';
     rail.before(frame);
     const arrows=[-1,1].map(dir=>{
       const b=document.createElement('button');

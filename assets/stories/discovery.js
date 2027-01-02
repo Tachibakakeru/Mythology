@@ -180,7 +180,7 @@ const discovery=(()=>{
       const edges=[first,...starts,last+1];
       return [place,edges.slice(0,-1).map((a,i)=>[a,list.findLast(([x])=>x<=a)?.[1],edges[i+1]-1])];
     });
-    root.innerHTML=led('02　／　WORLD CHRONOLOGY','神話事件時間軸','挑一年，看看同一片月光下，別處正是哪個朝代。')+modeTabs(q,true)+`
+    root.innerHTML=led('02　／　WORLD CHRONOLOGY','神話事件時間軸','選一年，看看同一片月光下，別處的人正在建造、書寫或傳唱什麼。')+modeTabs(q,true)+`
       <nav class="periods" aria-label="切換年代">${eraWindows.map(w=>{
         const params=new URLSearchParams(q);
         params.set('year',w.first===first?year:w.entry);
@@ -199,7 +199,7 @@ const discovery=(()=>{
             <path d="m303 46q7-2 11 3 0-6 7-7m-51 27q8-2 10 2 2-5 9-6" stroke="#b2ddff" fill="none"/>
           </svg>
           <div><div class="eraSign" role="group" aria-label="紀元"><button aria-pressed="${year<0}">公元前</button><button aria-pressed="${year>0}">公元</button></div><div class="eraDial">
-          <button aria-label="前一年">−</button><input type="text" inputmode="numeric" aria-label="輸入年份" maxlength="4" size="4"><button aria-label="後一年">＋</button></div>
+          <button aria-label="前一年">−</button><input type="text" inputmode="numeric" aria-label="輸入年份" maxlength="5" size="5"><button aria-label="後一年">＋</button></div>
           <span>選紀元後輸入年份，或拖曳刻度</span></div>
         </div>
         <div class="eraGrid">
@@ -245,12 +245,11 @@ const discovery=(()=>{
       }
       year=target;
       dial.value=Math.abs(year);
-      const ctx=new URLSearchParams(q);
-      ctx.set('year',year);
-      if(save)active.href='stories.html?'+ctx;
-      slider.value=year;
+      if(!dragging)slider.value=year;
       slider.setAttribute('aria-valuetext',(year<0?'公元前':'公元')+Math.abs(year)+' 年');
-      prev.disabled=year===eraWindows[0].first;next.disabled=year===eraWindows.at(-1).last;
+      const atStart=year===eraWindows[0].first,atEnd=year===eraWindows.at(-1).last;
+      if(prev.disabled!==atStart)prev.disabled=atStart;
+      if(next.disabled!==atEnd)next.disabled=atEnd;
       const position='translateX('+pct(year)+'%)';
       rows.forEach((row,i)=>{
         const list=lanes[i][1],index=list.findLastIndex(([a])=>a<=year);
@@ -265,6 +264,9 @@ const discovery=(()=>{
       });
       // 拖曳時即時顯示年份與朝代，放開或鍵盤確認時才切換原典卡片與網址。
       if(dragging)return;
+      const ctx=new URLSearchParams(q);
+      ctx.set('year',year);
+      if(save)active.href='stories.html?'+ctx;
       const el=stops.querySelector('[data-year="'+year+'"]');
       if(lastStop!==el){
         lastStop?.removeAttribute('aria-current');
@@ -299,7 +301,7 @@ const discovery=(()=>{
     slider.oninput=()=>draw(+slider.value,false,true);
     slider.onchange=()=>draw(+slider.value);
     dial.onfocus=()=>dial.select();
-    dial.onchange=()=>draw(/^\d{1,4}$/.test(dial.value)&&+dial.value?Math.sign(year)*Number(dial.value):year);
+    dial.onchange=()=>draw(/^\d{1,5}$/.test(dial.value)&&+dial.value?Math.sign(year)*Number(dial.value):year);
     dial.onkeydown=e=>{
       if(e.key==='Enter')dial.blur();
       if(e.key==='Escape'){dial.value=Math.abs(year);dial.blur();}
@@ -488,8 +490,10 @@ const discovery=(()=>{
         if(at>=0)links.push(`<a href="${href(view,{key:row[0],at})}">${view==='world'?tr('地圖','地図'):tr('神器','神器')} · ${row[1]}</a>`);
       }
     }
-    const dated=datedStories.find(a=>a[5]===id);
-    if(dated&&from?.[0]!=='timeline')links.push(`<a href="${href('timeline',{year:dated[0]})}">同年看世界 · ${yearText(dated[0])} 年</a>`);
+    const previousYear=from?.[0]==='timeline'?Number(back.get('year')):null;
+    for(const [year,,,,,book] of datedStories){
+      if(book===id&&year!==previousYear)links.push(`<a href="${href('timeline',{year})}">同年看世界 · ${yearText(year)} 年</a>`);
+    }
     if(from?.[0]!=='timeline')for(const [key,name,editions] of chronicles){
       let match;
       for(const [edition,[,series]] of editions.entries()){
