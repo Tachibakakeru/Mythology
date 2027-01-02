@@ -123,7 +123,18 @@ const discovery=(()=>{
       const chosen=results.find(w=>w.name===q.get('work'))||results[0];
       const args=search.value?{term:search.value}:{};
       const strip=$('spines'),body=$('openBook');
-      strip.innerHTML=results.map(({name,rows},i)=>`<a href="${href('sources',{...args,work:name})}"${now(chosen.name===name)} data-order="${num(i+1)}" data-count="${rows.length}" aria-label="${esc(name)}，${rows.length} 篇" style="--stripe:${i*47%145+152};--spine-width:${94+15*name.length}px">${esc(name)}</a>`).join('');
+      // 每組保留捲動所需的尺寸，瀏覽器可略過遠處書脊的字形與裝飾排版。
+      const chunks=[];
+      for(let start=0;start<results.length;start+=8){
+        const group=results.slice(start,start+8);
+        const size=group.map(({name})=>'min(88cqi,'+(94+15*name.length)+'px)').join(' + ');
+        const items=group.map(({name,rows},offset)=>{
+          const i=start+offset;
+          return `<a href="${href('sources',{...args,work:name})}"${now(chosen.name===name)} data-order="${num(i+1)}" data-count="${rows.length}" aria-label="${esc(name)}，${rows.length} 篇" style="--stripe:${i*47%145+152};--spine-width:${94+15*name.length}px">${esc(name)}</a>`;
+        }).join('');
+        chunks.push(`<div class="spineGroup" style="--block:${group.length*58-6}px;--inline:calc(${size} + ${(group.length-1)*6}px)">${items}</div>`);
+      }
+      strip.innerHTML=chunks.join('');
       if(!chosen){body.innerHTML='<p role="status">沒有符合的書目，請試試其他書名或人物。</p>';return;}
       const {name,rows}=chosen;
       const total=Math.ceil(rows.length/pageSize);
@@ -198,12 +209,31 @@ const discovery=(()=>{
       const edges=[first,...starts,last+1];
       return [place,edges.slice(0,-1).map((a,i)=>[a,list.findLast(([x])=>x<=a)?.[1],edges[i+1]-1])];
     });
+    const current=eraWindows.findIndex(w=>w.first===first);
+    const periodLink=w=>{
+      const params=new URLSearchParams(q);
+      params.set('year',w.first===first?year:w.entry);
+      return href('timeline',Object.fromEntries(params));
+    };
+    const stepPeriod=(d,label)=>{
+      const target=eraWindows[current+d];
+      const icon='<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      return target?`<a href="${periodLink(target)}" aria-label="${label}，${target.name}" title="${target.name}">${icon}</a>`:`<button aria-label="${label}" disabled>${icon}</button>`;
+    };
     root.innerHTML=led('02　／　WORLD CHRONOLOGY','神話事件時間軸','選一年，看看同一片月光下，別處的人正在建造、書寫或傳唱什麼。')+modeTabs(q,true)+`
-      <nav class="periods" aria-label="切換年代">${eraWindows.map(w=>{
-        const params=new URLSearchParams(q);
-        params.set('year',w.first===first?year:w.entry);
-        return `<a href="${href('timeline',Object.fromEntries(params))}"${now(w.first===first)}>${w.name}<small>${labels(w.first,w.last)}</small></a>`;
-      }).join('')}</nav>
+      <nav class="eraPicker" aria-label="切換年代">
+        ${stepPeriod(-1,'上一時期')}
+        <button class="eraCurrent" aria-haspopup="dialog" aria-controls="eraCatalog" aria-expanded="false">
+          <span>${eraWindows[current].name}<small>${labels(first,last)}</small></span>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        ${stepPeriod(1,'下一時期')}
+      </nav>
+      <dialog id="eraCatalog" aria-labelledby="eraTitle">
+        <div class="eraHead"><h2 id="eraTitle">選擇時期</h2><button type="button" aria-label="關閉時期選單">×</button></div>
+        <nav class="periods" aria-label="所有時期">${eraWindows.map(w=>
+          `<a href="${periodLink(w)}"${now(w.first===first)}><span>${w.name}<small>${labels(w.first,w.last)}</small></span></a>`).join('')}</nav>
+      </dialog>
       <nav class="eraStops" aria-label="選擇故事年份">${anchors.map(([y,,s])=>`<button data-year="${y}"><i>${yearText(y)}</i>${s}</button>`).join('')}</nav>
       <div class="almanac">
         <div class="eraSky">
@@ -244,6 +274,37 @@ const discovery=(()=>{
     const [prev,next]=root.querySelectorAll('.eraDial button');
     const panel=root.querySelector('.eraStory'),stops=root.querySelector('.eraStops');
     const grid=root.querySelector('.eraGrid'),active=root.querySelector('.periods a[aria-current]');
+    const picker=root.querySelector('#eraCatalog'),opener=root.querySelector('.eraCurrent');
+    opener.onclick=()=>{
+      opener.setAttribute('aria-expanded','true');
+      picker.showModal();
+      active.focus({preventScroll:true});
+      active.scrollIntoView({block:'nearest'});
+    };
+    picker.onclose=()=>{
+      if(!picker.open&&opener.isConnected)opener.setAttribute('aria-expanded','false');
+    };
+    picker.onclick=e=>{
+      if(e.target===picker){
+        const r=picker.getBoundingClientRect();
+        if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)return;
+      }else if(!e.target.closest('a,button'))return;
+      picker.close();
+      opener.focus({preventScroll:true});
+    };
+    const moveFocus=e=>{
+      if(e.target.closest('a')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)
+        requestAnimationFrame(()=>root.querySelector('.eraCurrent')?.focus({preventScroll:true}));
+    };
+    picker.addEventListener('click',moveFocus);
+    root.querySelector('.eraPicker').addEventListener('click',moveFocus);
+    picker.onkeydown=e=>{
+      const keys={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1,Home:-Infinity,End:Infinity};
+      if(!Object.hasOwn(keys,e.key))return;
+      e.preventDefault();
+      const links=[...picker.querySelectorAll('a')],i=links.indexOf(e.target);
+      links[Math.max(0,Math.min(links.length-1,i+keys[e.key]))].focus();
+    };
     const rows=Array.from(grid.querySelectorAll('.age'),row=>({
       label:row.querySelector('strong'),dates:row.querySelector('.eraDates'),pin:row.querySelector('.yearPin'),bands:row.querySelectorAll('.eraBand > :not(i)'),index:-1
     }));

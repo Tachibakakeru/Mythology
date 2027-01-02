@@ -427,14 +427,9 @@ async function testRails({request,evaluate},width){
   const mouse=(type,x,y,buttons=1)=>request('Input.dispatchMouseEvent',{type,x,y,button:'left',buttons,clickCount:1});
   const pick=async view=>{await run(v=>document.querySelector('#explore [data-view="'+v+'"]').click(),view);await idle(230);};
   const pos=s=>run(s=>document.querySelector(s).scrollLeft,s);
-  for(const [view,sel] of [['sources','#spines'],['timeline','.pickerRail'],['timeline','.chronRail'],['relics','.pickerRail'],['relics','.relicTrail'],['world','.pickerRail'],['world','.ports'],['quiz','.pickerRail'],['timeline','.periods']]){
+  for(const [view,sel] of [['sources','#spines'],['timeline','.pickerRail'],['timeline','.chronRail'],['relics','.pickerRail'],['relics','.relicTrail'],['world','.pickerRail'],['world','.ports'],['quiz','.pickerRail']]){
     await pick(view);
-    if(sel==='.periods'){
-      await evaluate("document.querySelector('.chronMode a:last-child').click()");
-      await idle(240);
-    }
     const {x,y,width:w,max}=await point(sel);
-    if(sel==='.periods'&&width<=640)assert.ok(max>1,'mobile periods must scroll horizontally');
     if(max<2){assert.ok(width>850||sel!== '#spines',sel);continue;}
     const before=await evaluate('location.href'),left=await pos(sel);
     const dx=left>=max-1?-1:1;
@@ -458,6 +453,15 @@ async function testRails({request,evaluate},width){
       await touch('touchEnd');
       await idle(260);
       assert.ok(await pos(sel)>v+5,'swipe');
+      // 末組書脊在初次繪製時不在視窗內，捲到底之後也必須能閱讀與點選。
+      await run(s=>{const rail=document.querySelector(s);rail.scrollLeft=rail.scrollWidth;},sel);
+      await idle(240);
+      assert.ok(await run(s=>{
+        const rail=document.querySelector(s);
+        const link=rail.lastElementChild.lastElementChild;
+        const r=rail.getBoundingClientRect(),a=link.getBoundingClientRect();
+        return link.tagName==='A'&&a.width>0&&a.right<=r.right+1&&a.left>=r.left-1;
+      },sel),'last book '+width);
       await request('Emulation.setTouchEmulationEnabled',{enabled:false});
       assert.equal(await evaluate('location.href'),before);
     }
@@ -465,6 +469,25 @@ async function testRails({request,evaluate},width){
   await pick('timeline');
   await evaluate("document.querySelector('.chronMode a:last-child').click()");
   await idle(320);
+  const periodCheck=await run(async()=>{
+    const one=s=>document.querySelector(s),open=()=>one('.eraCurrent').click();
+    const modal=one('#eraCatalog');
+    if(modal.open||one('.periods').clientHeight)throw Error('expanded by default');
+    open();
+    const nav=one('.periods');
+    if(!modal.open||nav.children.length!==eraWindows.length||nav.scrollWidth>nav.clientWidth+1||document.activeElement!==nav.querySelector('[aria-current]'))throw Error('period menu');
+    nav.dispatchEvent(new KeyboardEvent('keydown',{key:'End',bubbles:true}));
+    if(document.activeElement!==nav.lastElementChild)throw Error('end key');
+    one('.eraHead button').click();
+    if(modal.open||document.activeElement!==one('.eraCurrent'))throw Error('close');
+    open();nav.firstElementChild.click();
+    if(!one('.eraPicker button:first-child:disabled')||one('#eraCatalog').open)return false;
+    one('.eraPicker a:last-child').click();
+    if(one('.eraDial input').value!==String(-eraWindows[1].entry))return false;
+    one('.eraPicker a:first-child').click();open();one('.periods a[href*="year=778"]').click();
+    return one('.eraDial input').value==='778'&&document.documentElement.scrollWidth<=innerWidth;
+  });
+  assert.ok(periodCheck,'period steps');
   const check=await run(async()=>{
     await document.fonts.ready;
     const dial=document.querySelector('.eraDial input');
@@ -483,9 +506,9 @@ async function testRails({request,evaluate},width){
     document.querySelector('.entry-links a[href*="year="]').click();
     return {found,out,edges,fits,font,loaded,back:document.querySelector('.eraDial input').value};
   });
-  assert.deepEqual(check.found,['唐朝（復唐）','加洛林王朝','奈良時代','阿拔斯王朝','古典期','未收錄','阿克蘇姆王國',...Array(4).fill('未收錄')]);
+  assert.deepEqual(check.found,['唐朝（復唐）','加洛林王朝','奈良時代','阿拔斯王朝','古典期','未收錄','桑奇佛教遺跡','莫高窟石窟藝術','婆羅浮屠營建期',...Array(4).fill('未收錄'),'阿克蘇姆王國',...Array(4).fill('未收錄')]);
   assert.deepEqual(check.edges,['武周','唐朝（復唐）','加洛林王朝','卡佩王朝','鎌倉時代']);
-  assert.deepEqual(check.out,[[639,'#melonvow'],[712,'#reedmist'],[778,'#horn'],[850,'#freshwell'],[950,'#uprightsigh'],[986,'#valley'],[1021,'#goldensail'],[1050,'#glassfloor'],[1094,'#towersea'],[1185,'#lettershore'],[1200,'#lastpole']]);
+  assert.deepEqual(check.out,[[639,'#melonvow'],[712,'#reedmist'],[778,'#horn'],[825,'#craneclaw'],[850,'#freshwell'],[900,'#fielddetour'],[922,'#glassfloor'],[950,'#uprightsigh'],[986,'#valley'],[1021,'#goldensail'],[1050,'#glassfloor'],[1094,'#towersea'],[1100,'#leafborder'],[1150,'#fawnturn'],[1185,'#lettershore'],[1200,'#lastpole']]);
   assert.equal(check.back,'778');
   assert.ok(check.fits&&check.loaded&&check.font.includes('MythWenKai'),JSON.stringify(check));
   const yearProbe=(anchors)=>{
@@ -547,7 +570,7 @@ async function testRails({request,evaluate},width){
       await idle(70);
     }
   }
-  assert.ok(visited>=100);
+  assert.ok(visited>=119);
   const ancient=await run(yearProbe,false);
   assert.ok(['明','馬利帝國','桑海帝國','都鐸王朝','印加帝國擴張'].every(t=>ancient.overlap.includes(t)));
   assert.ok(ancient.sur.includes('蘇爾王朝')&&ancient.restored.includes('蒙兀兒復辟'));

@@ -74,6 +74,7 @@ async function probe(){
   const lookup=await measure(terms,v=>input('#sourceQuery',v));
   click('#explore [data-view=timeline]');
   click('.chronMode a:last-child');
+  click('.eraCurrent');
   click('.periods a[href*="year=1592"]');
   const drag=await measure(Array.from({length:90},(_,i)=>1510+i*4),v=>input('.eraAxis input',v));
   if(one('.eraDial input').value!=='1866')throw Error('drag did not move');

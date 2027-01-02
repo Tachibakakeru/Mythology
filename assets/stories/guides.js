@@ -32,7 +32,7 @@ const guides=(()=>{
     if(window.readingNetwork)return Promise.resolve(window.readingNetwork);
     return pending||=new Promise((resolve,reject)=>{
       const el=document.createElement('script');
-      el.src='assets/stories/network.js?v=127';
+      el.src='assets/stories/network.js?v=128';
       el.onload=()=>resolve(window.readingNetwork);
       el.onerror=()=>{pending=null;el.remove();reject(Error('network'));};
       document.head.append(el);
@@ -413,12 +413,10 @@ const guides=(()=>{
 
 // 不干擾原生觸控捲動。滑鼠移動超過門檻後才捕捉，短按仍能開連結。
 function enableReadingRails(root){
-  for(const rail of root.querySelectorAll('#spines,.pickerRail,.chronRail,.relicTrail,.ports,.map-body nav,.periods,.eraStops')){
+  for(const rail of root.querySelectorAll('#spines,.pickerRail,.chronRail,.relicTrail,.ports,.map-body nav,.eraStops')){
     const frame=document.createElement('div');
     // 長清單在窄螢幕先預留箭頭，避免首次繪製前把整列排版兩次。resize 仍按實際寬度校正。
-    const longRow=rail.childElementCount>=10&&(
-      (rail.matches('.pickerRail,#spines,.map-body nav')&&matchMedia('(max-width:850px)').matches)||
-      (rail.matches('.periods')&&matchMedia('(max-width:640px)').matches));
+    const longRow=(rail.id==='spines'?rail.childElementCount>1:rail.childElementCount>=10&&rail.matches('.pickerRail,.map-body nav'))&&matchMedia('(max-width:850px)').matches;
     frame.className=longRow?'railFrame wide':'railFrame';
     rail.before(frame);
     const arrows=[-1,1].map(dir=>{

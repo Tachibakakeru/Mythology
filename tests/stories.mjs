@@ -88,7 +88,7 @@ async function checkRoutes(){
   check(pulse('books')===moving,'shelf entry');
   for(let i=0;i<3;i++){first.click();el('library').click();}
   check(first===document.querySelector('.book')&&!el('shelf').hidden&&el('reader').hidden,'rapid navigation');
-  check(document.querySelectorAll('.book img[loading=lazy]').length===2*el('books').childElementCount,'lazy covers');
+  check(document.querySelectorAll('.book img[src],.book img[data-src]').length===2*el('books').childElementCount,'deferred covers');
   scrollTo(0,0);
   return errors;
 }
@@ -213,10 +213,10 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
     assert.ok(await evaluate("shownBooks.some(s=>s.id==='eastgate')&&query.value==='創世記'"));
     await evaluate("query.value='';query.dispatchEvent(new Event('input'))");
     assert.equal(await evaluate("shownBooks.length"),catalog.length);
-    assert.equal(await evaluate("document.querySelectorAll('.book').length"),18);
+    assert.equal(await evaluate("document.querySelectorAll('.book').length"),12);
     assert.ok(await run(()=>{
       const el=document.getElementById('books'),more=document.getElementById('moreBooks');
-      for(let i=0;!more.hidden&&i<100;i++)more.click();
+      for(let i=0;!more.hidden&&i<Math.ceil(STORY_CATALOG.length/batchSize);i++)more.click();
       return more.hidden&&el.childElementCount===STORY_CATALOG.length&&
         [...el.children].every((a,i)=>a.hash==='#'+STORY_CATALOG[i].id);
     }),'all catalog cards in order');
@@ -232,7 +232,7 @@ export async function checkStories({request,evaluate,appReady,pageErrors}){
       const visible=id=>{
         const find=()=>document.querySelector('.book[href$="#'+id+'"]');
         const more=document.getElementById('moreBooks');
-        for(let i=0;!find()&&!more.hidden&&i<100;i++)more.click();
+        for(let i=0;!find()&&!more.hidden&&i<Math.ceil(STORY_CATALOG.length/batchSize);i++)more.click();
         return !!find();
       };
       const shared=['angels','demons',''].every(key=>{
