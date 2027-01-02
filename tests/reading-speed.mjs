@@ -32,7 +32,7 @@ async function probe(){
   const click=s=>one(s).click();
   const input=(s,v)=>{const el=one(s);el.value=v;el.dispatchEvent(new Event('input'));};
   async function measure(items,fn){
-    const samples=[],intervals=[];
+    const samples=[],intervals=[],slowFrames=[];
     for(const item of items){
       if(items.length<=10)await new Promise(r=>setTimeout(r,240));
       await frame();
@@ -41,10 +41,12 @@ async function probe(){
       void document.documentElement.offsetHeight;
       samples.push(performance.now()-t);
       await frame();
-      intervals.push(performance.now()-t);
+      const elapsed=performance.now()-t;
+      intervals.push(elapsed);
+      if(elapsed>150)slowFrames.push([item,Math.round(elapsed)]);
     }
     const p95=list=>Math.round(list.sort((a,b)=>a-b)[Math.ceil(list.length*.95)-1]*10)/10;
-    return {ms:items.length<=10?samples.map(Math.round):undefined,p95:p95(samples),nextFrame:p95(intervals)};
+    return {ms:items.length<=10?samples.map(Math.round):undefined,p95:p95(samples),nextFrame:p95(intervals),slowFrames:slowFrames.length?slowFrames:undefined};
   }
   const longTasks=[];
   const observer=new PerformanceObserver(list=>{
@@ -53,11 +55,21 @@ async function probe(){
   if(PerformanceObserver.supportedEntryTypes.includes('longtask'))observer.observe({type:'longtask'});
   await document.fonts.ready;
   const terms=['天','天使','天使長','天使','亞瑟','北歐','創世','雷','眾神',''];
-  const catalog=await measure(terms,v=>input('#query',v));
+  const catalog=await measure(terms,v=>{
+    input('#query',v);
+    if(one('#query').hasAttribute('aria-busy'))return;
+    const cards=[...one('#books').children];
+    if(cards.length!==Math.min(shownBooks.length,batchSize)||cards.some((card,i)=>card!==bookCards.get(shownBooks[i].id)))throw Error('catalog order '+v);
+  });
   input('#query','魯特');input('#query','阿丹');input('#query','創世記');
   for(let i=0;i<240&&one('#query').hasAttribute('aria-busy');i++)await frame();
   if(!shownBooks.some(s=>s.id==='eastgate'))throw Error('stale catalog results');
   input('#query','');
+  const first=one('#books .book');
+  for(let i=0;i<120&&!first.querySelector('img[src]');i++)await frame();
+  const cover=first.querySelector('.scene'),coin=first.querySelector('.coin');
+  if(cover.getAttribute('src')!==scene(shownBooks[0])||coin.getAttribute('src')!==portrait(shownBooks[0],shownBooks[0].cover))throw Error('stale cover');
+  await Promise.all([cover.decode(),coin.decode()]);
   const switches=await measure(['versions','themes','routes','sources','timeline','world','relics','quiz','themes','sources'],v=>click('#explore [data-view="'+v+'"]'));
   const lookup=await measure(terms,v=>input('#sourceQuery',v));
   click('#explore [data-view=timeline]');

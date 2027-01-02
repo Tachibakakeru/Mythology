@@ -247,7 +247,7 @@ function validate(){
   }
   check(Object.keys(pages).every(p=>bookMarks[p]),'missing chapter motif');
   check(new Set(Object.values(bookMarks).map(x=>x[1])).size===Object.keys(pages).length,'motifs');
-  check(trails.every(t=>t[3].every(([id])=>companionReadings[id])),'reading connections');
+  check(trails.every(t=>t[3].every(([id,,,via])=>STORY_COMPARISONS[companionReadings[via||id]?.[0]]?.includes(id))),'reading connections');
   return issues;
 }
 async function importCases(){
@@ -330,6 +330,13 @@ function probeDiscovery(scope){
   check(new Set(rows.map(r=>r.book.id)).size===STORY_CATALOG.length,'source coverage');
   check(rows.flatMap(r=>r.refs).length===STORY_CATALOG.flatMap(r=>STORY_CHAPTERS[r.id].sources).length,'source count');
   check(all('#spines a').length===shelves.length,'shelves');
+  for(const type of ['chapters','refs']){
+    const details=sel('.folioRow details[data-defer="'+type+'"]');
+    check(!!details&&!details.querySelector('a'),type+' lazy');
+    details.querySelector('summary').click();
+    const a=details.querySelector('a');
+    check(details.open&&!!a&&(type==='refs'?a.target==='_blank':a.hash===sel('.folioRow a').hash),type+' expanded');
+  }
   fits();
   tap('.folioPages a');check(ctx().get('part')==='2','page 2');
   const input=sel('#sourceQuery');
@@ -476,9 +483,9 @@ async function testRails({request,evaluate},width){
     document.querySelector('.entry-links a[href*="year="]').click();
     return {found,out,edges,fits,font,loaded,back:document.querySelector('.eraDial input').value};
   });
-  assert.deepEqual(check.found,['唐朝（復唐）','加洛林王朝','奈良時代','阿拔斯王朝','古典期','未收錄']);
+  assert.deepEqual(check.found,['唐朝（復唐）','加洛林王朝','奈良時代','阿拔斯王朝','古典期','未收錄','阿克蘇姆王國',...Array(4).fill('未收錄')]);
   assert.deepEqual(check.edges,['武周','唐朝（復唐）','加洛林王朝','卡佩王朝','鎌倉時代']);
-  assert.deepEqual(check.out,[[639,'#melonvow'],[712,'#reedmist'],[778,'#horn'],[986,'#valley'],[1094,'#towersea'],[1185,'#lettershore']]);
+  assert.deepEqual(check.out,[[639,'#melonvow'],[712,'#reedmist'],[778,'#horn'],[850,'#freshwell'],[950,'#uprightsigh'],[986,'#valley'],[1021,'#goldensail'],[1050,'#glassfloor'],[1094,'#towersea'],[1185,'#lettershore'],[1200,'#lastpole']]);
   assert.equal(check.back,'778');
   assert.ok(check.fits&&check.loaded&&check.font.includes('MythWenKai'),JSON.stringify(check));
   const yearProbe=(anchors)=>{
@@ -491,7 +498,7 @@ async function testRails({request,evaluate},width){
     };
     one('.eraSign button').click();
     const visits=[];
-    if(anchors)for(const epoch of eraWindows){
+    if(anchors)for(const epoch of eraWindows.filter(w=>anchors===1?w.first<632:w.first>=632)){
       if(epoch.first>0&&val()<0)one('.eraSign button:last-child').click();
       jump(Math.abs(epoch.entry));
       for(const [y,,,,,id,n] of epoch.anchors){
@@ -503,7 +510,7 @@ async function testRails({request,evaluate},width){
       }
     }
     if(anchors)return visits.length;
-    const edges=[jump(13000),jump(5001),jump(5000),jump(3001),jump(3000),jump(1001),jump(1000),jump(1),jump(0)];
+    const edges=[jump(41000),jump(13001),jump(13000),jump(5001),jump(5000),jump(3001),jump(3000),jump(1001),jump(1000),jump(1),jump(0)];
     for(const sel of ['last','first','last']){
       one('.eraDial button:'+sel+'-child').click();edges.push(val());
     }
@@ -530,20 +537,24 @@ async function testRails({request,evaluate},width){
     return {edges,found,back:val(),overlap,sur,restored,late,returned};
   };
   // 分開驗證 各年定位及跨時段返回，避免同一文件在數秒內觸發瀏覽器的歷史紀錄寫入上限。
-  assert.ok(await run(yearProbe,true)>=80);
-  const path=await evaluate("location.origin+'/stories.html?view=timeline&year=778&edge='+innerWidth");
-  await request('Page.navigate',{url:path});
-  for(let n=0;n<120;n++){
-    if(await evaluate('location.href==='+JSON.stringify(path)+'&&!!document.querySelector(".eraDial input")').catch(()=>false))break;
-    await idle(70);
+  let visited=0;
+  for(const part of [1,2]){
+    visited+=await run(yearProbe,part);
+    const path=await evaluate("location.origin+'/stories.html?view=timeline&year=778&edge='+innerWidth")+'&partTest='+part;
+    await request('Page.navigate',{url:path});
+    for(let n=0;n<120;n++){
+      if(await evaluate('location.href==='+JSON.stringify(path)+'&&!!document.querySelector(".eraDial input")').catch(()=>false))break;
+      await idle(70);
+    }
   }
+  assert.ok(visited>=100);
   const ancient=await run(yearProbe,false);
   assert.ok(['明','馬利帝國','桑海帝國','都鐸王朝','印加帝國擴張'].every(t=>ancient.overlap.includes(t)));
   assert.ok(ancient.sur.includes('蘇爾王朝')&&ancient.restored.includes('蒙兀兒復辟'));
   assert.ok(ancient.late.includes('大韓帝國'));
   assert.equal(ancient.returned,1859);
   assert.equal(ancient.back,-701);
-  assert.deepEqual(ancient.edges,[-13000,-5001,-5000,-3001,-3000,-1001,-1000,-1,-1,1,-1,1,631,632,1200,1201,1500,1501,1900,1901,2000,2001,2025]);
+  assert.deepEqual(ancient.edges,[-41000,-13001,-13000,-5001,-5000,-3001,-3000,-1001,-1000,-1,-1,1,-1,1,631,632,1200,1201,1500,1501,1900,1901,2000,2001,2025]);
   assert.ok(['東周・春秋','新亞述帝國','前古典期'].every(t=>ancient.found.includes(t)));
   console.log(width,'rails, yearbook and font passed');
 }

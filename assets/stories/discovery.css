@@ -194,6 +194,11 @@
  #guide #spines{overscroll-behavior-y:auto}
  #guide :is(.pickerRail,.ports,.relicTrail,#spines){flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain}
  #guide :is(.pickerRail,.chronRail,#spines,.relicTrail,.ports){contain:inline-size layout}
+ /* 長橫列先保留按鈕位置，接近畫面才排版文字與圖片。 */
+ #guide .pickerRail a,.map-body nav a,.chronRail button{content-visibility:auto}
+ #guide .pickerRail a{contain-intrinsic-size:auto var(--tab-size,112px) auto 24px}
+ .map-body nav a{contain-intrinsic-size:auto 176px auto 50px}
+ .chronRail button{contain-intrinsic-inline-size:var(--span)}
 }
 
 /* 同年看世界 */
@@ -262,7 +267,7 @@
 @media(max-width:460px){.eraSky svg{height:auto;width:105%;right:-27%;mask-image:linear-gradient(90deg,transparent 42%,#000 68%)}}
 
 /* 霞鶩文楷 TC，隨站提供書名與章名用字。長篇正文沿用閱讀字體。 */
-@font-face{font-family:MythWenKai;src:url('WenKai-Titles.woff?v=126') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:MythWenKai;src:url('WenKai-Titles.woff?v=127') format('woff');font-weight:400;font-display:swap}
 html[lang^="zh"] :is(#guide,#reader,#shelf) :is(h1,h2,.folioRow>div>a,.book .name){
  font-family:MythWenKai,"Kaiti TC","DFKai-SB",var(--serif);
  font-weight:400;line-height:1.44;letter-spacing:.035em;text-wrap:balance;
@@ -292,7 +297,7 @@ html[lang^="zh"] #guide :is(.archiveHead,.disHead,.guide-title)>div>b,html[lang^
 .age9{--hue:#f6acc9}
 .age10{--hue:#a5c4ff}
 .age11{--hue:#97dfb7}
-@media(min-width:950px){.periods{max-width:1050px}}
+@media(min-width:950px){.periods{max-width:1100px;grid-template-columns:repeat(6,minmax(0,1fr))}.periods a:first-child{grid-column:span 2}}
 .eraGap{border-radius:10px;height:38px;background:repeating-linear-gradient(125deg,var(--line) 0 1px,transparent 1px 7px)}
 .age>div:first-child{padding-right:6px}
 @media(max-width:640px){#guide .periods{display:flex;flex-flow:row nowrap;contain:inline-size layout;overflow-x:auto;min-width:0;gap:6px;overscroll-behavior-x:contain;margin:0}

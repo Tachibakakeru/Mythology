@@ -44,14 +44,29 @@ motion.addEventListener('change',()=>{
   if(motion.matches)for(const el of [reader,$('books'),document.querySelector('.mast'),$('cast')])el?._arrival?.cancel();
 });
 // 搜尋使用完整資料，畫面僅在接近書架底部時加入下一批封面。
-const batchSize=18,moreBooks=$('moreBooks');
+const batchSize=12,moreBooks=$('moreBooks');
+// 只在靠近可視範圍時啟用封面圖，避免每次搜尋都把整批場景交給解碼器。
+const coverQueue='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+    if(!isIntersecting||!target.isConnected)continue;
+    for(const image of target.querySelectorAll('img[data-src]')){
+      image.src=image.dataset.src;
+      delete image.dataset.src;
+    }
+    coverQueue.unobserve(target);
+  }
+},{rootMargin:'240px 0px'}):null;
+function watchCover(card){
+  if(card.querySelector('img[data-src]'))coverQueue?.observe(card);
+}
 function makeCard(s){
   if(!bookCards.has(s.id)){
     const card=document.createElement('a');
     card.className='book';
     card.href=bookUrl(s);
-    card.innerHTML=`<div class="scenery"><img loading="lazy" decoding="async" class="scene" alt="" src="${scene(s)}">
-    <img loading="lazy" decoding="async" alt="" class="coin" src="${portrait(s,s.cover)}">
+    const attr=coverQueue?'data-src':'src';
+    card.innerHTML=`<div class="scenery"><img decoding="async" class="scene" alt="" ${attr}="${scene(s)}">
+    <img decoding="async" alt="" class="coin" ${attr}="${portrait(s,s.cover)}">
     <span>${pages[s.page]}</span></div>
   <div class="intro"><h2>${s.title}</h2><p>${s.lead}</p>
     <small>${STORY_CHAPTERS[s.id].zh.length} 章${s.ja?'　繁中 / 日本語':''}<span>閱讀　→</span></small>
@@ -62,7 +77,12 @@ function makeCard(s){
 }
 function appendBooks(size=batchSize){
   const el=$('books'),n=el.childElementCount;
-  el.append(...shownBooks.slice(n,n+size).map(makeCard));
+  const batch=shownBooks.slice(n,n+size).map(makeCard);
+  el.append(...batch);
+  batch.forEach(watchCover);
+  updateBookCount(el);
+}
+function updateBookCount(el){
   const left=shownBooks.length-el.childElementCount;
   moreBooks.hidden=left<=0;
   moreBooks.textContent='再顯示 '+Math.min(batchSize,left)+' 篇　／　還有 '+left+' 篇';
@@ -75,14 +95,22 @@ moreBooks.onclick=()=>{
 if('IntersectionObserver' in window){
   new IntersectionObserver(entries=>{
     if(!shelf.hidden&&!moreBooks.hidden&&entries.some(e=>e.isIntersecting))appendBooks();
-  },{rootMargin:'1000px 0px'}).observe(moreBooks);
+  },{rootMargin:'440px 0px'}).observe(moreBooks);
 }
 function displayBooks(books){
   if(shownBooks.length===books.length&&books.every((s,i)=>shownBooks[i]===s))return;
   const restoring=!shownBooks.length&&Number(get('shelf'))>0;
   shownBooks=books;
-  $('books').replaceChildren();
-  appendBooks(restoring?Math.max(batchSize,Number(get('visible'))||0):batchSize);
+  const el=$('books'),size=restoring?Math.max(batchSize,Number(get('visible'))||0):batchSize;
+  // 搜尋不改變書目順序。保留交集中的卡片，避免輸入時反覆拆裝相同封面。
+  const next=books.slice(0,size).map(makeCard),keep=new Set(next);
+  for(const card of [...el.children])if(!keep.has(card)){coverQueue?.unobserve(card);card.remove();}
+  let cursor=el.firstElementChild;
+  for(const card of next){
+    if(card===cursor)cursor=cursor.nextElementSibling;
+    else {el.insertBefore(card,cursor);watchCover(card);}
+  }
+  updateBookCount(el);
 }
 function indexBook(s){
     if(!searchText.has(s.id)){

@@ -15,7 +15,7 @@ const discovery=(()=>{
   const num=i=>String(i).padStart(2,'0');
   const now=b=>b?' aria-current="true"':'';
   const read=(id,n,ctx,label='閱讀本章')=>`<a class="visit" href="${url(id,n,ctx)}">${label} <span>↗</span></a>`;
-  const tabsFor=(view,data,key)=>`<nav class="pickerRail" aria-label="選擇${tabs.find(t=>t[0]===view)[1]}">${data.map(([k,name])=>`<a href="${href(view,{key:k})}"${now(key===k)}>${name}</a>`).join('')}</nav>`;
+  const tabsFor=(view,data,key)=>`<nav class="pickerRail" aria-label="選擇${tabs.find(t=>t[0]===view)[1]}">${data.map(([k,name])=>`<a href="${href(view,{key:k})}" style="--tab-size:${name.length}em"${now(key===k)}>${name}</a>`).join('')}</nav>`;
   const art=(id)=>`<img loading="lazy" alt="" width="56" height="56" src="${portrait(getBook(id),getBook(id).cover)}">`;
   const cite=([label,link])=>`<a class="original" target="_blank" rel="noopener noreferrer" href="${esc(link)}">${esc(label)} ↗</a>`;
   const gateway=(id,n,ctx)=>`<div class="gateway">${art(id)}<div><small>${pages[getBook(id).page]} ・ 第 ${n} 章</small><strong>${esc(STORY_CHAPTERS[id].zh[n-1][0])}</strong></div>${read(id,n,ctx)}</div>`;
@@ -43,12 +43,15 @@ const discovery=(()=>{
     return link(matches[0])+(matches.length>1
       ?`<details class="moreEditions"><summary>另有 ${matches.length-1} 組對讀</summary>${matches.slice(1).map(link).join('')}</details>`:'');
   }
+  const chapterLinks=(book,ctx,hit=()=>false)=>STORY_CHAPTERS[book.id].zh.map(([title],i)=>
+    `<a href="${url(book.id,i+1,ctx)}" class="${hit(title)?'matched':''}"><span>${num(i+1)}</span>${esc(title)}</a>`).join('');
   function contents(book,ctx,terms){
     const chapters=STORY_CHAPTERS[book.id].zh;
     const hit=title=>terms.some(t=>t&&normalize(title).includes(t));
-    const matches=chapters.some(([title])=>hit(title));
-    return `<details class="folioIndex" ${matches?'open':''}><summary>章節索引　${chapters.length}</summary>
-      ${chapters.map(([title],i)=>`<a href="${url(book.id,i+1,ctx)}" class="${hit(title)?'matched':''}"><span>${num(i+1)}</span>${esc(title)}</a>`).join('')}
+    const matches=terms.length&&chapters.some(([title])=>hit(title));
+    if(!matches)return `<details class="folioIndex" data-defer="chapters"><summary>章節索引　${chapters.length}</summary></details>`;
+    return `<details class="folioIndex" open><summary>章節索引　${chapters.length}</summary>
+      ${chapterLinks(book,ctx,hit)}
     </details>`;
   }
   // 空白搜尋只需書目與排序。真正搜尋時才建立各篇的比對文字。
@@ -101,8 +104,21 @@ const discovery=(()=>{
       <label>⌕ <input id="sourceQuery" type="search" aria-label="搜尋原典、出處、人物或故事" placeholder="哪本書、哪個人，或哪一章？" value="${esc(q.get('term')||'')}"></label></div>
       <div class="libraryGrid"><nav aria-label="原典和參考資料" id="spines"></nav><div id="openBook"></div></div></div>`;
     const search=$('sourceQuery');
+    // 僅展開時才建立非命中章節和引文。鍵盤操作與滑鼠共用原生 details。
+    let visibleRows,context;
+    const expand=details=>{
+      if(!details?.dataset.defer)return;
+      const item=visibleRows[Number(details.closest('.folioRow').dataset.row)];
+      const links=details.dataset.defer==='refs'?item.refs.map(cite).join(''):
+        chapterLinks(item.book,context);
+      delete details.dataset.defer;
+      details.insertAdjacentHTML('beforeend',links);
+    };
+    const openBook=$('openBook');
+    openBook.addEventListener('click',e=>expand(e.target.closest('summary')?.parentElement));
+    openBook.addEventListener('toggle',e=>{if(e.target.open)expand(e.target);},true);
     function filter(typing=false){
-      const terms=search.value.trim().split(/\s+/).map(normalize);
+      const terms=search.value.trim()?search.value.trim().split(/\s+/).map(normalize):[];
       const results=search.value.trim()?all.map(({name,rows})=>({name,rows:rows.filter(r=>terms.every(t=>termsFor(r,name).includes(t)))})).filter(g=>g.rows.length):all;
       const chosen=results.find(w=>w.name===q.get('work'))||results[0];
       const args=search.value?{term:search.value}:{};
@@ -114,13 +130,15 @@ const discovery=(()=>{
       const page=typing?1:Math.min(total,Math.max(1,parseInt(q.get('part'),10)||1));
       const pagesTo=i=>href('sources',{...args,work:name,part:i});
       const ctx=new URLSearchParams({view:'sources',...args,work:name,part:page});
+      context=ctx;
+      visibleRows=rows.slice((page-1)*pageSize,page*pageSize);
       body.innerHTML=`<div class="frontispiece"><small>卷宗　${num(results.indexOf(chosen)+1)}　／　${results.length}</small>
         <h2>${esc(name)}</h2><p role="status">${rows.length} 篇故事　·　${rows.reduce((n,r)=>n+r.refs.length,0)} 筆引文出處</p><em aria-hidden="true">${esc(name[0])}</em></div>
-        ${rows.slice((page-1)*pageSize,page*pageSize).map(({book,refs},i)=>`<div class="folioRow">
+        ${visibleRows.map(({book,refs},i)=>`<div class="folioRow" data-row="${i}">
           <span>${num((page-1)*pageSize+i+1)}</span><div><a href="${url(book.id,1,ctx)}">${esc(book.title)}</a>
           <small>${pages[book.page]}　·　${esc(book.cast.slice(0,3).map(c=>c[1]).join('、'))}</small>
           ${contents(book,ctx,terms)}
-          <details><summary>核對出處　${refs.length}</summary>${refs.map(cite).join('')}</details></div></div>`).join('')}
+          <details data-defer="refs"><summary>核對出處　${refs.length}</summary></details></div></div>`).join('')}
         ${total>1?`<nav class="folioPages">${page>1?'<a href="'+pagesTo(page-1)+'">← 上頁</a>':''} ${page} / ${total} ${page<total?'<a href="'+pagesTo(page+1)+'">下頁 →</a>':''}</nav>`:''}`;
     }
     search.oninput=()=>filter(true);
@@ -272,7 +290,8 @@ const discovery=(()=>{
         lastStop?.removeAttribute('aria-current');
         el?.setAttribute('aria-current','true');
         lastStop=el;
-        if(el&&stops.scrollWidth>stops.clientWidth){
+        // 初次定位交由橫列的 ResizeObserver，避免插入導讀和箭頭前先強制排版。
+        if(save&&el&&stops.scrollWidth>stops.clientWidth){
           const item=el.getBoundingClientRect(),rail=stops.getBoundingClientRect();
           if(item.left<rail.left||item.right>rail.right)stops.scrollLeft+=item.left-rail.left+(item.width-rail.width)/2;
         }
@@ -298,7 +317,10 @@ const discovery=(()=>{
     root.querySelectorAll('.eraSign button').forEach((el,i)=>{
       el.onclick=()=>draw((i?1:-1)*Math.abs(year));
     });
-    slider.oninput=()=>draw(+slider.value,false,true);
+    slider.oninput=()=>{
+      if(root._arrival?.playState==='running')root._arrival.cancel();
+      draw(+slider.value,false,true);
+    };
     slider.onchange=()=>draw(+slider.value);
     dial.onfocus=()=>dial.select();
     dial.onchange=()=>draw(/^\d{1,5}$/.test(dial.value)&&+dial.value?Math.sign(year)*Number(dial.value):year);

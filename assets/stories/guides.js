@@ -17,7 +17,7 @@ const guides=(()=>{
     const query=new URLSearchParams(view?{view,...vars}:vars).toString();
     return 'stories.html'+(query?'?'+esc(query):'')+(id?'#'+id:'');
   };
-  const thumb=id=>`<img src="${portrait(by(id),by(id).cover)}" alt="" decoding="async">`;
+  const thumb=(id,lazy=false)=>`<img ${lazy?'loading="lazy" ':''}src="${portrait(by(id),by(id).cover)}" alt="" decoding="async">`;
   const source=id=>STORY_CHAPTERS[id].sources.map(([name,href])=>`<a target="_blank" rel="noopener noreferrer" href="${esc(href)}">${esc(name)} ↗</a>`).join(' ');
   const bookmark=(key,label='')=>`<button data-keep="${esc(key)}" data-ja="${ja}" data-what="${label}"></button>`;
   const routeFor=key=>itineraries.find(r=>r.key===key);
@@ -32,7 +32,7 @@ const guides=(()=>{
     if(window.readingNetwork)return Promise.resolve(window.readingNetwork);
     return pending||=new Promise((resolve,reject)=>{
       const el=document.createElement('script');
-      el.src='assets/stories/network.js?v=126';
+      el.src='assets/stories/network.js?v=127';
       el.onload=()=>resolve(window.readingNetwork);
       el.onerror=()=>{pending=null;el.remove();reject(Error('network'));};
       document.head.append(el);
@@ -49,7 +49,7 @@ const guides=(()=>{
       ${titleBlock('閱讀路線　／　'+r.ids.length+' 篇',r.name,r.lead)}
       <a class="call" href="${last?resume(last):link('',{route:r.key},id)}">${last?'續讀第 '+(r.ids.indexOf(last[1])+1)+' 篇 · 第 '+last[2]+' 章':'從第一篇開始'} →</a>
       <svg viewBox="0 0 520 110" aria-hidden="true"><path d="M2 105 Q70 10 175 65T333 74Q411 8 511 26"/><circle cx="511" cy="26" r="5"/></svg></div>
-      <div class="map-body"><nav aria-label="選作品">${itineraries.map(o=>`<a href="${link('routes',{route:o.key})}" aria-current="${r===o}">${thumb(o.ids[0])}<span>${o.name}<small>${o.ids.length} 篇${saved(o.key)?' · 續讀中':''}</small></span></a>`).join('')}</nav>
+      <div class="map-body"><nav aria-label="選作品">${itineraries.map(o=>`<a href="${link('routes',{route:o.key})}" aria-current="${r===o}">${thumb(o.ids[0],true)}<span>${o.name}<small>${o.ids.length} 篇${saved(o.key)?' · 續讀中':''}</small></span></a>`).join('')}</nav>
       <div class="stops">${r.groups.map(([name,ids])=>`<details ${ids.includes(last?.[1]||id)?'open':''}>
         <summary>${name}<small>${ids.length} 篇</small></summary>
         ${ids.map(x=>`<a href="${link('',{route:r.key},x)}" aria-current="${last?.[1]===x}"><i>${number(++index)}</i><span>${by(x).title}<small>${STORY_CHAPTERS[x].sources.map(s=>s[0]).join('、')}</small></span></a>`).join('')}
@@ -417,7 +417,7 @@ function enableReadingRails(root){
     const frame=document.createElement('div');
     // 長清單在窄螢幕先預留箭頭，避免首次繪製前把整列排版兩次。resize 仍按實際寬度校正。
     const longRow=rail.childElementCount>=10&&(
-      (rail.matches('.pickerRail,#spines')&&matchMedia('(max-width:850px)').matches)||
+      (rail.matches('.pickerRail,#spines,.map-body nav')&&matchMedia('(max-width:850px)').matches)||
       (rail.matches('.periods')&&matchMedia('(max-width:640px)').matches));
     frame.className=longRow?'railFrame wide':'railFrame';
     rail.before(frame);
@@ -446,6 +446,7 @@ function enableReadingRails(root){
     }
     let lastWidth=-1,lastSelection;
     function resize(){
+      if(!rail.isConnected){observer.disconnect();return;}
       // 無按鈕時若放得下，直接顯示整排。保留桌面直式書架的 sticky 位置。
       const available=frame.clientWidth||rail.clientWidth;
       const side=frame.classList.contains('wide');
